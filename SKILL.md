@@ -16,7 +16,7 @@ Reply in the user's language. Keep every number traceable to a source, or label 
 | persona-builder | who the product is for | design personas from research |
 | persona-validation | a consumer product | sampled user populations |
 | persona-tech | a technical tool | engineering task personas |
-| **persona-biz** (this) | a business case | 59 business archetypes in ten groups |
+| **persona-biz** (this) | a business case | 67 business archetypes in eleven groups |
 
 ## When this works, and when it does not
 
@@ -29,10 +29,10 @@ Reply in the user's language. Keep every number traceable to a source, or label 
 Track these as a task list.
 
 0. **Pick the scene and stage** (`references/scenes.md`): `new_business`, `startup`, `ma`, `oem` (stages from RFQ to SOP), `system` (new system or AI tool: build, buy or host). The scene decides which archetypes and issue rules apply. If AI is part of any other case, add an `ai` block: AI issues B25–B33 and group J join.
-1. **Write the case** (`references/case_schema.md`): sources with type and n, then facts. Missing facts are findings, not gaps to fill with guesses. Start from the closest example in `examples/`. Reviewing another company from public information only? Set `perspective: outside_in`: facts that are not public become questions to ask, ranked by persona weight, instead of issues. A startup that sells components to OEMs: add `also_scenes: ["oem"]`.
+1. **Write the case** (`references/case_schema.md`): sources with type and n, then facts. Missing facts are findings, not gaps to fill with guesses. Start from the closest example in `examples/`. Reviewing another company from public information only? Set `perspective: outside_in`: facts that are not public become questions to ask, ranked by persona weight, instead of issues. A startup that sells components to OEMs: add `also_scenes: ["oem"]`. Then read the indirect evidence (`references/signals.md`): job postings, how patents are filed (families, PCT, early publication, licences), funding (rounds, grants, capital, loans), facilities, customers. Record each as a dated signal with the codes it bears on; signals sharpen the questions, they never answer them. Set `facts.venture_type` (`deep_tech`, `hardware`, `software`, `service`) to see the typical traps first.
 2. **OEM quotes: run the margin check** (`references/oem.md`): `python3 scripts/margin.py case.json -o MARGIN.md`. For each requirement: distance of the design mean to the limit, process capability $C_{pk}$, share outside the limit, and the cost to reach the capability the customer requires. The **sweet spot** is the highest common capability that fits in the price headroom.
 2b. **AI options: run the cost comparison** (`references/ai.md`): `python3 scripts/ai_tco.py case.json -o TCO.md`. Breaks the monthly cost into model fees, servers, people and vendor fees, shows the cheapest option under usage and maintenance-hour scenarios and model price changes, and when the option with the larger one-off cost catches up. Prices need a source and a date.
-3. **Score**: `python3 scripts/score_case.py case.json -o REVIEW.md --json review.json`. Issues B1–B33 (`references/issues.md`) are ranked by the weights of the archetypes that care about them, split into use and risk. The report starts with the assumptions and lists what passed.
+3. **Score**: `python3 scripts/score_case.py case.json -o REVIEW.md --json review.json`. Issues B1–B36 (`references/issues.md`) are ranked by the weights of the archetypes that care about them, split into use and risk. The report starts with the assumptions and lists what passed.
 4. **Hold the review meeting** (`references/review.md`): each persona writes its verdict and top concerns **before** seeing the others, then the group integrates and keeps the disagreements. This follows the brainstorming evidence (individual first, group to combine, individual final vote) and avoids the homogenising effect of generating all views with one model.
 5. **Decide whose error it is**: the case's (fix the plan) or the rule's (fix the rule or its threshold, and say why). Never silently loosen a threshold.
 6. **Report** with the ranked issues, the margin table for OEM quotes, what passed, the meeting minutes with dissent, and the next experiment or measurement for each top issue.
@@ -40,7 +40,8 @@ Track these as a task list.
 ## Rules
 
 - **Never map a persona to a real person** (a colleague, a customer's buyer, a founder). Archetypes describe situations. Team and organisation personas (group H) come from social-dilemma research; use them to design the process, never to label people.
-- Never put real internal data, customer names, part numbers or prices in examples or reports that leave the user's company. Use fictional cases. Outside-in reviews of real companies use public sources with dates, stay out of the repository, and never present a question as a finding.
+- Never put real internal data, customer names, part numbers or prices in examples or reports that leave the user's company. Use fictional cases. Outside-in reviews of real companies use public sources with dates, stay out of the repository, and never present a question or an inferred signal as a finding. Read company-level signals only; never profile individual employees.
+- Patent questions need an IP specialist (persona R060). Counting patents is not an IP review: families, countries, claims against the product, licence terms and freedom to operate decide.
 - Capability targets, thresholds and the cost of moving a mean are assumptions unless the customer or the user's own data give them.
 - "Design determines 70–80 % of cost" is folklore with a disputed origin; do not cite it as fact (Barton, Love & Taylor 2001; Ulrich & Pearson). Argue from the case's own numbers.
 - A spec change described as "optimisation" must state its customer impact (B19; ethical fading, Tenbrunsel & Messick 2004).
@@ -51,7 +52,7 @@ Track these as a task list.
 - `scripts/score_case.py` — pick archetypes by scene, check issue rules, rank by weight, write the report and meeting worksheet (stdlib only).
 - `scripts/margin.py` — OEM spec margin, $C_{pk}$, share out of limit, cost to required capability, sweet spot (stdlib only).
 - `scripts/ai_tco.py` — total cost of AI options with scenarios (stdlib only).
-- `examples/roster.json` — 59 archetypes in ten groups (titles ja / en / de, weight, scenes, stance, criteria, likely issues, source).
+- `examples/roster.json` — 67 archetypes in eleven groups (titles ja / en / de, weight, scenes, stance, criteria, likely issues, source).
 - `examples/case.*.example.json` — fictional cases: OEM quote, startup idea, acquisition, AI document assistant (build or buy).
 - `examples/selftest.sh` — runs all examples and checks that every issue has an owner in every scene.
-- `references/` — scenes, case schema, issues, OEM margin and the cost–spec squeeze, AI build/buy/host, review meeting, roster, bibliography.
+- `references/` — scenes and venture types, case schema, issues, OEM margin and the cost–spec squeeze, AI build/buy/host, indirect signals, review meeting, roster, bibliography.

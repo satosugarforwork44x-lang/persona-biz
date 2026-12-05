@@ -27,7 +27,7 @@ assert abs(m["requirements"][0]["cpk"] - 0.333) < 1e-3, "Cpk of Q1"
 assert 1.5 < m["sweet_cpk"] < 1.67, "sweet spot between 1.5 and 1.67"
 # the four endings of the cost-spec squeeze (references/oem.md) must each fire their issue
 sys.path.insert(0, "../scripts")
-from score_case import score
+from score_case import score, to_md
 import copy
 base = json.load(open("case.oem_rfq.example.json"))
 def codes(c): return {i["code"] for i in score(c, {"personas": roster})["issues"]}
@@ -62,6 +62,19 @@ hy = copy.deepcopy(oi); hy["also_scenes"] = ["oem"]
 r = score(hy, {"personas": roster})
 assert any(v["id"] == "R014" for v in r["verdicts"]) and "B13" in {u["code"] for u in r["unknown"]}, "startup + oem"
 print("outside-in ok: questions not issues, ask first, startup+oem brings customer quality (R014)")
+# B35 valley of death, B36 retention, signals attached to questions
+v = copy.deepcopy(json.load(open("case.startup.example.json")))
+v["facts"]["funding"] = {"cash": 300, "monthly_burn": 20, "months_to_revenue": 18, "capex_to_scale": 200}
+v["facts"]["retention"] = {"churn_monthly": 0.08, "clv": 120, "cac": 60}
+codes = {i["code"] for i in score(v, {"personas": roster})["issues"]}
+assert "B35" in codes and "B36" in codes, "gap 300 < 20*18+200 and CLV/CAC 2 < 3"
+v["facts"]["funding"]["cash"] = 900; v["facts"]["retention"]["clv"] = 400
+codes = {i["code"] for i in score(v, {"personas": roster})["issues"]}
+assert "B35" not in codes and "B36" not in codes, "funded and retained"
+oi2 = copy.deepcopy(oi); oi2["facts"]["signals"] = [{"kind": "hiring", "observation": "mass-production lead", "reading": "scale-up not staffed", "implies": ["B35"], "source": "X"}]
+md = to_md(score(oi2, {"personas": roster}), oi2, "en")
+assert "scale-up not staffed" in md and "## Signals" in md, "signals in report"
+print("B35/B36 and signals ok")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

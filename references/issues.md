@@ -6,14 +6,14 @@
 |---|---|---|---|---|---|
 | B1 | No evidence that customers have the problem | new_business, startup | `facts.customer_evidence` empty | Kim & Mauborgne 2000; Lilien et al. 2002 | R002, R004, R008, R009 |
 | B2 | Price built from cost, not from customer value | new_business, startup, oem | `facts.pricing.method` missing or `cost_plus` | Kim & Mauborgne 2000 | R007, R012, R024, R028 |
-| B3 | Unit economics missing or unsourced | new_business, startup, ma, oem, system | price, unit cost or volume missing, or without `*_source` | Cooper & Kleinschmidt 1986 | R001, R002, R003, R005, R024, R027 |
+| B3 | Unit economics missing or unsourced | new_business, startup, ma, oem, system | price, unit cost or volume missing, or without `*_source` | Cooper & Kleinschmidt 1986 | R001, R002, R003, R005, R024, R027, R065 |
 | B4 | Cost allocation distorts low-volume variants | new_business, startup, ma, oem | `costing.allocation` = `volume_based` with more than one variant | Cooper & Kaplan 1988; Kaplan & Anderson 2004 | R005, R012, R017, R033 |
 | B5 | Most numbers rest on assumptions | new_business, startup, ma, oem, system | half or more of `sources` are of type `assumption` | Marshall et al. 2015 (by analogy) | R004, R005, R006, R033, R044 |
 | B6 | Team evidence missing | startup, new_business | `team.evidence` empty | MacMillan et al. 1985 | R001, R002, R003 |
 | B7 | Front-end homework skipped | new_business, startup, oem | any of market study, screening, preliminary market assessment not done | Cooper & Kleinschmidt 1986; Koen et al. 2001 | R001, R002, R004 |
-| B8 | Value capture unclear (copyable, no complementary assets) | new_business, startup, ma | `value_capture` empty | Teece 2010; Gans & Stern 2003 | R003, R031, R032, R037, R044 |
+| B8 | Value capture unclear (copyable, no complementary assets) | new_business, startup, ma | `value_capture` empty | Teece 2010; Gans & Stern 2003 | R003, R031, R032, R037, R044, R060, R062 |
 | B9 | Supply chain type does not fit the product | new_business, startup, oem | functional product with responsive chain, innovative with efficient chain, or either missing | Fisher 1997 | R007, R008, R011, R025 |
-| B10 | Ramp-up plans capacity before yield | oem, new_business, startup | `ramp.priority` = `capacity` or no `ramp.yield_plan` | Bohn & Terwiesch 1999 | R001, R014, R015, R020 |
+| B10 | Ramp-up plans capacity before yield | oem, new_business, startup | `ramp.priority` = `capacity` or no `ramp.yield_plan` | Bohn & Terwiesch 1999 | R001, R014, R015, R020, R064 |
 | B11 | Cost-first spec: design mean misses a requirement | oem | a design mean is beyond its limit (`margin.py`) | Taguchi & Clausing 1990 | R013, R018 |
 | B12 | Quote above the customer's target (red flag) | oem | quoted price above target price | Cooper & Slagmulder 1997; Brandenburger & Stuart 1996 | R012, R016, R024 |
 | B13 | Capability below requirement: award without technical clearance | oem | any requirement below the required Cpk | AIAG/VDA practice (outside the list); Bohn & Terwiesch 1999 | R013, R014, R018, R019, R021, R024 |
@@ -37,6 +37,9 @@
 | B31 | Not evaluated on own tasks (jagged frontier) | system + any case with `ai` | no own-task evaluation, or fewer than 30 own cases (assumption) | Dell'Acqua et al. 2023 | R050, R052, R053, R054 |
 | B32 | Model or price changes unplanned | system + any case with `ai` | no plan for model version and price changes | assumption (provider terms change) | R050, R052, R057, R058 |
 | B33 | Know-how leaves with the vendor | system + any case with `ai` | no statement of who keeps the know-how in house | Pisano & Shih 2009; Prahalad & Hamel 1990 | R047, R050 |
+| B34 | Patent position thin or unclear (families, countries, licence, freedom to operate) | startup, new_business, ma, oem | one patent family or fewer; international market without PCT or foreign filings; licence not exclusive or unknown; no freedom-to-operate check | Teece 1986 †; Gans & Stern 2003; Haeussler, Harhoff & Mueller 2014 † | R001, R060, R061, R062, R063, R064 |
+| B35 | Funding gap to mass production (valley of death) | startup, new_business | cash, burn, months to revenue or capex to scale missing, or cash below burn × months + capex | Auerswald & Branscomb 2003 †; Bohn & Terwiesch 1999 | R001, R005, R064, R065 |
+| B36 | Customer retention unproven (churn, repeat orders, lifetime value) | startup, new_business, system | no churn or repeat-order data, or CLV/CAC below 3 (assumption) | Reichheld & Sasser 1990 † (disputed size); Kumar & Reinartz 2016; Grönroos 1994 | R003, R028, R066, R067 |
 
 Every applicable issue has at least one owner in every scene; `examples/selftest.sh` checks this. If a report shows **Roster gap**, add an archetype before trusting the ranking.
 

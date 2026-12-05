@@ -85,6 +85,14 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Samsung ban on generative AI after source code was uploaded to ChatGPT (Bloomberg and others, May 2023). — data leaving the company (B27).
 - † MIT NANDA, *The GenAI Divide* (2025), as reported in the press: purchased AI tools reported to succeed about twice as often as in-house builds; selection effects noted by critics. — a counterweight in `ai.md`.
 
+## Intellectual property, funding, retention (outside the reading list)
+
+- † Teece, D. J. (1986). Profiting from technological innovation. *Research Policy*, 15(6), 285–305. — appropriability regime and complementary assets (B34).
+- † Haeussler, C., Harhoff, D., & Mueller, E. (2014). How patenting informs VC investors – The case of biotechnology. *Research Policy*, 43(8), 1286–1298. — patent filing and the examination process inform investors (B34, signals).
+- † Auerswald, P. E., & Branscomb, L. M. (2003). Valleys of death and Darwinian seas: Financing the invention to innovation transition in the United States. *Journal of Technology Transfer*, 28, 227–239. — gaps that deter private investment in early-stage technology (B35).
+- † Reichheld, F. F., & Sasser, W. E. (1990). Zero defections: Quality comes to services. *Harvard Business Review*, September–October. — retention and profit; the size of the effect has been disputed, so use the direction, not the number (B36).
+- † Japan Patent Act, Articles 64–65 (publication, request for early publication, compensation after publication). — signal catalogue.
+
 ## Review meeting and personas
 
 - Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups. *JPSP*.

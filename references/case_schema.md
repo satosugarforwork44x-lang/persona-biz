@@ -38,6 +38,11 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `regulations[]` | B22 | `{"name": "…", "plan": "…"}` |
 | `experiments[]` | B23 | `{"hypothesis": "…", "pass_line": "…"}` |
 | `ma.synergies[]`, `ma.integration.{key_people, identity, customers}` | B17, B18 | |
+| `venture_type` | report header | `deep_tech`, `hardware`, `software`, `service` |
+| `ip.{families, countries, pct, granted, international_market, licence: {exclusive, field}, fto, trade_secret_plan}` | B34 | `{"families": 1, "pct": false, "licence": {"exclusive": null}}` |
+| `funding.{cash, monthly_burn, months_to_revenue, capex_to_scale}` | B35 | same currency; capex to the first mass-production line |
+| `retention.{churn_monthly, repeat_rate, clv, cac}` | B36 | for parts makers, repeat orders count as retention |
+| `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, implies: [codes]}`; inferences, see `signals.md` |
 
 ## oem
 

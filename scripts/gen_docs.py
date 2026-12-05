@@ -33,6 +33,9 @@ RULE = {
     "B29": "owner, policy, logs, incident plan or approved tool list missing", "B30": "no exit plan or no data export",
     "B31": "no own-task evaluation, or fewer than 30 own cases (assumption)", "B32": "no plan for model version and price changes",
     "B33": "no statement of who keeps the know-how in house",
+    "B34": "one patent family or fewer; international market without PCT or foreign filings; licence not exclusive or unknown; no freedom-to-operate check",
+    "B35": "cash, burn, months to revenue or capex to scale missing, or cash below burn × months + capex",
+    "B36": "no churn or repeat-order data, or CLV/CAC below 3 (assumption)",
 }
 SRC = {
     "B1": "Kim & Mauborgne 2000; Lilien et al. 2002", "B2": "Kim & Mauborgne 2000", "B3": "Cooper & Kleinschmidt 1986",
@@ -47,6 +50,8 @@ SRC = {
     "B25": "Brandenburger & Stuart 1996; Gans & Stern 2003", "B26": "Kaplan & Anderson 2004", "B27": "Samsung 2023 †; MIC/METI AI Guidelines †",
     "B28": "OWASP Top 10 for LLM Applications †", "B29": "MIC/METI AI Guidelines †; NIST AI RMF †", "B30": "Teece 2010 (complementary assets)",
     "B31": "Dell'Acqua et al. 2023", "B32": "assumption (provider terms change)", "B33": "Pisano & Shih 2009; Prahalad & Hamel 1990",
+    "B34": "Teece 1986 †; Gans & Stern 2003; Haeussler, Harhoff & Mueller 2014 †", "B35": "Auerswald & Branscomb 2003 †; Bohn & Terwiesch 1999",
+    "B36": "Reichheld & Sasser 1990 † (disputed size); Kumar & Reinartz 2016; Grönroos 1994",
 }
 
 

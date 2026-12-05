@@ -9,7 +9,8 @@
   "G": "M&A",
   "H": "Team and organisation (social dilemmas)",
   "I": "Critics and regulators",
-  "J": "AI and information systems"
+  "J": "AI and information systems",
+  "K": "Intellectual property"
  },
  "personas": [
   {
@@ -32,7 +33,9 @@
     "B23",
     "B7",
     "B10",
-    "B21"
+    "B21",
+    "B34",
+    "B35"
    ],
    "source": "MacMillan et al. 1985"
   },
@@ -79,7 +82,8 @@
     "B21",
     "B3",
     "B8",
-    "B6"
+    "B6",
+    "B36"
    ],
    "source": "Cooper & Edgett; Pisano 2015"
   },
@@ -127,7 +131,8 @@
    "likely_issues": [
     "B3",
     "B4",
-    "B5"
+    "B5",
+    "B35"
    ],
    "source": "Cooper & Kaplan 1988; Gilchrist & Himmelberg"
   },
@@ -609,7 +614,8 @@
    "criteria": "Segment, message, channel, diffusion",
    "likely_issues": [
     "B2",
-    "B16"
+    "B16",
+    "B36"
    ],
    "source": "Kotler 1964; Meade & Islam 2006"
   },
@@ -1283,6 +1289,178 @@
    ],
    "source": "TISAX / customer contract (outside the reading list)",
    "ai_only": true
+  },
+  {
+   "id": "R060",
+   "group": "K",
+   "title": {
+    "ja": "知財戦略の専門家（弁理士・特許ビジネス）",
+    "en": "IP strategist (patent attorney, patent business)",
+    "de": "IP-Stratege (Patentanwalt, Patentgeschäft)"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Patent families and countries, PCT, claims vs products, licence exclusivity and field, freedom to operate, trade secrets",
+   "likely_issues": [
+    "B34",
+    "B8"
+   ],
+   "source": "Teece 1986; Gans & Stern 2003; Haeussler et al. 2014"
+  },
+  {
+   "id": "R061",
+   "group": "K",
+   "title": {
+    "ja": "大学の技術移転機関（ライセンス元）",
+    "en": "University technology transfer office (licensor)",
+    "de": "Technologietransferstelle der Hochschule (Lizenzgeber)"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Exclusivity, field of use, milestones, royalties, sublicensing",
+   "likely_issues": [
+    "B34"
+   ],
+   "source": "assumption (licence terms vary)"
+  },
+  {
+   "id": "R062",
+   "group": "K",
+   "title": {
+    "ja": "競合の知財部",
+    "en": "Competitor's IP department",
+    "de": "Patentabteilung des Wettbewerbers"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "oem",
+    "ma"
+   ],
+   "stance": "persuade",
+   "criteria": "Design-arounds, oppositions, prior art, own blocking patents",
+   "likely_issues": [
+    "B34",
+    "B8"
+   ],
+   "source": "Teece 1986"
+  },
+  {
+   "id": "R063",
+   "group": "K",
+   "title": {
+    "ja": "権利行使を目的とする特許保有者",
+    "en": "Patent assertion entity",
+    "de": "Patentverwerter (Assertion Entity)"
+   },
+   "weight": 1,
+   "scenes": [
+    "startup",
+    "new_business",
+    "oem"
+   ],
+   "stance": "guard",
+   "criteria": "Sues once the product sells; no freedom-to-operate check is an opening",
+   "likely_issues": [
+    "B34"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R064",
+   "group": "A",
+   "title": {
+    "ja": "投資家の技術デューデリジェンス担当",
+    "en": "Investor's technical due diligence",
+    "de": "Technische Due Diligence des Investors"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Lab to factory: yield, capex, months to revenue; patents behind the claims",
+   "likely_issues": [
+    "B35",
+    "B34",
+    "B10"
+   ],
+   "source": "Auerswald & Branscomb 2003; Haeussler et al. 2014"
+  },
+  {
+   "id": "R065",
+   "group": "A",
+   "title": {
+    "ja": "銀行・政府系金融機関（融資審査）",
+    "en": "Bank or public lender (loan review)",
+    "de": "Bank oder Förderbank (Kreditprüfung)"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Cash flow to repay, collateral, grants and subsidies",
+   "likely_issues": [
+    "B35",
+    "B3"
+   ],
+   "source": "Gilchrist & Himmelberg"
+  },
+  {
+   "id": "R066",
+   "group": "B",
+   "title": {
+    "ja": "解約を考えるサブスク顧客",
+    "en": "Subscriber who is thinking of cancelling",
+    "de": "Abonnent, der an Kündigung denkt"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "system"
+   ],
+   "stance": "target",
+   "criteria": "Keeps getting value after the first month; switching is easy",
+   "likely_issues": [
+    "B36"
+   ],
+   "source": "Reichheld & Sasser 1990; Kumar & Reinartz 2016"
+  },
+  {
+   "id": "R067",
+   "group": "B",
+   "title": {
+    "ja": "カスタマーサクセス担当",
+    "en": "Customer success manager",
+    "de": "Customer-Success-Manager"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "system"
+   ],
+   "stance": "reviewer",
+   "criteria": "Onboarding, usage, renewals, churn reasons",
+   "likely_issues": [
+    "B36"
+   ],
+   "source": "Grönroos 1994; Berry 1995"
   }
  ]
 }

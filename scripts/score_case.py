@@ -43,6 +43,13 @@ TITLES = {
     "B29": "AI governance missing (owner, policy, logs, incidents, approved tools)", "B30": "Lock-in: no exit plan or data export",
     "B31": "Not evaluated on own tasks (jagged frontier)", "B32": "Model or price changes unplanned",
     "B33": "Know-how leaves with the vendor",
+    "B34": "Patent position thin or unclear (families, countries, licence, freedom to operate)",
+    "B35": "Funding gap to mass production (valley of death)",
+    "B36": "Customer retention unproven (churn, repeat orders, lifetime value)",
+}
+TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
+    "deep_tech": ["B35", "B10", "B13", "B34"], "hardware": ["B10", "B15", "B35", "B13"],
+    "software": ["B36", "B30", "B8", "B16"], "service": ["B36", "B3", "B20"],
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
@@ -54,6 +61,8 @@ APPLIES = {  # issue -> scenes where it is checked
     "B21": ("new_business", "ma", "system", "startup"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
     "B24": ("new_business", "oem", "startup"),
     **{c: ("system",) for c in ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")},
+    "B34": ("startup", "new_business", "ma", "oem"), "B35": ("startup", "new_business"),
+    "B36": ("startup", "new_business", "system"),
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -69,6 +78,7 @@ NEEDS = {
     "B25": ["ai.vendor"], "B26": ["ai.tco", "ai.prices"], "B27": ["ai.data_flow"], "B28": ["ai.access"],
     "B29": ["ai.governance"], "B30": ["ai.vendor"], "B31": ["ai.evaluation"], "B32": ["ai.model_change_plan"],
     "B33": ["ai.skills_retained"],
+    "B34": ["facts.ip"], "B35": ["facts.funding"], "B36": ["facts.retention"],
 }
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
 
@@ -141,6 +151,30 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r["B22"] = (any(not x.get("plan") for x in regs), f"{sum(1 for x in regs if not x.get('plan'))} of {len(regs)} without plan")
     exps = f.get("experiments") or []
     r["B23"] = (not exps or any(not x.get("pass_line") for x in exps), f"{len(exps)} experiments, {sum(1 for x in exps if not x.get('pass_line'))} without pass line")
+    ip = f.get("ip") or {}
+    why = []
+    if (ip.get("families") or 0) <= 1:
+        why.append(f"{ip.get('families', 0)} patent family")
+    if ip.get("international_market") and not ip.get("pct") and len(ip.get("countries") or []) < 2:
+        why.append("international market but no PCT or foreign filings")
+    lic = ip.get("licence")
+    if lic is not None and not lic.get("exclusive"):
+        why.append(f"licence exclusive: {lic.get('exclusive')}, field: {lic.get('field')}")
+    if not ip.get("fto"):
+        why.append("no freedom-to-operate check")
+    r["B34"] = (bool(why), "; ".join(why) if why else "families, countries, licence and freedom to operate covered")
+    fu = f.get("funding") or {}
+    keys = ("cash", "monthly_burn", "months_to_revenue", "capex_to_scale")
+    if any(fu.get(k) is None for k in keys):
+        r["B35"] = (True, f"missing: {[k for k in keys if fu.get(k) is None]}")
+    else:
+        need = fu["monthly_burn"] * fu["months_to_revenue"] + fu["capex_to_scale"]
+        runway = fu["cash"] / fu["monthly_burn"] if fu["monthly_burn"] else float("inf")
+        r["B35"] = (fu["cash"] < need, f"cash {fu['cash']:,} vs needed {need:,} to revenue at scale; runway {runway:.0f} months vs {fu['months_to_revenue']} to revenue")
+    rt = f.get("retention") or {}
+    ratio = (rt["clv"] / rt["cac"]) if rt.get("clv") and rt.get("cac") else None
+    no_data = rt.get("churn_monthly") is None and rt.get("repeat_rate") is None
+    r["B36"] = (no_data or (ratio is not None and ratio < 3), f"churn/month {rt.get('churn_monthly')}, repeat rate {rt.get('repeat_rate')}, CLV/CAC {ratio if ratio is None else round(ratio, 1)} (3 is an assumption)")
     ai = case.get("ai")
     if ai is not None:
         v, df, ac, gv, ev = ai.get("vendor") or {}, ai.get("data_flow") or {}, ai.get("access") or {}, ai.get("governance") or {}, ai.get("evaluation") or {}
@@ -212,12 +246,14 @@ def score(case: dict, roster: dict) -> dict:
         verdicts.append({"id": p["id"], "title": p["title"], "stance": p["stance"], "weight": p["weight"], "verdict": v,
                          "concerns": mine + [f"?{c}" for c in asks], "criteria": p["criteria"]})
     return {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
-            "unknown": unknown, "perspective": case.get("perspective", "inside")}
+            "unknown": unknown, "perspective": case.get("perspective", "inside"),
+            "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type")}
 
 
 def to_md(res: dict, case: dict, lang: str) -> str:
     out = [f"# Persona review: {res['name']} (scene `{res['scene']}`, stage `{res['stage']}`, perspective `{res['perspective']}`)", "",
            "Estimate, not a decision. Personas are archetypes from the roster; they do not replace the real reviewers.", "",
+           *([f"Venture type `{res['venture_type']}`: typical traps to look at first: {', '.join(TYPE_TRAPS.get(res['venture_type'], []))} (references/scenes.md).", ""] if res.get("venture_type") else []),
            "## Assumptions", "", "| Assumption | Value | Status |", "|---|---|---|",
            "| weights | decider/target 3, reviewer 2, peripheral 1 (roster) | assumption (persona-weighted priority, after Pruitt & Grudin 2003) |",
            "| use / risk | guard personas count as risk | assumption |",
@@ -231,11 +267,21 @@ def to_md(res: dict, case: dict, lang: str) -> str:
     out += ["", f"## Issues ({len(res['issues'])})", "", "| Code | Issue | Score | Use | Risk | Personas | Evidence |", "|---|---|---|---|---|---|---|"]
     for i in res["issues"]:
         out.append(f"| {i['code']} | {i['title']} | {i['score']} | {i['use']} | {i['risk']} | {len(i['personas'])} | {i['evidence']} |")
+    by_code: dict[str, list] = {}
+    for sg in res["signals"]:
+        for c in sg.get("implies", []):
+            by_code.setdefault(c, []).append(sg)
     if res["unknown"]:
         out += ["", f"## Not public: questions to ask ({len(res['unknown'])})", "",
-                "Outside-in review: these facts are not public. They are not issues of the case; ask them, in this order (persona weight).", "",
-                "| Code | Question behind it | Score | Personas |", "|---|---|---|---|"]
-        out += [f"| {u['code']} | {u['title']} | {u['score']} | {len(u['personas'])} |" for u in res["unknown"]]
+                "Outside-in review: these facts are not public. They are not issues of the case; ask them, in this order (persona weight). Signals are inferences from indirect evidence, not answers.", "",
+                "| Code | Question behind it | Score | Personas | Signals (inferred) |", "|---|---|---|---|---|"]
+        out += [f"| {u['code']} | {u['title']} | {u['score']} | {len(u['personas'])} | "
+                + ("; ".join(f"{sg.get('reading', '')} ({sg.get('source', '')})" for sg in by_code.get(u["code"], [])) or "-") + " |"
+                for u in res["unknown"]]
+    if res["signals"]:
+        out += ["", f"## Signals ({len(res['signals'])}; inferences, not facts)", "",
+                "| Kind | Observation | Date | Source | Reading | Codes |", "|---|---|---|---|---|---|"]
+        out += [f"| {sg.get('kind')} | {sg.get('observation')} | {sg.get('date', '')} | {sg.get('source', '')} | {sg.get('reading', '')} | {', '.join(sg.get('implies', []))} |" for sg in res["signals"]]
     if res["orphans"]:
         out += ["", f"**Roster gap**: no persona in this scene owns {res['orphans']}; add an archetype or the issue is never argued for."]
     out += ["", "## Passed (checked, not found)", "", "| Code | Checked for | Evidence |", "|---|---|---|"]
