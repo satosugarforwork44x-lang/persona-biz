@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"
 python3 ../scripts/margin.py case.oem_rfq.example.json -o "$OUT/MARGIN.md"
-for c in oem_rfq startup ma; do
+python3 ../scripts/ai_tco.py case.system.example.json -o "$OUT/TCO.md"
+for c in oem_rfq startup ma system; do
   python3 ../scripts/score_case.py "case.$c.example.json" -o "$OUT/REVIEW.$c.md" --json "$OUT/review.$c.json"
 done
 python3 - <<'EOF'
@@ -12,7 +13,12 @@ import json, sys
 sys.path.insert(0, "../scripts")
 from score_case import APPLIES, SCENES
 roster = json.load(open("roster.json"))["personas"]
-gaps = {s: [c for c, sc in APPLIES.items() if s in sc and not any(s in p["scenes"] and c in p["likely_issues"] for p in roster)] for s in SCENES}
+from score_case import AI_CODES
+def owned(s, c, ai):
+    return any(c in p["likely_issues"] and (s in p["scenes"] or (ai and p.get("ai_only"))) for p in roster)
+gaps = {s: [c for c, sc in APPLIES.items() if s in sc and not owned(s, c, False)] for s in SCENES}
+for s in SCENES:  # AI issues must have an owner in every scene once a case has an ai block
+    gaps[s] += [c for c in AI_CODES if not owned(s, c, True)]
 bad = {s: g for s, g in gaps.items() if g}
 if bad:
     sys.exit(f"roster gap: {bad}")
@@ -32,6 +38,18 @@ assert "B11" in codes(miss), "performance not met"
 assert "B13" in codes(base), "award without clearance"
 fix = copy.deepcopy(base); fix["oem"]["quote"]["change_contingency"] = 0.15
 assert "B14" not in codes(fix), "contingency priced"
+# AI: model fees are a minority of monthly cost; maintenance hours can flip build vs buy
+sys.path.insert(0, "../scripts")
+from ai_tco import analyse as tco
+t = tco(json.load(open("case.system.example.json")))
+assert all(r["month"]["model"] / r["month"]["total"] < 0.5 for r in t["rows"] if r["month"]["total"]), "model fees minority"
+flip = {g["cheapest"] for g in t["grid"] if g["usage_x"] == 1.0}
+assert {"inhouse_api", "vendor_wrapper"} <= flip, "maintenance hours flip the decision"
+# AI inside an OEM case brings the customer's information security audit (R059)
+ai_oem = copy.deepcopy(base); ai_oem["ai"] = {"data_flow": {"leaves_company": True}, "governance": {}}
+r = score(ai_oem, {"personas": roster})
+assert any(v["id"] == "R059" for v in r["verdicts"]) and "B27" in {i["code"] for i in r["issues"]}, "AI in OEM case"
+print("ai checks ok: model fees minority, maintenance hours flip build/buy, AI in OEM brings R059 and B27")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

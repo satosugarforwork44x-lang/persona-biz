@@ -8,7 +8,8 @@
   "F": "Market and brand",
   "G": "M&A",
   "H": "Team and organisation (social dilemmas)",
-  "I": "Critics and regulators"
+  "I": "Critics and regulators",
+  "J": "AI and information systems"
  },
  "personas": [
   {
@@ -66,7 +67,8 @@
    "weight": 3,
    "scenes": [
     "new_business",
-    "ma"
+    "ma",
+    "system"
    ],
    "stance": "decider",
    "criteria": "Strategic fit, portfolio load, payback",
@@ -89,7 +91,8 @@
    "weight": 3,
    "scenes": [
     "new_business",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "decider",
    "criteria": "Front-end homework done, go/kill criteria met",
@@ -113,7 +116,8 @@
     "new_business",
     "startup",
     "ma",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "decider",
    "criteria": "Unit economics, cash, sensitivity, cost allocation",
@@ -136,7 +140,8 @@
    "scenes": [
     "new_business",
     "ma",
-    "startup"
+    "startup",
+    "system"
    ],
    "stance": "persuade",
    "criteria": "What happens if the main assumption is wrong",
@@ -485,7 +490,8 @@
    "weight": 2,
    "scenes": [
     "oem",
-    "new_business"
+    "new_business",
+    "system"
    ],
    "stance": "reviewer",
    "criteria": "Scope, change requests priced, schedule",
@@ -507,7 +513,8 @@
    "scenes": [
     "oem",
     "new_business",
-    "ma"
+    "ma",
+    "system"
    ],
    "stance": "decider",
    "criteria": "Margin over life, reputation with the customer",
@@ -796,7 +803,8 @@
     "new_business",
     "startup",
     "ma",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "guard",
    "criteria": "Contribution invisible; benefits anyway",
@@ -818,7 +826,8 @@
     "new_business",
     "startup",
     "ma",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "persuade",
    "criteria": "Sees others free ride, withdraws effort",
@@ -840,7 +849,8 @@
     "new_business",
     "startup",
     "ma",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "persuade",
    "criteria": "Raises the risk nobody wants to hear",
@@ -863,7 +873,8 @@
     "new_business",
     "startup",
     "ma",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "persuade",
    "criteria": "Reports a known spec or data problem",
@@ -884,7 +895,8 @@
    "weight": 2,
    "scenes": [
     "oem",
-    "new_business"
+    "new_business",
+    "system"
    ],
    "stance": "guard",
    "criteria": "Euphemism hides the cost to the customer",
@@ -906,7 +918,8 @@
     "new_business",
     "startup",
     "ma",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "guard",
    "criteria": "Cooperates inside, blocks across functions",
@@ -929,7 +942,8 @@
     "new_business",
     "startup",
     "ma",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "persuade",
    "criteria": "Asks what the old way would have cost and earned",
@@ -951,7 +965,8 @@
    "scenes": [
     "new_business",
     "startup",
-    "oem"
+    "oem",
+    "system"
    ],
    "stance": "reviewer",
    "criteria": "Minimum quality, safety, environmental rules",
@@ -980,6 +995,289 @@
     "B22"
    ],
    "source": "Bocken et al. 2016"
+  },
+  {
+   "id": "R047",
+   "group": "J",
+   "title": {
+    "ja": "情報システム責任者（CIO・ITガバナンス）",
+    "en": "CIO / IT governance",
+    "de": "CIO / IT-Governance"
+   },
+   "weight": 3,
+   "scenes": [
+    "system"
+   ],
+   "stance": "decider",
+   "criteria": "Who owns it, exit plan, running cost over years",
+   "likely_issues": [
+    "B29",
+    "B30",
+    "B26",
+    "B25",
+    "B33"
+   ],
+   "source": "Iansiti & Lakhani 2020; MIC/METI AI Guidelines for Business",
+   "ai_only": true
+  },
+  {
+   "id": "R048",
+   "group": "J",
+   "title": {
+    "ja": "情報セキュリティ責任者（ISMS・TISAX）",
+    "en": "Information security officer (ISMS, TISAX)",
+    "de": "Informationssicherheitsbeauftragter (ISMS, TISAX)"
+   },
+   "weight": 3,
+   "scenes": [
+    "system",
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Where data goes, who can reach it, injection tested",
+   "likely_issues": [
+    "B27",
+    "B28",
+    "B29"
+   ],
+   "source": "OWASP Top 10 for LLM Applications",
+   "ai_only": true
+  },
+  {
+   "id": "R049",
+   "group": "J",
+   "title": {
+    "ja": "法務・個人情報保護",
+    "en": "Legal and data protection",
+    "de": "Recht und Datenschutz"
+   },
+   "weight": 2,
+   "scenes": [
+    "system",
+    "oem",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Contract: training use, retention, subprocessors, IP of outputs, exit",
+   "likely_issues": [
+    "B27",
+    "B30"
+   ],
+   "source": "MIC/METI AI Guidelines for Business (contracts)",
+   "ai_only": true
+  },
+  {
+   "id": "R050",
+   "group": "J",
+   "title": {
+    "ja": "社内開発者（内製チーム）",
+    "en": "In-house developer",
+    "de": "Interner Entwickler"
+   },
+   "weight": 3,
+   "scenes": [
+    "system"
+   ],
+   "stance": "target",
+   "criteria": "Own evaluation set, version pinning, can maintain after the first release",
+   "likely_issues": [
+    "B31",
+    "B32",
+    "B33"
+   ],
+   "source": "Pisano & Shih 2009; Dell'Acqua et al. 2023",
+   "ai_only": true
+  },
+  {
+   "id": "R051",
+   "group": "J",
+   "title": {
+    "ja": "外注先の営業（SIer）",
+    "en": "Vendor sales (system integrator)",
+    "de": "Vertrieb des Dienstleisters (Systemintegrator)"
+   },
+   "weight": 2,
+   "scenes": [
+    "system"
+   ],
+   "stance": "persuade",
+   "criteria": "Sells a wrapper around a public model as a product",
+   "likely_issues": [
+    "B25",
+    "B30"
+   ],
+   "source": "Brandenburger & Stuart 1996",
+   "ai_only": true
+  },
+  {
+   "id": "R052",
+   "group": "J",
+   "title": {
+    "ja": "外注先の技術者",
+    "en": "Vendor engineer",
+    "de": "Ingenieur des Dienstleisters"
+   },
+   "weight": 2,
+   "scenes": [
+    "system"
+   ],
+   "stance": "reviewer",
+   "criteria": "Model changes, prompt maintenance, who fixes it at night",
+   "likely_issues": [
+    "B32",
+    "B31"
+   ],
+   "source": "Davenport & Ronanki 2018",
+   "ai_only": true
+  },
+  {
+   "id": "R053",
+   "group": "J",
+   "title": {
+    "ja": "現場の利用者（毎日AIを使う社員）",
+    "en": "Employee who uses the AI every day",
+    "de": "Mitarbeiter, der die KI täglich nutzt"
+   },
+   "weight": 3,
+   "scenes": [
+    "system"
+   ],
+   "stance": "target",
+   "criteria": "Correct on my tasks, not only in the demo",
+   "likely_issues": [
+    "B31"
+   ],
+   "source": "Dell'Acqua et al. 2023",
+   "ai_only": true
+  },
+  {
+   "id": "R054",
+   "group": "J",
+   "title": {
+    "ja": "AIに懐疑的な社員",
+    "en": "Employee sceptical of AI",
+    "de": "KI-skeptischer Mitarbeiter"
+   },
+   "weight": 2,
+   "scenes": [
+    "system"
+   ],
+   "stance": "persuade",
+   "criteria": "Asks where it was wrong and who noticed",
+   "likely_issues": [
+    "B31",
+    "B20"
+   ],
+   "source": "Jetten & Hornsey 2014",
+   "ai_only": true
+  },
+  {
+   "id": "R055",
+   "group": "J",
+   "title": {
+    "ja": "シャドーAI利用者（社外の生成AIに機密を貼る）",
+    "en": "Shadow AI user (pastes confidential data into public chatbots)",
+    "de": "Schatten-KI-Nutzer (kopiert Vertrauliches in öffentliche Chatbots)"
+   },
+   "weight": 2,
+   "scenes": [
+    "system",
+    "oem",
+    "new_business"
+   ],
+   "stance": "guard",
+   "criteria": "Uses whatever is fastest when the approved tool is missing or slow",
+   "likely_issues": [
+    "B29",
+    "B27"
+   ],
+   "source": "Samsung case 2023 (news)",
+   "ai_only": true
+  },
+  {
+   "id": "R056",
+   "group": "J",
+   "title": {
+    "ja": "プロンプトインジェクションの攻撃者",
+    "en": "Prompt injection attacker",
+    "de": "Angreifer per Prompt-Injection"
+   },
+   "weight": 2,
+   "scenes": [
+    "system"
+   ],
+   "stance": "guard",
+   "criteria": "Hides instructions in documents the AI reads to pull data out",
+   "likely_issues": [
+    "B28"
+   ],
+   "source": "OWASP Top 10 for LLM Applications",
+   "ai_only": true
+  },
+  {
+   "id": "R057",
+   "group": "J",
+   "title": {
+    "ja": "経理（クラウド費・モデル費の管理）",
+    "en": "Finance controller for cloud and model spend",
+    "de": "Controller für Cloud- und Modellkosten"
+   },
+   "weight": 2,
+   "scenes": [
+    "system"
+   ],
+   "stance": "reviewer",
+   "criteria": "Tokens, servers, maintenance hours; price changes",
+   "likely_issues": [
+    "B26",
+    "B32",
+    "B25"
+   ],
+   "source": "Kaplan & Anderson 2004",
+   "ai_only": true
+  },
+  {
+   "id": "R058",
+   "group": "J",
+   "title": {
+    "ja": "モデル提供元（価格改定・提供終了）",
+    "en": "Model provider (changes prices, retires models)",
+    "de": "Modellanbieter (ändert Preise, stellt Modelle ein)"
+   },
+   "weight": 1,
+   "scenes": [
+    "system"
+   ],
+   "stance": "reviewer",
+   "criteria": "Acts on its own schedule",
+   "likely_issues": [
+    "B32",
+    "B30"
+   ],
+   "source": "assumption (provider terms change)",
+   "ai_only": true
+  },
+  {
+   "id": "R059",
+   "group": "J",
+   "title": {
+    "ja": "客先の情報セキュリティ監査（図面をAIに入れてよいか）",
+    "en": "Customer information security audit (may drawings go into an AI?)",
+    "de": "Informationssicherheitsaudit des Kunden (dürfen Zeichnungen in eine KI?)"
+   },
+   "weight": 3,
+   "scenes": [
+    "oem",
+    "system"
+   ],
+   "stance": "decider",
+   "criteria": "Customer data never leaves approved systems",
+   "likely_issues": [
+    "B27",
+    "B29"
+   ],
+   "source": "TISAX / customer contract (outside the reading list)",
+   "ai_only": true
   }
  ]
 }

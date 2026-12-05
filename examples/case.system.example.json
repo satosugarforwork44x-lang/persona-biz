@@ -1,0 +1,47 @@
+{
+ "name": "Search assistant for internal technical documents (build or buy)",
+ "scene": "system",
+ "stage": "build_or_buy",
+ "note": "Fictional case and numbers. The vendor's offer wraps a public model API; the in-house option uses the same kind of API.",
+ "sources": {
+  "U01": {"type": "survey", "text": "Survey of intended users: searches per day (fictional)", "n": 48},
+  "V01": {"type": "document", "text": "Vendor quotation (fictional)"},
+  "P01": {"type": "document", "text": "Model provider price page, read on the date in ai.prices (example values, not current prices)"},
+  "A01": {"type": "assumption", "text": "Maintenance hours per month for the in-house option"},
+  "A02": {"type": "assumption", "text": "Exit costs (migration of prompts, data and integrations)"}
+ },
+ "facts": {
+  "unit_economics": {"price": 0, "price_source": "U01", "unit_cost": 1.0, "unit_cost_source": "P01", "volume": 20000, "volume_source": "U01"},
+  "decisions": [{"text": "Use the vendor's hosted service to save time", "changes_spec": false}],
+  "review": {"dissent_recorded": true},
+  "portfolio": {"active": 4, "capacity": 5}
+ },
+ "ai": {
+  "prices": {"source": "P01", "date": "2026-12-01"},
+  "vendor": {"role": "vendor", "model_origin": "third_party_api", "added_value": [], "exit_plan": null, "data_export": false},
+  "data_flow": {"leaves_company": true, "processing_region": "unknown", "retention_days": null, "training_opt_out": true, "subprocessors_listed": false},
+  "access": {"least_privilege": false, "human_approval_for_actions": true, "untrusted_input": true, "injection_tested": false},
+  "governance": {"owner": "IT", "policy": true, "logs": false, "incident_plan": false, "approved_tools": true},
+  "evaluation": {"own_task_eval": true, "n_cases": 12, "baseline": "keyword search"},
+  "model_change_plan": null,
+  "skills_retained": null,
+  "tco": {
+   "currency": "JPY", "horizon_months": 36,
+   "usage": {"requests_per_month": 20000, "tokens_in": 3000, "tokens_out": 500},
+   "options": [
+    {"id": "inhouse_api", "name": "In-house, public model API",
+     "once": {"build": 6000000, "security_review": 1000000},
+     "monthly": {"hosting": 50000, "maintenance_hours": 40, "hour_rate": 8000, "evaluation": 30000},
+     "model": {"price_in_per_mtok": 400, "price_out_per_mtok": 1600}, "exit_cost": 500000},
+    {"id": "vendor_wrapper", "name": "Vendor service (wraps a public model)",
+     "once": {"setup": 3000000},
+     "monthly": {"licence": 400000, "maintenance_contract": 150000},
+     "model": {"price_in_per_mtok": 400, "price_out_per_mtok": 1600, "markup": 0.5}, "exit_cost": 2000000},
+    {"id": "selfhosted_open", "name": "Self-hosted open model on a rented GPU server",
+     "once": {"build": 8000000, "security_review": 1000000},
+     "monthly": {"hosting": 300000, "maintenance_hours": 60, "hour_rate": 8000, "evaluation": 30000},
+     "model": {"price_in_per_mtok": 0, "price_out_per_mtok": 0}, "exit_cost": 1000000}
+   ]
+  }
+ }
+}

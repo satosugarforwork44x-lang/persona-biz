@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from margin import analyse as margin_analyse  # noqa: E402
 
-SCENES = ("new_business", "startup", "ma", "oem")
+SCENES = ("new_business", "startup", "ma", "oem", "system")
 TITLES = {
     "B1": "No evidence that customers have the problem", "B2": "Price built from cost, not from customer value",
     "B3": "Unit economics missing or unsourced", "B4": "Cost allocation distorts low-volume variants",
@@ -37,15 +37,23 @@ TITLES = {
     "B19": "Spec cut described as optimisation, customer impact unstated", "B20": "Dissent not recorded",
     "B21": "Portfolio overloaded", "B22": "Regulatory or circularity requirement without a plan",
     "B23": "Experiments without pass lines", "B24": "Variants added without covering their fixed cost",
+    "B25": "Vendor charges for a wrapper around a public model without added value",
+    "B26": "Running cost (model fees, servers, maintenance) not estimated or prices undated",
+    "B27": "Data leaves the company without a data-flow map", "B28": "AI can reach more than its task; injection untested",
+    "B29": "AI governance missing (owner, policy, logs, incidents, approved tools)", "B30": "Lock-in: no exit plan or data export",
+    "B31": "Not evaluated on own tasks (jagged frontier)", "B32": "Model or price changes unplanned",
+    "B33": "Know-how leaves with the vendor",
 }
+AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
-    "B1": ("new_business", "startup"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": SCENES,
+    "B1": ("new_business", "startup"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem"),
     "B5": SCENES, "B6": ("startup", "new_business"), "B7": ("new_business", "startup", "oem"),
     "B8": ("new_business", "startup", "ma"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business"),
     "B11": ("oem",), "B12": ("oem",), "B13": ("oem",), "B14": ("oem",), "B15": ("oem", "new_business"),
     "B16": ("new_business", "startup"), "B17": ("ma",), "B18": ("ma",), "B19": SCENES, "B20": SCENES,
-    "B21": ("new_business", "ma"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
+    "B21": ("new_business", "ma", "system"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
     "B24": ("new_business", "oem", "startup"),
+    **{c: ("system",) for c in ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")},
 }
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
 
@@ -115,6 +123,25 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r["B22"] = (any(not x.get("plan") for x in regs), f"{sum(1 for x in regs if not x.get('plan'))} of {len(regs)} without plan")
     exps = f.get("experiments") or []
     r["B23"] = (not exps or any(not x.get("pass_line") for x in exps), f"{len(exps)} experiments, {sum(1 for x in exps if not x.get('pass_line'))} without pass line")
+    ai = case.get("ai")
+    if ai is not None:
+        v, df, ac, gv, ev = ai.get("vendor") or {}, ai.get("data_flow") or {}, ai.get("access") or {}, ai.get("governance") or {}, ai.get("evaluation") or {}
+        wrapper = v.get("model_origin") == "third_party_api" and v.get("role") == "vendor"
+        r["B25"] = (wrapper and not v.get("added_value"), f"vendor model: {v.get('model_origin')}, added value: {v.get('added_value') or 'none stated'}" if v else "no vendor")
+        pr = ai.get("prices") or {}
+        r["B26"] = (not ai.get("tco") or not pr.get("date") or not pr.get("source"), f"TCO: {bool(ai.get('tco'))}, prices dated {pr.get('date')}, source {pr.get('source')}")
+        need = [k for k in ("processing_region", "retention_days", "training_opt_out", "subprocessors_listed") if df.get(k) in (None, False, "", "unknown")]
+        r["B27"] = (df.get("leaves_company", True) and bool(need), f"data leaves company: {df.get('leaves_company', 'unknown')}; unanswered: {need}")
+        acc = [k for k in ("least_privilege", "human_approval_for_actions") if not ac.get(k)]
+        if ac.get("untrusted_input", True) and not ac.get("injection_tested"):
+            acc.append("injection_tested")
+        r["B28"] = (bool(acc), f"missing: {acc}" if acc else "least privilege, approval and injection test in place")
+        gmiss = [k for k in ("owner", "policy", "logs", "incident_plan", "approved_tools") if not gv.get(k)]
+        r["B29"] = (bool(gmiss), f"governance missing: {gmiss}" if gmiss else "owner, policy, logs, incident plan, approved tools")
+        r["B30"] = (not (v.get("exit_plan") and v.get("data_export")), f"exit plan {bool(v.get('exit_plan'))}, data export {bool(v.get('data_export'))}")
+        r["B31"] = (not ev.get("own_task_eval") or (ev.get("n_cases") or 0) < 30, f"own-task evaluation {bool(ev.get('own_task_eval'))}, cases {ev.get('n_cases')} (30 is an assumption)")
+        r["B32"] = (not ai.get("model_change_plan"), f"model/price change plan: {ai.get('model_change_plan') or 'none'}")
+        r["B33"] = (not ai.get("skills_retained"), f"know-how kept in house: {ai.get('skills_retained') or 'not stated'}")
     r["B24"] = (variants > 1 and not g(f, "costing.variant_fixed_cost_covered"), f"{variants} variants, fixed cost covered: {bool(g(f, 'costing.variant_fixed_cost_covered'))}")
     return r
 
@@ -125,11 +152,14 @@ def score(case: dict, roster: dict) -> dict:
         raise SystemExit(f"scene must be one of {SCENES}")
     m = margin_analyse(case) if scene == "oem" and g(case, "oem.requirements") else None
     exclude = set(case.get("exclude_roster", []))
-    cast = [p for p in roster["personas"] if scene in p["scenes"] and p["id"] not in exclude]
+    has_ai = case.get("ai") is not None
+    cast = [p for p in roster["personas"] if p["id"] not in exclude and
+            (scene in p["scenes"] or (has_ai and p.get("ai_only")))
+            and (not p.get("ai_only") or has_ai or scene == "system")]
     res = rules(case, m)
     issues, passed = [], []
     for code, (hit, evid) in res.items():
-        if scene not in APPLIES[code]:
+        if scene not in APPLIES[code] and not (code in AI_CODES and case.get("ai") is not None):
             continue
         who = [p for p in cast if code in p["likely_issues"]]
         use = sum(p["weight"] for p in who if p["stance"] != "guard")
