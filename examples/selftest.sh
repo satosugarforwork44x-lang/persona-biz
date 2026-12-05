@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Self-test: margin check, persona review of all example cases, and roster coverage of every issue in every scene.
+set -euo pipefail
+cd "$(dirname "$0")"
+OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"
+python3 ../scripts/margin.py case.oem_rfq.example.json -o "$OUT/MARGIN.md"
+for c in oem_rfq startup ma; do
+  python3 ../scripts/score_case.py "case.$c.example.json" -o "$OUT/REVIEW.$c.md" --json "$OUT/review.$c.json"
+done
+python3 - <<'EOF'
+import json, sys
+sys.path.insert(0, "../scripts")
+from score_case import APPLIES, SCENES
+roster = json.load(open("roster.json"))["personas"]
+gaps = {s: [c for c, sc in APPLIES.items() if s in sc and not any(s in p["scenes"] and c in p["likely_issues"] for p in roster)] for s in SCENES}
+bad = {s: g for s, g in gaps.items() if g}
+if bad:
+    sys.exit(f"roster gap: {bad}")
+m = json.load(open("/tmp/pbz-selftest/review.oem_rfq.json"))["margin"]
+assert abs(m["requirements"][0]["cpk"] - 0.333) < 1e-3, "Cpk of Q1"
+assert 1.5 < m["sweet_cpk"] < 1.67, "sweet spot between 1.5 and 1.67"
+# the four endings of the cost-spec squeeze (references/oem.md) must each fire their issue
+sys.path.insert(0, "../scripts")
+from score_case import score
+import copy
+base = json.load(open("case.oem_rfq.example.json"))
+def codes(c): return {i["code"] for i in score(c, {"personas": roster})["issues"]}
+red = copy.deepcopy(base); red["oem"]["quote"]["our_price"] = 12.4          # quote above target
+assert "B12" in codes(red), "red flag"
+miss = copy.deepcopy(base); miss["oem"]["requirements"][0]["mean"] = 44.8   # mean below the limit
+assert "B11" in codes(miss), "performance not met"
+assert "B13" in codes(base), "award without clearance"
+fix = copy.deepcopy(base); fix["oem"]["quote"]["change_contingency"] = 0.15
+assert "B14" not in codes(fix), "contingency priced"
+print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
+print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
+EOF
+echo "reports in $OUT"

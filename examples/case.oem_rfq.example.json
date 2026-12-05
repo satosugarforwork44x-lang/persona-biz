@@ -1,0 +1,38 @@
+{
+ "name": "Cabin fan module for a fictional carmaker (quote stage)",
+ "scene": "oem",
+ "stage": "quote",
+ "note": "Fictional product, customer and numbers. Shows the cost-first squeeze: a spec trimmed for the BOM meets the limits on average but not with the capability the customer requires.",
+ "sources": {
+  "M01": {"type": "measurement", "text": "Prototype run, 12 parts, airflow and noise (fictional)", "n": 12},
+  "C01": {"type": "customer", "text": "RFQ package: requirements, target price, Cpk 1.67 at PPAP (fictional)"},
+  "E01": {"type": "estimate", "text": "BOM build-up and cost of design changes per unit of performance (fictional)"},
+  "A01": {"type": "assumption", "text": "Normal distribution; sigma from 12 parts holds in series"},
+  "A02": {"type": "assumption", "text": "Cost of moving the mean is linear over the range considered"}
+ },
+ "oem": {
+  "cpk_required": 1.67,
+  "requirements": [
+   {"id": "Q1", "name": "Airflow", "unit": "m3/h", "direction": "min", "limit": 45.0, "mean": 45.6, "sigma": 0.6, "cost_per_unit": 0.08, "sources": ["M01", "E01"]},
+   {"id": "Q2", "name": "Noise", "unit": "dB(A)", "direction": "max", "limit": 38.0, "mean": 36.5, "sigma": 0.4, "cost_per_unit": 0.30, "sources": ["M01", "E01"]},
+   {"id": "Q3", "name": "Start-up voltage", "unit": "V", "direction": "max", "limit": 6.0, "mean": 5.1, "sigma": 0.15, "cost_per_unit": 0.05, "sources": ["M01", "E01"]}
+  ],
+  "quote": {"currency": "EUR", "target_price": 12.00, "our_price": 11.70, "bom": 8.90, "change_contingency": null}
+ },
+ "facts": {
+  "pricing": {"method": "target_minus"},
+  "unit_economics": {"price": 11.70, "price_source": "E01", "unit_cost": 10.60, "unit_cost_source": "E01", "volume": 180000, "volume_source": "C01"},
+  "costing": {"allocation": "activity_based", "variants": 2, "variant_fixed_cost_covered": true},
+  "front_end": {"market_study": true, "screening": true, "preliminary_market_assessment": true},
+  "product_type": "functional",
+  "supply_chain": "efficient",
+  "ramp": {"priority": "capacity", "yield_plan": false},
+  "single_source": [{"part": "Motor", "mitigation": null}],
+  "decisions": [
+   {"text": "Blade thickness optimisation to reach the BOM target (-0.12 EUR)", "changes_spec": true, "customer_impact": null},
+   {"text": "Second motor winding variant for the low-noise trim", "changes_spec": true, "customer_impact": "Noise -1 dB(A) on trim B, agreed with customer engineering"}
+  ],
+  "review": {"dissent_recorded": false},
+  "regulations": [{"name": "Vehicle EMC requirement", "plan": "EMC test plan in DV"}]
+ }
+}

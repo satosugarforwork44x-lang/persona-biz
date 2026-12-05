@@ -1,0 +1,24 @@
+{
+ "name": "Subscription repair service for household appliances (idea stage)",
+ "scene": "startup",
+ "stage": "idea",
+ "note": "Fictional startup idea.",
+ "sources": {
+  "I01": {"type": "interview", "text": "Interviews with households about broken appliances (fictional)", "n": 9},
+  "A01": {"type": "assumption", "text": "Churn and repair cost per call are guesses"},
+  "A02": {"type": "assumption", "text": "Market size from a single blog post"}
+ },
+ "facts": {
+  "customer_evidence": ["I01: 7 of 9 replaced an appliance that could have been repaired (fictional)"],
+  "pricing": {"method": "value_based", "promotion_share": 0.4},
+  "unit_economics": {"price": 9.0, "price_source": "I01", "unit_cost": 6.5, "volume": null},
+  "front_end": {"market_study": false, "screening": true, "preliminary_market_assessment": false},
+  "team": {"evidence": []},
+  "value_capture": [],
+  "product_type": "innovative",
+  "supply_chain": "efficient",
+  "experiments": [{"hypothesis": "Households pay monthly before anything breaks", "pass_line": null}],
+  "regulations": [{"name": "Consumer contract rules for subscriptions", "plan": null}],
+  "review": {"dissent_recorded": true}
+ }
+}

@@ -1,0 +1,77 @@
+# Bibliography
+
+PDFs are not included in this repository (copyright). Each entry says how it is used. Entries marked † are outside the attached reading list.
+
+## Innovation, new business, startups
+
+- Cooper, R. G., & Kleinschmidt, E. J. (1986). An investigation into the new product process: Steps, deficiencies, and impact. *Journal of Product Innovation Management*. — 252 projects; market study, screening and preliminary market assessment were the weakest steps (B7).
+- Cooper, R. G. (2017). Idea-to-launch gating systems: Better, faster, and more agile. *Research-Technology Management*. — gates with agile elements (B14).
+- Cooper, R. G., & Edgett, S. J. Portfolio management for new products. — value, balance, strategic fit, right number of projects (B21).
+- Koen, P., et al. (2001). Providing clarity and a common language to the "fuzzy front end". *Research-Technology Management*. — front-end elements (B7).
+- Kim, W. C., & Mauborgne, R. (2000). Knowing a winning business idea when you see one. *Harvard Business Review*. — buyer utility map, strategic price, target cost, adoption hurdles (B1, B2).
+- Lilien, G. L., et al. (2002). Performance assessment of the lead user idea-generation process. *Management Science*. — lead users (B1).
+- Teece, D. J. (2010). Business models, business strategy and innovation. *Long Range Planning*. — value capture, complementary assets (B8).
+- Gans, J. S., & Stern, S. (2003). The product market and the market for "ideas". *Research Policy*. — compete or cooperate (B8).
+- Pisano, G. P. (2015). You need an innovation strategy. *Harvard Business Review*.
+- Hansen, M. T., & Birkinshaw, J. (2007). The innovation value chain. *Harvard Business Review*.
+- Chesbrough, H. (2010). Business model innovation: Opportunities and barriers. *Long Range Planning*. — conflict with existing assets (defender of the old way).
+- Casadesus-Masanell, R., & Zhu, F. (2013). Business model innovation and competitive imitation. *Strategic Management Journal*. — competitor persona.
+- Brandenburger, A. M., & Stuart, H. W. (1996). Value-based business strategy. *Journal of Economics & Management Strategy*. — added value bounds what can be captured (B12, B17).
+- Porter, M. E. What is strategy? In *HBR's 10 Must Reads on Strategy* (2011). — operational effectiveness and cost cutting are not a strategy (`oem.md`).
+- MacMillan, I. C., Siegel, R., & Narasimha, P. N. S. (1985). Criteria used by venture capitalists to evaluate new venture proposals. *Journal of Business Venturing*. — five of the top ten criteria concern the entrepreneur (B6).
+- Blank, S. (2013). Why the lean start-up changes everything. *Harvard Business Review*. — customer development (B23).
+- Ries, E. (2011). *The Lean Startup* (summary). — build–measure–learn, pass lines (B23).
+- Bhidé, A. (2000). *The Origin and Evolution of New Businesses*. — adaptation over planning.
+- Wheelwright, S. C., & Clark, K. B. (1992). Creating project plans to focus product development. *Harvard Business Review*. — aggregate project plan (B21).
+- Bocken, N. M. P., et al. (2016). Product design and business model strategies for a circular economy. *Journal of Industrial and Production Engineering*. (B22)
+
+## Cost, production, supply
+
+- Cooper, R., & Kaplan, R. S. (1988). How cost accounting distorts product costs. *Management Accounting*. — volume-based allocation undercosts low-volume variants (B4).
+- Spence, M. (1976). Product selection, fixed costs, and monopolistic competition. *Review of Economic Studies*. — fixed cost and variety (B24).
+- Riordan, M. H., & Williamson, O. E. (1985). Asset specificity and economic organization. *International Journal of Industrial Organization*. (B15)
+- Cachon, G. P., & Lariviere, M. A. (2005). Supply chain coordination with revenue-sharing contracts. *Management Science*. — sub-supplier persona.
+- Ronnen, U. (1991). Minimum quality standards, fixed costs, and competition. *RAND Journal of Economics*. (B22)
+- Fisher, M. L. (1997). What is the right supply chain for your product? *Harvard Business Review*. — functional / innovative, efficient / responsive (B9).
+- Bohn, R. E., & Terwiesch, C. (1999). The economics of yield-driven processes. *Journal of Operations Management*. — yield before capacity at ramp-up (B10).
+- Beamon, B. M. (1998). Supply chain design and analysis: Models and methods. *International Journal of Production Economics*.
+- Milgrom, P., & Roberts, J. (1995). Complementarities and fit. *Journal of Accounting and Economics*. — fit of practices after an acquisition (B18).
+- Alptekinoglu, A., & Corbett, C. J. Mass customization vs. mass production. — customised-version persona.
+- Gilchrist, S., & Himmelberg, C. P. Evidence on the role of cash flow for investment. — CFO persona.
+- † Cooper, R., & Slagmulder, R. (1997). *Target Costing and Value Engineering*. Productivity Press. — functionality, quality and cost in tension (`oem.md`).
+- † Taguchi, G., & Clausing, D. (1990). Robust quality. *Harvard Business Review*, 68(1), 65–75. — loss grows with distance from target, even inside the limits (B11).
+- † Barton, J. A., Love, D. M., & Taylor, G. D. (2001). Design determines 70% of cost? A review of implications for design evaluation. *Journal of Engineering Design*, 12(1), 47–58. — disputes the 70 % claim.
+- † Ulrich, K. T., & Pearson, S. A. Does product design really determine 80% of manufacturing cost? MIT Sloan working paper; later published as Assessing the importance of design through product archaeology, *Management Science* (1998). — the 80 % figure as folklore.
+- † AIAG, *Statistical Process Control* reference manual; VDA Volume 2 (PPF). — capability indices and launch approval in automotive practice.
+
+## Marketing
+
+- Yoo, B., Donthu, N., & Lee, S. (2000). An examination of selected marketing mix elements and brand equity. *Journal of the Academy of Marketing Science*. — frequent price promotions lower brand equity (B16).
+- Mela, C. F., Gupta, S., & Lehmann, D. R. (1997). The long-term impact of promotion and advertising on consumer brand choice. *Journal of Marketing Research*. (B16)
+- Chiang, W. K., Chhajed, D., & Hess, J. D. (2003). Direct marketing, indirect profits. *Management Science*. — channel partner persona.
+- Kotler, P. (1964). Marketing mix decisions for new products. *Journal of Marketing Research*. — marketer persona.
+- Meade, N., & Islam, T. (2006). Modelling and forecasting the diffusion of innovation – A 25-year review. *International Journal of Forecasting*.
+- Kumar, V., & Reinartz, W. (2016). Creating enduring customer value. *Journal of Marketing*. — customers of an acquired firm.
+
+## Teams, organisations, social dilemmas
+
+- Kerr, N. L. (1983). Motivation losses in small groups: A social dilemma analysis. *JPSP*. — free rider, sucker (B20).
+- Jetten, J., & Hornsey, M. J. (2014). Deviance and dissent in groups. *Annual Review of Psychology*. (B20)
+- Anvari, F., Wenzel, M., Woodyatt, L., & Haslam, S. A. (2019). The social psychology of whistleblowing. *Organizational Psychology Review*.
+- Tenbrunsel, A. E., & Messick, D. M. (2004). Ethical fading: The role of self-deception in unethical behavior. *Social Justice Research*. — euphemisms and slippery slopes (B19).
+- Turner, M. E., Pratkanis, A. R., Probasco, P., & Leve, C. (1992). Threat, cohesion, and group effectiveness. *JPSP*. — groupthink as image protection; an excuse restores quality (`review.md`).
+- Balliet, D., Wu, J., & De Dreu, C. K. W. (2014). Ingroup favoritism in cooperation: A meta-analysis. *Psychological Bulletin*. (B18)
+- Chattopadhyay, P., Tluchowska, M., & George, E. (2004). Identifying the ingroup. *Academy of Management Review*. (B18)
+- Ando, K. (1999). Social identification and a solution to social dilemmas. *Asian Journal of Social Psychology*. — founder persona.
+- Cabrera, A., & Cabrera, E. F. (2002). Knowledge-sharing dilemmas. *Organization Studies*. — key engineer persona.
+- Doshi, A. R., & Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. *Science Advances*. (`review.md`)
+
+## Review meeting and personas
+
+- Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups. *JPSP*.
+- Mullen, B., Johnson, C., & Salas, E. (1991). Productivity loss in brainstorming groups: A meta-analytic integration. *Basic and Applied Social Psychology*.
+- Rossiter, J. R., & Lilien, G. L. (1994). New "brainstorming" principles. *Australian Journal of Management*. — individual first, group to combine, individual evaluation.
+- Rietzschel, E. F., Nijstad, B. A., & Stroebe, W. (2006). Productivity is not enough. *Journal of Experimental Social Psychology*, 42, 244–251. — selection is not improved by better generation.
+- Pruitt, J., & Grudin, J. (2003). Personas: Practice and theory. *DUX 2003*. — persona-weighted priorities.
+- Matthews, T., Judge, T. K., & Whittaker, S. (2012). How do designers and UX professionals actually perceive and use personas? *CHI 2012*.
+- Marshall, R., et al. (2015). Design and evaluation: End users, user datasets and personas. *Applied Ergonomics*. — data-rich beats assumption-based (B5 by analogy).

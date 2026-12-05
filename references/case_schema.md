@@ -1,0 +1,49 @@
+# Case schema
+
+One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.startup.example.json`, `case.ma.example.json`.
+
+## Top level
+
+| Field | Meaning |
+|---|---|
+| `name`, `note` | Short name; what the case is |
+| `scene` | `new_business`, `startup`, `ma`, `oem` |
+| `stage` | See `scenes.md` |
+| `sources` | `{id: {type, text, n}}`; type `interview`, `survey`, `measurement`, `document`, `customer`, `estimate`, `statistic`, `paper`, `assumption` |
+| `exclude_roster` | Roster ids that do not apply, with the reason in `note` |
+| `facts` | See below |
+| `oem` | OEM quotes only, see below |
+
+## facts
+
+| Field | Used by | Example |
+|---|---|---|
+| `customer_evidence` | B1 | `["I01: 7 of 9 replaced a repairable appliance"]` |
+| `pricing.method` | B2 | `value_based`, `target_minus`, `cost_plus` |
+| `pricing.promotion_share` | B16 | `0.4` |
+| `unit_economics.{price, unit_cost, volume}` and `*_source` | B3 | `{"price": 9.0, "price_source": "I01"}` |
+| `costing.{allocation, variants, variant_fixed_cost_covered}` | B4, B24 | `{"allocation": "activity_based", "variants": 2}` |
+| `front_end.{market_study, screening, preliminary_market_assessment}` | B7 | booleans |
+| `team.evidence` | B6 | track record items |
+| `value_capture` | B8 | patents, complementary assets, approvals |
+| `product_type`, `supply_chain` | B9 | `functional` / `innovative`; `efficient` / `responsive` |
+| `ramp.{priority, yield_plan}` | B10 | `{"priority": "yield", "yield_plan": "DOE on lot 1–3"}` |
+| `single_source[]` | B15 | `{"part": "Motor", "mitigation": null}` |
+| `decisions[]` | B19 | `{"text": "…", "changes_spec": true, "customer_impact": null}` |
+| `review.dissent_recorded` | B20 | boolean |
+| `portfolio.{active, capacity}` | B21 | numbers |
+| `regulations[]` | B22 | `{"name": "…", "plan": "…"}` |
+| `experiments[]` | B23 | `{"hypothesis": "…", "pass_line": "…"}` |
+| `ma.synergies[]`, `ma.integration.{key_people, identity, customers}` | B17, B18 | |
+
+## oem
+
+| Field | Meaning |
+|---|---|
+| `cpk_required` | Capability the customer requires (default 1.33 is an assumption) |
+| `requirements[]` | `{id, name, unit, direction: "min" or "max", limit, mean, sigma, cost_per_unit, sources}` |
+| `quote` | `{currency, target_price, our_price, bom, change_contingency}` |
+
+`mean` and `sigma` come from prototypes or simulation; say how many parts. `cost_per_unit` is the unit cost of moving the mean by one unit of the requirement, from the cost estimator, or an assumption.
+
+Never put real customer names, part numbers, drawings or prices into a case that leaves the company.

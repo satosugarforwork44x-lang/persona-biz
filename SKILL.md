@@ -1,0 +1,54 @@
+---
+name: persona-biz
+description: Review a business case with the personas who decide, buy, check, resist or misuse it — new business inside a company, a startup idea, an acquisition (M&A), or an OEM supplier quote from RFQ to award and launch. Checks the case facts against 24 issue rules from innovation, cost, production, marketing and social-dilemma research, ranks issues by persona weight, and for OEM quotes calculates spec margin, process capability and the cost to close the gap, to find the sweet spot between a red flag from purchasing and an award without technical clearance. Use when asked to review a business plan, pitch, acquisition, quotation or bid, to find what will sink it, to prepare for a gate or investor meeting, or to set a spec and price for an RFQ.
+---
+
+# Persona review of business cases
+
+Write the case down as facts, then let a weighted set of business personas tell you which problems hurt whom and how much. Personas here are review fixtures, not portraits of real colleagues or customers.
+
+Reply in the user's language. Keep every number traceable to a source, or label it **assumption**.
+
+## How this skill relates to its siblings
+
+| Skill | Reviews | With |
+|---|---|---|
+| persona-builder | who the product is for | design personas from research |
+| persona-validation | a consumer product | sampled user populations |
+| persona-tech | a technical tool | engineering task personas |
+| **persona-biz** (this) | a business case | 46 business archetypes in nine groups |
+
+## When this works, and when it does not
+
+- It works when the case can be written as facts: who has the problem, price and cost with sources, the plan for supply and ramp-up, and for OEM quotes the requirements with design mean and spread.
+- It does **not** replace the real reviewers. Personas are archetypes, and practitioners use them mainly to communicate (Matthews et al. 2012). Say this in every report.
+- Never report an issue from persona opinion alone. Every issue points to a fact in the case, or to a fact that is missing.
+
+## Procedure
+
+Track these as a task list.
+
+0. **Pick the scene and stage** (`references/scenes.md`): `new_business`, `startup`, `ma`, `oem` (stages from RFQ to SOP). The scene decides which archetypes and issue rules apply.
+1. **Write the case** (`references/case_schema.md`): sources with type and n, then facts. Missing facts are findings, not gaps to fill with guesses. Start from the closest example in `examples/`.
+2. **OEM quotes: run the margin check** (`references/oem.md`): `python3 scripts/margin.py case.json -o MARGIN.md`. For each requirement: distance of the design mean to the limit, process capability $C_{pk}$, share outside the limit, and the cost to reach the capability the customer requires. The **sweet spot** is the highest common capability that fits in the price headroom.
+3. **Score**: `python3 scripts/score_case.py case.json -o REVIEW.md --json review.json`. Issues B1–B24 (`references/issues.md`) are ranked by the weights of the archetypes that care about them, split into use and risk. The report starts with the assumptions and lists what passed.
+4. **Hold the review meeting** (`references/review.md`): each persona writes its verdict and top concerns **before** seeing the others, then the group integrates and keeps the disagreements. This follows the brainstorming evidence (individual first, group to combine, individual final vote) and avoids the homogenising effect of generating all views with one model.
+5. **Decide whose error it is**: the case's (fix the plan) or the rule's (fix the rule or its threshold, and say why). Never silently loosen a threshold.
+6. **Report** with the ranked issues, the margin table for OEM quotes, what passed, the meeting minutes with dissent, and the next experiment or measurement for each top issue.
+
+## Rules
+
+- **Never map a persona to a real person** (a colleague, a customer's buyer, a founder). Archetypes describe situations. Team and organisation personas (group H) come from social-dilemma research; use them to design the process, never to label people.
+- Never put real internal data, customer names, part numbers or prices in examples or reports that leave the user's company. Use fictional cases.
+- Capability targets, thresholds and the cost of moving a mean are assumptions unless the customer or the user's own data give them.
+- "Design determines 70–80 % of cost" is folklore with a disputed origin; do not cite it as fact (Barton, Love & Taylor 2001; Ulrich & Pearson). Argue from the case's own numbers.
+- A spec change described as "optimisation" must state its customer impact (B19; ethical fading, Tenbrunsel & Messick 2004).
+
+## Files
+
+- `scripts/score_case.py` — pick archetypes by scene, check issue rules, rank by weight, write the report and meeting worksheet (stdlib only).
+- `scripts/margin.py` — OEM spec margin, $C_{pk}$, share out of limit, cost to required capability, sweet spot (stdlib only).
+- `examples/roster.json` — 46 archetypes in nine groups (titles ja / en / de, weight, scenes, stance, criteria, likely issues, source).
+- `examples/case.*.example.json` — fictional cases: OEM quote, startup idea, acquisition.
+- `examples/selftest.sh` — runs all examples and checks that every issue has an owner in every scene.
+- `references/` — scenes, case schema, issues, OEM margin and the cost–spec squeeze, review meeting, roster, bibliography.

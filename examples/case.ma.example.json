@@ -1,0 +1,19 @@
+{
+ "name": "Buying a small sensor start-up (screening)",
+ "scene": "ma",
+ "stage": "screening",
+ "note": "Fictional acquisition.",
+ "sources": {
+  "D01": {"type": "document", "text": "Target's management accounts (fictional)"},
+  "A01": {"type": "assumption", "text": "Cross-selling synergy"}
+ },
+ "facts": {
+  "unit_economics": {"price": 40.0, "price_source": "D01", "unit_cost": 22.0, "unit_cost_source": "D01", "volume": 30000, "volume_source": "D01"},
+  "costing": {"allocation": "volume_based", "variants": 6},
+  "value_capture": ["patents on the sensing element", "two carmaker approvals"],
+  "ma": {"synergies": [{"text": "Cross-selling to our customers", "value": 1.2, "source": null}, {"text": "Shared test lab", "value": 0.3, "source": "D01"}],
+         "integration": {"key_people": "retention for 3 engineers", "identity": null, "customers": "joint visits in first 90 days"}},
+  "portfolio": {"active": 9, "capacity": 6},
+  "review": {"dissent_recorded": false}
+ }
+}

@@ -1,0 +1,985 @@
+{
+ "groups": {
+  "A": "Approvers and investors",
+  "B": "Customers and buyers",
+  "C": "OEM customer side",
+  "D": "Own side in OEM business",
+  "E": "Production and supply",
+  "F": "Market and brand",
+  "G": "M&A",
+  "H": "Team and organisation (social dilemmas)",
+  "I": "Critics and regulators"
+ },
+ "personas": [
+  {
+   "id": "R001",
+   "group": "A",
+   "title": {
+    "ja": "ベンチャー投資家",
+    "en": "Venture capital partner",
+    "de": "Risikokapitalgeber"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup"
+   ],
+   "stance": "decider",
+   "criteria": "Team track record, market familiarity, six risk types",
+   "likely_issues": [
+    "B6",
+    "B3",
+    "B23",
+    "B7"
+   ],
+   "source": "MacMillan et al. 1985"
+  },
+  {
+   "id": "R002",
+   "group": "A",
+   "title": {
+    "ja": "エンジェル投資家",
+    "en": "Angel investor",
+    "de": "Business Angel"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup"
+   ],
+   "stance": "decider",
+   "criteria": "Founder fit, first customers, how far the money goes",
+   "likely_issues": [
+    "B1",
+    "B6",
+    "B3",
+    "B7"
+   ],
+   "source": "MacMillan et al. 1985 (by analogy; assumption)"
+  },
+  {
+   "id": "R003",
+   "group": "A",
+   "title": {
+    "ja": "事業部長（新規事業の承認者）",
+    "en": "Business unit head approving a venture",
+    "de": "Bereichsleiter, der ein neues Geschäft freigibt"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "ma"
+   ],
+   "stance": "decider",
+   "criteria": "Strategic fit, portfolio load, payback",
+   "likely_issues": [
+    "B21",
+    "B3",
+    "B8",
+    "B6"
+   ],
+   "source": "Cooper & Edgett; Pisano 2015"
+  },
+  {
+   "id": "R004",
+   "group": "A",
+   "title": {
+    "ja": "ゲート審査員",
+    "en": "Gatekeeper at a stage gate",
+    "de": "Gate-Keeper im Stage-Gate"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Front-end homework done, go/kill criteria met",
+   "likely_issues": [
+    "B7",
+    "B1",
+    "B5"
+   ],
+   "source": "Cooper & Kleinschmidt 1986; Cooper 2017"
+  },
+  {
+   "id": "R005",
+   "group": "A",
+   "title": {
+    "ja": "財務責任者（CFO）",
+    "en": "Chief financial officer",
+    "de": "Finanzvorstand"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Unit economics, cash, sensitivity, cost allocation",
+   "likely_issues": [
+    "B3",
+    "B4",
+    "B5"
+   ],
+   "source": "Cooper & Kaplan 1988; Gilchrist & Himmelberg"
+  },
+  {
+   "id": "R006",
+   "group": "A",
+   "title": {
+    "ja": "懐疑的な取締役",
+    "en": "Sceptical board member",
+    "de": "Skeptisches Vorstandsmitglied"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "ma",
+    "startup"
+   ],
+   "stance": "persuade",
+   "criteria": "What happens if the main assumption is wrong",
+   "likely_issues": [
+    "B5",
+    "B23",
+    "B20"
+   ],
+   "source": "Turner et al. 1992"
+  },
+  {
+   "id": "R007",
+   "group": "B",
+   "title": {
+    "ja": "機能的製品の買い手（価格と安定供給）",
+    "en": "Buyer of a functional product (price, stable supply)",
+    "de": "Käufer eines funktionalen Produkts (Preis, Liefersicherheit)"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup"
+   ],
+   "stance": "target",
+   "criteria": "Low price, reliable delivery, no surprises",
+   "likely_issues": [
+    "B9",
+    "B2"
+   ],
+   "source": "Fisher 1997"
+  },
+  {
+   "id": "R008",
+   "group": "B",
+   "title": {
+    "ja": "革新的製品の早期採用者",
+    "en": "Early adopter of an innovative product",
+    "de": "Früher Anwender eines innovativen Produkts"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup"
+   ],
+   "stance": "target",
+   "criteria": "Exceptional utility, novelty, availability at launch",
+   "likely_issues": [
+    "B1",
+    "B9"
+   ],
+   "source": "Kim & Mauborgne 2000; Fisher 1997"
+  },
+  {
+   "id": "R009",
+   "group": "B",
+   "title": {
+    "ja": "リードユーザー",
+    "en": "Lead user",
+    "de": "Lead User"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "startup"
+   ],
+   "stance": "reviewer",
+   "criteria": "Solves own problem ahead of the market",
+   "likely_issues": [
+    "B1"
+   ],
+   "source": "Lilien et al. 2002"
+  },
+  {
+   "id": "R010",
+   "group": "B",
+   "title": {
+    "ja": "値引き待ちの乗り換え客",
+    "en": "Switcher who waits for discounts",
+    "de": "Wechselkunde, der auf Rabatte wartet"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup"
+   ],
+   "stance": "target",
+   "criteria": "Price promotions; low loyalty",
+   "likely_issues": [
+    "B16"
+   ],
+   "source": "Mela et al. 1997; Yoo et al. 2000"
+  },
+  {
+   "id": "R011",
+   "group": "B",
+   "title": {
+    "ja": "個別仕様を求める客",
+    "en": "Customer who wants a customised version",
+    "de": "Kunde, der eine individuelle Ausführung will"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup",
+    "oem"
+   ],
+   "stance": "target",
+   "criteria": "Variant on demand without long wait",
+   "likely_issues": [
+    "B24",
+    "B9"
+   ],
+   "source": "Alptekinoglu & Corbett; Radder & Louw 1999"
+  },
+  {
+   "id": "R012",
+   "group": "C",
+   "title": {
+    "ja": "客先調達（目標価格の番人）",
+    "en": "Customer purchasing (guards the target price)",
+    "de": "Einkauf des Kunden (wacht über den Zielpreis)"
+   },
+   "weight": 3,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Quote within target, cost breakdown credible, no surprises after award",
+   "likely_issues": [
+    "B12",
+    "B14",
+    "B4",
+    "B2"
+   ],
+   "source": "Cooper & Slagmulder 1997 (target costing)"
+  },
+  {
+   "id": "R013",
+   "group": "C",
+   "title": {
+    "ja": "客先技術（仕様の番人）",
+    "en": "Customer engineering (guards the specification)",
+    "de": "Entwicklung des Kunden (wacht über die Spezifikation)"
+   },
+   "weight": 3,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Requirements met with margin, prototype data, change history",
+   "likely_issues": [
+    "B11",
+    "B13"
+   ],
+   "source": "Taguchi & Clausing 1990"
+  },
+  {
+   "id": "R014",
+   "group": "C",
+   "title": {
+    "ja": "客先品質（SQE・PPAP）",
+    "en": "Customer supplier quality (SQE, PPAP)",
+    "de": "Lieferantenqualität des Kunden (SQE, PPAP/PPF)"
+   },
+   "weight": 3,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Process capability, measurement system, launch readiness",
+   "likely_issues": [
+    "B13",
+    "B10"
+   ],
+   "source": "Bohn & Terwiesch 1999 (yield); AIAG/VDA (outside the reading list)"
+  },
+  {
+   "id": "R015",
+   "group": "C",
+   "title": {
+    "ja": "客先のプログラム管理",
+    "en": "Customer programme manager",
+    "de": "Programmleiter des Kunden"
+   },
+   "weight": 2,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Milestones, change control, SOP date",
+   "likely_issues": [
+    "B14",
+    "B10"
+   ],
+   "source": "Cooper 2017"
+  },
+  {
+   "id": "R016",
+   "group": "D",
+   "title": {
+    "ja": "営業・キーアカウント",
+    "en": "Sales, key account",
+    "de": "Vertrieb, Key Account"
+   },
+   "weight": 3,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Win the award, keep the relationship",
+   "likely_issues": [
+    "B12",
+    "B19"
+   ],
+   "source": "Brandenburger & Stuart 1996"
+  },
+  {
+   "id": "R017",
+   "group": "D",
+   "title": {
+    "ja": "見積・原価企画（BOM積み上げ）",
+    "en": "Cost estimator (BOM build-up)",
+    "de": "Kalkulator (Stücklistenkalkulation)"
+   },
+   "weight": 3,
+   "scenes": [
+    "oem",
+    "new_business"
+   ],
+   "stance": "target",
+   "criteria": "BOM, allocation, learning curve, contingency",
+   "likely_issues": [
+    "B4",
+    "B14",
+    "B24"
+   ],
+   "source": "Cooper & Kaplan 1988; Spence 1976"
+  },
+  {
+   "id": "R018",
+   "group": "D",
+   "title": {
+    "ja": "設計者（仕様マージン担当）",
+    "en": "Design engineer owning the spec margin",
+    "de": "Konstrukteur, verantwortlich für die Spezifikationsreserve"
+   },
+   "weight": 3,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "target",
+   "criteria": "Margin to each requirement, robustness, test evidence",
+   "likely_issues": [
+    "B11",
+    "B13"
+   ],
+   "source": "Taguchi & Clausing 1990"
+  },
+  {
+   "id": "R019",
+   "group": "D",
+   "title": {
+    "ja": "試験・評価",
+    "en": "Test engineer",
+    "de": "Versuchsingenieur"
+   },
+   "weight": 2,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Enough samples to estimate the spread, not only the mean",
+   "likely_issues": [
+    "B13"
+   ],
+   "source": "AIAG SPC (outside the reading list)"
+  },
+  {
+   "id": "R020",
+   "group": "D",
+   "title": {
+    "ja": "生産技術（立上げ）",
+    "en": "Production engineer (ramp-up)",
+    "de": "Fertigungsplaner (Anlauf)"
+   },
+   "weight": 2,
+   "scenes": [
+    "oem",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Yield first, then capacity; process window",
+   "likely_issues": [
+    "B10"
+   ],
+   "source": "Bohn & Terwiesch 1999"
+  },
+  {
+   "id": "R021",
+   "group": "D",
+   "title": {
+    "ja": "品質保証",
+    "en": "Quality assurance",
+    "de": "Qualitätssicherung"
+   },
+   "weight": 2,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Capability index, control plan, field risk",
+   "likely_issues": [
+    "B13"
+   ],
+   "source": "AIAG SPC (outside the reading list)"
+  },
+  {
+   "id": "R022",
+   "group": "D",
+   "title": {
+    "ja": "自社調達（部品の仕入れ）",
+    "en": "Own purchasing (sub-suppliers)",
+    "de": "Eigener Einkauf (Unterlieferanten)"
+   },
+   "weight": 2,
+   "scenes": [
+    "oem",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Price of parts, single source, asset-specific tooling",
+   "likely_issues": [
+    "B15",
+    "B14"
+   ],
+   "source": "Riordan & Williamson 1985"
+  },
+  {
+   "id": "R023",
+   "group": "D",
+   "title": {
+    "ja": "プロジェクトマネージャ",
+    "en": "Project manager",
+    "de": "Projektleiter"
+   },
+   "weight": 2,
+   "scenes": [
+    "oem",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Scope, change requests priced, schedule",
+   "likely_issues": [
+    "B14",
+    "B21"
+   ],
+   "source": "Cooper 2017"
+  },
+  {
+   "id": "R024",
+   "group": "D",
+   "title": {
+    "ja": "経営（利益率の責任者）",
+    "en": "Management responsible for margin",
+    "de": "Geschäftsleitung (Marge)"
+   },
+   "weight": 3,
+   "scenes": [
+    "oem",
+    "new_business",
+    "ma"
+   ],
+   "stance": "decider",
+   "criteria": "Margin over life, reputation with the customer",
+   "likely_issues": [
+    "B12",
+    "B13",
+    "B3",
+    "B2"
+   ],
+   "source": "Kim & Mauborgne 2000"
+  },
+  {
+   "id": "R025",
+   "group": "E",
+   "title": {
+    "ja": "SCM計画",
+    "en": "Supply chain planner",
+    "de": "Supply-Chain-Planer"
+   },
+   "weight": 2,
+   "scenes": [
+    "oem",
+    "new_business",
+    "startup"
+   ],
+   "stance": "reviewer",
+   "criteria": "Efficient or responsive chain fits the product",
+   "likely_issues": [
+    "B9"
+   ],
+   "source": "Fisher 1997; Beamon 1998"
+  },
+  {
+   "id": "R026",
+   "group": "E",
+   "title": {
+    "ja": "二次サプライヤー",
+    "en": "Sub-supplier",
+    "de": "Unterlieferant"
+   },
+   "weight": 1,
+   "scenes": [
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Stable forecast, fair share of cost-down",
+   "likely_issues": [
+    "B15"
+   ],
+   "source": "Cachon & Lariviere 2005"
+  },
+  {
+   "id": "R027",
+   "group": "E",
+   "title": {
+    "ja": "物流・荷姿",
+    "en": "Logistics and packaging",
+    "de": "Logistik und Verpackung"
+   },
+   "weight": 1,
+   "scenes": [
+    "oem",
+    "new_business",
+    "startup"
+   ],
+   "stance": "reviewer",
+   "criteria": "Cost per unit shipped, damage",
+   "likely_issues": [
+    "B3"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R028",
+   "group": "F",
+   "title": {
+    "ja": "マーケター",
+    "en": "Marketer",
+    "de": "Marketingverantwortlicher"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "startup"
+   ],
+   "stance": "target",
+   "criteria": "Segment, message, channel, diffusion",
+   "likely_issues": [
+    "B2",
+    "B16"
+   ],
+   "source": "Kotler 1964; Meade & Islam 2006"
+  },
+  {
+   "id": "R029",
+   "group": "F",
+   "title": {
+    "ja": "ブランド管理",
+    "en": "Brand manager",
+    "de": "Markenverantwortlicher"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Price and promotion do not erode the brand",
+   "likely_issues": [
+    "B16"
+   ],
+   "source": "Yoo et al. 2000"
+  },
+  {
+   "id": "R030",
+   "group": "F",
+   "title": {
+    "ja": "チャネルの相手（販売店）",
+    "en": "Channel partner (retailer)",
+    "de": "Vertriebspartner (Händler)"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup"
+   ],
+   "stance": "reviewer",
+   "criteria": "Margin for the channel, direct sales conflict",
+   "likely_issues": [
+    "B16"
+   ],
+   "source": "Chiang et al. 2003"
+  },
+  {
+   "id": "R031",
+   "group": "F",
+   "title": {
+    "ja": "競合",
+    "en": "Competitor",
+    "de": "Wettbewerber"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem"
+   ],
+   "stance": "persuade",
+   "criteria": "Can it be copied; how will we respond",
+   "likely_issues": [
+    "B8"
+   ],
+   "source": "Teece 2010; Casadesus-Masanell & Zhu 2013"
+  },
+  {
+   "id": "R032",
+   "group": "G",
+   "title": {
+    "ja": "買収側の戦略担当",
+    "en": "Acquirer's strategy lead",
+    "de": "Strategieleiter des Käufers"
+   },
+   "weight": 3,
+   "scenes": [
+    "ma"
+   ],
+   "stance": "decider",
+   "criteria": "Added value of the target, complementary assets",
+   "likely_issues": [
+    "B8",
+    "B17"
+   ],
+   "source": "Brandenburger & Stuart 1996; Teece 2010"
+  },
+  {
+   "id": "R033",
+   "group": "G",
+   "title": {
+    "ja": "デューデリジェンス担当",
+    "en": "Due diligence analyst",
+    "de": "Due-Diligence-Analyst"
+   },
+   "weight": 3,
+   "scenes": [
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Every synergy has a source; cost allocation of the target",
+   "likely_issues": [
+    "B17",
+    "B4",
+    "B5"
+   ],
+   "source": "Cooper & Kaplan 1988"
+  },
+  {
+   "id": "R034",
+   "group": "G",
+   "title": {
+    "ja": "統合担当（PMI）",
+    "en": "Post-merger integration lead",
+    "de": "Leiter Post-Merger-Integration"
+   },
+   "weight": 3,
+   "scenes": [
+    "ma"
+   ],
+   "stance": "target",
+   "criteria": "Fit of practices, shared identity, keeping key people",
+   "likely_issues": [
+    "B18",
+    "B17"
+   ],
+   "source": "Milgrom & Roberts 1995; Chattopadhyay et al. 2004"
+  },
+  {
+   "id": "R035",
+   "group": "G",
+   "title": {
+    "ja": "買収先の創業者",
+    "en": "Founder of the target",
+    "de": "Gründer des Zielunternehmens"
+   },
+   "weight": 2,
+   "scenes": [
+    "ma"
+   ],
+   "stance": "persuade",
+   "criteria": "Autonomy, recognition, earn-out fairness",
+   "likely_issues": [
+    "B18"
+   ],
+   "source": "Ando 1999"
+  },
+  {
+   "id": "R036",
+   "group": "G",
+   "title": {
+    "ja": "買収先の中核技術者（離職リスク）",
+    "en": "Key engineer at the target (may leave)",
+    "de": "Schlüsselingenieur im Zielunternehmen (Abwanderungsrisiko)"
+   },
+   "weight": 2,
+   "scenes": [
+    "ma"
+   ],
+   "stance": "persuade",
+   "criteria": "Whether their know-how is valued after integration",
+   "likely_issues": [
+    "B18"
+   ],
+   "source": "Cabrera & Cabrera 2002"
+  },
+  {
+   "id": "R037",
+   "group": "G",
+   "title": {
+    "ja": "買収先の顧客",
+    "en": "Customer of the target",
+    "de": "Kunde des Zielunternehmens"
+   },
+   "weight": 2,
+   "scenes": [
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Continuity of service and contacts",
+   "likely_issues": [
+    "B18",
+    "B8"
+   ],
+   "source": "Kumar & Reinartz 2016"
+  },
+  {
+   "id": "R038",
+   "group": "H",
+   "title": {
+    "ja": "ただ乗りする人",
+    "en": "Free rider in the project team",
+    "de": "Trittbrettfahrer im Projektteam"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem"
+   ],
+   "stance": "guard",
+   "criteria": "Contribution invisible; benefits anyway",
+   "likely_issues": [
+    "B20"
+   ],
+   "source": "Kerr 1983"
+  },
+  {
+   "id": "R039",
+   "group": "H",
+   "title": {
+    "ja": "お人好し（やめてしまう人）",
+    "en": "Sucker who stops contributing",
+    "de": "Ausgenutzter, der aufhört beizutragen"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem"
+   ],
+   "stance": "persuade",
+   "criteria": "Sees others free ride, withdraws effort",
+   "likely_issues": [
+    "B20"
+   ],
+   "source": "Kerr 1983"
+  },
+  {
+   "id": "R040",
+   "group": "H",
+   "title": {
+    "ja": "異論を出す人",
+    "en": "Dissenter",
+    "de": "Abweichler mit Einwand"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem"
+   ],
+   "stance": "persuade",
+   "criteria": "Raises the risk nobody wants to hear",
+   "likely_issues": [
+    "B20",
+    "B19"
+   ],
+   "source": "Jetten & Hornsey 2014"
+  },
+  {
+   "id": "R041",
+   "group": "H",
+   "title": {
+    "ja": "内部告発者",
+    "en": "Whistleblower",
+    "de": "Hinweisgeber"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem"
+   ],
+   "stance": "persuade",
+   "criteria": "Reports a known spec or data problem",
+   "likely_issues": [
+    "B19",
+    "B20"
+   ],
+   "source": "Anvari et al. 2019"
+  },
+  {
+   "id": "R042",
+   "group": "H",
+   "title": {
+    "ja": "「最適化」と言い換える人",
+    "en": "Person who calls a spec cut an optimisation",
+    "de": "Person, die eine Spezifikationskürzung Optimierung nennt"
+   },
+   "weight": 2,
+   "scenes": [
+    "oem",
+    "new_business"
+   ],
+   "stance": "guard",
+   "criteria": "Euphemism hides the cost to the customer",
+   "likely_issues": [
+    "B19"
+   ],
+   "source": "Tenbrunsel & Messick 2004"
+  },
+  {
+   "id": "R043",
+   "group": "H",
+   "title": {
+    "ja": "自部署ひいきの人",
+    "en": "Person who favours their own department",
+    "de": "Person, die die eigene Abteilung bevorzugt"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem"
+   ],
+   "stance": "guard",
+   "criteria": "Cooperates inside, blocks across functions",
+   "likely_issues": [
+    "B18",
+    "B20"
+   ],
+   "source": "Balliet et al. 2014"
+  },
+  {
+   "id": "R044",
+   "group": "I",
+   "title": {
+    "ja": "従来のやり方を守る人",
+    "en": "Defender of the old way",
+    "de": "Verteidiger des bisherigen Wegs"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem"
+   ],
+   "stance": "persuade",
+   "criteria": "Asks what the old way would have cost and earned",
+   "likely_issues": [
+    "B5",
+    "B8"
+   ],
+   "source": "Chesbrough 2010"
+  },
+  {
+   "id": "R045",
+   "group": "I",
+   "title": {
+    "ja": "規制・規格当局",
+    "en": "Regulator or standards body",
+    "de": "Regulierer oder Normungsgremium"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "startup",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Minimum quality, safety, environmental rules",
+   "likely_issues": [
+    "B22"
+   ],
+   "source": "Ronnen 1991"
+  },
+  {
+   "id": "R046",
+   "group": "I",
+   "title": {
+    "ja": "循環経済の審査員",
+    "en": "Circular economy reviewer",
+    "de": "Prüfer Kreislaufwirtschaft"
+   },
+   "weight": 1,
+   "scenes": [
+    "new_business",
+    "startup",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Durability, repair, recovery",
+   "likely_issues": [
+    "B22"
+   ],
+   "source": "Bocken et al. 2016"
+  }
+ ]
+}
