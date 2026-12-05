@@ -158,6 +158,20 @@ assert "B45" in iss and "B39" not in iss, iss.get("B39")
 bz["facts"]["technology"]["position_vs_substitutes"] = "integrates as a policy engine behind the IdP"
 assert "B45" not in {i["code"] for i in score(bz, {"personas": roster})["issues"]}, "position stated"
 print("events, bundles and regions ok: confirmed event is an issue, free bundle needs a position, regions_relevant narrows B39")
+# going concern is a knock-out, never averaged away
+gc = copy.deepcopy(json.load(open("case.startup.example.json")))
+gc["facts"]["status"] = {"checked": True, "sources": ["credit report"], "net_assets": -28100, "revenue": 177, "net_loss": 43831,
+                         "default": "loan due 2025-12-28 not repaid", "restructuring": "out-of-court", "business_transferred_to": "NewCo"}
+r = score(gc, {"personas": roster})
+assert r["evaluation"]["overall"]["verdict"] == "failed (going concern)", r["evaluation"]["overall"]
+gc2 = copy.deepcopy(gc); gc2["facts"]["status"].update({"transfer_price": 50, "capital_raised": 1000})
+assert "owners did not capture" in {i["code"]: i["evidence"] for i in score(gc2, {"personas": roster})["issues"]}["B8"], "sale at 5 % of capital"
+assert "NewCo" in r["evaluation"]["overall"]["text"] and any(v["verdict"] == "kill" for v in r["verdicts"]), "deciders kill; successor named"
+gc["facts"]["status"] = {"checked": True, "sources": ["filed accounts"], "net_assets": 500, "revenue": 1000, "net_loss": 200}
+assert "B46" not in {i["code"] for i in score(gc, {"personas": roster})["issues"]}, "healthy enough"
+gc["facts"].pop("status")
+assert "B46" in {i["code"] for i in score(gc, {"personas": roster})["issues"]}, "not checked counts"
+print("going concern ok: failed company is a knock-out, successor named, unchecked status counts as a hit")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

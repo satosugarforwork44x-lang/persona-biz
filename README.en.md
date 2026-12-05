@@ -2,7 +2,7 @@
 
 [日本語](README.md) · **English** · [Deutsch](README.de.md)
 
-Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, or a new system or AI tool (build, buy or host). The case facts are checked against 45 issue rules (B1–B45) drawn from innovation, cost, production, marketing and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
+Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, or a new system or AI tool (build, buy or host). The case facts are checked against 46 issue rules (B1–B46) drawn from innovation, cost, production, marketing and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
 
 ## How the four skills split the work
 
@@ -22,7 +22,7 @@ Review a business case with the personas who decide, buy, check, resist or misus
 | OEM margin | per requirement: distance of the mean to the limit, $C_{pk}$, share out of limit, cost to the required capability, the capability reachable within the target price (sweet spot) |
 | AI total cost | build, buy or host, split into model fees, servers, maintenance people, vendor fees and exit; usage and maintenance-hour scenarios, model price changes; prices need source and date |
 | Indirect signals | job postings, how patents are filed (families, PCT, early publication, licences), funding (rounds, grants, capital, loans), facilities, customers; recorded as dated inferences that sharpen questions, never answer them |
-| Score | B1–B45; missing information counts as a hit; use and risk weighted separately |
+| Score | B1–B46; missing information counts as a hit; use and risk weighted separately |
 | Review meeting | each persona writes alone first, then the group integrates, then each votes alone; dissent is minuted |
 
 ## What happens in OEM quotes (example)
@@ -51,7 +51,7 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Procedure and rules |
 | `references/scenes.md` | Scenes, stages, sources per scene |
 | `references/case_schema.md` | Case file fields |
-| `references/issues.md` | Issues B1–B45 with rules, sources and owners |
+| `references/issues.md` | Issues B1–B46 with rules, sources and owners |
 | `references/ai.md` | AI build, buy or host: cost formula, evidence, risks, questions for vendors |
 | `references/evaluation.md` | From questions to an evaluation (dimensions, confidence, proxies vs direct evidence) |
 | `references/technology.md` | Technology review: alternatives incl. China, what the application needs, independent benchmarks, burden of proof |

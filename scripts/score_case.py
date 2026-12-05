@@ -56,6 +56,7 @@ TITLES = {
     "B43": "No alternative market or path assessed (where the technology is actually needed)",
     "B44": "Expected technical concerns not addressed (derived from materials, processes and domains)",
     "B45": "Substitutes or incumbent platforms can replace or bundle the offer; no stated position",
+    "B46": "Going concern failed or in doubt (default, insolvency, restructuring, liquidation, business sold)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43"],
@@ -63,14 +64,14 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Feasibility, cost and supply": ["B40", "B41", "B42", "B44"],
     "Value capture and IP": ["B8", "B34"],
     "Scale-up and quality": ["B10", "B11", "B13", "B14", "B15", "B24"],
-    "Finance": ["B3", "B4", "B12", "B35"],
+    "Finance": ["B46", "B3", "B4", "B12", "B35"],
     "Team and organisation": ["B6", "B19", "B20", "B21", "B23"],
     "AI and systems": ["B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33"],
     "M&A": ["B17", "B18"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
-    "deep_tech": ["B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
-    "software": ["B36", "B45", "B30", "B8", "B16"], "service": ["B36", "B3", "B20"],
+    "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
+    "software": ["B46", "B36", "B45", "B30", "B8", "B16"], "service": ["B46", "B36", "B3", "B20"],
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
@@ -88,6 +89,7 @@ APPLIES = {  # issue -> scenes where it is checked
     "B43": ("startup", "new_business", "ma"),
     "B44": SCENES,
     "B45": ("startup", "new_business", "ma", "oem"),
+    "B46": ("startup", "ma", "oem", "system"),  # the company, the target, the supplier, the vendor must still exist
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -117,6 +119,7 @@ CTE_GAP = 5.0  # ppm/K mismatch that requires a thermal-cycling test (assumption
 FINE = 100.0  # um: features at or below this need clogging and migration checks (assumption)
 LIFE_SAFETY = 2.0  # estimated life must reach twice the required life (assumption)
 REGIONS = ("US", "EU", "CN", "JP")  # regions a landscape must cover; CN is the largest metal-AM base (references/technology.md)
+LOSS_TO_REVENUE = 10.0  # net loss above 10x revenue puts going concern in doubt (assumption)
 OVERSHOOT = 3.0  # ours better than the need by more than this factor = overshoot (assumption, after Bower & Christensen 1995)
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
 
@@ -243,6 +246,13 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     funded = [a.get("name") for a in alts if a.get("maturity") == "production" or a.get("funded")]
     r["B39"] = (bool(why39), "; ".join(why39) if why39 else f"{len(alts)} alternatives over {sorted(regions)}; funded or in production: {funded}")
     r.update(feasibility(f, kp, alts))
+    r["B46"] = going_concern(f.get("status"))
+    st = f.get("status") or {}
+    if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
+        share = st["transfer_price"] / st["capital_raised"]
+        # Value capture is measured by what the owners kept: a sale for a fraction of the capital is a failure of B8.
+        r["B8"] = (True, f"business sold for {st['transfer_price']:,} against {st['capital_raised']:,} raised ({share:.0%}): owners did not capture the value; "
+                   + r["B8"][1])
     tp = tech_panel.derive(case)
     high = [c["id"] for c in tp["concerns"] if c["severity"] == "high" and not c["addressed"]]
     untagged = not tp["concerns"] and f.get("venture_type") in ("deep_tech", "hardware", "software")
@@ -351,6 +361,29 @@ def feasibility(f: dict, kp: dict, alts: list) -> dict[str, tuple[bool, str]]:
     return r
 
 
+def going_concern(st: dict | None) -> tuple[bool, str]:
+    """B46. Failed: default, liquidation, business sold, or restructuring with negative net assets. In doubt: other
+    distress. Not checked counts as a hit: credit reports, gazette notices and filed accounts are public (signals.md)."""
+    if not st or not st.get("checked"):
+        return True, "not checked: search credit research (TSR, Teikoku Databank), gazette notices (capital reduction, merger, dissolution) and filed accounts"
+    why = []
+    for k, label in (("default", "payment default"), ("restructuring", "restructuring"), ("liquidation", "liquidation"),
+                     ("business_transferred_to", "business transferred to")):
+        if st.get(k):
+            why.append(f"{label}: {st[k]}" if not isinstance(st[k], bool) else label)
+    na, rev, loss = st.get("net_assets"), st.get("revenue"), st.get("net_loss")
+    if na is not None and na < 0:
+        why.append(f"net assets {na:,} (insolvent on the balance sheet)")
+    if rev is not None and loss and loss > LOSS_TO_REVENUE * max(rev, 1e-9):
+        why.append(f"net loss {loss:,} = {loss / max(rev, 1e-9):.0f}x revenue {rev:,}")
+    if st.get("capital_reduction_to_cover_deficit"):
+        why.append("capital reduction to cover a deficit")
+    failed = bool(st.get("default") or st.get("liquidation") or st.get("business_transferred_to")
+                  or (st.get("restructuring") and na is not None and na < 0))
+    st["_failed"] = failed
+    return bool(why), ("FAILED: " if failed else "in doubt: " if why else "") + ("; ".join(why) or f"no distress found ({', '.join(st.get('sources', []))})")
+
+
 def rank_options(case: dict) -> list[dict]:
     """Where the key parameter is needed: options whose need lies between ours and OVERSHOOT x ours come first."""
     kp = g(case, "facts.technology.key_parameter") or {}
@@ -403,6 +436,7 @@ def score(case: dict, roster: dict) -> dict:
     issues.sort(key=lambda x: -x["score"])
     orphans = [i["code"] for i in issues if not i["personas"]]
     verdicts = []
+    failed = bool((g(case, "facts.status") or {}).get("_failed"))
     hit_codes = {i["code"] for i in issues}  # unknowns are questions, not concerns
     unknown_codes = {u["code"] for u in unknown}
     for p in cast:
@@ -412,7 +446,7 @@ def score(case: dict, roster: dict) -> dict:
         elif p["stance"] == "proposer":
             v = "propose alternatives" if mine else "no change"
         else:
-            v = "kill" if any(c in ("B11", "B12", "B13") for c in mine) and p["stance"] == "decider" else ("hold" if mine else "go")
+            v = "kill" if (any(c in ("B11", "B12", "B13") for c in mine) or (failed and "B46" in mine)) and p["stance"] == "decider" else ("hold" if mine else "go")
         asks = [c for c in p["likely_issues"] if c in unknown_codes]
         leaning = [c for c in asks if infer(c, g(case, "facts.signals") or [])["status"] in ("likely issue", "issue (event)")]
         if v == "go" and leaning:
@@ -428,11 +462,14 @@ def score(case: dict, roster: dict) -> dict:
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type"),
             "options": rank_options(case), "tech_panel": panel, "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
+    st = g(case, "facts.status") or {}
+    out["evaluation"]["overall"] = overall(out["evaluation"], failed, st.get("business_transferred_to"),
+                                           next((i["evidence"] for i in issues if i["code"] == "B46"), None))
     return out
 
 
 # Clearing a question needs direct evidence; proxies may only raise concern (references/evaluation.md).
-DIRECT = {"B35": {"funding"}, "B3": {"funding", "customer"}, "B34": {"patent"}, "B13": {"customer", "quality"},
+DIRECT = {"B46": {"credit", "filing"}, "B35": {"funding", "credit", "filing"}, "B3": {"funding", "customer"}, "B34": {"patent"}, "B13": {"customer", "quality"},
           "B1": {"customer"}, "B36": {"customer"}, "B10": {"quality", "facility"}, "B12": {"customer"},
           "B37": {"benchmark"}, "B38": {"customer", "benchmark"},
           "B40": {"reliability", "quality"}, "B41": {"cost", "quality"}, "B42": {"facility", "supply"}}
@@ -496,10 +533,35 @@ def evaluate(res: dict) -> dict:
     return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
 
 
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance")
+
+
+def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:
+    """Knock-out first, then the weakest core dimensions. Never an average: one fatal flaw is not offset by strengths."""
+    if failed:
+        text = "The company has failed as a going concern; the dimension ratings below describe the business, not an investable entity."
+        if successor:
+            text += f" The business now sits with {successor}: review that entity as a separate case (new owner, capital, plan)."
+        return {"verdict": "failed (going concern)", "reason": b46, "text": text}
+    crit = [d["dimension"] for d in ev["dimensions"] if d["dimension"] in CORE and d["rating"] == "critical"]
+    weak = [d["dimension"] for d in ev["dimensions"] if d["dimension"] in CORE and d["rating"] == "weak"]
+    if len(crit) >= 2:
+        v = "not viable as is"
+    elif crit:
+        v = "critical gap"
+    elif weak:
+        v = "unproven"
+    else:
+        v = "no knock-out found"
+    return {"verdict": v, "reason": ", ".join(crit + weak) or "-", "text": "Weakest core dimensions decide; strengths elsewhere do not offset them."}
+
+
 def to_md(res: dict, case: dict, lang: str) -> str:
     out = [f"# Persona review: {res['name']} (scene `{res['scene']}`, stage `{res['stage']}`, perspective `{res['perspective']}`)", "",
            "Estimate, not a decision. Personas are archetypes from the roster; they do not replace the real reviewers.", "",
            *([f"Venture type `{res['venture_type']}`: typical traps to look at first: {', '.join(TYPE_TRAPS.get(res['venture_type'], []))} (references/scenes.md).", ""] if res.get("venture_type") else []),
+           *(["## Overall", "", f"**{res['evaluation']['overall']['verdict']}** — {res['evaluation']['overall']['text']} Reason: {res['evaluation']['overall']['reason']}", ""]
+             if res.get("evaluation", {}).get("overall") else []),
            "## Assumptions", "", "| Assumption | Value | Status |", "|---|---|---|",
            "| weights | decider/target 3, reviewer 2, peripheral 1 (roster) | assumption (persona-weighted priority, after Pruitt & Grudin 2003) |",
            "| use / risk | guard personas count as risk | assumption |",

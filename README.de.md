@@ -2,7 +2,7 @@
 
 [日本語](README.md) · [English](README.en.md) · **Deutsch**
 
-Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, sich widersetzen oder ihn missbrauchen: ein neues Geschäft im Unternehmen, eine Startup-Idee, eine Übernahme (M&A) ein Angebot eines OEM-Zulieferers von der Anfrage (RFQ) bis zur Vergabe und zum Serienanlauf oder die Einführung eines neuen Systems oder KI-Werkzeugs (selbst bauen, zukaufen, selbst betreiben). Die Fakten des Falls werden gegen 45 Prüfregeln (B1–B45) aus der Innovations-, Kosten-, Produktions-, Marketing- und Sozialdilemma-Forschung geprüft und nach Persona-Gewicht gereiht. Für OEM-Angebote berechnet der Skill Spezifikationsreserve, Prozessfähigkeit und die Kosten, die Lücke zu schließen, und findet den Sweet Spot zwischen einer roten Flagge des Einkaufs und einer Vergabe ohne technische Absicherung.
+Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, sich widersetzen oder ihn missbrauchen: ein neues Geschäft im Unternehmen, eine Startup-Idee, eine Übernahme (M&A) ein Angebot eines OEM-Zulieferers von der Anfrage (RFQ) bis zur Vergabe und zum Serienanlauf oder die Einführung eines neuen Systems oder KI-Werkzeugs (selbst bauen, zukaufen, selbst betreiben). Die Fakten des Falls werden gegen 46 Prüfregeln (B1–B46) aus der Innovations-, Kosten-, Produktions-, Marketing- und Sozialdilemma-Forschung geprüft und nach Persona-Gewicht gereiht. Für OEM-Angebote berechnet der Skill Spezifikationsreserve, Prozessfähigkeit und die Kosten, die Lücke zu schließen, und findet den Sweet Spot zwischen einer roten Flagge des Einkaufs und einer Vergabe ohne technische Absicherung.
 
 ## Aufgabenteilung der vier Skills
 
@@ -22,7 +22,7 @@ Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, s
 | OEM-Reserve | je Anforderung: Abstand des Mittelwerts zur Grenze, $C_{pk}$, Anteil außerhalb, Kosten bis zur geforderten Fähigkeit, im Zielpreis erreichbare Fähigkeit (Sweet Spot) |
 | KI-Gesamtkosten | selbst bauen, zukaufen, selbst betreiben; aufgeteilt in Modellgebühren, Server, Wartungspersonal, Dienstleistergebühren und Ausstieg; Szenarien für Nutzung und Wartungsstunden, Modellpreisänderungen; Preise mit Quelle und Datum |
 | Indirekte Signale | Stellenanzeigen, Art der Patentanmeldungen (Familien, PCT, vorzeitige Offenlegung, Lizenzen), Finanzierung (Runden, Fördermittel, Kapital, Kredite), Anlagen, Kunden; als datierte Schlüsse erfasst, die Fragen schärfen, nie beantworten |
-| Bewertung | B1–B45; fehlende Information zählt als Treffer; Nutzen und Risiko getrennt gewichtet |
+| Bewertung | B1–B46; fehlende Information zählt als Treffer; Nutzen und Risiko getrennt gewichtet |
 | Review-Sitzung | jede Persona schreibt zuerst allein, dann führt die Gruppe zusammen, dann stimmt jede allein ab; Widerspruch wird protokolliert |
 
 ## Was bei OEM-Angeboten passiert (Beispiel)
@@ -51,7 +51,7 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Vorgehen und Regeln |
 | `references/scenes.md` | Szenen, Phasen, Quellen je Szene |
 | `references/case_schema.md` | Felder der Falldatei |
-| `references/issues.md` | Prüfregeln B1–B45 mit Quellen und zuständigen Personas |
+| `references/issues.md` | Prüfregeln B1–B46 mit Quellen und zuständigen Personas |
 | `references/ai.md` | KI selbst bauen, zukaufen, selbst betreiben: Kostenformel, Belege, Risiken, Fragen an Dienstleister |
 | `references/evaluation.md` | Von Fragen zur Bewertung (Dimensionen, Konfidenz, indirekte vs. direkte Belege) |
 | `references/technology.md` | Technologiebewertung: Alternativen inkl. China, tatsächlicher Bedarf der Anwendung, unabhängige Vergleiche, Beweislast |

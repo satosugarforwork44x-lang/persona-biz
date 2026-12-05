@@ -18,7 +18,7 @@ RULE = {
     "B1": "`facts.customer_evidence` empty", "B2": "`facts.pricing.method` missing or `cost_plus`",
     "B3": "price, unit cost or volume missing, or without `*_source`", "B4": "`costing.allocation` = `volume_based` with more than one variant",
     "B5": "half or more of `sources` are of type `assumption`", "B6": "`team.evidence` empty",
-    "B7": "any of market study, screening, preliminary market assessment not done", "B8": "`value_capture` empty, or patent position thin (B34) without `complementary_assets`",
+    "B7": "any of market study, screening, preliminary market assessment not done", "B8": "`value_capture` empty, or patent position thin (B34) without `complementary_assets`; or the company failed and the business sold for a fraction of the capital raised (`status.transfer_price`, `capital_raised`)",
     "B9": "functional product with responsive chain, innovative with efficient chain, or either missing",
     "B10": "`ramp.priority` = `capacity` or no `ramp.yield_plan`", "B11": "a design mean is beyond its limit (`margin.py`)",
     "B12": "quoted price above target price", "B13": "any requirement below the required Cpk",
@@ -44,6 +44,7 @@ RULE = {
     "B42": "no operating site; one site without second-site plan; a critical input from one source or one country without mitigation; inputs not listed",
     "B43": "fewer than 2 alternative markets or paths assessed (assumption)",
     "B45": "a `substitute` alternative in production, or one marked `bundled_free` (an incumbent gives it away), and no `position_vs_substitutes`",
+    "B46": "`status` not checked; or payment default, restructuring, liquidation, business transferred, negative net assets, net loss above 10x revenue (assumption), capital reduction to cover a deficit. Failed (default, liquidation, sale, or restructuring with negative net assets) is a knock-out for the overall verdict",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns.json`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
@@ -67,6 +68,7 @@ SRC = {
     "B41": "Bohn & Terwiesch 1999; Cooper & Kaplan 1988; DoD MRL Deskbook †", "B42": "Chopra & Sodhi 2004 †; Riordan & Williamson 1985",
     "B43": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †",
     "B45": "Porter 1979 † (substitutes); Bower & Christensen 1995 †",
+    "B46": "Beaver 1966 †; Altman 1968 †; TSR / Teikoku Databank reports and official gazette notices (practice)",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 
