@@ -48,12 +48,27 @@ AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
     "B1": ("new_business", "startup"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem"),
     "B5": SCENES, "B6": ("startup", "new_business"), "B7": ("new_business", "startup", "oem"),
-    "B8": ("new_business", "startup", "ma"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business"),
-    "B11": ("oem",), "B12": ("oem",), "B13": ("oem",), "B14": ("oem",), "B15": ("oem", "new_business"),
+    "B8": ("new_business", "startup", "ma"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business", "startup"),
+    "B11": ("oem",), "B12": ("oem",), "B13": ("oem",), "B14": ("oem",), "B15": ("oem", "new_business", "startup"),
     "B16": ("new_business", "startup"), "B17": ("ma",), "B18": ("ma",), "B19": SCENES, "B20": SCENES,
-    "B21": ("new_business", "ma", "system"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
+    "B21": ("new_business", "ma", "system", "startup"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
     "B24": ("new_business", "oem", "startup"),
     **{c: ("system",) for c in ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")},
+}
+# Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
+# absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
+NEEDS = {
+    "B1": ["facts.customer_evidence"], "B2": ["facts.pricing.method"], "B3": ["facts.unit_economics"],
+    "B4": ["facts.costing.allocation"], "B6": ["facts.team.evidence"], "B7": ["facts.front_end"],
+    "B8": ["facts.value_capture"], "B9": ["facts.product_type", "facts.supply_chain"], "B10": ["facts.ramp"],
+    "B11": ["oem.requirements"], "B12": ["oem.quote.target_price", "oem.quote.our_price"], "B13": ["oem.requirements"],
+    "B14": ["oem.quote.change_contingency"], "B15": ["facts.single_source"], "B16": ["facts.pricing.promotion_share"],
+    "B17": ["facts.ma.synergies"], "B18": ["facts.ma.integration"], "B19": ["facts.decisions"],
+    "B20": ["facts.review"], "B21": ["facts.portfolio"], "B22": ["facts.regulations"], "B23": ["facts.experiments"],
+    "B24": ["facts.costing.variants"],
+    "B25": ["ai.vendor"], "B26": ["ai.tco", "ai.prices"], "B27": ["ai.data_flow"], "B28": ["ai.access"],
+    "B29": ["ai.governance"], "B30": ["ai.vendor"], "B31": ["ai.evaluation"], "B32": ["ai.model_change_plan"],
+    "B33": ["ai.skills_retained"],
 }
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
 
@@ -100,6 +115,9 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
         over = m["headroom"] is not None and m["headroom"] < 0
         r["B12"] = (over, f"quote {m['our_price']} vs target {m['target_price']} {m['currency']}")
         r["B13"] = (bool(m["below_required"]), f"Cpk below {m['cpk_required']}: {m['below_required']} (min {m['min_cpk']}); sweet spot within target ≈ {m['sweet_cpk']}")
+    else:
+        for code in ("B11", "B12", "B13"):
+            r[code] = (True, "no requirements with mean and spread, or no target price (oem block missing)")
     cont = g(case, "oem.quote.change_contingency")
     r["B14"] = (not cont, f"change contingency: {cont or 'none'}")
     ss = f.get("single_source") or []
@@ -148,40 +166,57 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
 
 def score(case: dict, roster: dict) -> dict:
     scene = case["scene"]
-    if scene not in SCENES:
-        raise SystemExit(f"scene must be one of {SCENES}")
-    m = margin_analyse(case) if scene == "oem" and g(case, "oem.requirements") else None
+    scenes = [scene, *case.get("also_scenes", [])]
+    if any(sc not in SCENES for sc in scenes):
+        raise SystemExit(f"scene and also_scenes must be in {SCENES}")
+    m = margin_analyse(case) if "oem" in scenes and g(case, "oem.requirements") else None
     exclude = set(case.get("exclude_roster", []))
     has_ai = case.get("ai") is not None
     cast = [p for p in roster["personas"] if p["id"] not in exclude and
-            (scene in p["scenes"] or (has_ai and p.get("ai_only")))
-            and (not p.get("ai_only") or has_ai or scene == "system")]
+            (any(sc in p["scenes"] for sc in scenes) or (has_ai and p.get("ai_only")))
+            and (not p.get("ai_only") or has_ai or "system" in scenes)]
     res = rules(case, m)
     issues, passed = [], []
     for code, (hit, evid) in res.items():
-        if scene not in APPLIES[code] and not (code in AI_CODES and case.get("ai") is not None):
+        if not any(sc in APPLIES[code] for sc in scenes) and not (code in AI_CODES and case.get("ai") is not None):
             continue
         who = [p for p in cast if code in p["likely_issues"]]
         use = sum(p["weight"] for p in who if p["stance"] != "guard")
         risk = sum(p["weight"] for p in who if p["stance"] == "guard")
         row = {"code": code, "title": TITLES[code], "evidence": evid, "personas": [p["id"] for p in who], "use": use, "risk": risk, "score": use + risk}
         (issues if hit else passed).append(row)
+    if case.get("perspective") == "outside_in":
+        absent = lambda code: any(g(case, path) is None for path in NEEDS.get(code, []))  # noqa: E731
+        unknown = [i for i in issues + passed if NEEDS.get(i["code"]) and absent(i["code"])]
+        issues = [i for i in issues if i not in unknown]
+        passed = [i for i in passed if i not in unknown]
+    else:
+        unknown = []
+    unknown.sort(key=lambda x: -x["score"])
     issues.sort(key=lambda x: -x["score"])
     orphans = [i["code"] for i in issues if not i["personas"]]
     verdicts = []
-    hit_codes = {i["code"] for i in issues}
+    hit_codes = {i["code"] for i in issues}  # unknowns are questions, not concerns
+    unknown_codes = {u["code"] for u in unknown}
     for p in cast:
         mine = [c for c in p["likely_issues"] if c in hit_codes]
         if p["stance"] == "guard":
             v = "exploits" if mine else "no opening"
         else:
             v = "kill" if any(c in ("B11", "B12", "B13") for c in mine) and p["stance"] == "decider" else ("hold" if mine else "go")
-        verdicts.append({"id": p["id"], "title": p["title"], "stance": p["stance"], "weight": p["weight"], "verdict": v, "concerns": mine, "criteria": p["criteria"]})
-    return {"scene": scene, "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans}
+        asks = [c for c in p["likely_issues"] if c in unknown_codes]
+        if v == "go" and asks:
+            v = "ask first"
+        elif v == "no opening" and asks:
+            v = "unknown"
+        verdicts.append({"id": p["id"], "title": p["title"], "stance": p["stance"], "weight": p["weight"], "verdict": v,
+                         "concerns": mine + [f"?{c}" for c in asks], "criteria": p["criteria"]})
+    return {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
+            "unknown": unknown, "perspective": case.get("perspective", "inside")}
 
 
 def to_md(res: dict, case: dict, lang: str) -> str:
-    out = [f"# Persona review: {res['name']} (scene `{res['scene']}`, stage `{res['stage']}`)", "",
+    out = [f"# Persona review: {res['name']} (scene `{res['scene']}`, stage `{res['stage']}`, perspective `{res['perspective']}`)", "",
            "Estimate, not a decision. Personas are archetypes from the roster; they do not replace the real reviewers.", "",
            "## Assumptions", "", "| Assumption | Value | Status |", "|---|---|---|",
            "| weights | decider/target 3, reviewer 2, peripheral 1 (roster) | assumption (persona-weighted priority, after Pruitt & Grudin 2003) |",
@@ -196,6 +231,11 @@ def to_md(res: dict, case: dict, lang: str) -> str:
     out += ["", f"## Issues ({len(res['issues'])})", "", "| Code | Issue | Score | Use | Risk | Personas | Evidence |", "|---|---|---|---|---|---|---|"]
     for i in res["issues"]:
         out.append(f"| {i['code']} | {i['title']} | {i['score']} | {i['use']} | {i['risk']} | {len(i['personas'])} | {i['evidence']} |")
+    if res["unknown"]:
+        out += ["", f"## Not public: questions to ask ({len(res['unknown'])})", "",
+                "Outside-in review: these facts are not public. They are not issues of the case; ask them, in this order (persona weight).", "",
+                "| Code | Question behind it | Score | Personas |", "|---|---|---|---|"]
+        out += [f"| {u['code']} | {u['title']} | {u['score']} | {len(u['personas'])} |" for u in res["unknown"]]
     if res["orphans"]:
         out += ["", f"**Roster gap**: no persona in this scene owns {res['orphans']}; add an archetype or the issue is never argued for."]
     out += ["", "## Passed (checked, not found)", "", "| Code | Checked for | Evidence |", "|---|---|---|"]

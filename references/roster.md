@@ -6,8 +6,8 @@ Starting point, not an answer: replace criteria and weights with your own source
 
 | ID | 日本語 | English | Deutsch | W | Scenes | Stance | Checks | Issues |
 |---|---|---|---|---|---|---|---|---|
-| R001 | ベンチャー投資家 | Venture capital partner | Risikokapitalgeber | 3 | startup | decider | Team track record, market familiarity, six risk types | B6, B3, B23, B7 |
-| R002 | エンジェル投資家 | Angel investor | Business Angel | 2 | startup | decider | Founder fit, first customers, how far the money goes | B1, B6, B3, B7 |
+| R001 | ベンチャー投資家 | Venture capital partner | Risikokapitalgeber | 3 | startup | decider | Team track record, market familiarity, six risk types | B6, B3, B23, B7, B10, B21 |
+| R002 | エンジェル投資家 | Angel investor | Business Angel | 2 | startup | decider | Founder fit, first customers, how far the money goes | B1, B6, B3, B7, B21 |
 | R003 | 事業部長（新規事業の承認者） | Business unit head approving a venture | Bereichsleiter, der ein neues Geschäft freigibt | 3 | new_business, ma, system | decider | Strategic fit, portfolio load, payback | B21, B3, B8, B6 |
 | R004 | ゲート審査員 | Gatekeeper at a stage gate | Gate-Keeper im Stage-Gate | 3 | new_business, oem, system | decider | Front-end homework done, go/kill criteria met | B7, B1, B5 |
 | R005 | 財務責任者（CFO） | Chief financial officer | Finanzvorstand | 3 | new_business, startup, ma, oem, system | decider | Unit economics, cash, sensitivity, cost allocation | B3, B4, B5 |
@@ -40,9 +40,9 @@ Starting point, not an answer: replace criteria and weights with your own source
 | R017 | 見積・原価企画（BOM積み上げ） | Cost estimator (BOM build-up) | Kalkulator (Stücklistenkalkulation) | 3 | oem, new_business | target | BOM, allocation, learning curve, contingency | B4, B14, B24 |
 | R018 | 設計者（仕様マージン担当） | Design engineer owning the spec margin | Konstrukteur, verantwortlich für die Spezifikationsreserve | 3 | oem | target | Margin to each requirement, robustness, test evidence | B11, B13 |
 | R019 | 試験・評価 | Test engineer | Versuchsingenieur | 2 | oem | reviewer | Enough samples to estimate the spread, not only the mean | B13 |
-| R020 | 生産技術（立上げ） | Production engineer (ramp-up) | Fertigungsplaner (Anlauf) | 2 | oem, new_business | reviewer | Yield first, then capacity; process window | B10 |
+| R020 | 生産技術（立上げ） | Production engineer (ramp-up) | Fertigungsplaner (Anlauf) | 2 | oem, new_business, startup | reviewer | Yield first, then capacity; process window | B10 |
 | R021 | 品質保証 | Quality assurance | Qualitätssicherung | 2 | oem | reviewer | Capability index, control plan, field risk | B13 |
-| R022 | 自社調達（部品の仕入れ） | Own purchasing (sub-suppliers) | Eigener Einkauf (Unterlieferanten) | 2 | oem, new_business | reviewer | Price of parts, single source, asset-specific tooling | B15, B14 |
+| R022 | 自社調達（部品の仕入れ） | Own purchasing (sub-suppliers) | Eigener Einkauf (Unterlieferanten) | 2 | oem, new_business, startup | reviewer | Price of parts, single source, asset-specific tooling | B15, B14 |
 | R023 | プロジェクトマネージャ | Project manager | Projektleiter | 2 | oem, new_business, system | reviewer | Scope, change requests priced, schedule | B14, B21 |
 | R024 | 経営（利益率の責任者） | Management responsible for margin | Geschäftsleitung (Marge) | 3 | oem, new_business, ma, system | decider | Margin over life, reputation with the customer | B12, B13, B3, B2 |
 

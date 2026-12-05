@@ -50,6 +50,18 @@ ai_oem = copy.deepcopy(base); ai_oem["ai"] = {"data_flow": {"leaves_company": Tr
 r = score(ai_oem, {"personas": roster})
 assert any(v["id"] == "R059" for v in r["verdicts"]) and "B27" in {i["code"] for i in r["issues"]}, "AI in OEM case"
 print("ai checks ok: model fees minority, maintenance hours flip build/buy, AI in OEM brings R059 and B27")
+# outside-in: absent facts become questions, never issues; verdicts become "ask first"
+oi = json.load(open("case.startup.example.json")); oi["perspective"] = "outside_in"
+for k in ("unit_economics", "front_end", "experiments", "regulations"):
+    oi["facts"].pop(k, None)
+r = score(oi, {"personas": roster})
+uc = {u["code"] for u in r["unknown"]}
+assert {"B3", "B7", "B23", "B22"} <= uc and not (uc & {i["code"] for i in r["issues"]}), "outside-in unknowns"
+assert any(v["verdict"] == "ask first" for v in r["verdicts"]), "ask first"
+hy = copy.deepcopy(oi); hy["also_scenes"] = ["oem"]
+r = score(hy, {"personas": roster})
+assert any(v["id"] == "R014" for v in r["verdicts"]) and "B13" in {u["code"] for u in r["unknown"]}, "startup + oem"
+print("outside-in ok: questions not issues, ask first, startup+oem brings customer quality (R014)")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF
