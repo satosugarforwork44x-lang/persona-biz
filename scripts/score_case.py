@@ -47,6 +47,15 @@ TITLES = {
     "B35": "Funding gap to mass production (valley of death)",
     "B36": "Customer retention unproven (churn, repeat orders, lifetime value)",
 }
+DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
+    "Market and customer": ["B1", "B2", "B9", "B16", "B36"],
+    "Value capture and IP": ["B8", "B34"],
+    "Scale-up and quality": ["B10", "B11", "B13", "B14", "B15", "B24"],
+    "Finance": ["B3", "B4", "B12", "B35"],
+    "Team and organisation": ["B6", "B19", "B20", "B21", "B23"],
+    "AI and systems": ["B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33"],
+    "M&A": ["B17", "B18"],
+}
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B35", "B10", "B13", "B34"], "hardware": ["B10", "B15", "B35", "B13"],
     "software": ["B36", "B30", "B8", "B16"], "service": ["B36", "B3", "B20"],
@@ -239,15 +248,69 @@ def score(case: dict, roster: dict) -> dict:
         else:
             v = "kill" if any(c in ("B11", "B12", "B13") for c in mine) and p["stance"] == "decider" else ("hold" if mine else "go")
         asks = [c for c in p["likely_issues"] if c in unknown_codes]
-        if v == "go" and asks:
+        leaning = [c for c in asks if infer(c, g(case, "facts.signals") or [])["status"] == "likely issue"]
+        if v == "go" and leaning:
+            v = "hold (inferred)"
+        elif v == "go" and asks:
             v = "ask first"
         elif v == "no opening" and asks:
             v = "unknown"
         verdicts.append({"id": p["id"], "title": p["title"], "stance": p["stance"], "weight": p["weight"], "verdict": v,
                          "concerns": mine + [f"?{c}" for c in asks], "criteria": p["criteria"]})
-    return {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
+    out = {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
             "unknown": unknown, "perspective": case.get("perspective", "inside"),
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type")}
+    out["evaluation"] = evaluate(out)
+    return out
+
+
+# Clearing a question needs direct evidence; proxies may only raise concern (references/evaluation.md).
+DIRECT = {"B35": {"funding"}, "B3": {"funding", "customer"}, "B34": {"patent"}, "B13": {"customer", "quality"},
+          "B1": {"customer"}, "B36": {"customer"}, "B10": {"quality", "facility"}, "B12": {"customer"}}
+
+
+def infer(code: str, signals: list) -> dict:
+    """Lean of the signals on one open question: likely issue, likely fine, or open; confidence by independent sources."""
+    mine = [sg for sg in signals if code in sg.get("implies", [])]
+    risk = sum(sg.get("strength", 1) for sg in mine if sg.get("lean") == "risk")
+    ok = sum(sg.get("strength", 1) for sg in mine if sg.get("lean") == "ok")
+    srcs = {sg.get("source") for sg in mine if sg.get("lean") in ("risk", "ok")}
+    net = risk - ok
+    status = "likely issue" if net >= 2 else ("likely fine" if net <= -2 else "open")
+    if status == "likely fine" and code in DIRECT and not any(
+            sg.get("kind") in DIRECT[code] and sg.get("lean") == "ok" for sg in mine):
+        status = "open"  # only proxies point the right way
+    conf = "medium" if len(srcs) >= 2 and status != "open" else ("low" if mine else "none")
+    return {"status": status, "confidence": conf, "risk": risk, "ok": ok, "sources": sorted(x for x in srcs if x)}
+
+
+def evaluate(res: dict) -> dict:
+    """Roll issues, passes, and inferred open questions into dimensions (references/evaluation.md)."""
+    weight = {i["code"]: max(i["score"], 1) for i in res["issues"] + res["passed"] + res["unknown"]}
+    state = {i["code"]: ("issue", "high") for i in res["issues"]}
+    state.update({p["code"]: ("pass", "high") for p in res["passed"]})
+    for u in res["unknown"]:
+        inf = infer(u["code"], res["signals"])
+        state[u["code"]] = ({"likely issue": "likely issue", "likely fine": "likely fine"}.get(inf["status"], "open"), inf["confidence"])
+    value = {"issue": -1.0, "likely issue": -0.5, "open": 0.0, "likely fine": 0.5, "pass": 1.0}
+    dims = []
+    for name, codes in DIMENSIONS.items():
+        cs = [c for c in codes if c in state]
+        if not cs:
+            continue
+        w = sum(weight[c] for c in cs)
+        score = sum(value[state[c][0]] * weight[c] for c in cs) / w
+        known = sum(weight[c] for c in cs if state[c][0] != "open") / w
+        label = "unknown" if known < 0.34 else ("strong" if score >= 0.5 else "adequate" if score >= 0.1 else "weak" if score > -0.5 else "critical")
+        conf = "high" if known >= 0.75 and all(state[c][1] in ("high", "medium") for c in cs if state[c][0] != "open") else ("medium" if known >= 0.5 else "low")
+        dims.append({"dimension": name, "rating": label, "score": round(score, 2), "evidence": round(known, 2), "confidence": conf,
+                     "codes": {c: state[c][0] for c in cs}})
+    rated = [d for d in dims if d["rating"] != "unknown"]
+    weakest = min(rated, key=lambda d: d["score"]) if rated else None
+    strongest = max(rated, key=lambda d: d["score"]) if rated else None
+    swing = sorted((u for u in res["unknown"] if state[u["code"]][0] == "open" or state[u["code"]][0].startswith("likely")),
+                   key=lambda u: -u["score"])[:3]
+    return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
 
 
 def to_md(res: dict, case: dict, lang: str) -> str:
@@ -264,6 +327,16 @@ def to_md(res: dict, case: dict, lang: str) -> str:
     for sid, s in case.get("sources", {}).items():
         if isinstance(s, dict) and s.get("type") == "assumption":
             out.append(f"| {sid} | {s.get('text', '')} | assumption |")
+    ev = res.get("evaluation") or {}
+    if ev.get("dimensions"):
+        out += ["", "## Evaluation", "",
+                "Ratings combine confirmed issues and passes with inferred leans from signals (references/evaluation.md). An evaluation, not a decision; confidence says how much of it rests on evidence.", "",
+                "| Dimension | Rating | Score (-1..1) | Evidence share | Confidence | Codes |", "|---|---|---|---|---|---|"]
+        for d in ev["dimensions"]:
+            out.append(f"| {d['dimension']} | **{d['rating']}** | {d['score']} | {d['evidence']:.0%} | {d['confidence']} | " + ", ".join(f"{c} {v}" for c, v in d["codes"].items()) + " |")
+        if ev.get("strongest") and ev.get("weakest"):
+            out += ["", f"Strongest: {ev['strongest']['dimension']} ({ev['strongest']['rating']}). Weakest: {ev['weakest']['dimension']} ({ev['weakest']['rating']}). "
+                    f"Questions that would move the evaluation most: {', '.join(ev['swing']) or '-'}."]
     out += ["", f"## Issues ({len(res['issues'])})", "", "| Code | Issue | Score | Use | Risk | Personas | Evidence |", "|---|---|---|---|---|---|---|"]
     for i in res["issues"]:
         out.append(f"| {i['code']} | {i['title']} | {i['score']} | {i['use']} | {i['risk']} | {len(i['personas'])} | {i['evidence']} |")
@@ -280,8 +353,8 @@ def to_md(res: dict, case: dict, lang: str) -> str:
                 for u in res["unknown"]]
     if res["signals"]:
         out += ["", f"## Signals ({len(res['signals'])}; inferences, not facts)", "",
-                "| Kind | Observation | Date | Source | Reading | Codes |", "|---|---|---|---|---|---|"]
-        out += [f"| {sg.get('kind')} | {sg.get('observation')} | {sg.get('date', '')} | {sg.get('source', '')} | {sg.get('reading', '')} | {', '.join(sg.get('implies', []))} |" for sg in res["signals"]]
+                "| Kind | Observation | Date | Source | Reading | Lean | Strength | Codes |", "|---|---|---|---|---|---|---|---|"]
+        out += [f"| {sg.get('kind')} | {sg.get('observation')} | {sg.get('date', '')} | {sg.get('source', '')} | {sg.get('reading', '')} | {sg.get('lean', 'neutral')} | {sg.get('strength', 1)} | {', '.join(sg.get('implies', []))} |" for sg in res["signals"]]
     if res["orphans"]:
         out += ["", f"**Roster gap**: no persona in this scene owns {res['orphans']}; add an archetype or the issue is never argued for."]
     out += ["", "## Passed (checked, not found)", "", "| Code | Checked for | Evidence |", "|---|---|---|"]

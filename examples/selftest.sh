@@ -74,7 +74,16 @@ assert "B35" not in codes and "B36" not in codes, "funded and retained"
 oi2 = copy.deepcopy(oi); oi2["facts"]["signals"] = [{"kind": "hiring", "observation": "mass-production lead", "reading": "scale-up not staffed", "implies": ["B35"], "source": "X"}]
 md = to_md(score(oi2, {"personas": roster}), oi2, "en")
 assert "scale-up not staffed" in md and "## Signals" in md, "signals in report"
-print("B35/B36 and signals ok")
+# evaluation: proxies cannot clear a question; direct evidence can
+from score_case import infer
+prox = [{"kind": "hiring", "lean": "ok", "strength": 3, "implies": ["B35"], "source": "a"}]
+assert infer("B35", prox)["status"] == "open", "proxy cannot clear B35"
+direct = prox + [{"kind": "funding", "lean": "ok", "strength": 1, "implies": ["B35"], "source": "b"}]
+assert infer("B35", direct)["status"] == "likely fine", "funding evidence clears B35"
+risky = [{"kind": "hiring", "lean": "risk", "strength": 2, "implies": ["B10"], "source": "a"}]
+assert infer("B10", risky)["status"] == "likely issue", "proxies may raise concern"
+assert score(oi2, {"personas": roster})["evaluation"]["dimensions"], "evaluation present"
+print("B35/B36 and signals ok; evaluation: proxies raise concern, only direct evidence clears")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

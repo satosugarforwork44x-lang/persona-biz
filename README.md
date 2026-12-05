@@ -55,6 +55,7 @@ cd examples && ./selftest.sh
 | `references/case_schema.md` | 案件ファイルの項目 |
 | `references/issues.md` | 判定 B1〜B36、規則、出典、担当する人物像 |
 | `references/ai.md` | AI の内製・外注・自前運用、費用の式、根拠、リスク、外注先への質問 |
+| `references/evaluation.md` | 質問から評価へ（観点ごとの評価・信頼度・間接証拠の扱い） |
 | `references/signals.md` | 間接的な兆候のカタログ（読み方と別の解釈） |
 | `references/oem.md` | コストと仕様の板挟み、$C_{pk}$ と抑えどころの計算、平均を動かす以外の手 |
 | `references/review.md` | 審査会の進め方（個人 → 統合 → 個人） |

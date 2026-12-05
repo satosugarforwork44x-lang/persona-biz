@@ -1,0 +1,36 @@
+# From questions to an evaluation
+
+An outside-in review that stops at questions is not an evaluation. `score_case.py` rolls the checks into dimensions:
+
+| State of a check | Value | Comes from |
+|---|---|---|
+| issue | −1 | a fact in the case breaks the rule |
+| likely issue | −0.5 | signals lean to risk (net strength ≥ 2) |
+| open | 0 | no evidence, or signals balance out |
+| likely fine | +0.5 | signals lean the right way (net ≥ 2) **and at least one is direct evidence** |
+| pass | +1 | a fact in the case satisfies the rule |
+
+Dimension score = persona-weighted mean of its checks. Rating: strong ≥ 0.5, adequate ≥ 0.1, weak > −0.5, critical ≤ −0.5; **unknown** when less than a third of the weight rests on evidence. Confidence: high when three quarters rest on facts or two independent sources, medium from half, otherwise low. Thresholds are assumptions; change them only with a reason.
+
+| Dimension | Checks |
+|---|---|
+| Market and customer | B1, B2, B9, B16, B36 |
+| Value capture and IP | B8, B34 |
+| Scale-up and quality | B10, B11, B13, B14, B15, B24 |
+| Finance | B3, B4, B12, B35 |
+| Team and organisation | B6, B19, B20, B21, B23 |
+| AI and systems | B25–B33 |
+| M&A | B17, B18 |
+
+## Asymmetry: proxies raise concern, only direct evidence clears
+
+Job postings, salaries, incubator residence and awards are proxies. They may make a question look worse, but they cannot make it look fine. Clearing needs a direct signal: funding events for B35, customer evidence for B1, B3, B12, B13, B36, patent data for B34, quality or facility data for B10 and B13. This keeps a review from talking itself into a company because it hires well and wins prizes.
+
+## What the report says
+
+- A table of dimensions with rating, evidence share and confidence
+- Strongest and weakest dimension
+- The questions that would move the evaluation most (highest weight among open or inferred checks)
+- Draft verdicts per persona: `hold (inferred)` where signals lean to risk on their checks, `ask first` where their checks are open
+
+Write the narrative from these, and keep three things apart: what the facts show, what the signals suggest, and what is unknown. Never turn the evaluation into investment advice.

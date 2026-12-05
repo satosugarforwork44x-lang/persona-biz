@@ -53,6 +53,7 @@ cd examples && ./selftest.sh
 | `references/case_schema.md` | Felder der Falldatei |
 | `references/issues.md` | Prüfregeln B1–B36 mit Quellen und zuständigen Personas |
 | `references/ai.md` | KI selbst bauen, zukaufen, selbst betreiben: Kostenformel, Belege, Risiken, Fragen an Dienstleister |
+| `references/evaluation.md` | Von Fragen zur Bewertung (Dimensionen, Konfidenz, indirekte vs. direkte Belege) |
 | `references/signals.md` | Katalog indirekter Signale mit anderen Erklärungen |
 | `references/oem.md` | Zielkonflikt Kosten–Spezifikation, $C_{pk}$ und Sweet Spot, Hebel außer der Verschiebung des Mittelwerts |
 | `references/review.md` | Review-Sitzung (einzeln → Gruppe → einzeln) |

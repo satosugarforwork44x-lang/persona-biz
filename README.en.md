@@ -53,6 +53,7 @@ cd examples && ./selftest.sh
 | `references/case_schema.md` | Case file fields |
 | `references/issues.md` | Issues B1–B36 with rules, sources and owners |
 | `references/ai.md` | AI build, buy or host: cost formula, evidence, risks, questions for vendors |
+| `references/evaluation.md` | From questions to an evaluation (dimensions, confidence, proxies vs direct evidence) |
 | `references/signals.md` | Catalogue of indirect signals with other explanations |
 | `references/oem.md` | The cost–spec squeeze, $C_{pk}$ and sweet spot, levers besides moving the mean |
 | `references/review.md` | Review meeting (individual → group → individual) |
