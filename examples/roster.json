@@ -1491,7 +1491,8 @@
     "B38",
     "B37",
     "B13",
-    "B40"
+    "B40",
+    "B45"
    ],
    "source": "Bower & Christensen 1995; Kim & Mauborgne 2000"
   },
@@ -1515,7 +1516,8 @@
    "likely_issues": [
     "B37",
     "B39",
-    "B8"
+    "B8",
+    "B45"
    ],
    "source": "Porter 1979; Bower & Christensen 1995"
   },
@@ -1589,7 +1591,8 @@
     "B37",
     "B38",
     "B41",
-    "B44"
+    "B44",
+    "B45"
    ],
    "source": "Porter 1979; Bower & Christensen 1995; Gruber et al. 2008"
   },
@@ -1683,7 +1686,8 @@
    "likely_issues": [
     "B43",
     "B38",
-    "B37"
+    "B37",
+    "B45"
    ],
    "source": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †; Ries 2011"
   }

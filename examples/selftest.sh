@@ -145,6 +145,19 @@ assert any(v["id"].startswith("T") for v in r["verdicts"]), "panel joins the rev
 tc["facts"]["technology"]["addressed"] = [c["id"] for c in derive(tc)["concerns"]]
 assert "B44" not in {i["code"] for i in score(tc, {"personas": roster})["issues"]}, "addressed concerns clear B44"
 print("technical panel ok: Cu + sintering raises hydrogen embrittlement, SaaS convenes front/back/full-stack/SRE/security/DBA/QA/maintainer/FinOps")
+# events are facts; free bundles and substitutes; relevant regions
+ev = [{"kind": "funding", "lean": "risk", "strength": 1, "implies": ["B35"], "source": "n", "confirmed": True},
+      {"kind": "funding", "lean": "ok", "strength": 3, "implies": ["B35"], "source": "m"}]
+assert infer("B35", ev)["status"] == "issue (event)", "a restructuring that happened is an issue"
+bz = copy.deepcopy(json.load(open("case.startup.example.json")))
+bz["facts"]["technology"] = {"alternatives": [{"name": "IdP bundle", "kind": "substitute", "maturity": "production", "bundled_free": True},
+                                              {"name": "x", "kind": "other_process"}, {"name": "y", "kind": "same_process"}],
+                             "regions_checked": ["JP"], "regions_relevant": ["JP"]}
+iss = {i["code"]: i["evidence"] for i in score(bz, {"personas": roster})["issues"]}
+assert "B45" in iss and "B39" not in iss, iss.get("B39")
+bz["facts"]["technology"]["position_vs_substitutes"] = "integrates as a policy engine behind the IdP"
+assert "B45" not in {i["code"] for i in score(bz, {"personas": roster})["issues"]}, "position stated"
+print("events, bundles and regions ok: confirmed event is an issue, free bundle needs a position, regions_relevant narrows B39")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

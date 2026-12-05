@@ -37,12 +37,13 @@ RULE = {
     "B35": "cash, burn, months to revenue or capex to scale missing, or cash below burn × months + capex",
     "B36": "no churn or repeat-order data, or CLV/CAC below 3 (assumption)",
     "B37": "no `technology.benchmarks` entry that is independent, `better`, and against a production alternative",
-    "B38": "`key_parameter.need` missing; ours beyond need by more than 3x (assumption) with no customer paying; parameter cost not addressed; substitutes without `position_vs_substitutes`",
-    "B39": "fewer than 3 alternatives (assumption); US, EU, CN or JP not checked; no `other_process` or no `substitute` alternative",
+    "B38": "`key_parameter.need` missing; ours beyond need by more than 3x (assumption) with no customer paying; parameter cost not addressed",
+    "B39": "fewer than 3 alternatives (assumption); a region in `regions_relevant` (default US, EU, CN, JP) not checked; no `other_process` or no `substitute` alternative",
     "B40": "a mechanism required by materials, loop and geometry (`reliability.md`) not tested or not passed; corrosion life (wall / rate) below 2x required life (assumption)",
     "B41": "cost per unit, throughput or yield missing; no alternative cost; cost above the cheapest alternative without `premium_justified`; MRL below 6 (assumption)",
     "B42": "no operating site; one site without second-site plan; a critical input from one source or one country without mitigation; inputs not listed",
     "B43": "fewer than 2 alternative markets or paths assessed (assumption)",
+    "B45": "a `substitute` alternative in production, or one marked `bundled_free` (an incumbent gives it away), and no `position_vs_substitutes`",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns.json`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
@@ -65,6 +66,7 @@ SRC = {
     "B40": "ASHRAE TC 9.9 and OCP wetted-material guidance †; Lando et al. 1979 †; IPC-TM-650 2.6.25 †",
     "B41": "Bohn & Terwiesch 1999; Cooper & Kaplan 1988; DoD MRL Deskbook †", "B42": "Chopra & Sodhi 2004 †; Riordan & Williamson 1985",
     "B43": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †",
+    "B45": "Porter 1979 † (substitutes); Bower & Christensen 1995 †",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 

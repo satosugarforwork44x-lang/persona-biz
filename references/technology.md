@@ -6,6 +6,7 @@ A technology review asks three questions, in this order. Answer them from the re
 |---|---|---|---|
 | B39 | Who else solves the same problem, by any route? | ≥ 3 alternatives (assumption); US, EU, CN, JP checked; at least one other process and one substitute architecture | Comparing only with the processes the company itself names; ignoring China, which hosts several of the largest metal-AM makers |
 | B38 | Does the application need the claimed parameter? | The need is stated with a source; ours beyond need by no more than 3x (assumption) or a customer pays for the excess; the cost of the parameter (pressure drop, clogging, yield, price) is addressed; a position against substitutes | "10 µm resolution" sold into an application that runs at ~100 µm; the extra precision costs pumping power and filtration |
+| B45 | Can a substitute or an incumbent platform replace or bundle it? | A stated position against each production substitute and each free bundle (`position_vs_substitutes`) | An identity platform ships the feature free to its existing customers; a different cooling architecture removes the part |
 | B37 | Is it better, measured independently, against the strongest alternative? | One benchmark that is independent, `better`, and against an alternative already in production | Own lab data against an old baseline; comparing against straight-channel parts instead of the best production design |
 
 ## Writing `facts.technology`
@@ -18,10 +19,13 @@ A technology review asks three questions, in this order. Answer them from the re
   "alternatives": [{"name": "green-laser LPBF copper", "kind": "other_process", "maturity": "production", "region": "CN", "source": "W10"},
                    {"name": "immersion cooling", "kind": "substitute", "maturity": "production", "region": "US", "source": "W14"}],
   "regions_checked": ["US", "EU", "CN", "JP"],
+  "regions_relevant": null,
   "position_vs_substitutes": null,
   "benchmarks": [{"against": "green-laser LPBF copper", "metric": "thermal resistance at equal pumping power", "independent": false, "result": "better"}]
 }
 ```
+
+Mark an alternative `"bundled_free": true` when an incumbent includes it at no extra price for its existing customers (the strongest form of substitution for software). `regions_relevant` narrows the regions B39 requires (default US, EU, CN, JP), for example a service sold only in Japan; give the reason in the case.
 
 `kind`: `same_process` (a direct copy), `other_process` (same part, different manufacturing route), `same_function` (conventional part: skived, brazed, machined), `substitute` (a different architecture that removes the need for the part).
 

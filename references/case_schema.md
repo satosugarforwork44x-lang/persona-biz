@@ -49,7 +49,7 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `supply.{sites[{location, status}], second_site_plan, critical_inputs[{name, sources, countries, mitigation}]}` | B42 | status `operating` or `planned` |
 | `technology.tags[]`, `technology.addressed` | B44, technical panel | tags for materials, processes, domains (`tech_concerns.json`); `addressed`: concern ids or `{id: evidence}` |
 | `options[]` | B43, alternatives table | `{market, need, unit, competition (low/medium/high), why_ours, source}`; the proposer's own research |
-| `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, implies: [codes]}`; inferences, see `signals.md` |
+| `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, lean, strength, implies: [codes], confirmed}`; `confirmed: true` for events that already happened; inferences, see `signals.md` |
 
 ## oem
 

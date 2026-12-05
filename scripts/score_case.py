@@ -55,10 +55,11 @@ TITLES = {
     "B42": "Supply not stable (production sites, critical inputs, country concentration)",
     "B43": "No alternative market or path assessed (where the technology is actually needed)",
     "B44": "Expected technical concerns not addressed (derived from materials, processes and domains)",
+    "B45": "Substitutes or incumbent platforms can replace or bundle the offer; no stated position",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43"],
-    "Technology and differentiation": ["B37", "B38", "B39"],
+    "Technology and differentiation": ["B37", "B38", "B39", "B45"],
     "Feasibility, cost and supply": ["B40", "B41", "B42", "B44"],
     "Value capture and IP": ["B8", "B34"],
     "Scale-up and quality": ["B10", "B11", "B13", "B14", "B15", "B24"],
@@ -69,7 +70,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
-    "software": ["B36", "B30", "B8", "B16"], "service": ["B36", "B3", "B20"],
+    "software": ["B36", "B45", "B30", "B8", "B16"], "service": ["B36", "B3", "B20"],
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
@@ -86,6 +87,7 @@ APPLIES = {  # issue -> scenes where it is checked
     **{c: ("startup", "new_business", "ma", "oem") for c in ("B37", "B38", "B39", "B40", "B41", "B42")},
     "B43": ("startup", "new_business", "ma"),
     "B44": SCENES,
+    "B45": ("startup", "new_business", "ma", "oem"),
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -221,15 +223,20 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
             why38.append(f"{kp.get('name')} {ours} vs need {need} {kp.get('unit', '')}: {ratio:.0f}x beyond need, no customer paying for it (overshoot)")
     if kp.get("cost_of_parameter") and not kp.get("cost_addressed"):
         why38.append(f"cost of the parameter not addressed: {kp['cost_of_parameter']}")
-    if subs and not tech.get("position_vs_substitutes"):
-        why38.append(f"{len(subs)} substitute architectures without a stated position")
-    r["B38"] = (bool(why38), "; ".join(why38) if why38 else f"{kp.get('name')} tied to need; substitutes addressed")
+    r["B38"] = (bool(why38), "; ".join(why38) if why38 else f"{kp.get('name')} tied to need")
+    # B45 needs no fact from the company: substitutes and bundling incumbents are the reviewer's research.
+    strong = [a for a in subs if a.get("maturity") == "production"] + [a for a in alts if a.get("bundled_free")]
+    names = list(dict.fromkeys(a.get("name", "?") for a in strong))
+    r["B45"] = (bool(strong) and not tech.get("position_vs_substitutes"),
+                f"{len(names)} production substitutes or free bundles ({', '.join(names[:4])}); position: {tech.get('position_vs_substitutes') or 'none stated'}"
+                if strong else "no production substitute or free bundle found")
     regions = set(tech.get("regions_checked") or [])
+    needed_regions = tech.get("regions_relevant") or REGIONS  # a domestic service may narrow this, with a reason
     kinds = {a.get("kind") for a in alts}
     why39 = []
     if len(alts) < 3:
         why39.append(f"{len(alts)} alternatives named (3 is an assumption)")
-    if missing := [x for x in REGIONS if x not in regions]:
+    if missing := [x for x in needed_regions if x not in regions]:
         why39.append(f"regions not checked: {missing}")
     if not {"other_process", "substitute"} <= kinds:
         why39.append(f"kinds missing: {sorted({'other_process', 'substitute'} - kinds)}")
@@ -407,7 +414,7 @@ def score(case: dict, roster: dict) -> dict:
         else:
             v = "kill" if any(c in ("B11", "B12", "B13") for c in mine) and p["stance"] == "decider" else ("hold" if mine else "go")
         asks = [c for c in p["likely_issues"] if c in unknown_codes]
-        leaning = [c for c in asks if infer(c, g(case, "facts.signals") or [])["status"] == "likely issue"]
+        leaning = [c for c in asks if infer(c, g(case, "facts.signals") or [])["status"] in ("likely issue", "issue (event)")]
         if v == "go" and leaning:
             v = "hold (inferred)"
         elif v in ("go", "no change") and asks:
@@ -442,6 +449,8 @@ def infer(code: str, signals: list) -> dict:
     srcs = {sg.get("source") for sg in mine if sg.get("lean") in ("risk", "ok")}
     net = risk - ok
     status = "likely issue" if net >= 2 else ("likely fine" if net <= -2 else "open")
+    if any(sg.get("confirmed") and sg.get("lean") == "risk" and sg.get("kind") in DIRECT.get(code, {sg.get("kind")}) for sg in mine):
+        status = "issue (event)"  # it already happened (default, write-off, recall, restructuring): a fact, not a lean
     if status == "likely fine" and code in DIRECT and not any(
             sg.get("kind") in DIRECT[code] and sg.get("lean") == "ok" for sg in mine):
         status = "open"  # only proxies point the right way
@@ -456,7 +465,8 @@ def evaluate(res: dict) -> dict:
     state.update({p["code"]: ("pass", "high") for p in res["passed"]})
     for u in res["unknown"]:
         inf = infer(u["code"], res["signals"])
-        state[u["code"]] = ({"likely issue": "likely issue", "likely fine": "likely fine"}.get(inf["status"], "open"), inf["confidence"])
+        st = {"likely issue": "likely issue", "likely fine": "likely fine", "issue (event)": "issue"}.get(inf["status"], "open")
+        state[u["code"]] = (st, "high" if st == "issue" else inf["confidence"])
     value = {"issue": -1.0, "likely issue": -0.5, "open": 0.0, "likely fine": 0.5, "pass": 1.0}
     burden = BURDEN.get(res.get("venture_type"), set())
     for c in burden:

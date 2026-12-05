@@ -37,6 +37,10 @@ Job postings, salaries, incubator residence and awards are proxies. They may mak
 
 Write the narrative from these, and keep three things apart: what the facts show, what the signals suggest, and what is unknown. Never turn the evaluation into investment advice.
 
+## Events are facts, not leans
+
+A signal marked `"confirmed": true` records something that already happened (a default, a write-off, a restructuring, a recall). When its kind is direct evidence for the code, the code is rated `issue` with high confidence, whatever the other signals say. A restructured company that later raised new money still had a funding gap: record the new money as a separate signal and judge the next gap from it.
+
 ## Burden of proof for technology claims
 
 For `deep_tech` (B37–B41) and `hardware` (B37, B39–B42), an open technology or feasibility question counts as −0.5 instead of 0, and the dimension is rated `weak` or `critical` instead of `unknown`. The company claims the edge; until an independent benchmark against the strongest production alternative exists and the application's need for the key parameter is shown, the edge is unproven. Benchmarks the company ran itself are proxies: `benchmark` signals clear B37 or B38 only when independent (`technology.md`).
