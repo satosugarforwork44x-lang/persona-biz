@@ -173,6 +173,48 @@
    "source": "Regulation (EU) 2023/1542",
    "volatile": true,
    "as_of": "2026-12"
+  },
+  {
+   "id": "JP-TORITEKI",
+   "requires": [
+    "market_jp",
+    "subcontracting"
+   ],
+   "discipline": "chem_regulatory",
+   "severity": "high",
+   "text": "Japan's Act on Fair Subcontracting (in force 2026-01-01, replacing the Subcontract Act): wider scope (employee-count thresholds), duty to negotiate prices, promissory-note payment banned; supports passing on labour and material costs",
+   "check": "Which customers are covered; documented price-negotiation requests; payment terms",
+   "source": "Government of Japan public relations (2025-11); JFTC materials (2026)",
+   "volatile": true,
+   "as_of": "2026-01"
+  },
+  {
+   "id": "JP-INVOICE",
+   "requires": [
+    "market_jp",
+    "sole_proprietor"
+   ],
+   "discipline": "chem_regulatory",
+   "severity": "medium",
+   "text": "Qualified invoice system: the 20 % special rule ends with the taxable period including 2026-09-30; sole proprietors get a 30 % rule for 2027 and 2028 (2026 tax reform); buyers' credit for purchases from non-registered sellers steps down",
+   "check": "Registration status; tax for 2027-2028; whether B2B customers require registration",
+   "source": "National Tax Agency (invoice review page); 2026 tax reform",
+   "volatile": true,
+   "as_of": "2026-05"
+  },
+  {
+   "id": "JP-EC-LAW",
+   "requires": [
+    "market_jp",
+    "ecommerce"
+   ],
+   "discipline": "chem_regulatory",
+   "severity": "high",
+   "text": "Online sellers in Japan: Specified Commercial Transactions Act disclosures, stealth-marketing ban under the Premiums and Representations Act (since 2023-10), PSE/PSC marks for electrical and specified products, platform rules",
+   "check": "Seller disclosure page; review and influencer practices; product marks for imports",
+   "source": "assumption (verify current guidance from the Consumer Affairs Agency and METI)",
+   "volatile": true,
+   "as_of": "2026-12"
   }
  ]
 }

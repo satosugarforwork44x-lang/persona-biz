@@ -51,6 +51,14 @@ RULE = {
     "B50": "volume guidance cut ≥ 3 %, average line-up age above 5 years, or a key market falling (assumptions)",
     "B51": "development paused or engineering cut without a restart plan",
     "B52": "models cut without a volume-transfer estimate (or below 50 %), no growth-segment coverage stated, or more powertrains per model without variant cost",
+    "B53": "no deputy, or know-how not written down",
+    "B54": "largest customer > 30 %, top three > 60 %, or investor revenue > 30 % (assumptions)",
+    "B55": "no successor at owner age ≥ 60 (or age unknown); personal guarantee on loans",
+    "B56": "less than 50 % of cost increases passed on (assumption)",
+    "B57": "more than 30 % of staff aged 60+ without a transfer plan (assumption)",
+    "B58": "one platform or channel above 50 % of sales (assumption)",
+    "B59": "owner's profit per hour worked below target, or more than 60 hours a week (assumption)",
+    "B60": "cash conversion cycle above 90 days or longer than the cash covers (assumption)",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
@@ -78,6 +86,9 @@ SRC = {
     "B47": "Kotter 1995 †; Hambrick & D'Aveni 1988 †", "B48": "Slatter & Lovett 1999 †", "B49": "Altman 1968 †; rating-agency practice",
     "B50": "Slatter & Lovett 1999 †; Clark & Fujimoto 1991 †", "B51": "Hambrick & D'Aveni 1988 †; Clark & Fujimoto 1991 †",
     "B52": "Cooper & Kaplan 1988 (complexity cost); Fisher 1997",
+    "B53": "assumption (small-business practice)", "B54": "assumption (credit practice)", "B55": "Teikoku Databank 2025 successor survey; SME Agency 2025",
+    "B56": "Act on Fair Subcontracting (2026); JFTC labour-cost guideline", "B57": "assumption", "B58": "assumption (platform practice)",
+    "B59": "assumption", "B60": "assumption (working-capital practice)",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 

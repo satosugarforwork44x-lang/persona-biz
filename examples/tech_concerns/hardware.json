@@ -693,6 +693,61 @@
    "text": "Hydrogen service embrittles many metals; electrolyte corrodes",
    "check": "Material qualification in the service environment",
    "source": "Sandia Technical Reference series"
+  },
+  {
+   "id": "SM-SPRING",
+   "requires": [
+    "sheet_metal"
+   ],
+   "discipline": "process",
+   "severity": "medium",
+   "text": "Springback, burrs and flatness in bending and blanking; tolerance stack-up across bent features",
+   "check": "Process capability of bend angles and hole positions; burr height",
+   "source": "assumption (sheet-metal practice)"
+  },
+  {
+   "id": "PR-DIE",
+   "requires": [
+    "press_stamping"
+   ],
+   "discipline": "process",
+   "severity": "medium",
+   "text": "Die wear changes burr and dimensions over the run; die maintenance and spare dies decide delivery",
+   "check": "Dimensional drift per 10,000 hits; die maintenance plan; die ownership and storage",
+   "source": "assumption (stamping practice)"
+  },
+  {
+   "id": "WE-DIST",
+   "requires": [
+    "welding"
+   ],
+   "discipline": "quality",
+   "severity": "medium",
+   "text": "Welding distorts thin parts and changes properties near the weld; welder qualification matters",
+   "check": "Distortion control; welder and procedure qualification (ISO 9606 / 15614 style)",
+   "source": "assumption (welding practice)"
+  },
+  {
+   "id": "MC-TOL",
+   "requires": [
+    "machining"
+   ],
+   "discipline": "quality",
+   "severity": "low",
+   "text": "Tight tolerances raise cycle time and scrap; tool wear drifts dimensions",
+   "check": "Cpk of critical dimensions; tool-change interval",
+   "source": "assumption (machining practice)"
+  },
+  {
+   "id": "JS-PROTO",
+   "requires": [
+    "job_shop"
+   ],
+   "discipline": "process",
+   "severity": "medium",
+   "text": "High-mix, low-volume work: quoting accuracy and set-up time decide margin; prototypes rarely carry over to volume",
+   "check": "Quote-versus-actual hours per job; share of prototype jobs that reach volume",
+   "source": "assumption (job-shop practice)"
   }
  ]
 }

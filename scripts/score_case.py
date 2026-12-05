@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from margin import analyse as margin_analyse  # noqa: E402
 import tech_panel  # noqa: E402
 
-SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround")
+SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
 TITLES = {
     "B1": "No evidence that customers have the problem", "B2": "Price built from cost, not from customer value",
     "B3": "Unit economics missing or unsourced", "B4": "Cost allocation distorts low-volume variants",
@@ -63,9 +63,17 @@ TITLES = {
     "B50": "Revenue engine weak (volume guidance cut, ageing line-up, market exposure)",
     "B51": "Future capability traded for the plan (paused development, engineering cuts without a restart plan)",
     "B52": "Portfolio pruning unchecked (where the cut models' customers go, growth segments covered, variant complexity)",
+    "B53": "The business depends on one person (no deputy, know-how not written down)",
+    "B54": "Revenue concentrated in few customers (or in investors who are also customers)",
+    "B55": "Succession not planned (owner's age, successor, personal guarantees)",
+    "B56": "Cost increases not passed on to customers",
+    "B57": "Skills and workforce ageing without transfer or hiring",
+    "B58": "Dependence on one sales platform or channel",
+    "B59": "Owner's own pay below a fair hourly rate, or hours unsustainable",
+    "B60": "Working capital ties up more cash than the business holds",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
-    "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43"],
+    "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
     "Technology and differentiation": ["B37", "B38", "B39", "B45"],
     "Feasibility, cost and supply": ["B40", "B41", "B42", "B44"],
     "Value capture and IP": ["B8", "B34"],
@@ -75,6 +83,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "AI and systems": ["B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33"],
     "M&A": ["B17", "B18"],
     "Turnaround": ["B47", "B48", "B49", "B50", "B51", "B52"],
+    "Small business": ["B53", "B55", "B56", "B57", "B59", "B60"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -96,8 +105,10 @@ APPLIES = {  # issue -> scenes where it is checked
     "B43": ("startup", "new_business", "ma"),
     "B44": SCENES,
     "B45": ("startup", "new_business", "ma", "oem"),
-    "B46": ("startup", "ma", "oem", "system", "turnaround"),  # the company, the target, the supplier, the vendor must still exist
+    "B46": ("startup", "ma", "oem", "system", "turnaround", "small_business"),  # the company, the target, the supplier, the vendor must still exist
     **{c: ("turnaround",) for c in ("B47", "B48", "B49", "B50", "B51", "B52")},
+    **{c: ("small_business",) for c in ("B53", "B55", "B56", "B57", "B59", "B60")},
+    "B54": ("small_business", "startup", "new_business", "oem"), "B58": ("small_business", "startup", "new_business"),
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -121,7 +132,9 @@ NEEDS = {
     "B46": ["facts.status"],
     "B47": ["facts.turnaround.profit"], "B48": ["facts.turnaround.cost"], "B49": ["facts.turnaround.liquidity"],
     "B50": ["facts.turnaround.volume"], "B51": ["facts.turnaround.pipeline"],
-    "B52": ["facts.turnaround.portfolio.volume_transfer"],  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
+    "B52": ["facts.turnaround.portfolio.volume_transfer"],
+    "B53": ["facts.small.key_person"], "B54": ["facts.customers.top1_share"], "B55": ["facts.small.succession"], "B56": ["facts.small.pass_through"],
+    "B57": ["facts.small.workforce"], "B58": ["facts.channels"], "B59": ["facts.owner"], "B60": ["facts.working_capital"],  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -138,6 +151,14 @@ LIQUIDITY_COVER = 1.5  # cash and committed lines over two years of burn plus 24
 VOLUME_CUT = 0.03  # a volume guidance cut of 3 % or more is a signal (assumption)
 LINEUP_AGE = 5.0  # average model age in years above which the line-up is ageing (assumption)
 INVESTMENT = ("A", "BBB", "Baa")  # S&P/Fitch AAA-BBB-, Moody's Aaa-Baa3; anything else is speculative grade
+TOP1, TOP3, INVESTOR_REV = 0.3, 0.6, 0.3  # customer concentration limits (assumptions)
+OWNER_AGE = 60  # succession needs a plan from this age (assumption; successor-absence rates rise with owner age)
+PASS_THROUGH = 0.5  # share of cost increases passed on (assumption)
+OLD_WORKFORCE = 0.3  # share of staff aged 60+ (assumption)
+TOP_CHANNEL = 0.5  # share of sales through one platform (assumption)
+MAX_HOURS = 60  # owner's weekly hours (assumption)
+CCC_LIMIT = 90  # cash conversion cycle in days (assumption)
+SOLO_SKIP = {"B6", "B19", "B20", "B23", "B57"}  # team, dissent and workforce checks do not apply to a one-person business
 LOSS_TO_REVENUE = 10.0  # net loss above 10x revenue puts going concern in doubt (assumption)
 OVERSHOOT = 3.0  # ours better than the need by more than this factor = overshoot (assumption, after Bower & Christensen 1995)
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
@@ -267,6 +288,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(feasibility(f, kp, alts))
     r["B46"] = going_concern(f.get("status"))
     r.update(turnaround(f.get("turnaround") or {}))
+    r.update(small_business(f))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -392,8 +414,10 @@ def turnaround(t: dict) -> dict[str, tuple[bool, str]]:
     else:
         under = rep_op - one
         share = one / rep_op if rep_op > 0 else float("inf") if one > 0 else 0.0
-        r["B47"] = (under <= 0 or share >= ONE_OFF_SHARE,
-                    f"reported {rep_op:,}, one-offs {one:,} ({', '.join(o.get('name', '?') for o in offs) or 'none listed'}), underlying {under:,}")
+        unq = pr.get("one_offs_unquantified") or []
+        r["B47"] = (under <= 0 or share >= ONE_OFF_SHARE or bool(unq),
+                    f"reported {rep_op:,}, one-offs {one:,} ({', '.join(o.get('name', '?') for o in offs) or 'none listed'}), underlying {under:,}"
+                    + (f"; one-offs named but not quantified: {', '.join(unq)} (underlying profit cannot be shown)" if unq else ""))
     co = t.get("cost") or {}
     tgt, ach, el = co.get("target"), co.get("achieved"), (t.get("plan") or {}).get("elapsed_share")
     why = []
@@ -448,6 +472,63 @@ def turnaround(t: dict) -> dict[str, tuple[bool, str]]:
     if po.get("powertrains_per_model_up") and not po.get("variant_cost"):
         why.append("more powertrains per model move complexity from models into variants; variant cost not shown (see B4)")
     r["B52"] = (bool(why), "; ".join(why) or "transfer, coverage and variant cost stated")
+    return r
+
+
+def small_business(f: dict) -> dict[str, tuple[bool, str]]:
+    """B53-B60: what sinks small firms and sole proprietors (references/small_business.md)."""
+    r: dict[str, tuple[bool, str]] = {}
+    sm = f.get("small") or {}
+    kp = sm.get("key_person") or {}
+    why = [x for x, bad in (("no deputy", not kp.get("deputy")), ("know-how not written down", not kp.get("documented"))) if bad]
+    r["B53"] = (bool(why), f"{kp.get('who', 'owner')}: " + ("; ".join(why) or "deputy and documentation in place"))
+    cu = f.get("customers") or {}
+    why = []
+    for k, lim, label in (("top1_share", TOP1, "largest customer"), ("top3_share", TOP3, "top three customers"), ("investor_revenue_share", INVESTOR_REV, "revenue from investors")):
+        if cu.get(k) is not None and cu[k] > lim:
+            why.append(f"{label} {cu[k]:.0%} (limit {lim:.0%}, assumption)")
+    if not any(cu.get(k) is not None for k in ("top1_share", "top3_share", "investor_revenue_share")):
+        why.append("customer shares not given" + (f" ({cu['note']})" if cu.get("note") else ""))
+    fmt = lambda v: f"{v:.0%}" if v is not None else "?"
+    r["B54"] = (bool(why), "; ".join(why) or f"largest {fmt(cu.get('top1_share'))}, top three {fmt(cu.get('top3_share'))}")
+    su = sm.get("succession") or {}
+    why = []
+    if not su.get("successor") and (su.get("owner_age") is None or su["owner_age"] >= OWNER_AGE):
+        why.append("no successor" + (f" at owner age {su['owner_age']}" if su.get("owner_age") else ", owner age not given"))
+    if su.get("personal_guarantee"):
+        why.append("owner's personal guarantee on loans (a common block to handing over)")
+    r["B55"] = (bool(why), "; ".join(why) or f"successor: {su.get('successor')}")
+    pt = sm.get("pass_through") or {}
+    sh = pt.get("passed_share")
+    r["B56"] = (sh is None or sh < PASS_THROUGH, f"passed on {sh:.0%} of cost increases" if sh is not None else "pass-through not known")
+    wf = sm.get("workforce") or {}
+    old, plan = wf.get("age_60_plus_share"), wf.get("transfer_plan")
+    r["B57"] = (old is not None and old > OLD_WORKFORCE and not plan, f"staff aged 60+ {old:.0%}; transfer plan: {plan or 'none'}" if old is not None else "age structure not given")
+    ch = f.get("channels") or {}
+    top = ch.get("top_channel_share")
+    r["B58"] = (top is not None and top > TOP_CHANNEL, f"{ch.get('top_channel', 'top channel')} {top:.0%} of sales" + ("; terms can change unilaterally" if ch.get("unilateral_terms") else "") if top is not None else "channel shares not given")
+    ow = f.get("owner") or {}
+    why = []
+    if ow.get("profit_annual") is not None and ow.get("hours_per_week"):
+        hourly = ow["profit_annual"] / (ow["hours_per_week"] * 52)
+        if ow.get("target_hourly") and hourly < ow["target_hourly"]:
+            why.append(f"owner earns {hourly:,.0f} per hour against {ow['target_hourly']:,} (before social insurance and tax, after all hours worked)")
+        if ow["hours_per_week"] > MAX_HOURS:
+            why.append(f"{ow['hours_per_week']} hours a week")
+    elif ow:
+        why.append("owner's profit or hours not given")
+    r["B59"] = (bool(why), "; ".join(why) or "owner's hourly pay and hours within limits")
+    wc = f.get("working_capital") or {}
+    if wc:
+        ccc = (wc.get("inventory_days") or 0) + (wc.get("receivable_days") or 0) - (wc.get("payable_days") or 0)
+        why = []
+        if ccc > CCC_LIMIT:
+            why.append(f"cash conversion cycle {ccc} days")
+        if wc.get("cash_days") is not None and ccc > wc["cash_days"]:
+            why.append(f"longer than the {wc['cash_days']} days of costs the cash covers")
+        r["B60"] = (bool(why), "; ".join(why) or f"cash conversion cycle {ccc} days")
+    else:
+        r["B60"] = (True, "working capital not given")
     return r
 
 
@@ -510,6 +591,8 @@ def score(case: dict, roster: dict) -> dict:
     res = rules(case, m)
     issues, passed = [], []
     for code, (hit, evid) in res.items():
+        if g(case, "facts.venture_type") == "sole_proprietor" and code in SOLO_SKIP:
+            continue
         if not any(sc in APPLIES[code] for sc in scenes) and not (code in AI_CODES and case.get("ai") is not None):
             continue
         who = [p for p in cast if code in p["likely_issues"]]
@@ -631,7 +714,7 @@ def evaluate(res: dict) -> dict:
     return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:
@@ -644,6 +727,11 @@ def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> d
     # A dimension that is critical mostly because claims are unproven (burden of proof) counts as unproven, not as failed.
     crit = [d["dimension"] for d in ev["dimensions"] if d["dimension"] in CORE and d["rating"] == "critical" and d["evidence"] >= 0.5]
     weak = [d["dimension"] for d in ev["dimensions"] if d["dimension"] in CORE and d["rating"] in ("weak", "critical") and d["dimension"] not in crit]
+    core = [d for d in ev["dimensions"] if d["dimension"] in CORE]
+    unknown = [d for d in core if d["rating"] == "unknown"]
+    if core and len(unknown) / len(core) >= 0.75:  # three quarters of the core unknown (assumption)
+        return {"verdict": "not enough evidence", "reason": f"{len(unknown)} of {len(core)} core dimensions unknown",
+                "text": "Public information does not support a verdict; ask the swing questions first. No knock-out found is not the same as no problem."}
     if len(crit) >= 2:
         v = "not viable as is"
     elif crit:

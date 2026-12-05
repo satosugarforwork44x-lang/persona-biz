@@ -105,6 +105,12 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Kotter, J. P. (1995). Leading change: Why transformation efforts fail. *Harvard Business Review*, 73(2), 59–67. (B47)
 - † Clark, K. B., & Fujimoto, T. (1991). *Product Development Performance*. Harvard Business School Press. (B50, B51)
 
+## Small business
+
+- † Teikoku Databank (2025). Nationwide survey of firms without a successor (about 270,000 firms; 50.1 % overall). (B55)
+- † Japan Fair Trade Commission and SME Agency (2026). Act on Fair Subcontracting (in force 2026-01-01). (B56)
+- † National Tax Agency. Qualified invoice system, transitional measures after the 2026 tax reform. (panel: JP-INVOICE)
+
 ## Technology and competition
 
 - † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).

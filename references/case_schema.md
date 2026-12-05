@@ -48,6 +48,8 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `manufacturing.{cost_per_unit, throughput_per_month, yield, mrl, alternative_costs{}, premium_justified}` | B41 | same currency and volume as the alternatives |
 | `supply.{sites[{location, status}], second_site_plan, critical_inputs[{name, sources, countries, mitigation}]}` | B42 | status `operating` or `planned` |
 | `turnaround.{plan, cost, profit, liquidity, volume, pipeline, portfolio}` | B47–B52 (scene `turnaround`) | see `turnaround.md`; `status.rating` adds a speculative-grade check to B46 |
+| `small.{key_person, succession, pass_through, workforce}`, `customers`, `channels`, `owner`, `working_capital` | B53–B60 (scene `small_business`) | see `small_business.md`; `venture_type` `sme` or `sole_proprietor` |
+| `turnaround.profit.one_offs_unquantified[]` | B47 | one-offs named but without amounts fail B47 |
 | `markets[]` | technical panel (regulation) | `EU`, `US`, `CN`, `JP`, `KR`: raises each market's chemical and product rules |
 | `technology.tags[]`, `technology.addressed` | B44, technical panel | tags for materials, processes, domains (`tech_concerns/`); `addressed`: concern ids or `{id: evidence}` |
 | `status.{checked, sources[], net_assets, revenue, net_loss, default, restructuring, liquidation, business_transferred_to, capital_reduction_to_cover_deficit}` | B46, overall verdict | same currency and year; `checked` only after credit research, gazette notices and filed accounts were searched |

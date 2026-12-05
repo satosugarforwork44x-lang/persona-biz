@@ -14,10 +14,11 @@ Dimension score = persona-weighted mean of its checks. Rating: strong ≥ 0.5, a
 
 | Dimension | Checks |
 |---|---|
-| Market and customer | B1, B2, B9, B16, B36, B43 |
+| Market and customer | B1, B2, B9, B16, B36, B43, B54, B58 |
 | Technology and differentiation | B37, B38, B39 |
 | Feasibility, cost and supply | B40, B41, B42, B44 |
-| Turnaround | B47, B48, B49, B50, B51 |
+| Turnaround | B47, B48, B49, B50, B51, B52 |
+| Small business | B53, B55, B56, B57, B59, B60 |
 | Value capture and IP | B8, B34 |
 | Scale-up and quality | B10, B11, B13, B14, B15, B24 |
 | Finance | B3, B4, B12, B35 |
@@ -40,7 +41,7 @@ Write the narrative from these, and keep three things apart: what the facts show
 
 ## Overall verdict: knock-outs first, never an average
 
-The report opens with an overall verdict. A failed going concern (B46: default, liquidation, business sold, or restructuring with negative net assets) is a knock-out: the verdict is "failed (going concern)" whatever the other dimensions say, and deciders vote kill. If the business moved to a new owner, review that entity as a separate case. Otherwise the weakest core dimensions decide: two critical ones mean "not viable as is", one means "critical gap", weak ones "unproven". A dimension counts as critical only when at least half of it rests on evidence; critical mostly by burden of proof counts as unproven. An unchecked going concern marks the verdict provisional. Strengths elsewhere never offset a fatal flaw; brand partners and good fermenters did not repay a loan.
+The report opens with an overall verdict. A failed going concern (B46: default, liquidation, business sold, or restructuring with negative net assets) is a knock-out: the verdict is "failed (going concern)" whatever the other dimensions say, and deciders vote kill. If the business moved to a new owner, review that entity as a separate case. Otherwise the weakest core dimensions decide: two critical ones mean "not viable as is", one means "critical gap", weak ones "unproven". A dimension counts as critical only when at least half of it rests on evidence; critical mostly by burden of proof counts as unproven. An unchecked going concern marks the verdict provisional. When three quarters of the core dimensions are unknown (assumption), the verdict is "not enough evidence", never "no knock-out found". Strengths elsewhere never offset a fatal flaw; brand partners and good fermenters did not repay a loan.
 
 ## Events are facts, not leans
 
