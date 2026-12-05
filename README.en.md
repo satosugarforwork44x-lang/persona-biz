@@ -57,7 +57,7 @@ cd examples && ./selftest.sh
 | `references/technology.md` | Technology review: alternatives incl. China, what the application needs, independent benchmarks, burden of proof |
 | `references/reliability.md` | Reliability over life: galvanic corrosion, migration, thermal fatigue, clogging; finer means less margin |
 | `references/alternatives.md` | Alternatives when the target market is weak: where the key parameter is needed, other paths |
-| `references/tech_panel.md` | Technical panel: concerns each discipline raises from materials, processes and domains (copper, sintering, liquid cooling, SaaS), mapped to persona-tech archetypes |
+| `references/tech_panel.md` | Technical panel (catalogue in `examples/tech_concerns/`; chemical regulation for JP, US, EU, CN, KR and IMDS/JAPIA; untagged-term warnings): concerns each discipline raises from materials, processes and domains (copper, sintering, liquid cooling, SaaS), mapped to persona-tech archetypes |
 | `references/signals.md` | Catalogue of indirect signals with other explanations |
 | `references/oem.md` | The cost–spec squeeze, $C_{pk}$ and sweet spot, levers besides moving the mean |
 | `references/review.md` | Review meeting (individual → group → individual) |

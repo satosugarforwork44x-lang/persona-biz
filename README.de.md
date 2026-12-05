@@ -57,7 +57,7 @@ cd examples && ./selftest.sh
 | `references/technology.md` | Technologiebewertung: Alternativen inkl. China, tatsächlicher Bedarf der Anwendung, unabhängige Vergleiche, Beweislast |
 | `references/reliability.md` | Zuverlässigkeit über die Lebensdauer: galvanische Korrosion, Migration, thermische Ermüdung, Verstopfung; je feiner, desto weniger Reserve |
 | `references/alternatives.md` | Alternativen bei schwachem Zielmarkt: wo der Schlüsselparameter gebraucht wird, andere Wege |
-| `references/tech_panel.md` | Technik-Panel: Bedenken jeder Disziplin aus Werkstoffen, Verfahren und Domänen (Kupfer, Sintern, Flüssigkühlung, SaaS), zugeordnet zu persona-tech-Archetypen |
+| `references/tech_panel.md` | Technik-Panel (Katalog in `examples/tech_concerns/`; Chemikalienrecht JP, US, EU, CN, KR sowie IMDS/JAPIA; Warnung bei fehlenden Tags): Bedenken jeder Disziplin aus Werkstoffen, Verfahren und Domänen (Kupfer, Sintern, Flüssigkühlung, SaaS), zugeordnet zu persona-tech-Archetypen |
 | `references/signals.md` | Katalog indirekter Signale mit anderen Erklärungen |
 | `references/oem.md` | Zielkonflikt Kosten–Spezifikation, $C_{pk}$ und Sweet Spot, Hebel außer der Verschiebung des Mittelwerts |
 | `references/review.md` | Review-Sitzung (einzeln → Gruppe → einzeln) |

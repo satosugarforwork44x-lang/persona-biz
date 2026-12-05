@@ -59,7 +59,7 @@ cd examples && ./selftest.sh
 | `references/technology.md` | 技術評価（代替技術・中国を含む競合・用途が本当に必要とする性能・独立した比較）と立証責任 |
 | `references/reliability.md` | 信頼性（異種金属のガルバニック腐食・電気化学マイグレーション・熱膨張差による疲労・目詰まり。細かいほど余裕が減る） |
 | `references/alternatives.md` | 展開市場が弱いときの代替案（技術が本当に必要とされる市場・転用の道筋） |
-| `references/tech_panel.md` | 技術パネル：材料・工程・領域（例：Cu、焼結、液冷、SaaS）から各分野の技術者が指摘する懸念を引き出し、担当者を招集。persona-tech の原型と対応 |
+| `references/tech_panel.md` | 技術パネル（カタログは `examples/tech_concerns/`。化学物質規制は日米欧中韓と IMDS・JAPIA、タグ漏れ警告つき）：材料・工程・領域（例：Cu、焼結、液冷、SaaS）から各分野の技術者が指摘する懸念を引き出し、担当者を招集。persona-tech の原型と対応 |
 | `references/signals.md` | 間接的な兆候のカタログ（読み方と別の解釈） |
 | `references/oem.md` | コストと仕様の板挟み、$C_{pk}$ と抑えどころの計算、平均を動かす以外の手 |
 | `references/review.md` | 審査会の進め方（個人 → 統合 → 個人） |

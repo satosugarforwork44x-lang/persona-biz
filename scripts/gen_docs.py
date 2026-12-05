@@ -45,7 +45,7 @@ RULE = {
     "B43": "fewer than 2 alternative markets or paths assessed (assumption)",
     "B45": "a `substitute` alternative in production, or one marked `bundled_free` (an incumbent gives it away), and no `position_vs_substitutes`",
     "B46": "`status` not checked; or payment default, restructuring, liquidation, business transferred, negative net assets, net loss above 10x revenue (assumption), capital reduction to cover a deficit. Failed (default, liquidation, sale, or restructuring with negative net assets) is a knock-out for the overall verdict",
-    "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns.json`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
+    "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
     "B1": "Kim & Mauborgne 2000; Lilien et al. 2002", "B2": "Kim & Mauborgne 2000", "B3": "Cooper & Kleinschmidt 1986",

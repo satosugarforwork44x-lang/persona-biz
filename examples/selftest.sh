@@ -172,6 +172,21 @@ assert "B46" not in {i["code"] for i in score(gc, {"personas": roster})["issues"
 gc["facts"].pop("status")
 assert "B46" in {i["code"] for i in score(gc, {"personas": roster})["issues"]}, "not checked counts"
 print("going concern ok: failed company is a knock-out, successor named, unchecked status counts as a hit")
+# catalogue rules: sources, disciplines, check dates; regulation by market; untagged warnings
+from tech_panel import load
+cat = load(); disc = {p["discipline"] for p in cat["panel"]}; ids = [c["id"] for c in cat["concerns"]]
+assert len(ids) == len(set(ids)), "duplicate concern ids"
+for c in cat["concerns"]:
+    assert c["source"] and c["severity"] in ("high", "medium", "low") and c["discipline"] in disc and c["check"], c["id"]
+    assert not c.get("volatile") or c.get("as_of"), f"{c['id']}: rules change, give as_of"
+au = derive({"facts": {"markets": ["EU", "US", "JP"], "technology": {"tags": ["automotive", "coating", "fluorochemistry"]}}})
+rid = {c["id"] for c in au["concerns"]}
+assert {"REG-ELV", "REG-IMDS", "REG-REACH", "REG-TSCA-PFAS", "REG-JP", "COAT-CR6", "REG-POPS-PFAS-EU"} <= rid, rid
+assert "REG-CN" not in rid and any(p["discipline"] == "chem_regulatory" for p in au["panel"]), "no CN market, no CN rules"
+mt = derive({"name": "NdFeB magnet rotor for EV, exported to Europe", "facts": {"technology": {"tags": ["automotive"]}}})["missing_tags"]
+assert {"magnet_ndfeb", "market_eu"} <= set(mt), mt
+assert "metals_3tg" not in derive({"name": "testing a continuous process", "facts": {}})["missing_tags"], "tin is not testing"
+print(f"catalogue ok: {len(ids)} concerns with sources; markets raise their regulations with check dates; untagged terms are flagged")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF
