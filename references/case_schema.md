@@ -13,6 +13,7 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `exclude_roster` | Roster ids that do not apply, with the reason in `note` |
 | `facts` | See below |
 | `oem` | OEM quotes only, see below |
+| `ai` | Any case with AI, and scene `system`; see below |
 
 ## facts
 
@@ -47,3 +48,16 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 `mean` and `sigma` come from prototypes or simulation; say how many parts. `cost_per_unit` is the unit cost of moving the mean by one unit of the requirement, from the cost estimator, or an assumption.
 
 Never put real customer names, part numbers, drawings or prices into a case that leaves the company.
+
+## ai
+
+| Field | Used by | Meaning |
+|---|---|---|
+| `prices.{source, date}` | B26 | where and when model prices were read |
+| `vendor.{role, model_origin, added_value, exit_plan, data_export}` | B25, B30 | `role: vendor` when an outside company delivers; `model_origin`: `third_party_api`, `own_model`, `open_model_selfhosted` |
+| `data_flow.{leaves_company, processing_region, retention_days, training_opt_out, subprocessors_listed}` | B27 | "unknown" counts as unanswered |
+| `access.{least_privilege, human_approval_for_actions, untrusted_input, injection_tested}` | B28 | |
+| `governance.{owner, policy, logs, incident_plan, approved_tools}` | B29 | |
+| `evaluation.{own_task_eval, n_cases, baseline}` | B31 | fewer than 30 own cases counts as a hit (assumption) |
+| `model_change_plan`, `skills_retained` | B32, B33 | text |
+| `tco` | `ai_tco.py`, B26 | `{currency, horizon_months, usage: {requests_per_month, tokens_in, tokens_out}, options: [{id, name, once: {…}, monthly: {hosting, maintenance_hours, hour_rate, licence, maintenance_contract, …}, model: {price_in_per_mtok, price_out_per_mtok, markup}, exit_cost}]}` |

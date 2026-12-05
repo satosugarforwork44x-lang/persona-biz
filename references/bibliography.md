@@ -66,6 +66,25 @@ PDFs are not included in this repository (copyright). Each entry says how it is 
 - Cabrera, A., & Cabrera, E. F. (2002). Knowledge-sharing dilemmas. *Organization Studies*. — key engineer persona.
 - Doshi, A. R., & Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. *Science Advances*. (`review.md`)
 
+## Harvard Business Review and Harvard Business School
+
+Many sources above are HBR articles already in the reading list: Kim & Mauborgne 2000, Fisher 1997, Pisano 2015, Hansen & Birkinshaw 2007, Wheelwright & Clark 1992, Blank 2013, Porter ("What is strategy?"), Takeuchi & Nonaka 1986, Thomke & von Hippel 2001, Leonard & Rayport 1997, Amabile 1998, Huston & Sakkab 2006, Porter & Heppelmann 2014. Added (†, outside the reading list):
+
+- † Kaplan, R. S., & Anderson, S. R. (2004). Time-driven activity-based costing. *Harvard Business Review*, November, 131–138. — two parameters: cost per time unit of capacity and time per activity (B4, B26).
+- † Pisano, G. P., & Shih, W. C. (2009). Restoring American competitiveness. *Harvard Business Review*, July–August. — outsourcing erodes the industrial commons (B33).
+- † Prahalad, C. K., & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, May–June. — outsourcing can surrender core competences (B33).
+- † Iansiti, M., & Lakhani, K. R. (2020). Competing in the age of AI. *Harvard Business Review*, January–February. — the AI factory and the operating model.
+- † Davenport, T. H., & Ronanki, R. (2018). Artificial intelligence for the real world. *Harvard Business Review*, January–February. — modest, well-scoped projects first (B23).
+- † Dell'Acqua, F., McFowland III, E., Mollick, E. R., Lifshitz-Assaf, H., Kellogg, K., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2023). Navigating the jagged technological frontier. Harvard Business School Working Paper 24-013; later in *Organization Science*. — 758 consultants; AI helps inside the frontier and hurts outside it (B31).
+
+## AI governance and security (outside the reading list)
+
+- † OWASP Foundation. *Top 10 for LLM Applications* (2025 edition; 2026 update). — prompt injection, sensitive information disclosure, excessive agency (B28).
+- † 総務省・経済産業省『AI事業者ガイドライン』第1.2版（2026年3月）. — governance, contracts between developers, providers and users (B27, B29).
+- † NIST (2023). *AI Risk Management Framework (AI RMF 1.0)*. — govern, map, measure, manage (B29).
+- † Samsung ban on generative AI after source code was uploaded to ChatGPT (Bloomberg and others, May 2023). — data leaving the company (B27).
+- † MIT NANDA, *The GenAI Divide* (2025), as reported in the press: purchased AI tools reported to succeed about twice as often as in-house builds; selection effects noted by critics. — a counterweight in `ai.md`.
+
 ## Review meeting and personas
 
 - Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups. *JPSP*.

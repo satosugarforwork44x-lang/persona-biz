@@ -37,7 +37,7 @@ Example (`examples/case.oem_rfq.example.json`, fictional): airflow mean 45.6 m³
 | Robust design | less sensitivity to noise factors; aim at the target, not at the limit | quality loss grows with distance from target even inside the limits (Taguchi & Clausing 1990) |
 | Re-allocate margin between requirements | spend where $k_i$ is low | the script shows $k_i$ per requirement |
 | Price the change risk | contingency in the quote (B14) | avoids the ratchet becoming a claim |
-| Activity-based cost of the variant | stop low-volume trims hiding in averages | Cooper & Kaplan 1988 |
+| Activity-based cost of the variant | stop low-volume trims hiding in averages; time-driven ABC needs only cost per minute of capacity and minutes per activity | Cooper & Kaplan 1988; Kaplan & Anderson 2004 (HBR) |
 
 ## Who argues what (roster groups C and D)
 

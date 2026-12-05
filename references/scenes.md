@@ -7,6 +7,7 @@ The scene decides which archetypes take part (`scenes` in `examples/roster.json`
 | `new_business` (venture inside a company) | idea → screening → business case → development → launch | Do customers have the problem? Can we capture value? Can we build and supply it? Does it fit the portfolio? | A approvers, B customers, D own side, E supply, F market, H team, I critics |
 | `startup` | idea → problem–solution fit → product–market fit → scale | Riskiest assumption and its pass line; team evidence; unit economics | A investors, B customers, E supply, F market, H team, I critics |
 | `ma` (acquisition) | screening → due diligence → signing → integration (PMI) | Added value of the target, sourced synergies, fit of practices, key people and customers | A approvers, F competitor and brand, G M&A, H team, I critics |
+| `system` (new system or AI tool) | idea → PoC → build or buy → pilot → production → operation | Cost over years (model fees, servers, maintenance, vendor fees, exit); data flow; AI access; governance; evaluation on own tasks; know-how kept | A approvers, H team, I critics, J AI and information systems |
 | `oem` (supplier to a carmaker or other OEM) | RFQ → quote → award (nomination) → development (DV/PV) → PPAP/PPF → SOP | Spec margin and capability at the quoted price; change risk priced; yield-first ramp; single sources | A gatekeeper and CFO, C customer side, D own side, E supply, H team, I regulators |
 
 ## Sources by scene (reading list)
@@ -16,6 +17,7 @@ The scene decides which archetypes take part (`scenes` in `examples/roster.json`
 | new_business | Cooper & Kleinschmidt 1986 (front-end weakest); Cooper 2017 (agile stage-gate); Koen et al. 2001 (front end); Kim & Mauborgne 2000 (buyer utility, strategic price, target cost); Teece 2010; Pisano 2015; Hansen & Birkinshaw 2007 |
 | startup | MacMillan et al. 1985 (VC criteria: entrepreneur's experience and personality); Blank 2013; Ries 2011; Bhidé 2000; Gans & Stern 2003 (product market or market for ideas) |
 | ma | Brandenburger & Stuart 1996 (added value); Teece 2010 (complementary assets); Milgrom & Roberts 1995 (complementarities and fit); Riordan & Williamson 1985 (asset specificity); Balliet et al. 2014 and Chattopadhyay et al. 2004 (ingroup, identity); Cabrera & Cabrera 2002 (knowledge sharing). The reading list has no study of acquisition outcomes; synergy sizes are assumptions unless sourced |
+| system | Dell'Acqua et al. 2023; Pisano & Shih 2009; Prahalad & Hamel 1990; Iansiti & Lakhani 2020; Davenport & Ronanki 2018; Kaplan & Anderson 2004; Brandenburger & Stuart 1996; outside the reading list: OWASP LLM Top 10, MIC/METI AI Guidelines, NIST AI RMF; see `ai.md` |
 | oem | Kim & Mauborgne 2000; Cooper & Kaplan 1988; Fisher 1997; Bohn & Terwiesch 1999; Riordan & Williamson 1985; Cachon & Lariviere 2005; Tenbrunsel & Messick 2004; see `oem.md` |
 
 ## Stage-specific emphasis in OEM
@@ -27,3 +29,7 @@ The scene decides which archetypes take part (`scenes` in `examples/roster.json`
 | award | technical clearance recorded; open requirements with owners |
 | development | improvement requests priced; spec changes with customer impact (B19) |
 | PPAP / SOP | yield plan before capacity (B10); capability by lot, not by the best samples |
+
+## AI inside other scenes
+
+Add an `ai` block to the case when AI is part of it: an AI feature in a new business or startup (is the product only a wrapper? B25, B30), an AI quoting or design assistant in an OEM case (may customer drawings go into it? B27, persona R059), or the target's AI in an acquisition (who owns models, data and know-how? B30, B33).

@@ -2,7 +2,7 @@
 
 [日本語](README.md) · **English** · [Deutsch](README.de.md)
 
-Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company, a startup idea, an acquisition, or an OEM supplier quote from RFQ to award and launch. The case facts are checked against 24 issue rules (B1–B24) drawn from innovation, cost, production, marketing and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
+Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, or a new system or AI tool (build, buy or host). The case facts are checked against 33 issue rules (B1–B33) drawn from innovation, cost, production, marketing and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
 
 ## How the four skills split the work
 
@@ -11,7 +11,7 @@ Review a business case with the personas who decide, buy, check, resist or misus
 | persona-builder | who the product is for | design personas from research |
 | persona-validation | consumer products | sampled user populations |
 | persona-tech | technical tools | engineering task personas |
-| **persona-biz** (this) | business cases | 46 business archetypes in nine groups |
+| **persona-biz** (this) | business cases | 59 business archetypes in ten groups |
 
 ## What it does
 
@@ -20,12 +20,17 @@ Review a business case with the personas who decide, buy, check, resist or misus
 | Scene | new business, startup, M&A, OEM (RFQ → quote → award → development → PPAP/PPF → SOP) |
 | Case as facts | sources with type and n, customer evidence, pricing method, unit economics, cost allocation, gate homework, value capture, supply and ramp-up, single sources, spec decisions, recorded dissent |
 | OEM margin | per requirement: distance of the mean to the limit, $C_{pk}$, share out of limit, cost to the required capability, the capability reachable within the target price (sweet spot) |
-| Score | B1–B24; missing information counts as a hit; use and risk weighted separately |
+| AI total cost | build, buy or host, split into model fees, servers, maintenance people, vendor fees and exit; usage and maintenance-hour scenarios, model price changes; prices need source and date |
+| Score | B1–B33; missing information counts as a hit; use and risk weighted separately |
 | Review meeting | each persona writes alone first, then the group integrates, then each votes alone; dissent is minuted |
 
 ## What happens in OEM quotes (example)
 
 Trim the BOM for cost and the mean may still meet the requirement while the spread puts part of series production outside it. In the fictional example (`examples/case.oem_rfq.example.json`) an airflow mean of 45.6 m³/h against a lower limit of 45.0 with σ = 0.6 gives $C_{pk}=0.33$: about 16 % of parts fall below the limit. Reaching the customer's $C_{pk}\ge1.67$ costs 0.04 EUR above the target price; within the target, $C_{pk}\approx1.58$ is reachable. That gap is what to negotiate. See `references/oem.md`.
+
+## What AI adoption looks like (example)
+
+Most vendors combine public model APIs. In the fictional example (`examples/case.system.example.json`) model fees are about a tenth of the monthly cost for every option; the rest is maintenance people, or the vendor's licence and maintenance contract. At the assumed maintenance hours, building is cheaper; if they double, buying is. Apart from cost, the review scores data leaving the company, what the AI can reach (prompt injection), governance, exit and kept know-how (B25–B33). See `references/ai.md`.
 
 ## Use
 
@@ -33,6 +38,7 @@ Add this folder as a Claude skill (`SKILL.md` is the entry point), or run the sc
 
 ```bash
 python3 scripts/margin.py examples/case.oem_rfq.example.json -o MARGIN.md
+python3 scripts/ai_tco.py examples/case.system.example.json -o TCO.md
 python3 scripts/score_case.py examples/case.oem_rfq.example.json -o REVIEW.md --lang en
 cd examples && ./selftest.sh
 ```
@@ -44,13 +50,14 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Procedure and rules |
 | `references/scenes.md` | Scenes, stages, sources per scene |
 | `references/case_schema.md` | Case file fields |
-| `references/issues.md` | Issues B1–B24 with rules, sources and owners |
+| `references/issues.md` | Issues B1–B33 with rules, sources and owners |
+| `references/ai.md` | AI build, buy or host: cost formula, evidence, risks, questions for vendors |
 | `references/oem.md` | The cost–spec squeeze, $C_{pk}$ and sweet spot, levers besides moving the mean |
 | `references/review.md` | Review meeting (individual → group → individual) |
-| `references/roster.md` | 46 archetypes (ja / en / de) |
+| `references/roster.md` | 59 archetypes (ja / en / de) |
 | `references/bibliography.md` | Bibliography (PDFs not included; † outside the reading list) |
 | `scripts/` | Review and margin calculation |
-| `examples/` | Roster, three fictional cases (OEM quote, startup, acquisition), self-test |
+| `examples/` | Roster, four fictional cases (OEM quote, startup, acquisition, AI adoption), self-test |
 
 ## Limits
 
@@ -58,6 +65,7 @@ cd examples && ./selftest.sh
 - Capability targets, thresholds and the cost of moving a mean are assumptions unless the customer or your own data give them.
 - "Design determines 70–80 % of cost" has a disputed origin; argue from the case's own numbers.
 - Team and organisation personas (group H) describe situations; never map them to real people.
+- AI cost comparisons depend strongly on prices and maintenance hours; check prices with source and date each time.
 
 ## Licence
 
