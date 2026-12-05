@@ -39,7 +39,7 @@ Write the narrative from these, and keep three things apart: what the facts show
 
 ## Overall verdict: knock-outs first, never an average
 
-The report opens with an overall verdict. A failed going concern (B46: default, liquidation, business sold, or restructuring with negative net assets) is a knock-out: the verdict is "failed (going concern)" whatever the other dimensions say, and deciders vote kill. If the business moved to a new owner, review that entity as a separate case. Otherwise the weakest core dimensions decide: two critical ones mean "not viable as is", one means "critical gap", weak ones "unproven". Strengths elsewhere never offset a fatal flaw; brand partners and good fermenters did not repay a loan.
+The report opens with an overall verdict. A failed going concern (B46: default, liquidation, business sold, or restructuring with negative net assets) is a knock-out: the verdict is "failed (going concern)" whatever the other dimensions say, and deciders vote kill. If the business moved to a new owner, review that entity as a separate case. Otherwise the weakest core dimensions decide: two critical ones mean "not viable as is", one means "critical gap", weak ones "unproven". A dimension counts as critical only when at least half of it rests on evidence; critical mostly by burden of proof counts as unproven. An unchecked going concern marks the verdict provisional. Strengths elsewhere never offset a fatal flaw; brand partners and good fermenters did not repay a loan.
 
 ## Events are facts, not leans
 

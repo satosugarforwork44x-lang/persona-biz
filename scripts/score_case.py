@@ -110,6 +110,7 @@ NEEDS = {
     "B37": ["facts.technology.benchmarks"], "B38": ["facts.technology.key_parameter.need"],
     "B40": ["facts.reliability"], "B41": ["facts.manufacturing"], "B42": ["facts.supply"],
     "B44": ["facts.technology.addressed"],
+    "B46": ["facts.status"],  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -465,6 +466,10 @@ def score(case: dict, roster: dict) -> dict:
     st = g(case, "facts.status") or {}
     out["evaluation"]["overall"] = overall(out["evaluation"], failed, st.get("business_transferred_to"),
                                            next((i["evidence"] for i in issues if i["code"] == "B46"), None))
+    if any(sc in APPLIES["B46"] for sc in scenes) and not st.get("checked"):
+        out["evaluation"]["overall"]["verdict"] += " (provisional: going concern not checked)"
+        out["evaluation"]["overall"]["text"] = ("Check credit research, gazette notices and filed accounts before using this verdict (B46). "
+                                                + out["evaluation"]["overall"]["text"])
     return out
 
 
@@ -543,8 +548,9 @@ def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> d
         if successor:
             text += f" The business now sits with {successor}: review that entity as a separate case (new owner, capital, plan)."
         return {"verdict": "failed (going concern)", "reason": b46, "text": text}
-    crit = [d["dimension"] for d in ev["dimensions"] if d["dimension"] in CORE and d["rating"] == "critical"]
-    weak = [d["dimension"] for d in ev["dimensions"] if d["dimension"] in CORE and d["rating"] == "weak"]
+    # A dimension that is critical mostly because claims are unproven (burden of proof) counts as unproven, not as failed.
+    crit = [d["dimension"] for d in ev["dimensions"] if d["dimension"] in CORE and d["rating"] == "critical" and d["evidence"] >= 0.5]
+    weak = [d["dimension"] for d in ev["dimensions"] if d["dimension"] in CORE and d["rating"] in ("weak", "critical") and d["dimension"] not in crit]
     if len(crit) >= 2:
         v = "not viable as is"
     elif crit:
