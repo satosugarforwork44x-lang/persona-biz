@@ -30,7 +30,9 @@
     "B6",
     "B3",
     "B23",
-    "B7"
+    "B7",
+    "B10",
+    "B21"
    ],
    "source": "MacMillan et al. 1985"
   },
@@ -52,7 +54,8 @@
     "B1",
     "B6",
     "B3",
-    "B7"
+    "B7",
+    "B21"
    ],
    "source": "MacMillan et al. 1985 (by analogy; assumption)"
   },
@@ -430,7 +433,8 @@
    "weight": 2,
    "scenes": [
     "oem",
-    "new_business"
+    "new_business",
+    "startup"
    ],
    "stance": "reviewer",
    "criteria": "Yield first, then capacity; process window",
@@ -469,7 +473,8 @@
    "weight": 2,
    "scenes": [
     "oem",
-    "new_business"
+    "new_business",
+    "startup"
    ],
    "stance": "reviewer",
    "criteria": "Price of parts, single source, asset-specific tooling",

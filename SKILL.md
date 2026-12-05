@@ -29,7 +29,7 @@ Reply in the user's language. Keep every number traceable to a source, or label 
 Track these as a task list.
 
 0. **Pick the scene and stage** (`references/scenes.md`): `new_business`, `startup`, `ma`, `oem` (stages from RFQ to SOP), `system` (new system or AI tool: build, buy or host). The scene decides which archetypes and issue rules apply. If AI is part of any other case, add an `ai` block: AI issues B25–B33 and group J join.
-1. **Write the case** (`references/case_schema.md`): sources with type and n, then facts. Missing facts are findings, not gaps to fill with guesses. Start from the closest example in `examples/`.
+1. **Write the case** (`references/case_schema.md`): sources with type and n, then facts. Missing facts are findings, not gaps to fill with guesses. Start from the closest example in `examples/`. Reviewing another company from public information only? Set `perspective: outside_in`: facts that are not public become questions to ask, ranked by persona weight, instead of issues. A startup that sells components to OEMs: add `also_scenes: ["oem"]`.
 2. **OEM quotes: run the margin check** (`references/oem.md`): `python3 scripts/margin.py case.json -o MARGIN.md`. For each requirement: distance of the design mean to the limit, process capability $C_{pk}$, share outside the limit, and the cost to reach the capability the customer requires. The **sweet spot** is the highest common capability that fits in the price headroom.
 2b. **AI options: run the cost comparison** (`references/ai.md`): `python3 scripts/ai_tco.py case.json -o TCO.md`. Breaks the monthly cost into model fees, servers, people and vendor fees, shows the cheapest option under usage and maintenance-hour scenarios and model price changes, and when the option with the larger one-off cost catches up. Prices need a source and a date.
 3. **Score**: `python3 scripts/score_case.py case.json -o REVIEW.md --json review.json`. Issues B1–B33 (`references/issues.md`) are ranked by the weights of the archetypes that care about them, split into use and risk. The report starts with the assumptions and lists what passed.
@@ -40,7 +40,7 @@ Track these as a task list.
 ## Rules
 
 - **Never map a persona to a real person** (a colleague, a customer's buyer, a founder). Archetypes describe situations. Team and organisation personas (group H) come from social-dilemma research; use them to design the process, never to label people.
-- Never put real internal data, customer names, part numbers or prices in examples or reports that leave the user's company. Use fictional cases.
+- Never put real internal data, customer names, part numbers or prices in examples or reports that leave the user's company. Use fictional cases. Outside-in reviews of real companies use public sources with dates, stay out of the repository, and never present a question as a finding.
 - Capability targets, thresholds and the cost of moving a mean are assumptions unless the customer or the user's own data give them.
 - "Design determines 70–80 % of cost" is folklore with a disputed origin; do not cite it as fact (Barton, Love & Taylor 2001; Ulrich & Pearson). Argue from the case's own numbers.
 - A spec change described as "optimisation" must state its customer impact (B19; ethical fading, Tenbrunsel & Messick 2004).
