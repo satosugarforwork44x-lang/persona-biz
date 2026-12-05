@@ -1,0 +1,180 @@
+{
+ "concerns": [
+  {
+   "id": "WEB-FE",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "frontend",
+   "severity": "medium",
+   "text": "Browsers and devices, accessibility (WCAG), load performance and state on reload",
+   "check": "Browser matrix; accessibility audit; Core Web Vitals",
+   "source": "assumption (web practice)"
+  },
+  {
+   "id": "WEB-BE",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "backend",
+   "severity": "high",
+   "text": "Data model and migrations, API versioning, concurrency and transactions, authentication and authorisation",
+   "check": "Migration plan; versioned API; load and race tests",
+   "source": "assumption (web practice)"
+  },
+  {
+   "id": "WEB-FS",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "fullstack",
+   "severity": "medium",
+   "text": "Contracts between front and back drift; one person holds both ends",
+   "check": "Shared types or contract tests; end-to-end tests in CI",
+   "source": "assumption"
+  },
+  {
+   "id": "WEB-OPS",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "sre_ops",
+   "severity": "high",
+   "text": "Monitoring and alerts, backups with restore tests, patching, on-call and incident handling, capacity",
+   "check": "Restore drill; alert runbook; patch cadence; who is on call",
+   "source": "assumption (SRE practice)"
+  },
+  {
+   "id": "WEB-SEC",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "security",
+   "severity": "high",
+   "text": "OWASP Top 10, secrets in code, vulnerable dependencies",
+   "check": "Dependency scan; secret scan; pen test",
+   "source": "OWASP Top 10"
+  },
+  {
+   "id": "WEB-DB",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "dba",
+   "severity": "medium",
+   "text": "Indexes, growth, retention and backup windows of the database",
+   "check": "Query plans at 10x data; retention policy",
+   "source": "assumption"
+  },
+  {
+   "id": "WEB-QA",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "qa",
+   "severity": "medium",
+   "text": "No automated tests: every change risks regressions",
+   "check": "Test coverage of critical paths in CI",
+   "source": "assumption"
+  },
+  {
+   "id": "WEB-MAINT",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "maintainer",
+   "severity": "high",
+   "text": "One developer knows the system (bus factor 1); hand-over undocumented",
+   "check": "Hand-over document; second maintainer",
+   "source": "assumption"
+  },
+  {
+   "id": "SAAS-TEN",
+   "requires": [
+    "saas"
+   ],
+   "discipline": "backend",
+   "severity": "high",
+   "text": "Tenant isolation and per-tenant data export",
+   "check": "Isolation tests; export on request",
+   "source": "assumption"
+  },
+  {
+   "id": "SAAS-COST",
+   "requires": [
+    "saas"
+   ],
+   "discipline": "finops",
+   "severity": "medium",
+   "text": "Cloud cost per customer grows with usage; margin unknown",
+   "check": "Cost per tenant per month",
+   "source": "assumption (FinOps practice)"
+  },
+  {
+   "id": "SAAS-SLA",
+   "requires": [
+    "saas"
+   ],
+   "discipline": "sre_ops",
+   "severity": "medium",
+   "text": "Uptime commitments without redundancy",
+   "check": "SLA versus architecture; failover test",
+   "source": "assumption"
+  },
+  {
+   "id": "MOB-OS",
+   "requires": [
+    "mobile_app"
+   ],
+   "discipline": "mobile",
+   "severity": "medium",
+   "text": "OS updates, store review and offline behaviour",
+   "check": "Update cadence; offline tests",
+   "source": "assumption"
+  },
+  {
+   "id": "ML-EVAL",
+   "requires": [
+    "ml_ai"
+   ],
+   "discipline": "ml_engineer",
+   "severity": "high",
+   "text": "Evaluation on own data, drift monitoring, data rights and lineage",
+   "check": "Own-task evaluation set; drift alert; data licence register",
+   "source": "Dell'Acqua et al. 2023"
+  },
+  {
+   "id": "ML-COST",
+   "requires": [
+    "ml_ai"
+   ],
+   "discipline": "finops",
+   "severity": "medium",
+   "text": "Inference cost and model or price changes",
+   "check": "Cost per request; model change plan",
+   "source": "assumption"
+  },
+  {
+   "id": "EMB-OTA",
+   "requires": [
+    "embedded_iot"
+   ],
+   "discipline": "embedded",
+   "severity": "high",
+   "text": "Secure updates and patches over the product life; power and EMC",
+   "check": "OTA with rollback; support period",
+   "source": "assumption"
+  },
+  {
+   "id": "DATA-LIN",
+   "requires": [
+    "data_platform"
+   ],
+   "discipline": "dba",
+   "severity": "medium",
+   "text": "Lineage, quality checks and retention",
+   "check": "Data quality tests; lineage record",
+   "source": "assumption"
+  }
+ ]
+}

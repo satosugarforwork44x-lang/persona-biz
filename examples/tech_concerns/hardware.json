@@ -1,48 +1,4 @@
 {
- "note": "Expected technical concerns by material, process and domain (references/tech_panel.md). Severities and many items are engineering practice, labelled assumption or handbook; verify for the case. from_tech: matching archetypes in persona-tech's roster.",
- "implies": {
-  "sinter_debind": [
-   "reducing_atmosphere",
-   "heat_treated"
-  ],
-  "brazing": [
-   "reducing_atmosphere",
-   "heat_treated",
-   "wetted_joint"
-  ],
-  "lpbf": [
-   "melt_process"
-  ],
-  "liquid_cooling": [
-   "wetted"
-  ],
-  "power_electronics": [
-   "bias_voltage"
-  ],
-  "pcb": [
-   "bias_voltage",
-   "copper"
-  ],
-  "aluminium_7xxx": [
-   "aluminium"
-  ],
-  "saas": [
-   "web_app"
-  ],
-  "protein_fiber": [
-   "textile"
-  ],
-  "biosignal_electrode": [
-   "skin_contact",
-   "wearable"
-  ],
-  "hydrogen": [
-   "reducing_atmosphere"
-  ],
-  "welding": [
-   "melt_process"
-  ]
- },
  "concerns": [
   {
    "id": "CU-CTE",
@@ -539,6 +495,140 @@
    "source": "assumption (regulatory practice)"
   },
   {
+   "id": "MAG-REE",
+   "requires": [
+    "magnet_ndfeb"
+   ],
+   "discipline": "commodity",
+   "severity": "high",
+   "text": "NdFeB magnets depend on rare earths refined mostly in China; heavy rare earths (Dy, Tb) have been under Chinese export licensing",
+   "check": "Magnet and alloy sources by country; grain-boundary diffusion or Dy-free grades; inventory",
+   "source": "assumption (verify current export controls)"
+  },
+  {
+   "id": "MAG-TEMP",
+   "requires": [
+    "magnet_ndfeb"
+   ],
+   "discipline": "metallurgy",
+   "severity": "high",
+   "text": "NdFeB loses magnetisation irreversibly above its rated temperature; higher grades need heavy rare earths",
+   "check": "Grade versus maximum operating temperature with margin; demagnetisation test",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "MAG-CORR",
+   "requires": [
+    "magnet_ndfeb"
+   ],
+   "discipline": "corrosion",
+   "severity": "medium",
+   "text": "NdFeB corrodes without coating (Ni, epoxy); coating defects grow under humidity",
+   "check": "Coating spec; humidity and salt-spray test",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "ADH-AGE",
+   "requires": [
+    "adhesive_bonding"
+   ],
+   "discipline": "chemistry",
+   "severity": "high",
+   "text": "Adhesive joints creep and lose strength with heat, humidity and cycling; surface preparation decides adhesion",
+   "check": "Strength after heat-humidity ageing; surface energy or plasma control; failure mode (cohesive versus adhesive)",
+   "source": "assumption (bonding practice)"
+  },
+  {
+   "id": "ADH-VOC",
+   "requires": [
+    "adhesive_bonding"
+   ],
+   "discipline": "compliance",
+   "severity": "medium",
+   "text": "Solvent adhesives emit VOCs (interior odour and fogging requirements in vehicles; workplace limits)",
+   "check": "VOC and fogging tests to the customer's standard; solvent-free alternatives",
+   "source": "assumption (OEM interior specs)"
+  },
+  {
+   "id": "IM-DEFECT",
+   "requires": [
+    "injection_molding"
+   ],
+   "discipline": "process",
+   "severity": "medium",
+   "text": "Sink marks, warpage, weld lines and residual stress; moisture in hygroscopic resins (PA, PBT) changes properties",
+   "check": "Mould-flow analysis; drying control; dimensional Cpk",
+   "source": "assumption (moulding practice)"
+  },
+  {
+   "id": "IM-RECYC",
+   "requires": [
+    "injection_molding",
+    "market_eu",
+    "automotive"
+   ],
+   "discipline": "commodity",
+   "severity": "medium",
+   "text": "Recycled-plastic obligations change resin choice and property scatter",
+   "check": "Grades with post-consumer recycled content; property variation per lot",
+   "source": "European Commission 2026-08-12 (ELV)"
+  },
+  {
+   "id": "DC-POROSITY",
+   "requires": [
+    "die_casting"
+   ],
+   "discipline": "quality",
+   "severity": "high",
+   "text": "Die castings contain gas and shrinkage porosity: leaks, machining exposure, lower fatigue strength",
+   "check": "CT or X-ray sampling; leak test; porosity class per zone",
+   "source": "assumption (casting practice)"
+  },
+  {
+   "id": "COAT-CR6",
+   "requires": [
+    "coating"
+   ],
+   "discipline": "compliance",
+   "severity": "high",
+   "text": "Hexavalent chromium passivation and plating are restricted (ELV, REACH authorisation); trivalent alternatives change corrosion performance",
+   "check": "Cr(VI)-free process; salt-spray result of the alternative",
+   "source": "European Commission (ELV); REACH Annex XIV"
+  },
+  {
+   "id": "COAT-ADH",
+   "requires": [
+    "coating"
+   ],
+   "discipline": "corrosion",
+   "severity": "medium",
+   "text": "Coating adhesion and porosity decide corrosion life",
+   "check": "Cross-cut adhesion; salt spray; cyclic corrosion test",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "BAT-THERM",
+   "requires": [
+    "battery"
+   ],
+   "discipline": "electrical",
+   "severity": "high",
+   "text": "Thermal runaway and propagation; transport classification (UN 38.3)",
+   "check": "Abuse tests; UN 38.3; propagation test",
+   "source": "UN Manual of Tests and Criteria 38.3"
+  },
+  {
+   "id": "AU-TEST",
+   "requires": [
+    "automotive"
+   ],
+   "discipline": "quality",
+   "severity": "high",
+   "text": "Customer test plans (temperature cycling, humidity, vibration, salt spray, UV, chemical resistance) and change control (VDA 6.3 / IATF 16949, PPAP or PPF)",
+   "check": "Design verification plan agreed with the customer; process audit readiness",
+   "source": "assumption (OEM practice)"
+  },
+  {
    "id": "LC-METRIC",
    "requires": [
     "liquid_cooling"
@@ -603,607 +693,6 @@
    "text": "Hydrogen service embrittles many metals; electrolyte corrodes",
    "check": "Material qualification in the service environment",
    "source": "Sandia Technical Reference series"
-  },
-  {
-   "id": "WEB-FE",
-   "requires": [
-    "web_app"
-   ],
-   "discipline": "frontend",
-   "severity": "medium",
-   "text": "Browsers and devices, accessibility (WCAG), load performance and state on reload",
-   "check": "Browser matrix; accessibility audit; Core Web Vitals",
-   "source": "assumption (web practice)"
-  },
-  {
-   "id": "WEB-BE",
-   "requires": [
-    "web_app"
-   ],
-   "discipline": "backend",
-   "severity": "high",
-   "text": "Data model and migrations, API versioning, concurrency and transactions, authentication and authorisation",
-   "check": "Migration plan; versioned API; load and race tests",
-   "source": "assumption (web practice)"
-  },
-  {
-   "id": "WEB-FS",
-   "requires": [
-    "web_app"
-   ],
-   "discipline": "fullstack",
-   "severity": "medium",
-   "text": "Contracts between front and back drift; one person holds both ends",
-   "check": "Shared types or contract tests; end-to-end tests in CI",
-   "source": "assumption"
-  },
-  {
-   "id": "WEB-OPS",
-   "requires": [
-    "web_app"
-   ],
-   "discipline": "sre_ops",
-   "severity": "high",
-   "text": "Monitoring and alerts, backups with restore tests, patching, on-call and incident handling, capacity",
-   "check": "Restore drill; alert runbook; patch cadence; who is on call",
-   "source": "assumption (SRE practice)"
-  },
-  {
-   "id": "WEB-SEC",
-   "requires": [
-    "web_app"
-   ],
-   "discipline": "security",
-   "severity": "high",
-   "text": "OWASP Top 10, secrets in code, vulnerable dependencies",
-   "check": "Dependency scan; secret scan; pen test",
-   "source": "OWASP Top 10"
-  },
-  {
-   "id": "WEB-DB",
-   "requires": [
-    "web_app"
-   ],
-   "discipline": "dba",
-   "severity": "medium",
-   "text": "Indexes, growth, retention and backup windows of the database",
-   "check": "Query plans at 10x data; retention policy",
-   "source": "assumption"
-  },
-  {
-   "id": "WEB-QA",
-   "requires": [
-    "web_app"
-   ],
-   "discipline": "qa",
-   "severity": "medium",
-   "text": "No automated tests: every change risks regressions",
-   "check": "Test coverage of critical paths in CI",
-   "source": "assumption"
-  },
-  {
-   "id": "WEB-MAINT",
-   "requires": [
-    "web_app"
-   ],
-   "discipline": "maintainer",
-   "severity": "high",
-   "text": "One developer knows the system (bus factor 1); hand-over undocumented",
-   "check": "Hand-over document; second maintainer",
-   "source": "assumption"
-  },
-  {
-   "id": "SAAS-TEN",
-   "requires": [
-    "saas"
-   ],
-   "discipline": "backend",
-   "severity": "high",
-   "text": "Tenant isolation and per-tenant data export",
-   "check": "Isolation tests; export on request",
-   "source": "assumption"
-  },
-  {
-   "id": "SAAS-COST",
-   "requires": [
-    "saas"
-   ],
-   "discipline": "finops",
-   "severity": "medium",
-   "text": "Cloud cost per customer grows with usage; margin unknown",
-   "check": "Cost per tenant per month",
-   "source": "assumption (FinOps practice)"
-  },
-  {
-   "id": "SAAS-SLA",
-   "requires": [
-    "saas"
-   ],
-   "discipline": "sre_ops",
-   "severity": "medium",
-   "text": "Uptime commitments without redundancy",
-   "check": "SLA versus architecture; failover test",
-   "source": "assumption"
-  },
-  {
-   "id": "MOB-OS",
-   "requires": [
-    "mobile_app"
-   ],
-   "discipline": "mobile",
-   "severity": "medium",
-   "text": "OS updates, store review and offline behaviour",
-   "check": "Update cadence; offline tests",
-   "source": "assumption"
-  },
-  {
-   "id": "ML-EVAL",
-   "requires": [
-    "ml_ai"
-   ],
-   "discipline": "ml_engineer",
-   "severity": "high",
-   "text": "Evaluation on own data, drift monitoring, data rights and lineage",
-   "check": "Own-task evaluation set; drift alert; data licence register",
-   "source": "Dell'Acqua et al. 2023"
-  },
-  {
-   "id": "ML-COST",
-   "requires": [
-    "ml_ai"
-   ],
-   "discipline": "finops",
-   "severity": "medium",
-   "text": "Inference cost and model or price changes",
-   "check": "Cost per request; model change plan",
-   "source": "assumption"
-  },
-  {
-   "id": "EMB-OTA",
-   "requires": [
-    "embedded_iot"
-   ],
-   "discipline": "embedded",
-   "severity": "high",
-   "text": "Secure updates and patches over the product life; power and EMC",
-   "check": "OTA with rollback; support period",
-   "source": "assumption"
-  },
-  {
-   "id": "DATA-LIN",
-   "requires": [
-    "data_platform"
-   ],
-   "discipline": "dba",
-   "severity": "medium",
-   "text": "Lineage, quality checks and retention",
-   "check": "Data quality tests; lineage record",
-   "source": "assumption"
-  }
- ],
- "panel": [
-  {
-   "discipline": "metallurgy",
-   "title": {
-    "ja": "金属材料・冶金の技術者",
-    "en": "Metallurgist",
-    "de": "Werkstofftechniker (Metallurgie)"
-   },
-   "from_tech": [
-    "P112",
-    "P054"
-   ],
-   "issues": [
-    "B40",
-    "B38"
-   ],
-   "criteria": "Grade, purity, atmosphere, heat treatment: what the process does to the metal"
-  },
-  {
-   "discipline": "corrosion",
-   "title": {
-    "ja": "腐食・電気化学の技術者",
-    "en": "Corrosion and electrochemistry engineer",
-    "de": "Korrosions- und Elektrochemie-Ingenieur"
-   },
-   "from_tech": [
-    "P114",
-    "P036"
-   ],
-   "issues": [
-    "B40"
-   ],
-   "criteria": "Every wetted metal, the fluid, the potential difference, the years"
-  },
-  {
-   "discipline": "thermal_fluid",
-   "title": {
-    "ja": "熱流体の技術者",
-    "en": "Thermal and fluids engineer",
-    "de": "Ingenieur für Wärme und Strömung"
-   },
-   "from_tech": [
-    "P023"
-   ],
-   "issues": [
-    "B38",
-    "B37"
-   ],
-   "criteria": "Thermal resistance at equal pumping power; pressure drop; filtration"
-  },
-  {
-   "discipline": "structural",
-   "title": {
-    "ja": "構造・強度（熱疲労）の技術者",
-    "en": "Structural and fatigue engineer",
-    "de": "Ingenieur für Festigkeit und Ermüdung"
-   },
-   "from_tech": [
-    "P116",
-    "P021"
-   ],
-   "issues": [
-    "B40"
-   ],
-   "criteria": "Expansion mismatch, cycling, pressure and creep of thin walls"
-  },
-  {
-   "discipline": "process",
-   "title": {
-    "ja": "生産技術（工程・設備・スループット）",
-    "en": "Process and production engineer",
-    "de": "Fertigungs- und Prozessingenieur"
-   },
-   "from_tech": [
-    "P148",
-    "P150"
-   ],
-   "issues": [
-    "B41",
-    "B10"
-   ],
-   "criteria": "Parts per hour per machine, yield, distortion, post-processing"
-  },
-  {
-   "discipline": "quality",
-   "title": {
-    "ja": "品質・計測（工程能力・検査）",
-    "en": "Quality and metrology engineer",
-    "de": "Qualitäts- und Messtechnik-Ingenieur"
-   },
-   "from_tech": [
-    "P037",
-    "P039",
-    "P053"
-   ],
-   "issues": [
-    "B13",
-    "B41"
-   ],
-   "criteria": "Cpk of key dimensions, inspection of internal features, change control"
-  },
-  {
-   "discipline": "electrical",
-   "title": {
-    "ja": "電気・EMC・絶縁の技術者",
-    "en": "Electrical, EMC and insulation engineer",
-    "de": "Ingenieur für Elektrik, EMV und Isolation"
-   },
-   "from_tech": [
-    "P055",
-    "P059",
-    "P110"
-   ],
-   "issues": [
-    "B40"
-   ],
-   "criteria": "Bias, spacing, humidity, migration"
-  },
-  {
-   "discipline": "chemistry",
-   "title": {
-    "ja": "プロセス化学（雰囲気・残渣・薬液）",
-    "en": "Process chemist",
-    "de": "Prozesschemiker"
-   },
-   "from_tech": [
-    "P113",
-    "P114"
-   ],
-   "issues": [
-    "B40",
-    "B41"
-   ],
-   "criteria": "Binders, residues, atmospheres, fluids and their ageing"
-  },
-  {
-   "discipline": "optics",
-   "title": {
-    "ja": "光学・露光系の技術者",
-    "en": "Optics and exposure engineer",
-    "de": "Optik- und Belichtungsingenieur"
-   },
-   "from_tech": [],
-   "issues": [
-    "B41",
-    "B38"
-   ],
-   "criteria": "Field size, pixel pitch, stitching, light uniformity"
-  },
-  {
-   "discipline": "commodity",
-   "title": {
-    "ja": "原材料・相場の調達担当",
-    "en": "Raw-material and commodity buyer",
-    "de": "Rohstoff-Einkäufer"
-   },
-   "from_tech": [
-    "P050"
-   ],
-   "issues": [
-    "B42",
-    "B41"
-   ],
-   "criteria": "Price index, sources, countries, contracts"
-  },
-  {
-   "discipline": "compliance",
-   "title": {
-    "ja": "規制・安全・輸出管理の担当",
-    "en": "Compliance, safety and export control",
-    "de": "Compliance, Sicherheit und Exportkontrolle"
-   },
-   "from_tech": [
-    "P145",
-    "P147"
-   ],
-   "issues": [
-    "B22",
-    "B42"
-   ],
-   "criteria": "Permits, hazardous materials, export of technology"
-  },
-  {
-   "discipline": "system_integration",
-   "title": {
-    "ja": "顧客装置への組込み・認定の技術者",
-    "en": "System integration and qualification engineer",
-    "de": "Ingenieur für Systemintegration und Qualifizierung"
-   },
-   "from_tech": [
-    "P057",
-    "P062"
-   ],
-   "issues": [
-    "B13",
-    "B38"
-   ],
-   "criteria": "Customer qualification, interfaces, materials lists"
-  },
-  {
-   "discipline": "bioprocess",
-   "title": {
-    "ja": "バイオプロセス（発酵・精製）の技術者",
-    "en": "Bioprocess engineer (fermentation, purification)",
-    "de": "Bioverfahrensingenieur (Fermentation, Aufreinigung)"
-   },
-   "from_tech": [
-    "P115"
-   ],
-   "issues": [
-    "B41",
-    "B10"
-   ],
-   "criteria": "Titer, yield, cycle time, downstream cost, scale-up"
-  },
-  {
-   "discipline": "textile",
-   "title": {
-    "ja": "繊維・紡糸・染色の技術者",
-    "en": "Textile engineer (spinning, dyeing, finishing)",
-    "de": "Textilingenieur (Spinnen, Färben, Ausrüstung)"
-   },
-   "from_tech": [],
-   "issues": [
-    "B41",
-    "B13"
-   ],
-   "criteria": "Spinning speed, strength scatter, wet behaviour, dyeing, washing"
-  },
-  {
-   "discipline": "medical_regulatory",
-   "title": {
-    "ja": "医療機器の薬事・規制の担当",
-    "en": "Medical device regulatory affairs",
-    "de": "Regulatory Affairs Medizinprodukte"
-   },
-   "from_tech": [
-    "P144"
-   ],
-   "issues": [
-    "B22",
-    "B13"
-   ],
-   "criteria": "Device class, clearance route, clinical data, biocompatibility, QMS"
-  },
-  {
-   "discipline": "frontend",
-   "title": {
-    "ja": "フロントエンドエンジニア",
-    "en": "Front-end engineer",
-    "de": "Frontend-Entwickler"
-   },
-   "from_tech": [],
-   "issues": [
-    "B36"
-   ],
-   "criteria": "Browsers, accessibility, speed, state"
-  },
-  {
-   "discipline": "backend",
-   "title": {
-    "ja": "バックエンドエンジニア",
-    "en": "Back-end engineer",
-    "de": "Backend-Entwickler"
-   },
-   "from_tech": [
-    "P129"
-   ],
-   "issues": [
-    "B30"
-   ],
-   "criteria": "Data model, APIs, concurrency, auth"
-  },
-  {
-   "discipline": "fullstack",
-   "title": {
-    "ja": "フルスタックエンジニア",
-    "en": "Full-stack engineer",
-    "de": "Full-Stack-Entwickler"
-   },
-   "from_tech": [],
-   "issues": [
-    "B33"
-   ],
-   "criteria": "Both ends and the contract between them"
-  },
-  {
-   "discipline": "sre_ops",
-   "title": {
-    "ja": "運用・SRE（保守・サーバー運営）",
-    "en": "Operations and SRE (maintenance, servers)",
-    "de": "Betrieb und SRE (Wartung, Server)"
-   },
-   "from_tech": [
-    "P133",
-    "P137"
-   ],
-   "issues": [
-    "B26",
-    "B29",
-    "B30"
-   ],
-   "criteria": "Monitoring, backups and restores, patching, on-call, capacity"
-  },
-  {
-   "discipline": "security",
-   "title": {
-    "ja": "セキュリティエンジニア",
-    "en": "Security engineer",
-    "de": "Sicherheitsingenieur"
-   },
-   "from_tech": [
-    "P136",
-    "P138"
-   ],
-   "issues": [
-    "B27",
-    "B28"
-   ],
-   "criteria": "Attack surface, secrets, dependencies, access"
-  },
-  {
-   "discipline": "dba",
-   "title": {
-    "ja": "データベース・データ基盤の技術者",
-    "en": "Database and data platform engineer",
-    "de": "Datenbank- und Datenplattform-Ingenieur"
-   },
-   "from_tech": [
-    "P128"
-   ],
-   "issues": [
-    "B30"
-   ],
-   "criteria": "Schema, growth, retention, lineage"
-  },
-  {
-   "discipline": "qa",
-   "title": {
-    "ja": "テスト自動化・QAエンジニア",
-    "en": "Test automation and QA engineer",
-    "de": "Testautomatisierung und QS"
-   },
-   "from_tech": [],
-   "issues": [
-    "B23"
-   ],
-   "criteria": "What breaks when it changes"
-  },
-  {
-   "discipline": "maintainer",
-   "title": {
-    "ja": "保守を引き継ぐ開発者",
-    "en": "Developer inheriting the system",
-    "de": "Entwickler, der das System übernimmt"
-   },
-   "from_tech": [
-    "P134"
-   ],
-   "issues": [
-    "B33"
-   ],
-   "criteria": "Can someone else run and change it"
-  },
-  {
-   "discipline": "finops",
-   "title": {
-    "ja": "クラウド・モデル費用の管理（FinOps）",
-    "en": "Cloud and model cost (FinOps)",
-    "de": "Cloud- und Modellkosten (FinOps)"
-   },
-   "from_tech": [
-    "P143"
-   ],
-   "issues": [
-    "B26"
-   ],
-   "criteria": "Cost per user, per tenant, per request"
-  },
-  {
-   "discipline": "ml_engineer",
-   "title": {
-    "ja": "ML エンジニア",
-    "en": "ML engineer",
-    "de": "ML-Ingenieur"
-   },
-   "from_tech": [
-    "P132",
-    "P131"
-   ],
-   "issues": [
-    "B31",
-    "B32"
-   ],
-   "criteria": "Own-task evaluation, drift, data rights"
-  },
-  {
-   "discipline": "mobile",
-   "title": {
-    "ja": "モバイルアプリのエンジニア",
-    "en": "Mobile engineer",
-    "de": "Mobile-Entwickler"
-   },
-   "from_tech": [],
-   "issues": [
-    "B36"
-   ],
-   "criteria": "OS updates, stores, offline"
-  },
-  {
-   "discipline": "embedded",
-   "title": {
-    "ja": "組込み・IoT のエンジニア",
-    "en": "Embedded and IoT engineer",
-    "de": "Embedded- und IoT-Ingenieur"
-   },
-   "from_tech": [
-    "P060"
-   ],
-   "issues": [
-    "B22"
-   ],
-   "criteria": "Updates over the product life, power, EMC"
   }
  ]
 }

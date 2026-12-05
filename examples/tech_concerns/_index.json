@@ -1,0 +1,671 @@
+{
+ "note": "Expected technical concerns by material, process and domain (references/tech_panel.md). Severities and many items are engineering practice, labelled assumption or handbook; verify for the case. from_tech: matching archetypes in persona-tech's roster.",
+ "implies": {
+  "sinter_debind": [
+   "reducing_atmosphere",
+   "heat_treated"
+  ],
+  "brazing": [
+   "reducing_atmosphere",
+   "heat_treated",
+   "wetted_joint"
+  ],
+  "lpbf": [
+   "melt_process"
+  ],
+  "liquid_cooling": [
+   "wetted"
+  ],
+  "pcb": [
+   "bias_voltage",
+   "copper",
+   "electronics"
+  ],
+  "aluminium_7xxx": [
+   "aluminium"
+  ],
+  "automotive": [
+   "automotive_supply"
+  ],
+  "power_electronics": [
+   "bias_voltage",
+   "electronics"
+  ],
+  "battery": [
+   "electronics"
+  ],
+  "magnet_ndfeb": [
+   "metal"
+  ],
+  "die_casting": [
+   "melt_process"
+  ],
+  "saas": [
+   "web_app"
+  ],
+  "protein_fiber": [
+   "textile"
+  ],
+  "biosignal_electrode": [
+   "skin_contact",
+   "wearable"
+  ],
+  "hydrogen": [
+   "reducing_atmosphere"
+  ],
+  "welding": [
+   "melt_process"
+  ]
+ },
+ "keywords": {
+  "copper": [
+   "copper",
+   "銅",
+   "cu "
+  ],
+  "aluminium": [
+   "aluminium",
+   "aluminum",
+   "アルミ"
+  ],
+  "stainless": [
+   "stainless",
+   "ステンレス"
+  ],
+  "magnet_ndfeb": [
+   "neodymium",
+   "ndfeb",
+   "ネオジム",
+   "磁石",
+   "magnet"
+  ],
+  "polymer": [
+   "resin",
+   "樹脂",
+   "polymer",
+   "plastic"
+  ],
+  "ceramic": [
+   "ceramic",
+   "セラミック"
+  ],
+  "lpbf": [
+   "powder bed",
+   "lpbf",
+   "slm",
+   "粉末床"
+  ],
+  "sinter_debind": [
+   "sinter",
+   "焼結",
+   "binder",
+   "debind",
+   "mim"
+  ],
+  "vat_photopolymerization": [
+   "dlp",
+   "lcd",
+   "stereolithography",
+   "光造形",
+   "sla"
+  ],
+  "injection_molding": [
+   "injection mold",
+   "injection mould",
+   "射出"
+  ],
+  "die_casting": [
+   "die cast",
+   "ダイカスト"
+  ],
+  "adhesive_bonding": [
+   "adhesive",
+   "接着"
+  ],
+  "coating": [
+   "plating",
+   "coating",
+   "めっき",
+   "塗装"
+  ],
+  "brazing": [
+   "brazing",
+   "ろう付"
+  ],
+  "pcb": [
+   "pcb",
+   "printed circuit",
+   "基板"
+  ],
+  "battery": [
+   "battery",
+   "電池",
+   "lithium"
+  ],
+  "liquid_cooling": [
+   "cold plate",
+   "liquid cool",
+   "冷却板",
+   "液冷",
+   "immersion"
+  ],
+  "automotive": [
+   "automotive",
+   "vehicle",
+   "自動車",
+   "車載",
+   "oem"
+  ],
+  "precision_fermentation": [
+   "fermentation",
+   "発酵"
+  ],
+  "textile": [
+   "textile",
+   "fiber",
+   "fibre",
+   "繊維",
+   "fabric"
+  ],
+  "conductive_polymer": [
+   "pedot",
+   "conductive polymer",
+   "導電性高分子"
+  ],
+  "medical_device": [
+   "medical device",
+   "医療機器",
+   "ecg",
+   "心電"
+  ],
+  "saas": [
+   "saas",
+   "subscription"
+  ],
+  "web_app": [
+   "web app",
+   "webアプリ",
+   "dashboard"
+  ],
+  "ml_ai": [
+   "llm",
+   "machine learning",
+   "ai agent",
+   "生成ai",
+   "model"
+  ],
+  "fluorochemistry": [
+   "pfas",
+   "ptfe",
+   "fluoro",
+   "フッ素"
+  ],
+  "metals_3tg": [
+   "tin",
+   "tantalum",
+   "tungsten",
+   "gold",
+   "solder",
+   "はんだ"
+  ],
+  "market_eu": [
+   "europe",
+   "eu ",
+   "germany",
+   "ドイツ",
+   "欧州"
+  ],
+  "market_us": [
+   "united states",
+   "usa",
+   "u.s.",
+   "米国"
+  ],
+  "market_cn": [
+   "china",
+   "中国"
+  ]
+ },
+ "panel": [
+  {
+   "discipline": "metallurgy",
+   "title": {
+    "ja": "金属材料・冶金の技術者",
+    "en": "Metallurgist",
+    "de": "Werkstofftechniker (Metallurgie)"
+   },
+   "from_tech": [
+    "P112",
+    "P054"
+   ],
+   "issues": [
+    "B40",
+    "B38"
+   ],
+   "criteria": "Grade, purity, atmosphere, heat treatment: what the process does to the metal"
+  },
+  {
+   "discipline": "corrosion",
+   "title": {
+    "ja": "腐食・電気化学の技術者",
+    "en": "Corrosion and electrochemistry engineer",
+    "de": "Korrosions- und Elektrochemie-Ingenieur"
+   },
+   "from_tech": [
+    "P114",
+    "P036"
+   ],
+   "issues": [
+    "B40"
+   ],
+   "criteria": "Every wetted metal, the fluid, the potential difference, the years"
+  },
+  {
+   "discipline": "thermal_fluid",
+   "title": {
+    "ja": "熱流体の技術者",
+    "en": "Thermal and fluids engineer",
+    "de": "Ingenieur für Wärme und Strömung"
+   },
+   "from_tech": [
+    "P023"
+   ],
+   "issues": [
+    "B38",
+    "B37"
+   ],
+   "criteria": "Thermal resistance at equal pumping power; pressure drop; filtration"
+  },
+  {
+   "discipline": "structural",
+   "title": {
+    "ja": "構造・強度（熱疲労）の技術者",
+    "en": "Structural and fatigue engineer",
+    "de": "Ingenieur für Festigkeit und Ermüdung"
+   },
+   "from_tech": [
+    "P116",
+    "P021"
+   ],
+   "issues": [
+    "B40"
+   ],
+   "criteria": "Expansion mismatch, cycling, pressure and creep of thin walls"
+  },
+  {
+   "discipline": "process",
+   "title": {
+    "ja": "生産技術（工程・設備・スループット）",
+    "en": "Process and production engineer",
+    "de": "Fertigungs- und Prozessingenieur"
+   },
+   "from_tech": [
+    "P148",
+    "P150"
+   ],
+   "issues": [
+    "B41",
+    "B10"
+   ],
+   "criteria": "Parts per hour per machine, yield, distortion, post-processing"
+  },
+  {
+   "discipline": "quality",
+   "title": {
+    "ja": "品質・計測（工程能力・検査）",
+    "en": "Quality and metrology engineer",
+    "de": "Qualitäts- und Messtechnik-Ingenieur"
+   },
+   "from_tech": [
+    "P037",
+    "P039",
+    "P053"
+   ],
+   "issues": [
+    "B13",
+    "B41"
+   ],
+   "criteria": "Cpk of key dimensions, inspection of internal features, change control"
+  },
+  {
+   "discipline": "electrical",
+   "title": {
+    "ja": "電気・EMC・絶縁の技術者",
+    "en": "Electrical, EMC and insulation engineer",
+    "de": "Ingenieur für Elektrik, EMV und Isolation"
+   },
+   "from_tech": [
+    "P055",
+    "P059",
+    "P110"
+   ],
+   "issues": [
+    "B40"
+   ],
+   "criteria": "Bias, spacing, humidity, migration"
+  },
+  {
+   "discipline": "chemistry",
+   "title": {
+    "ja": "プロセス化学（雰囲気・残渣・薬液）",
+    "en": "Process chemist",
+    "de": "Prozesschemiker"
+   },
+   "from_tech": [
+    "P113",
+    "P114"
+   ],
+   "issues": [
+    "B40",
+    "B41"
+   ],
+   "criteria": "Binders, residues, atmospheres, fluids and their ageing"
+  },
+  {
+   "discipline": "optics",
+   "title": {
+    "ja": "光学・露光系の技術者",
+    "en": "Optics and exposure engineer",
+    "de": "Optik- und Belichtungsingenieur"
+   },
+   "from_tech": [],
+   "issues": [
+    "B41",
+    "B38"
+   ],
+   "criteria": "Field size, pixel pitch, stitching, light uniformity"
+  },
+  {
+   "discipline": "commodity",
+   "title": {
+    "ja": "原材料・相場の調達担当",
+    "en": "Raw-material and commodity buyer",
+    "de": "Rohstoff-Einkäufer"
+   },
+   "from_tech": [
+    "P050"
+   ],
+   "issues": [
+    "B42",
+    "B41"
+   ],
+   "criteria": "Price index, sources, countries, contracts"
+  },
+  {
+   "discipline": "compliance",
+   "title": {
+    "ja": "規制・安全・輸出管理の担当",
+    "en": "Compliance, safety and export control",
+    "de": "Compliance, Sicherheit und Exportkontrolle"
+   },
+   "from_tech": [
+    "P145",
+    "P147"
+   ],
+   "issues": [
+    "B22",
+    "B42"
+   ],
+   "criteria": "Permits, hazardous materials, export of technology"
+  },
+  {
+   "discipline": "system_integration",
+   "title": {
+    "ja": "顧客装置への組込み・認定の技術者",
+    "en": "System integration and qualification engineer",
+    "de": "Ingenieur für Systemintegration und Qualifizierung"
+   },
+   "from_tech": [
+    "P057",
+    "P062"
+   ],
+   "issues": [
+    "B13",
+    "B38"
+   ],
+   "criteria": "Customer qualification, interfaces, materials lists"
+  },
+  {
+   "discipline": "bioprocess",
+   "title": {
+    "ja": "バイオプロセス（発酵・精製）の技術者",
+    "en": "Bioprocess engineer (fermentation, purification)",
+    "de": "Bioverfahrensingenieur (Fermentation, Aufreinigung)"
+   },
+   "from_tech": [
+    "P115"
+   ],
+   "issues": [
+    "B41",
+    "B10"
+   ],
+   "criteria": "Titer, yield, cycle time, downstream cost, scale-up"
+  },
+  {
+   "discipline": "textile",
+   "title": {
+    "ja": "繊維・紡糸・染色の技術者",
+    "en": "Textile engineer (spinning, dyeing, finishing)",
+    "de": "Textilingenieur (Spinnen, Färben, Ausrüstung)"
+   },
+   "from_tech": [],
+   "issues": [
+    "B41",
+    "B13"
+   ],
+   "criteria": "Spinning speed, strength scatter, wet behaviour, dyeing, washing"
+  },
+  {
+   "discipline": "medical_regulatory",
+   "title": {
+    "ja": "医療機器の薬事・規制の担当",
+    "en": "Medical device regulatory affairs",
+    "de": "Regulatory Affairs Medizinprodukte"
+   },
+   "from_tech": [
+    "P144"
+   ],
+   "issues": [
+    "B22",
+    "B13"
+   ],
+   "criteria": "Device class, clearance route, clinical data, biocompatibility, QMS"
+  },
+  {
+   "discipline": "chem_regulatory",
+   "title": {
+    "ja": "化学物質規制の担当（日・米・欧・中・韓、業界の物質調査）",
+    "en": "Chemical regulatory affairs (JP, US, EU, CN, KR; industry substance reporting)",
+    "de": "Chemikalienrecht (JP, US, EU, CN, KR; Stoffmeldungen der Branche)"
+   },
+   "from_tech": [
+    "P145",
+    "P147"
+   ],
+   "issues": [
+    "B22",
+    "B42"
+   ],
+   "criteria": "Which rules apply by market and product, what must be declared, and what is changing; every item carries a check date"
+  },
+  {
+   "discipline": "frontend",
+   "title": {
+    "ja": "フロントエンドエンジニア",
+    "en": "Front-end engineer",
+    "de": "Frontend-Entwickler"
+   },
+   "from_tech": [],
+   "issues": [
+    "B36"
+   ],
+   "criteria": "Browsers, accessibility, speed, state"
+  },
+  {
+   "discipline": "backend",
+   "title": {
+    "ja": "バックエンドエンジニア",
+    "en": "Back-end engineer",
+    "de": "Backend-Entwickler"
+   },
+   "from_tech": [
+    "P129"
+   ],
+   "issues": [
+    "B30"
+   ],
+   "criteria": "Data model, APIs, concurrency, auth"
+  },
+  {
+   "discipline": "fullstack",
+   "title": {
+    "ja": "フルスタックエンジニア",
+    "en": "Full-stack engineer",
+    "de": "Full-Stack-Entwickler"
+   },
+   "from_tech": [],
+   "issues": [
+    "B33"
+   ],
+   "criteria": "Both ends and the contract between them"
+  },
+  {
+   "discipline": "sre_ops",
+   "title": {
+    "ja": "運用・SRE（保守・サーバー運営）",
+    "en": "Operations and SRE (maintenance, servers)",
+    "de": "Betrieb und SRE (Wartung, Server)"
+   },
+   "from_tech": [
+    "P133",
+    "P137"
+   ],
+   "issues": [
+    "B26",
+    "B29",
+    "B30"
+   ],
+   "criteria": "Monitoring, backups and restores, patching, on-call, capacity"
+  },
+  {
+   "discipline": "security",
+   "title": {
+    "ja": "セキュリティエンジニア",
+    "en": "Security engineer",
+    "de": "Sicherheitsingenieur"
+   },
+   "from_tech": [
+    "P136",
+    "P138"
+   ],
+   "issues": [
+    "B27",
+    "B28"
+   ],
+   "criteria": "Attack surface, secrets, dependencies, access"
+  },
+  {
+   "discipline": "dba",
+   "title": {
+    "ja": "データベース・データ基盤の技術者",
+    "en": "Database and data platform engineer",
+    "de": "Datenbank- und Datenplattform-Ingenieur"
+   },
+   "from_tech": [
+    "P128"
+   ],
+   "issues": [
+    "B30"
+   ],
+   "criteria": "Schema, growth, retention, lineage"
+  },
+  {
+   "discipline": "qa",
+   "title": {
+    "ja": "テスト自動化・QAエンジニア",
+    "en": "Test automation and QA engineer",
+    "de": "Testautomatisierung und QS"
+   },
+   "from_tech": [],
+   "issues": [
+    "B23"
+   ],
+   "criteria": "What breaks when it changes"
+  },
+  {
+   "discipline": "maintainer",
+   "title": {
+    "ja": "保守を引き継ぐ開発者",
+    "en": "Developer inheriting the system",
+    "de": "Entwickler, der das System übernimmt"
+   },
+   "from_tech": [
+    "P134"
+   ],
+   "issues": [
+    "B33"
+   ],
+   "criteria": "Can someone else run and change it"
+  },
+  {
+   "discipline": "finops",
+   "title": {
+    "ja": "クラウド・モデル費用の管理（FinOps）",
+    "en": "Cloud and model cost (FinOps)",
+    "de": "Cloud- und Modellkosten (FinOps)"
+   },
+   "from_tech": [
+    "P143"
+   ],
+   "issues": [
+    "B26"
+   ],
+   "criteria": "Cost per user, per tenant, per request"
+  },
+  {
+   "discipline": "ml_engineer",
+   "title": {
+    "ja": "ML エンジニア",
+    "en": "ML engineer",
+    "de": "ML-Ingenieur"
+   },
+   "from_tech": [
+    "P132",
+    "P131"
+   ],
+   "issues": [
+    "B31",
+    "B32"
+   ],
+   "criteria": "Own-task evaluation, drift, data rights"
+  },
+  {
+   "discipline": "mobile",
+   "title": {
+    "ja": "モバイルアプリのエンジニア",
+    "en": "Mobile engineer",
+    "de": "Mobile-Entwickler"
+   },
+   "from_tech": [],
+   "issues": [
+    "B36"
+   ],
+   "criteria": "OS updates, stores, offline"
+  },
+  {
+   "discipline": "embedded",
+   "title": {
+    "ja": "組込み・IoT のエンジニア",
+    "en": "Embedded and IoT engineer",
+    "de": "Embedded- und IoT-Ingenieur"
+   },
+   "from_tech": [
+    "P060"
+   ],
+   "issues": [
+    "B22"
+   ],
+   "criteria": "Updates over the product life, power, EMC"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 and convene the technical panel (one archetype per discipline) that owns them.
 
 Usage:
-    python3 tech_panel.py case.json [--catalogue examples/tech_concerns.json] [-o TECH_PANEL.md]
+    python3 tech_panel.py case.json [--catalogue examples/tech_concerns/] [-o TECH_PANEL.md]
 
 Tags come from facts.technology.tags plus facts.reliability.materials and loop_materials; the catalogue's
 `implies` adds derived tags (sintering implies a reducing atmosphere and a heat treatment, liquid cooling
@@ -14,19 +14,28 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
-CATALOGUE = Path(__file__).resolve().parent.parent / "examples" / "tech_concerns.json"
+CATALOGUE = Path(__file__).resolve().parent.parent / "examples" / "tech_concerns"  # _index.json + one file per area
 SEV = {"high": 0, "medium": 1, "low": 2}
 
 
 def load(path: Path | None = None) -> dict:
-    return json.loads((path or CATALOGUE).read_text(encoding="utf-8"))
+    """Merge the catalogue directory: _index.json (implies, keywords, panel) and every other *.json (concerns)."""
+    path = path or CATALOGUE
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    cat = json.loads((path / "_index.json").read_text(encoding="utf-8"))
+    cat["concerns"] = [c for f in sorted(path.glob("*.json")) if f.name != "_index.json"
+                       for c in json.loads(f.read_text(encoding="utf-8"))["concerns"]]
+    return cat
 
 
 def tags_of(case: dict, cat: dict) -> set[str]:
     f = case.get("facts", {})
     tags = set((f.get("technology") or {}).get("tags") or [])
+    tags |= {f"market_{m.lower()}" for m in f.get("markets") or []}  # facts.markets: ["EU", "US", "CN", "JP", "KR"]
     rel = f.get("reliability") or {}
     tags |= set(rel.get("materials") or []) | set(rel.get("loop_materials") or [])
     for k in ("wetted", "bias_voltage", "additive"):
@@ -59,21 +68,35 @@ def derive(case: dict, cat: dict | None = None) -> dict:
         panel.append({"id": f"T{i:02d}", "discipline": p["discipline"], "title": p["title"], "from_tech": p["from_tech"],
                       "weight": 3 if high_open else 2, "stance": "reviewer", "criteria": p["criteria"],
                       "likely_issues": ["B44", *p["issues"]], "scenes": ["new_business", "startup", "ma", "oem", "system"],
-                      "group": "T", "source": "tech_concerns.json; persona-tech " + (", ".join(p["from_tech"]) or "(new)"),
+                      "group": "T", "source": "tech_concerns/; persona-tech " + (", ".join(p["from_tech"]) or "(new)"),
                       "concerns": [c["id"] for c in mine], "open_high": high_open})
-    return {"tags": sorted(tags), "concerns": rows, "panel": panel, "addressed_given": addressed is not None}
+    return {"tags": sorted(tags), "concerns": rows, "panel": panel, "addressed_given": addressed is not None,
+            "missing_tags": missing_tags(case, cat, tags)}
+
+
+def missing_tags(case: dict, cat: dict, tags: set[str]) -> list[str]:
+    """Tags whose keywords appear in the case text but were not set: the panel stays silent on what is not tagged."""
+    text = json.dumps(case, ensure_ascii=False).lower()
+
+    def hit(w: str) -> bool:  # whole words for Latin script ("tin" must not match "testing"); substrings for CJK
+        w = w.strip()
+        return bool(re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", text)) if w.isascii() else w in text
+    return sorted(t for t, words in cat.get("keywords", {}).items() if t not in tags and any(hit(w) for w in words))
 
 
 def to_md(res: dict, lang: str = "ja") -> str:
     out = ["## Technical panel (derived from materials, processes and domains)", "",
            f"Tags: {', '.join(res['tags']) or '-'}. Concerns are what an experienced reviewer of each discipline would raise; "
-           "they are questions until the case answers them (`facts.technology.addressed`). Catalogue: examples/tech_concerns.json, references/tech_panel.md.", "",
+           "they are questions until the case answers them (`facts.technology.addressed`). Catalogue: examples/tech_concerns/, references/tech_panel.md.", "",
            "| Panel member | persona-tech | Open (high) | Concerns |", "|---|---|---|---|"]
     for p in res["panel"]:
         out.append(f"| {p['id']} {p['title'].get(lang) or p['title']['en']} | {', '.join(p['from_tech']) or '-'} | {', '.join(p['open_high']) or '-'} | {', '.join(p['concerns'])} |")
+    if res.get("missing_tags"):
+        out += ["", f"**Possibly untagged:** the case mentions terms for {', '.join(res['missing_tags'])}, but these tags are not set. Add them to `facts.technology.tags` (or `facts.markets`) if they apply; untagged areas raise no concerns."]
     out += ["", "| Concern | Severity | Discipline | What | Check | Status | Source |", "|---|---|---|---|---|---|---|"]
     for c in res["concerns"]:
-        out.append(f"| {c['id']} | {c['severity']} | {c['discipline']} | {c['text']} | {c['check']} | {'addressed' if c['addressed'] else 'open'} | {c['source']} |")
+        src = c["source"] + (f" — **as of {c['as_of']}, verify current rules**" if c.get("volatile") else "")
+        out.append(f"| {c['id']} | {c['severity']} | {c['discipline']} | {c['text']} | {c['check']} | {'addressed' if c['addressed'] else 'open'} | {src} |")
     return "\n".join(out) + "\n"
 
 
