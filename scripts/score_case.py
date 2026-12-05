@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from margin import analyse as margin_analyse  # noqa: E402
+import tech_panel  # noqa: E402
 
 SCENES = ("new_business", "startup", "ma", "oem", "system")
 TITLES = {
@@ -53,11 +54,12 @@ TITLES = {
     "B41": "Cost, productivity and manufacturing readiness not shown against the alternatives",
     "B42": "Supply not stable (production sites, critical inputs, country concentration)",
     "B43": "No alternative market or path assessed (where the technology is actually needed)",
+    "B44": "Expected technical concerns not addressed (derived from materials, processes and domains)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43"],
     "Technology and differentiation": ["B37", "B38", "B39"],
-    "Feasibility, cost and supply": ["B40", "B41", "B42"],
+    "Feasibility, cost and supply": ["B40", "B41", "B42", "B44"],
     "Value capture and IP": ["B8", "B34"],
     "Scale-up and quality": ["B10", "B11", "B13", "B14", "B15", "B24"],
     "Finance": ["B3", "B4", "B12", "B35"],
@@ -83,6 +85,7 @@ APPLIES = {  # issue -> scenes where it is checked
     "B36": ("startup", "new_business", "system"),
     **{c: ("startup", "new_business", "ma", "oem") for c in ("B37", "B38", "B39", "B40", "B41", "B42")},
     "B43": ("startup", "new_business", "ma"),
+    "B44": SCENES,
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -102,6 +105,7 @@ NEEDS = {
     # B39 has no NEEDS: the landscape is public, so the reviewer researches it instead of asking.
     "B37": ["facts.technology.benchmarks"], "B38": ["facts.technology.key_parameter.need"],
     "B40": ["facts.reliability"], "B41": ["facts.manufacturing"], "B42": ["facts.supply"],
+    "B44": ["facts.technology.addressed"],
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -232,6 +236,11 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     funded = [a.get("name") for a in alts if a.get("maturity") == "production" or a.get("funded")]
     r["B39"] = (bool(why39), "; ".join(why39) if why39 else f"{len(alts)} alternatives over {sorted(regions)}; funded or in production: {funded}")
     r.update(feasibility(f, kp, alts))
+    tp = tech_panel.derive(case)
+    high = [c["id"] for c in tp["concerns"] if c["severity"] == "high" and not c["addressed"]]
+    untagged = not tp["concerns"] and f.get("venture_type") in ("deep_tech", "hardware", "software")
+    r["B44"] = (bool(high) or untagged, f"{len(high)} high concerns open of {len(tp['concerns'])} derived from {tp['tags']}: {high}" if tp["concerns"]
+                else "no materials, processes or domains tagged (facts.technology.tags): nothing to derive")
     fu = f.get("funding") or {}
     keys = ("cash", "monthly_burn", "months_to_revenue", "capex_to_scale")
     if any(fu.get(k) is None for k in keys):
@@ -364,6 +373,8 @@ def score(case: dict, roster: dict) -> dict:
     cast = [p for p in roster["personas"] if p["id"] not in exclude and
             (any(sc in p["scenes"] for sc in scenes) or (has_ai and p.get("ai_only")))
             and (not p.get("ai_only") or has_ai or "system" in scenes)]
+    panel = tech_panel.derive(case)
+    cast += [p for p in panel["panel"] if p["id"] not in exclude]  # technical panel joins every scene its concerns touch
     res = rules(case, m)
     issues, passed = [], []
     for code, (hit, evid) in res.items():
@@ -408,7 +419,7 @@ def score(case: dict, roster: dict) -> dict:
     out = {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
             "unknown": unknown, "perspective": case.get("perspective", "inside"),
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type"),
-            "options": rank_options(case), "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
+            "options": rank_options(case), "tech_panel": panel, "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
     return out
 
@@ -420,7 +431,7 @@ DIRECT = {"B35": {"funding"}, "B3": {"funding", "customer"}, "B34": {"patent"}, 
           "B40": {"reliability", "quality"}, "B41": {"cost", "quality"}, "B42": {"facility", "supply"}}
 # Burden of proof: for these venture types the claimed technical edge is the company's to prove, so an
 # open question in the technology dimension counts against it, not as neutral (references/evaluation.md).
-BURDEN = {"deep_tech": {"B37", "B38", "B39", "B40", "B41"}, "hardware": {"B37", "B39", "B40", "B41", "B42"}}
+BURDEN = {"deep_tech": {"B37", "B38", "B39", "B40", "B41", "B44"}, "hardware": {"B37", "B39", "B40", "B41", "B42", "B44"}}
 
 
 def infer(code: str, signals: list) -> dict:
@@ -528,6 +539,8 @@ def to_md(res: dict, case: dict, lang: str) -> str:
             out += [f"| {o.get('market')} | {o.get('need', '-')} {o.get('unit', '')} | {o['fit']} | {o.get('competition', '-')} | {o.get('why_ours', '-')} | {o.get('source', '-')} |" for o in res["options"]]
         else:
             out.append("No alternatives assessed although the technology is rated weak: list at least two markets where the key parameter is needed, and paths that reuse the know-how without the weak claim (license, component, process service).")
+    if res["tech_panel"]["concerns"]:
+        out += ["", tech_panel.to_md(res["tech_panel"], lang).rstrip()]
     if res["mechanisms"]:
         out += ["", "Reliability mechanisms the plan must cover (from materials, loop and geometry; references/reliability.md): " + ", ".join(res["mechanisms"]) + "."]
     if res["orphans"]:

@@ -129,6 +129,22 @@ assert any(v["id"] == "R076" and v["verdict"] == "propose alternatives" for v in
 fz["facts"]["options"] = []
 assert "B43" in {i["code"] for i in score(fz, {"personas": roster})["issues"]}, "no alternatives assessed"
 print("feasibility ok: mechanisms from materials, corrosion life, cost vs alternative, one site, options ranked, proposer")
+# technical panel: concerns derived from materials, processes, domains
+from tech_panel import derive
+hw = {"facts": {"technology": {"tags": ["copper", "sinter_debind", "vat_photopolymerization", "liquid_cooling"]}}}
+d = derive(hw); ids = {c["id"] for c in d["concerns"]}; disc = {p["discipline"] for p in d["panel"]}
+assert {"CU-H2", "CU-GALV", "CU-SOFT", "SI-SHRINK", "VP-FIELD", "LC-FILTER"} <= ids, ids
+assert "CU-ECM" not in ids and "AL-HOT" not in ids, "no bias, no 7xxx: not raised"
+assert {"metallurgy", "corrosion", "optics", "thermal_fluid", "process", "system_integration"} <= disc, disc
+sw = derive({"facts": {"technology": {"tags": ["saas"]}}}); sd = {p["discipline"] for p in sw["panel"]}
+assert {"frontend", "backend", "fullstack", "sre_ops", "security", "dba", "qa", "maintainer", "finops"} <= sd, sd
+tc = copy.deepcopy(json.load(open("case.startup.example.json"))); tc["facts"]["technology"] = {"tags": ["copper", "power_electronics"]}
+r = score(tc, {"personas": roster}); iss = {i["code"]: i["evidence"] for i in r["issues"]}
+assert "B44" in iss and "CU-ECM" in iss["B44"], "power electronics implies bias: migration raised"
+assert any(v["id"].startswith("T") for v in r["verdicts"]), "panel joins the review"
+tc["facts"]["technology"]["addressed"] = [c["id"] for c in derive(tc)["concerns"]]
+assert "B44" not in {i["code"] for i in score(tc, {"personas": roster})["issues"]}, "addressed concerns clear B44"
+print("technical panel ok: Cu + sintering raises hydrogen embrittlement, SaaS convenes front/back/full-stack/SRE/security/DBA/QA/maintainer/FinOps")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

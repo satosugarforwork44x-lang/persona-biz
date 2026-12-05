@@ -43,6 +43,7 @@ RULE = {
     "B41": "cost per unit, throughput or yield missing; no alternative cost; cost above the cheapest alternative without `premium_justified`; MRL below 6 (assumption)",
     "B42": "no operating site; one site without second-site plan; a critical input from one source or one country without mitigation; inputs not listed",
     "B43": "fewer than 2 alternative markets or paths assessed (assumption)",
+    "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns.json`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
     "B1": "Kim & Mauborgne 2000; Lilien et al. 2002", "B2": "Kim & Mauborgne 2000", "B3": "Cooper & Kleinschmidt 1986",
@@ -64,6 +65,7 @@ SRC = {
     "B40": "ASHRAE TC 9.9 and OCP wetted-material guidance †; Lando et al. 1979 †; IPC-TM-650 2.6.25 †",
     "B41": "Bohn & Terwiesch 1999; Cooper & Kaplan 1988; DoD MRL Deskbook †", "B42": "Chopra & Sodhi 2004 †; Riordan & Williamson 1985",
     "B43": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †",
+    "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 
 

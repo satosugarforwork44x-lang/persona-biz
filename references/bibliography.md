@@ -107,6 +107,10 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 
 ## Reliability
 
+- † Sandia National Laboratories. *Technical Reference for Hydrogen Compatibility of Materials: Copper*. — oxygen-bearing copper embrittles in hydrogen; oxide-free copper largely unaffected (technical panel, CU-H2).
+- † Wimmer, A., et al. (2023). Hot cracking susceptibility during the powder bed fusion of AA 7075 using a laser beam. *Progress in Additive Manufacturing*. — high-strength aluminium hot-cracks in PBF-LB (AL-HOT).
+- † Formlabs. SLA 3D printing: how pixel size impacts accuracy (DLP resolution falls as build volume grows). — VP-FIELD.
+
 - † ASHRAE TC 9.9 liquid-cooling guidance and OCP cold-plate / PG25 documents (wetted materials, inhibited fluids; OCP PG25 Guidelines v1.0.0, 2026). — mixed-metal loops and galvanic corrosion (B40).
 - † Lando, D. J., Mitchell, J. P., & Welsher, T. L. (1979). Conductive anodic filaments in reinforced polymeric dielectrics: Formation and prevention. *IRPS 1979*. — first naming of CAF (B40).
 - † IPC-TM-650 2.6.25 (CAF resistance test) and IPC-9691B user guide. — electrochemical migration tests (B40).

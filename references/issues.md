@@ -47,6 +47,7 @@
 | B41 | Cost, productivity and manufacturing readiness not shown against the alternatives | startup, new_business, ma, oem | cost per unit, throughput or yield missing; no alternative cost; cost above the cheapest alternative without `premium_justified`; MRL below 6 (assumption) | Bohn & Terwiesch 1999; Cooper & Kaplan 1988; DoD MRL Deskbook † | R001, R072, R073 |
 | B42 | Supply not stable (production sites, critical inputs, country concentration) | startup, new_business, ma, oem | no operating site; one site without second-site plan; a critical input from one source or one country without mitigation; inputs not listed | Chopra & Sodhi 2004 †; Riordan & Williamson 1985 | R074 |
 | B43 | No alternative market or path assessed (where the technology is actually needed) | startup, new_business, ma | fewer than 2 alternative markets or paths assessed (assumption) | Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 † | R076 |
+| B44 | Expected technical concerns not addressed (derived from materials, processes and domains) | new_business, startup, ma, oem, system | a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns.json`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags | catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption | R050, R072, R075 |
 
 Every applicable issue has at least one owner in every scene; `examples/selftest.sh` checks this. If a report shows **Roster gap**, add an archetype before trusting the ranking.
 

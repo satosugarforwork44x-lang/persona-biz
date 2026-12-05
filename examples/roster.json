@@ -1099,7 +1099,8 @@
    "likely_issues": [
     "B31",
     "B32",
-    "B33"
+    "B33",
+    "B44"
    ],
    "source": "Pisano & Shih 2009; Dell'Acqua et al. 2023",
    "ai_only": true
@@ -1587,7 +1588,8 @@
     "B39",
     "B37",
     "B38",
-    "B41"
+    "B41",
+    "B44"
    ],
    "source": "Porter 1979; Bower & Christensen 1995; Gruber et al. 2008"
   },
@@ -1657,7 +1659,8 @@
    "criteria": "What fails over life: galvanic and erosion corrosion with mixed metals, electrochemical migration at fine pitch, thermal fatigue from CTE mismatch, clogging; finer features have less margin",
    "likely_issues": [
     "B40",
-    "B13"
+    "B13",
+    "B44"
    ],
    "source": "ASHRAE/OCP wetted-material guidance †; Lando et al. 1979 †"
   },

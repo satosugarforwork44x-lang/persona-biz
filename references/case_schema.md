@@ -47,6 +47,7 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `reliability.{materials, loop_materials, mates_with, wetted, bias_voltage, thermal_cycling, additive, feature_um, wall_um, corrosion_um_per_year, life_years, mechanisms[]}` | B40 | `mechanisms[]`: `{name, test, result}`; required names come from `reliability.md` |
 | `manufacturing.{cost_per_unit, throughput_per_month, yield, mrl, alternative_costs{}, premium_justified}` | B41 | same currency and volume as the alternatives |
 | `supply.{sites[{location, status}], second_site_plan, critical_inputs[{name, sources, countries, mitigation}]}` | B42 | status `operating` or `planned` |
+| `technology.tags[]`, `technology.addressed` | B44, technical panel | tags for materials, processes, domains (`tech_concerns.json`); `addressed`: concern ids or `{id: evidence}` |
 | `options[]` | B43, alternatives table | `{market, need, unit, competition (low/medium/high), why_ours, source}`; the proposer's own research |
 | `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, implies: [codes]}`; inferences, see `signals.md` |
 
