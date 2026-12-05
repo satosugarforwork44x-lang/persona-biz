@@ -9,7 +9,10 @@
   "G": "M&A",
   "H": "Team and organisation (social dilemmas)",
   "I": "Critics and regulators",
-  "J": "AI and information systems"
+  "J": "AI and information systems",
+  "K": "Intellectual property",
+  "L": "Technology and competition",
+  "M": "Market fit, feasibility and alternatives"
  },
  "personas": [
   {
@@ -32,7 +35,11 @@
     "B23",
     "B7",
     "B10",
-    "B21"
+    "B21",
+    "B34",
+    "B35",
+    "B37",
+    "B41"
    ],
    "source": "MacMillan et al. 1985"
   },
@@ -79,7 +86,8 @@
     "B21",
     "B3",
     "B8",
-    "B6"
+    "B6",
+    "B36"
    ],
    "source": "Cooper & Edgett; Pisano 2015"
   },
@@ -127,7 +135,8 @@
    "likely_issues": [
     "B3",
     "B4",
-    "B5"
+    "B5",
+    "B35"
    ],
    "source": "Cooper & Kaplan 1988; Gilchrist & Himmelberg"
   },
@@ -609,7 +618,8 @@
    "criteria": "Segment, message, channel, diffusion",
    "likely_issues": [
     "B2",
-    "B16"
+    "B16",
+    "B36"
    ],
    "source": "Kotler 1964; Meade & Islam 2006"
   },
@@ -672,7 +682,8 @@
    "stance": "persuade",
    "criteria": "Can it be copied; how will we respond",
    "likely_issues": [
-    "B8"
+    "B8",
+    "B39"
    ],
    "source": "Teece 2010; Casadesus-Masanell & Zhu 2013"
   },
@@ -1088,7 +1099,8 @@
    "likely_issues": [
     "B31",
     "B32",
-    "B33"
+    "B33",
+    "B44"
    ],
    "source": "Pisano & Shih 2009; Dell'Acqua et al. 2023",
    "ai_only": true
@@ -1283,6 +1295,397 @@
    ],
    "source": "TISAX / customer contract (outside the reading list)",
    "ai_only": true
+  },
+  {
+   "id": "R060",
+   "group": "K",
+   "title": {
+    "ja": "知財戦略の専門家（弁理士・特許ビジネス）",
+    "en": "IP strategist (patent attorney, patent business)",
+    "de": "IP-Stratege (Patentanwalt, Patentgeschäft)"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Patent families and countries, PCT, claims vs products, licence exclusivity and field, freedom to operate, trade secrets",
+   "likely_issues": [
+    "B34",
+    "B8"
+   ],
+   "source": "Teece 1986; Gans & Stern 2003; Haeussler et al. 2014"
+  },
+  {
+   "id": "R061",
+   "group": "K",
+   "title": {
+    "ja": "大学の技術移転機関（ライセンス元）",
+    "en": "University technology transfer office (licensor)",
+    "de": "Technologietransferstelle der Hochschule (Lizenzgeber)"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Exclusivity, field of use, milestones, royalties, sublicensing",
+   "likely_issues": [
+    "B34"
+   ],
+   "source": "assumption (licence terms vary)"
+  },
+  {
+   "id": "R062",
+   "group": "K",
+   "title": {
+    "ja": "競合の知財部",
+    "en": "Competitor's IP department",
+    "de": "Patentabteilung des Wettbewerbers"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "oem",
+    "ma"
+   ],
+   "stance": "persuade",
+   "criteria": "Design-arounds, oppositions, prior art, own blocking patents",
+   "likely_issues": [
+    "B34",
+    "B8"
+   ],
+   "source": "Teece 1986"
+  },
+  {
+   "id": "R063",
+   "group": "K",
+   "title": {
+    "ja": "権利行使を目的とする特許保有者",
+    "en": "Patent assertion entity",
+    "de": "Patentverwerter (Assertion Entity)"
+   },
+   "weight": 1,
+   "scenes": [
+    "startup",
+    "new_business",
+    "oem"
+   ],
+   "stance": "guard",
+   "criteria": "Sues once the product sells; no freedom-to-operate check is an opening",
+   "likely_issues": [
+    "B34"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R064",
+   "group": "A",
+   "title": {
+    "ja": "投資家の技術デューデリジェンス担当",
+    "en": "Investor's technical due diligence",
+    "de": "Technische Due Diligence des Investors"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Lab to factory: yield, capex, months to revenue; patents behind the claims",
+   "likely_issues": [
+    "B35",
+    "B34",
+    "B10",
+    "B37",
+    "B38"
+   ],
+   "source": "Auerswald & Branscomb 2003; Haeussler et al. 2014"
+  },
+  {
+   "id": "R065",
+   "group": "A",
+   "title": {
+    "ja": "銀行・政府系金融機関（融資審査）",
+    "en": "Bank or public lender (loan review)",
+    "de": "Bank oder Förderbank (Kreditprüfung)"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Cash flow to repay, collateral, grants and subsidies",
+   "likely_issues": [
+    "B35",
+    "B3"
+   ],
+   "source": "Gilchrist & Himmelberg"
+  },
+  {
+   "id": "R066",
+   "group": "B",
+   "title": {
+    "ja": "解約を考えるサブスク顧客",
+    "en": "Subscriber who is thinking of cancelling",
+    "de": "Abonnent, der an Kündigung denkt"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "system"
+   ],
+   "stance": "target",
+   "criteria": "Keeps getting value after the first month; switching is easy",
+   "likely_issues": [
+    "B36"
+   ],
+   "source": "Reichheld & Sasser 1990; Kumar & Reinartz 2016"
+  },
+  {
+   "id": "R067",
+   "group": "B",
+   "title": {
+    "ja": "カスタマーサクセス担当",
+    "en": "Customer success manager",
+    "de": "Customer-Success-Manager"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "system"
+   ],
+   "stance": "reviewer",
+   "criteria": "Onboarding, usage, renewals, churn reasons",
+   "likely_issues": [
+    "B36"
+   ],
+   "source": "Grönroos 1994; Berry 1995"
+  },
+  {
+   "id": "R068",
+   "group": "L",
+   "title": {
+    "ja": "顧客側の熱・システムアーキテクト",
+    "en": "Customer's system architect (chooses the architecture)",
+    "de": "Systemarchitekt des Kunden"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Which architecture solves my problem at the lowest total cost; what parameter do I actually need, and what does the extra margin cost me (pressure drop, clogging, qualification)",
+   "likely_issues": [
+    "B38",
+    "B37",
+    "B13",
+    "B40"
+   ],
+   "source": "Bower & Christensen 1995; Kim & Mauborgne 2000"
+  },
+  {
+   "id": "R069",
+   "group": "L",
+   "title": {
+    "ja": "最有力代替技術の供給者",
+    "en": "Supplier of the strongest alternative",
+    "de": "Anbieter der stärksten Alternative"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "guard",
+   "criteria": "Already in production with a different process; wins on qualified capacity, Cpk and price before the newcomer's edge matters",
+   "likely_issues": [
+    "B37",
+    "B39",
+    "B8"
+   ],
+   "source": "Porter 1979; Bower & Christensen 1995"
+  },
+  {
+   "id": "R070",
+   "group": "L",
+   "title": {
+    "ja": "量産規模の海外競合（中国の金属AMメーカー等）",
+    "en": "Scale competitor abroad (e.g. Chinese metal-AM makers)",
+    "de": "Skalierter Wettbewerber im Ausland (z. B. chinesische Metall-AM-Hersteller)"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "guard",
+   "criteria": "Installed base, government support and cost; copies the application once it is proven",
+   "likely_issues": [
+    "B39",
+    "B8",
+    "B12"
+   ],
+   "source": "Porter 1979; Teece 1986"
+  },
+  {
+   "id": "R071",
+   "group": "L",
+   "title": {
+    "ja": "独立ベンチマーク評価者（試験機関・技術アナリスト）",
+    "en": "Independent benchmark evaluator (test lab, technology analyst)",
+    "de": "Unabhängiger Benchmark-Prüfer"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Same boundary conditions, same metric (thermal resistance at equal pumping power), against the best alternative, by someone without a stake",
+   "likely_issues": [
+    "B37",
+    "B38",
+    "B39"
+   ],
+   "source": "Kim & Mauborgne 2000; Bower & Christensen 1995"
+  },
+  {
+   "id": "R072",
+   "group": "M",
+   "title": {
+    "ja": "展開市場の技術動向アナリスト（代替技術の台頭を見る）",
+    "en": "Target-market technology analyst (watches rising alternatives)",
+    "de": "Technologieanalyst des Zielmarkts (beobachtet aufkommende Alternativen)"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Is the edge real in this market today and in three years: which alternatives are rising, how fast, with what money; is the technology feasible at the market's conditions",
+   "likely_issues": [
+    "B39",
+    "B37",
+    "B38",
+    "B41",
+    "B44"
+   ],
+   "source": "Porter 1979; Bower & Christensen 1995; Gruber et al. 2008"
+  },
+  {
+   "id": "R073",
+   "group": "M",
+   "title": {
+    "ja": "量産原価・生産性エンジニア",
+    "en": "Manufacturing cost and productivity engineer",
+    "de": "Ingenieur für Serienkosten und Produktivität"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Cost per part, throughput, yield and readiness compared with the cheapest alternative at the same volume",
+   "likely_issues": [
+    "B41",
+    "B10",
+    "B3"
+   ],
+   "source": "Bohn & Terwiesch 1999; Cooper & Kaplan 1988; DoD MRL Deskbook †"
+  },
+  {
+   "id": "R074",
+   "group": "M",
+   "title": {
+    "ja": "供給安定性・生産拠点の担当",
+    "en": "Supply stability and site planner",
+    "de": "Verantwortlicher für Versorgungssicherheit und Standorte"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Where it is made, how many sites, which inputs come from one source or one country, what happens when a site or an export route closes",
+   "likely_issues": [
+    "B42",
+    "B15"
+   ],
+   "source": "Chopra & Sodhi 2004 †; Riordan & Williamson 1985"
+  },
+  {
+   "id": "R075",
+   "group": "M",
+   "title": {
+    "ja": "信頼性・故障物理エンジニア",
+    "en": "Reliability and physics-of-failure engineer",
+    "de": "Zuverlässigkeits- und Physics-of-Failure-Ingenieur"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "What fails over life: galvanic and erosion corrosion with mixed metals, electrochemical migration at fine pitch, thermal fatigue from CTE mismatch, clogging; finer features have less margin",
+   "likely_issues": [
+    "B40",
+    "B13",
+    "B44"
+   ],
+   "source": "ASHRAE/OCP wetted-material guidance †; Lando et al. 1979 †"
+  },
+  {
+   "id": "R076",
+   "group": "M",
+   "title": {
+    "ja": "代替案の提案者（用途探索・転用）",
+    "en": "Alternatives proposer (application scout, pivot)",
+    "de": "Alternativen-Entwickler (Anwendungssuche, Pivot)"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma"
+   ],
+   "stance": "proposer",
+   "criteria": "If the target market is weak, where is the key parameter actually needed; which path reuses the know-how (other market, licence, component, process service)",
+   "likely_issues": [
+    "B43",
+    "B38",
+    "B37"
+   ],
+   "source": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †; Ries 2011"
   }
  ]
 }

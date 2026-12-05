@@ -1,0 +1,1002 @@
+{
+ "note": "Expected technical concerns by material, process and domain (references/tech_panel.md). Severities and many items are engineering practice, labelled assumption or handbook; verify for the case. from_tech: matching archetypes in persona-tech's roster.",
+ "implies": {
+  "sinter_debind": [
+   "reducing_atmosphere",
+   "heat_treated"
+  ],
+  "brazing": [
+   "reducing_atmosphere",
+   "heat_treated",
+   "wetted_joint"
+  ],
+  "lpbf": [
+   "melt_process"
+  ],
+  "liquid_cooling": [
+   "wetted"
+  ],
+  "power_electronics": [
+   "bias_voltage"
+  ],
+  "pcb": [
+   "bias_voltage",
+   "copper"
+  ],
+  "aluminium_7xxx": [
+   "aluminium"
+  ],
+  "saas": [
+   "web_app"
+  ],
+  "hydrogen": [
+   "reducing_atmosphere"
+  ],
+  "welding": [
+   "melt_process"
+  ]
+ },
+ "concerns": [
+  {
+   "id": "CU-CTE",
+   "requires": [
+    "copper"
+   ],
+   "discipline": "structural",
+   "severity": "high",
+   "text": "Copper expands ~17 ppm/K against silicon ~2.6 and ceramics ~4-7: joints, interface materials and thin walls fatigue under thermal cycling",
+   "check": "Thermal cycling to the customer's profile; strain at joints by simulation",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "CU-GALV",
+   "requires": [
+    "copper",
+    "wetted"
+   ],
+   "discipline": "corrosion",
+   "severity": "high",
+   "text": "Dissolved copper ions attack aluminium in a shared loop even without contact; any second wetted metal (filler, fittings) forms a galvanic couple",
+   "check": "List every wetted metal; inhibited fluid; mixed-metal loop test with ion monitoring",
+   "source": "IBM water-cooling requirements; ASHRAE/OCP wetted-material guidance"
+  },
+  {
+   "id": "CU-EROS",
+   "requires": [
+    "copper",
+    "wetted"
+   ],
+   "discipline": "thermal_fluid",
+   "severity": "medium",
+   "text": "Flow velocity is capped by erosion of copper and tubing (~1.5-2 m/s); thin walls lose margin first",
+   "check": "Wall loss at maximum velocity over time",
+   "source": "Fabric8Labs, Hot Chips 2025 (citing Ortega et al. 2022)"
+  },
+  {
+   "id": "CU-COOLANT",
+   "requires": [
+    "copper",
+    "wetted"
+   ],
+   "discipline": "corrosion",
+   "severity": "medium",
+   "text": "Glycol coolants at elevated temperature and pH drift accelerate copper corrosion and pitting",
+   "check": "Corrosion rate in the customer's coolant at maximum temperature; fluid monitoring plan",
+   "source": "ASHRAE Journal 2024 (accelerated degradation of copper cold plates)"
+  },
+  {
+   "id": "CU-H2",
+   "requires": [
+    "copper",
+    "reducing_atmosphere"
+   ],
+   "discipline": "metallurgy",
+   "severity": "high",
+   "text": "Oxygen-bearing (tough-pitch) copper is embrittled by hydrogen (steam voids at oxide particles); even oxygen-free copper can lose ductility in reducing atmospheres",
+   "check": "Specify oxygen content of the copper; furnace atmosphere and temperature; bend or tensile test after the cycle",
+   "source": "Sandia Technical Reference for copper; ASM literature on hydrogen embrittlement of copper"
+  },
+  {
+   "id": "CU-SOFT",
+   "requires": [
+    "copper",
+    "heat_treated"
+   ],
+   "discipline": "structural",
+   "severity": "medium",
+   "text": "Pure copper is soft once annealed (by sintering, brazing or furnace cycles): pressure rating and creep of thin walls drop",
+   "check": "Burst and creep test after the final thermal cycle",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "CU-PURITY",
+   "requires": [
+    "copper"
+   ],
+   "discipline": "metallurgy",
+   "severity": "medium",
+   "text": "Thermal and electrical conductivity fall with impurities, porosity and residues (e.g. carbon from binders)",
+   "check": "Measure density and conductivity (% IACS) on production parts, not on ideal samples",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "CU-OX",
+   "requires": [
+    "copper"
+   ],
+   "discipline": "metallurgy",
+   "severity": "medium",
+   "text": "Copper oxidises at elevated temperature; oxide raises contact resistance and hinders joining",
+   "check": "Surface condition after storage and joining; protective atmosphere or coating",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "CU-DENS",
+   "requires": [
+    "copper"
+   ],
+   "discipline": "structural",
+   "severity": "low",
+   "text": "Density ~8.9 g/cm3, about 3.3x aluminium: weight on boards, sockets and mounts",
+   "check": "Mass budget with the customer's mounting limits",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "CU-PRICE",
+   "requires": [
+    "copper"
+   ],
+   "discipline": "commodity",
+   "severity": "medium",
+   "text": "Copper is an exchange-traded commodity: price swings move part cost",
+   "check": "Raw-material price clause in quotes; hedge or index",
+   "source": "assumption (market practice)"
+  },
+  {
+   "id": "CU-ECM",
+   "requires": [
+    "copper",
+    "bias_voltage"
+   ],
+   "discipline": "electrical",
+   "severity": "high",
+   "text": "Under bias and humidity copper migrates from anode to cathode (CAF in printed boards); finer spacing fails sooner",
+   "check": "Temperature-humidity-bias test (IPC-TM-650 2.6.25 style) at the finest spacing",
+   "source": "Lando et al. 1979; IPC-9691B"
+  },
+  {
+   "id": "CU-LASER",
+   "requires": [
+    "copper",
+    "lpbf"
+   ],
+   "discipline": "process",
+   "severity": "medium",
+   "text": "Copper reflects infrared lasers (absorption below ~10 %): green or blue lasers are needed for dense parts",
+   "check": "Laser wavelength, density and conductivity of printed parts",
+   "source": "3Dnatives 2024 (Addireen); Khandpur et al. 2024 review"
+  },
+  {
+   "id": "AL-GALV",
+   "requires": [
+    "aluminium",
+    "wetted"
+   ],
+   "discipline": "corrosion",
+   "severity": "high",
+   "text": "Aluminium is anodic to copper and pits in chlorides; many loop guidelines avoid wetted aluminium unless inhibited",
+   "check": "Inhibitor chemistry and monitoring; separate loops if materials differ",
+   "source": "ASHRAE/OCP wetted-material guidance; DCD 2024"
+  },
+  {
+   "id": "AL-HOT",
+   "requires": [
+    "aluminium_7xxx",
+    "melt_process"
+   ],
+   "discipline": "metallurgy",
+   "severity": "high",
+   "text": "High-strength 7xxx alloys hot-crack in laser melting and welding (wide freezing range); printable versions need modified alloys (Zr, Si, TiB2 inoculants)",
+   "check": "Crack density by section; alloy modification and its effect on strength",
+   "source": "Wimmer et al. 2023; Zhou et al. 2021 (Si-modified Al7075)"
+  },
+  {
+   "id": "AL-CTE",
+   "requires": [
+    "aluminium"
+   ],
+   "discipline": "structural",
+   "severity": "medium",
+   "text": "Aluminium expands ~23 ppm/K: larger mismatch with silicon and steel than copper",
+   "check": "Thermal cycling of joints",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "SS-CL",
+   "requires": [
+    "stainless",
+    "wetted"
+   ],
+   "discipline": "corrosion",
+   "severity": "medium",
+   "text": "Stainless steels pit and crack under chlorides at temperature; low thermal conductivity (~15 W/mK)",
+   "check": "Chloride limit of the fluid; grade selection",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "PO-TEMP",
+   "requires": [
+    "polymer"
+   ],
+   "discipline": "chemistry",
+   "severity": "medium",
+   "text": "Polymers creep, age and absorb fluid; permeation through tubing changes coolant chemistry",
+   "check": "Ageing at temperature in the fluid; permeation rate",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "CE-BRITTLE",
+   "requires": [
+    "ceramic"
+   ],
+   "discipline": "structural",
+   "severity": "medium",
+   "text": "Ceramics are brittle: thermal shock and clamping stress crack them",
+   "check": "Thermal shock and mounting-force test",
+   "source": "handbook value (verify for the grade)"
+  },
+  {
+   "id": "AM-POWDER",
+   "requires": [
+    "lpbf"
+   ],
+   "discipline": "process",
+   "severity": "high",
+   "text": "Unfused powder trapped in internal channels clogs the loop later",
+   "check": "Powder removal validation by CT or flow; particle count in rinse",
+   "source": "assumption (AM practice)"
+  },
+  {
+   "id": "AM-ROUGH",
+   "requires": [
+    "melt_process"
+   ],
+   "discipline": "thermal_fluid",
+   "severity": "medium",
+   "text": "As-built surfaces are rough: pressure drop and fouling rise in small channels",
+   "check": "Pressure drop of printed versus machined channels at equal flow",
+   "source": "assumption (AM practice)"
+  },
+  {
+   "id": "AM-STRESS",
+   "requires": [
+    "melt_process"
+   ],
+   "discipline": "process",
+   "severity": "medium",
+   "text": "Residual stress and distortion of thin walls and plates",
+   "check": "Distortion measurement; stress relief and its effect on properties",
+   "source": "assumption (AM practice)"
+  },
+  {
+   "id": "AM-DUST",
+   "requires": [
+    "lpbf"
+   ],
+   "discipline": "compliance",
+   "severity": "medium",
+   "text": "Fine metal powder is combustible and a health hazard: handling, storage and site permits",
+   "check": "Powder handling plan; site permit",
+   "source": "assumption (safety practice)"
+  },
+  {
+   "id": "SI-SHRINK",
+   "requires": [
+    "sinter_debind"
+   ],
+   "discipline": "process",
+   "severity": "high",
+   "text": "Debinding and sintering shrink the part strongly and not always evenly: dimensional control decides yield",
+   "check": "Shrinkage scatter by direction and size; Cpk of key dimensions after sintering",
+   "source": "assumption (binder and MIM practice)"
+  },
+  {
+   "id": "SI-RESIDUE",
+   "requires": [
+    "sinter_debind"
+   ],
+   "discipline": "chemistry",
+   "severity": "high",
+   "text": "Binder or gel leaves carbon and oxygen; closed porosity remains",
+   "check": "Carbon and oxygen content; density; conductivity",
+   "source": "assumption (binder and MIM practice)"
+  },
+  {
+   "id": "SI-FURNACE",
+   "requires": [
+    "sinter_debind"
+   ],
+   "discipline": "process",
+   "severity": "medium",
+   "text": "Batch furnaces cap throughput and add cycle time; thin features sag",
+   "check": "Parts per furnace run, run time, sagging",
+   "source": "assumption (MIM practice)"
+  },
+  {
+   "id": "VP-FIELD",
+   "requires": [
+    "vat_photopolymerization"
+   ],
+   "discipline": "optics",
+   "severity": "high",
+   "text": "Resolution trades against build area: field ≈ pixel count × pixel pitch (4K at 10 µm ≈ 38 × 22 mm); larger parts need stitching or coarser pixels",
+   "check": "Field size at the claimed resolution; stitching error; parts per build",
+   "source": "Formlabs (DLP resolution falls as build volume grows); multi-scale PµSL patents"
+  },
+  {
+   "id": "VP-RESIN",
+   "requires": [
+    "vat_photopolymerization"
+   ],
+   "discipline": "chemistry",
+   "severity": "medium",
+   "text": "Photopolymer or gel shelf life, oxygen inhibition and layer time limit throughput and repeatability",
+   "check": "Material life and lot variation; time per layer",
+   "source": "assumption"
+  },
+  {
+   "id": "EC-RATE",
+   "requires": [
+    "electrochemical"
+   ],
+   "discipline": "process",
+   "severity": "medium",
+   "text": "Electrochemical deposition is slow and needs electrolyte control",
+   "check": "Deposition rate, parts per tool per month, bath maintenance",
+   "source": "assumption"
+  },
+  {
+   "id": "BR-FILLER",
+   "requires": [
+    "brazing"
+   ],
+   "discipline": "corrosion",
+   "severity": "medium",
+   "text": "Brazing filler is another wetted metal and the furnace cycle anneals copper",
+   "check": "Filler in the wetted-material list; strength after brazing",
+   "source": "ASHRAE/OCP wetted-material guidance"
+  },
+  {
+   "id": "PCB-CAF",
+   "requires": [
+    "pcb"
+   ],
+   "discipline": "electrical",
+   "severity": "medium",
+   "text": "CAF and solder-joint fatigue at fine pitch",
+   "check": "THB test; thermal cycling of joints",
+   "source": "IPC-9691B"
+  },
+  {
+   "id": "LC-METRIC",
+   "requires": [
+    "liquid_cooling"
+   ],
+   "discipline": "thermal_fluid",
+   "severity": "high",
+   "text": "Judge thermal resistance at equal pumping power, not resolution or fin count",
+   "check": "Thermal resistance versus flow and pressure drop, against a production cold plate",
+   "source": "Fabric8Labs, Hot Chips 2025"
+  },
+  {
+   "id": "LC-FILTER",
+   "requires": [
+    "liquid_cooling"
+   ],
+   "discipline": "thermal_fluid",
+   "severity": "high",
+   "text": "Fine channels need filtration upstream; the customer's CDU filter rating decides the smallest safe channel",
+   "check": "Filter rating of target CDUs; clogging test with that particle size",
+   "source": "DCD 2024 (debris clogs cold plates)"
+  },
+  {
+   "id": "LC-QUAL",
+   "requires": [
+    "liquid_cooling"
+   ],
+   "discipline": "system_integration",
+   "severity": "high",
+   "text": "Server and CDU makers qualify cold plates (leak, pressure, materials list); qualification takes time and samples",
+   "check": "Qualification plan with a named integrator",
+   "source": "OCP cold plate requirements"
+  },
+  {
+   "id": "PE-CYCLE",
+   "requires": [
+    "power_electronics"
+   ],
+   "discipline": "structural",
+   "severity": "high",
+   "text": "Power cycling fatigues bonds and solders",
+   "check": "Power cycling to the mission profile",
+   "source": "assumption (AQG 324 practice)"
+  },
+  {
+   "id": "AU-ENV",
+   "requires": [
+    "automotive"
+   ],
+   "discipline": "quality",
+   "severity": "high",
+   "text": "Automotive temperature, vibration and humidity profiles; PPAP and change control",
+   "check": "Validation plan to the OEM's specification",
+   "source": "assumption (OEM practice)"
+  },
+  {
+   "id": "H2-ENV",
+   "requires": [
+    "hydrogen"
+   ],
+   "discipline": "metallurgy",
+   "severity": "high",
+   "text": "Hydrogen service embrittles many metals; electrolyte corrodes",
+   "check": "Material qualification in the service environment",
+   "source": "Sandia Technical Reference series"
+  },
+  {
+   "id": "WEB-FE",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "frontend",
+   "severity": "medium",
+   "text": "Browsers and devices, accessibility (WCAG), load performance and state on reload",
+   "check": "Browser matrix; accessibility audit; Core Web Vitals",
+   "source": "assumption (web practice)"
+  },
+  {
+   "id": "WEB-BE",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "backend",
+   "severity": "high",
+   "text": "Data model and migrations, API versioning, concurrency and transactions, authentication and authorisation",
+   "check": "Migration plan; versioned API; load and race tests",
+   "source": "assumption (web practice)"
+  },
+  {
+   "id": "WEB-FS",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "fullstack",
+   "severity": "medium",
+   "text": "Contracts between front and back drift; one person holds both ends",
+   "check": "Shared types or contract tests; end-to-end tests in CI",
+   "source": "assumption"
+  },
+  {
+   "id": "WEB-OPS",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "sre_ops",
+   "severity": "high",
+   "text": "Monitoring and alerts, backups with restore tests, patching, on-call and incident handling, capacity",
+   "check": "Restore drill; alert runbook; patch cadence; who is on call",
+   "source": "assumption (SRE practice)"
+  },
+  {
+   "id": "WEB-SEC",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "security",
+   "severity": "high",
+   "text": "OWASP Top 10, secrets in code, vulnerable dependencies",
+   "check": "Dependency scan; secret scan; pen test",
+   "source": "OWASP Top 10"
+  },
+  {
+   "id": "WEB-DB",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "dba",
+   "severity": "medium",
+   "text": "Indexes, growth, retention and backup windows of the database",
+   "check": "Query plans at 10x data; retention policy",
+   "source": "assumption"
+  },
+  {
+   "id": "WEB-QA",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "qa",
+   "severity": "medium",
+   "text": "No automated tests: every change risks regressions",
+   "check": "Test coverage of critical paths in CI",
+   "source": "assumption"
+  },
+  {
+   "id": "WEB-MAINT",
+   "requires": [
+    "web_app"
+   ],
+   "discipline": "maintainer",
+   "severity": "high",
+   "text": "One developer knows the system (bus factor 1); hand-over undocumented",
+   "check": "Hand-over document; second maintainer",
+   "source": "assumption"
+  },
+  {
+   "id": "SAAS-TEN",
+   "requires": [
+    "saas"
+   ],
+   "discipline": "backend",
+   "severity": "high",
+   "text": "Tenant isolation and per-tenant data export",
+   "check": "Isolation tests; export on request",
+   "source": "assumption"
+  },
+  {
+   "id": "SAAS-COST",
+   "requires": [
+    "saas"
+   ],
+   "discipline": "finops",
+   "severity": "medium",
+   "text": "Cloud cost per customer grows with usage; margin unknown",
+   "check": "Cost per tenant per month",
+   "source": "assumption (FinOps practice)"
+  },
+  {
+   "id": "SAAS-SLA",
+   "requires": [
+    "saas"
+   ],
+   "discipline": "sre_ops",
+   "severity": "medium",
+   "text": "Uptime commitments without redundancy",
+   "check": "SLA versus architecture; failover test",
+   "source": "assumption"
+  },
+  {
+   "id": "MOB-OS",
+   "requires": [
+    "mobile_app"
+   ],
+   "discipline": "mobile",
+   "severity": "medium",
+   "text": "OS updates, store review and offline behaviour",
+   "check": "Update cadence; offline tests",
+   "source": "assumption"
+  },
+  {
+   "id": "ML-EVAL",
+   "requires": [
+    "ml_ai"
+   ],
+   "discipline": "ml_engineer",
+   "severity": "high",
+   "text": "Evaluation on own data, drift monitoring, data rights and lineage",
+   "check": "Own-task evaluation set; drift alert; data licence register",
+   "source": "Dell'Acqua et al. 2023"
+  },
+  {
+   "id": "ML-COST",
+   "requires": [
+    "ml_ai"
+   ],
+   "discipline": "finops",
+   "severity": "medium",
+   "text": "Inference cost and model or price changes",
+   "check": "Cost per request; model change plan",
+   "source": "assumption"
+  },
+  {
+   "id": "EMB-OTA",
+   "requires": [
+    "embedded_iot"
+   ],
+   "discipline": "embedded",
+   "severity": "high",
+   "text": "Secure updates and patches over the product life; power and EMC",
+   "check": "OTA with rollback; support period",
+   "source": "assumption"
+  },
+  {
+   "id": "DATA-LIN",
+   "requires": [
+    "data_platform"
+   ],
+   "discipline": "dba",
+   "severity": "medium",
+   "text": "Lineage, quality checks and retention",
+   "check": "Data quality tests; lineage record",
+   "source": "assumption"
+  }
+ ],
+ "panel": [
+  {
+   "discipline": "metallurgy",
+   "title": {
+    "ja": "金属材料・冶金の技術者",
+    "en": "Metallurgist",
+    "de": "Werkstofftechniker (Metallurgie)"
+   },
+   "from_tech": [
+    "P112",
+    "P054"
+   ],
+   "issues": [
+    "B40",
+    "B38"
+   ],
+   "criteria": "Grade, purity, atmosphere, heat treatment: what the process does to the metal"
+  },
+  {
+   "discipline": "corrosion",
+   "title": {
+    "ja": "腐食・電気化学の技術者",
+    "en": "Corrosion and electrochemistry engineer",
+    "de": "Korrosions- und Elektrochemie-Ingenieur"
+   },
+   "from_tech": [
+    "P114",
+    "P036"
+   ],
+   "issues": [
+    "B40"
+   ],
+   "criteria": "Every wetted metal, the fluid, the potential difference, the years"
+  },
+  {
+   "discipline": "thermal_fluid",
+   "title": {
+    "ja": "熱流体の技術者",
+    "en": "Thermal and fluids engineer",
+    "de": "Ingenieur für Wärme und Strömung"
+   },
+   "from_tech": [
+    "P023"
+   ],
+   "issues": [
+    "B38",
+    "B37"
+   ],
+   "criteria": "Thermal resistance at equal pumping power; pressure drop; filtration"
+  },
+  {
+   "discipline": "structural",
+   "title": {
+    "ja": "構造・強度（熱疲労）の技術者",
+    "en": "Structural and fatigue engineer",
+    "de": "Ingenieur für Festigkeit und Ermüdung"
+   },
+   "from_tech": [
+    "P116",
+    "P021"
+   ],
+   "issues": [
+    "B40"
+   ],
+   "criteria": "Expansion mismatch, cycling, pressure and creep of thin walls"
+  },
+  {
+   "discipline": "process",
+   "title": {
+    "ja": "生産技術（工程・設備・スループット）",
+    "en": "Process and production engineer",
+    "de": "Fertigungs- und Prozessingenieur"
+   },
+   "from_tech": [
+    "P148",
+    "P150"
+   ],
+   "issues": [
+    "B41",
+    "B10"
+   ],
+   "criteria": "Parts per hour per machine, yield, distortion, post-processing"
+  },
+  {
+   "discipline": "quality",
+   "title": {
+    "ja": "品質・計測（工程能力・検査）",
+    "en": "Quality and metrology engineer",
+    "de": "Qualitäts- und Messtechnik-Ingenieur"
+   },
+   "from_tech": [
+    "P037",
+    "P039",
+    "P053"
+   ],
+   "issues": [
+    "B13",
+    "B41"
+   ],
+   "criteria": "Cpk of key dimensions, inspection of internal features, change control"
+  },
+  {
+   "discipline": "electrical",
+   "title": {
+    "ja": "電気・EMC・絶縁の技術者",
+    "en": "Electrical, EMC and insulation engineer",
+    "de": "Ingenieur für Elektrik, EMV und Isolation"
+   },
+   "from_tech": [
+    "P055",
+    "P059",
+    "P110"
+   ],
+   "issues": [
+    "B40"
+   ],
+   "criteria": "Bias, spacing, humidity, migration"
+  },
+  {
+   "discipline": "chemistry",
+   "title": {
+    "ja": "プロセス化学（雰囲気・残渣・薬液）",
+    "en": "Process chemist",
+    "de": "Prozesschemiker"
+   },
+   "from_tech": [
+    "P113",
+    "P114"
+   ],
+   "issues": [
+    "B40",
+    "B41"
+   ],
+   "criteria": "Binders, residues, atmospheres, fluids and their ageing"
+  },
+  {
+   "discipline": "optics",
+   "title": {
+    "ja": "光学・露光系の技術者",
+    "en": "Optics and exposure engineer",
+    "de": "Optik- und Belichtungsingenieur"
+   },
+   "from_tech": [],
+   "issues": [
+    "B41",
+    "B38"
+   ],
+   "criteria": "Field size, pixel pitch, stitching, light uniformity"
+  },
+  {
+   "discipline": "commodity",
+   "title": {
+    "ja": "原材料・相場の調達担当",
+    "en": "Raw-material and commodity buyer",
+    "de": "Rohstoff-Einkäufer"
+   },
+   "from_tech": [
+    "P050"
+   ],
+   "issues": [
+    "B42",
+    "B41"
+   ],
+   "criteria": "Price index, sources, countries, contracts"
+  },
+  {
+   "discipline": "compliance",
+   "title": {
+    "ja": "規制・安全・輸出管理の担当",
+    "en": "Compliance, safety and export control",
+    "de": "Compliance, Sicherheit und Exportkontrolle"
+   },
+   "from_tech": [
+    "P145",
+    "P147"
+   ],
+   "issues": [
+    "B22",
+    "B42"
+   ],
+   "criteria": "Permits, hazardous materials, export of technology"
+  },
+  {
+   "discipline": "system_integration",
+   "title": {
+    "ja": "顧客装置への組込み・認定の技術者",
+    "en": "System integration and qualification engineer",
+    "de": "Ingenieur für Systemintegration und Qualifizierung"
+   },
+   "from_tech": [
+    "P057",
+    "P062"
+   ],
+   "issues": [
+    "B13",
+    "B38"
+   ],
+   "criteria": "Customer qualification, interfaces, materials lists"
+  },
+  {
+   "discipline": "frontend",
+   "title": {
+    "ja": "フロントエンドエンジニア",
+    "en": "Front-end engineer",
+    "de": "Frontend-Entwickler"
+   },
+   "from_tech": [],
+   "issues": [
+    "B36"
+   ],
+   "criteria": "Browsers, accessibility, speed, state"
+  },
+  {
+   "discipline": "backend",
+   "title": {
+    "ja": "バックエンドエンジニア",
+    "en": "Back-end engineer",
+    "de": "Backend-Entwickler"
+   },
+   "from_tech": [
+    "P129"
+   ],
+   "issues": [
+    "B30"
+   ],
+   "criteria": "Data model, APIs, concurrency, auth"
+  },
+  {
+   "discipline": "fullstack",
+   "title": {
+    "ja": "フルスタックエンジニア",
+    "en": "Full-stack engineer",
+    "de": "Full-Stack-Entwickler"
+   },
+   "from_tech": [],
+   "issues": [
+    "B33"
+   ],
+   "criteria": "Both ends and the contract between them"
+  },
+  {
+   "discipline": "sre_ops",
+   "title": {
+    "ja": "運用・SRE（保守・サーバー運営）",
+    "en": "Operations and SRE (maintenance, servers)",
+    "de": "Betrieb und SRE (Wartung, Server)"
+   },
+   "from_tech": [
+    "P133",
+    "P137"
+   ],
+   "issues": [
+    "B26",
+    "B29",
+    "B30"
+   ],
+   "criteria": "Monitoring, backups and restores, patching, on-call, capacity"
+  },
+  {
+   "discipline": "security",
+   "title": {
+    "ja": "セキュリティエンジニア",
+    "en": "Security engineer",
+    "de": "Sicherheitsingenieur"
+   },
+   "from_tech": [
+    "P136",
+    "P138"
+   ],
+   "issues": [
+    "B27",
+    "B28"
+   ],
+   "criteria": "Attack surface, secrets, dependencies, access"
+  },
+  {
+   "discipline": "dba",
+   "title": {
+    "ja": "データベース・データ基盤の技術者",
+    "en": "Database and data platform engineer",
+    "de": "Datenbank- und Datenplattform-Ingenieur"
+   },
+   "from_tech": [
+    "P128"
+   ],
+   "issues": [
+    "B30"
+   ],
+   "criteria": "Schema, growth, retention, lineage"
+  },
+  {
+   "discipline": "qa",
+   "title": {
+    "ja": "テスト自動化・QAエンジニア",
+    "en": "Test automation and QA engineer",
+    "de": "Testautomatisierung und QS"
+   },
+   "from_tech": [],
+   "issues": [
+    "B23"
+   ],
+   "criteria": "What breaks when it changes"
+  },
+  {
+   "discipline": "maintainer",
+   "title": {
+    "ja": "保守を引き継ぐ開発者",
+    "en": "Developer inheriting the system",
+    "de": "Entwickler, der das System übernimmt"
+   },
+   "from_tech": [
+    "P134"
+   ],
+   "issues": [
+    "B33"
+   ],
+   "criteria": "Can someone else run and change it"
+  },
+  {
+   "discipline": "finops",
+   "title": {
+    "ja": "クラウド・モデル費用の管理（FinOps）",
+    "en": "Cloud and model cost (FinOps)",
+    "de": "Cloud- und Modellkosten (FinOps)"
+   },
+   "from_tech": [
+    "P143"
+   ],
+   "issues": [
+    "B26"
+   ],
+   "criteria": "Cost per user, per tenant, per request"
+  },
+  {
+   "discipline": "ml_engineer",
+   "title": {
+    "ja": "ML エンジニア",
+    "en": "ML engineer",
+    "de": "ML-Ingenieur"
+   },
+   "from_tech": [
+    "P132",
+    "P131"
+   ],
+   "issues": [
+    "B31",
+    "B32"
+   ],
+   "criteria": "Own-task evaluation, drift, data rights"
+  },
+  {
+   "discipline": "mobile",
+   "title": {
+    "ja": "モバイルアプリのエンジニア",
+    "en": "Mobile engineer",
+    "de": "Mobile-Entwickler"
+   },
+   "from_tech": [],
+   "issues": [
+    "B36"
+   ],
+   "criteria": "OS updates, stores, offline"
+  },
+  {
+   "discipline": "embedded",
+   "title": {
+    "ja": "組込み・IoT のエンジニア",
+    "en": "Embedded and IoT engineer",
+    "de": "Embedded- und IoT-Ingenieur"
+   },
+   "from_tech": [
+    "P060"
+   ],
+   "issues": [
+    "B22"
+   ],
+   "criteria": "Updates over the product life, power, EMC"
+  }
+ ]
+}

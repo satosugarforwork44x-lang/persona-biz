@@ -18,7 +18,7 @@ RULE = {
     "B1": "`facts.customer_evidence` empty", "B2": "`facts.pricing.method` missing or `cost_plus`",
     "B3": "price, unit cost or volume missing, or without `*_source`", "B4": "`costing.allocation` = `volume_based` with more than one variant",
     "B5": "half or more of `sources` are of type `assumption`", "B6": "`team.evidence` empty",
-    "B7": "any of market study, screening, preliminary market assessment not done", "B8": "`value_capture` empty",
+    "B7": "any of market study, screening, preliminary market assessment not done", "B8": "`value_capture` empty, or patent position thin (B34) without `complementary_assets`",
     "B9": "functional product with responsive chain, innovative with efficient chain, or either missing",
     "B10": "`ramp.priority` = `capacity` or no `ramp.yield_plan`", "B11": "a design mean is beyond its limit (`margin.py`)",
     "B12": "quoted price above target price", "B13": "any requirement below the required Cpk",
@@ -33,11 +33,22 @@ RULE = {
     "B29": "owner, policy, logs, incident plan or approved tool list missing", "B30": "no exit plan or no data export",
     "B31": "no own-task evaluation, or fewer than 30 own cases (assumption)", "B32": "no plan for model version and price changes",
     "B33": "no statement of who keeps the know-how in house",
+    "B34": "one patent family or fewer; international market without PCT or foreign filings; licence not exclusive or unknown; no freedom-to-operate check",
+    "B35": "cash, burn, months to revenue or capex to scale missing, or cash below burn × months + capex",
+    "B36": "no churn or repeat-order data, or CLV/CAC below 3 (assumption)",
+    "B37": "no `technology.benchmarks` entry that is independent, `better`, and against a production alternative",
+    "B38": "`key_parameter.need` missing; ours beyond need by more than 3x (assumption) with no customer paying; parameter cost not addressed; substitutes without `position_vs_substitutes`",
+    "B39": "fewer than 3 alternatives (assumption); US, EU, CN or JP not checked; no `other_process` or no `substitute` alternative",
+    "B40": "a mechanism required by materials, loop and geometry (`reliability.md`) not tested or not passed; corrosion life (wall / rate) below 2x required life (assumption)",
+    "B41": "cost per unit, throughput or yield missing; no alternative cost; cost above the cheapest alternative without `premium_justified`; MRL below 6 (assumption)",
+    "B42": "no operating site; one site without second-site plan; a critical input from one source or one country without mitigation; inputs not listed",
+    "B43": "fewer than 2 alternative markets or paths assessed (assumption)",
+    "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns.json`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
     "B1": "Kim & Mauborgne 2000; Lilien et al. 2002", "B2": "Kim & Mauborgne 2000", "B3": "Cooper & Kleinschmidt 1986",
     "B4": "Cooper & Kaplan 1988; Kaplan & Anderson 2004", "B5": "Marshall et al. 2015 (by analogy)", "B6": "MacMillan et al. 1985",
-    "B7": "Cooper & Kleinschmidt 1986; Koen et al. 2001", "B8": "Teece 2010; Gans & Stern 2003", "B9": "Fisher 1997",
+    "B7": "Cooper & Kleinschmidt 1986; Koen et al. 2001", "B8": "Teece 1986 †; Teece 2010; Gans & Stern 2003", "B9": "Fisher 1997",
     "B10": "Bohn & Terwiesch 1999", "B11": "Taguchi & Clausing 1990", "B12": "Cooper & Slagmulder 1997; Brandenburger & Stuart 1996",
     "B13": "AIAG/VDA practice (outside the list); Bohn & Terwiesch 1999", "B14": "Cooper 2017", "B15": "Riordan & Williamson 1985",
     "B16": "Yoo et al. 2000; Mela et al. 1997", "B17": "Brandenburger & Stuart 1996",
@@ -47,6 +58,14 @@ SRC = {
     "B25": "Brandenburger & Stuart 1996; Gans & Stern 2003", "B26": "Kaplan & Anderson 2004", "B27": "Samsung 2023 †; MIC/METI AI Guidelines †",
     "B28": "OWASP Top 10 for LLM Applications †", "B29": "MIC/METI AI Guidelines †; NIST AI RMF †", "B30": "Teece 2010 (complementary assets)",
     "B31": "Dell'Acqua et al. 2023", "B32": "assumption (provider terms change)", "B33": "Pisano & Shih 2009; Prahalad & Hamel 1990",
+    "B34": "Teece 1986 †; Gans & Stern 2003; Haeussler, Harhoff & Mueller 2014 †", "B35": "Auerswald & Branscomb 2003 †; Bohn & Terwiesch 1999",
+    "B36": "Reichheld & Sasser 1990 † (disputed size); Kumar & Reinartz 2016; Grönroos 1994",
+    "B37": "Bower & Christensen 1995 †; Kim & Mauborgne 2000", "B38": "Bower & Christensen 1995 †; Kandlikar 2005 †",
+    "B39": "Porter 1979 †; Teece 1986 †",
+    "B40": "ASHRAE TC 9.9 and OCP wetted-material guidance †; Lando et al. 1979 †; IPC-TM-650 2.6.25 †",
+    "B41": "Bohn & Terwiesch 1999; Cooper & Kaplan 1988; DoD MRL Deskbook †", "B42": "Chopra & Sodhi 2004 †; Riordan & Williamson 1985",
+    "B43": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †",
+    "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 
 
@@ -64,7 +83,7 @@ def main() -> None:
     (ROOT / "references" / "issues.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     n = len(roster["personas"])
     L = [f"# Roster: {n} business archetypes", "",
-         "Starting point, not an answer: replace criteria and weights with your own sources. Weight: 3 decides or is the main user, 2 checks or influences, 1 peripheral. Stance: `decider`, `target` (the case is for them), `reviewer`, `persuade` (resists or criticises and must be answered), `guard` (misuses the process; counts as risk). Group H comes from social-dilemma research and group J's guard personas describe misuse; never map them to real people. Group J joins only in scene `system` or when a case has an `ai` block. Machine-readable: `examples/roster.json`. Generated by `scripts/gen_docs.py`.", ""]
+         "Starting point, not an answer: replace criteria and weights with your own sources. Weight: 3 decides or is the main user, 2 checks or influences, 1 peripheral. Stance: `decider`, `target` (the case is for them), `reviewer`, `persuade` (resists or criticises and must be answered), `guard` (misuses the process; counts as risk), `proposer` (proposes alternatives when the case is weak; verdict: propose alternatives). Group H comes from social-dilemma research and group J's guard personas describe misuse; never map them to real people. Group J joins only in scene `system` or when a case has an `ai` block. Machine-readable: `examples/roster.json`. Generated by `scripts/gen_docs.py`.", ""]
     for g, name in roster["groups"].items():
         L += [f"## {g} {name}", "", "| ID | 日本語 | English | Deutsch | W | Scenes | Stance | Checks | Issues |", "|---|---|---|---|---|---|---|---|---|"]
         for p in roster["personas"]:

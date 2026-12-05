@@ -27,7 +27,7 @@ assert abs(m["requirements"][0]["cpk"] - 0.333) < 1e-3, "Cpk of Q1"
 assert 1.5 < m["sweet_cpk"] < 1.67, "sweet spot between 1.5 and 1.67"
 # the four endings of the cost-spec squeeze (references/oem.md) must each fire their issue
 sys.path.insert(0, "../scripts")
-from score_case import score
+from score_case import score, to_md
 import copy
 base = json.load(open("case.oem_rfq.example.json"))
 def codes(c): return {i["code"] for i in score(c, {"personas": roster})["issues"]}
@@ -62,6 +62,89 @@ hy = copy.deepcopy(oi); hy["also_scenes"] = ["oem"]
 r = score(hy, {"personas": roster})
 assert any(v["id"] == "R014" for v in r["verdicts"]) and "B13" in {u["code"] for u in r["unknown"]}, "startup + oem"
 print("outside-in ok: questions not issues, ask first, startup+oem brings customer quality (R014)")
+# B35 valley of death, B36 retention, signals attached to questions
+v = copy.deepcopy(json.load(open("case.startup.example.json")))
+v["facts"]["funding"] = {"cash": 300, "monthly_burn": 20, "months_to_revenue": 18, "capex_to_scale": 200}
+v["facts"]["retention"] = {"churn_monthly": 0.08, "clv": 120, "cac": 60}
+codes = {i["code"] for i in score(v, {"personas": roster})["issues"]}
+assert "B35" in codes and "B36" in codes, "gap 300 < 20*18+200 and CLV/CAC 2 < 3"
+v["facts"]["funding"]["cash"] = 900; v["facts"]["retention"]["clv"] = 400
+codes = {i["code"] for i in score(v, {"personas": roster})["issues"]}
+assert "B35" not in codes and "B36" not in codes, "funded and retained"
+oi2 = copy.deepcopy(oi); oi2["facts"]["signals"] = [{"kind": "hiring", "observation": "mass-production lead", "reading": "scale-up not staffed", "implies": ["B35"], "source": "X"}]
+md = to_md(score(oi2, {"personas": roster}), oi2, "en")
+assert "scale-up not staffed" in md and "## Signals" in md, "signals in report"
+# evaluation: proxies cannot clear a question; direct evidence can
+from score_case import infer
+prox = [{"kind": "hiring", "lean": "ok", "strength": 3, "implies": ["B35"], "source": "a"}]
+assert infer("B35", prox)["status"] == "open", "proxy cannot clear B35"
+direct = prox + [{"kind": "funding", "lean": "ok", "strength": 1, "implies": ["B35"], "source": "b"}]
+assert infer("B35", direct)["status"] == "likely fine", "funding evidence clears B35"
+risky = [{"kind": "hiring", "lean": "risk", "strength": 2, "implies": ["B10"], "source": "a"}]
+assert infer("B10", risky)["status"] == "likely issue", "proxies may raise concern"
+assert score(oi2, {"personas": roster})["evaluation"]["dimensions"], "evaluation present"
+print("B35/B36 and signals ok; evaluation: proxies raise concern, only direct evidence clears")
+# technology: overshoot, independent benchmark, landscape, burden of proof, B8 needs complementary assets
+t = copy.deepcopy(json.load(open("case.startup.example.json")))
+alts = [{"name": "LPBF copper", "kind": "other_process", "maturity": "production", "region": "CN"},
+        {"name": "skived fins", "kind": "same_function", "maturity": "production", "region": "US"},
+        {"name": "immersion", "kind": "substitute", "maturity": "production", "region": "EU"}]
+t["facts"]["technology"] = {"key_parameter": {"name": "feature", "ours": 10, "need": 100, "unit": "um", "smaller_is_better": True},
+                            "alternatives": alts, "regions_checked": ["US", "EU", "CN", "JP"], "position_vs_substitutes": "works inside immersion tanks too",
+                            "benchmarks": [{"against": "LPBF copper", "independent": False, "result": "better"}]}
+codes = {i["code"] for i in score(t, {"personas": roster})["issues"]}
+assert {"B37", "B38"} <= codes and "B39" not in codes, "10 um vs need 100 is overshoot; own benchmark does not count"
+t["facts"]["technology"]["key_parameter"]["customer_pays_for_it"] = True
+t["facts"]["technology"]["benchmarks"][0]["independent"] = True
+codes = {i["code"] for i in score(t, {"personas": roster})["issues"]}
+assert not {"B37", "B38"} & codes, "independent win and a paying customer clear B37/B38"
+t["facts"]["technology"]["regions_checked"] = ["US", "JP"]
+assert "B39" in {i["code"] for i in score(t, {"personas": roster})["issues"]}, "landscape without CN/EU is incomplete"
+t["facts"]["value_capture"] = ["licence"]; t["facts"]["ip"] = {"families": 1}; t["facts"].pop("complementary_assets", None)
+assert "B8" in {i["code"] for i in score(t, {"personas": roster})["issues"]}, "licence + thin patents without complementary assets"
+b = copy.deepcopy(oi); b["facts"]["venture_type"] = "deep_tech"
+b["facts"]["technology"] = {"alternatives": alts, "regions_checked": ["US", "EU", "CN", "JP"]}
+dims = {d["dimension"]: d for d in score(b, {"personas": roster})["evaluation"]["dimensions"]}
+td = dims["Technology and differentiation"]
+assert td["rating"] in ("weak", "critical") and td["codes"]["B37"] == "open (burden)", f"deep tech cannot hide behind unknown: {td}"
+print("technology ok: overshoot, independent benchmark, landscape incl. CN, burden of proof, B8 needs complementary assets")
+# feasibility, cost, supply, alternatives
+fz = copy.deepcopy(json.load(open("case.startup.example.json")))
+fz["facts"]["technology"] = {"key_parameter": {"name": "feature", "ours": 10, "need": 100, "unit": "um", "smaller_is_better": True}}
+fz["facts"]["reliability"] = {"materials": ["copper"], "loop_materials": ["aluminium", "stainless"], "mates_with": ["silicon"], "wetted": True,
+                              "additive": True, "wall_um": 50, "corrosion_um_per_year": 10, "life_years": 5,
+                              "mechanisms": [{"name": "erosion_corrosion", "result": "pass"}]}
+from score_case import required_mechanisms
+req = required_mechanisms(fz["facts"]["reliability"], fz["facts"]["technology"]["key_parameter"])
+assert {"galvanic", "thermal_fatigue", "clogging_fouling", "porosity_residue"} <= set(req), req
+fz["facts"]["manufacturing"] = {"cost_per_unit": 400, "throughput_per_month": 500, "yield": 0.7, "alternative_costs": {"skived": 120}}
+fz["facts"]["supply"] = {"sites": [{"location": "X", "status": "operating"}], "critical_inputs": [{"name": "gel", "sources": 1, "countries": ["JP"]}]}
+fz["facts"]["options"] = [{"market": "A", "need": 200}, {"market": "B", "need": 20, "competition": "low"}]
+r = score(fz, {"personas": roster})
+iss = {i["code"]: i["evidence"] for i in r["issues"]}
+assert "B40" in iss and "corrosion life ≈ 5.0 y" in iss["B40"], iss.get("B40")
+assert "B41" in iss and "B42" in iss and "B43" not in iss, "cost above alternative, one site, two options assessed"
+assert [o["fit"] for o in r["options"]] == ["needed", "overshoot"], "the market that needs 20 um comes first"
+assert any(v["id"] == "R076" and v["verdict"] == "propose alternatives" for v in r["verdicts"]), "proposer speaks up"
+fz["facts"]["options"] = []
+assert "B43" in {i["code"] for i in score(fz, {"personas": roster})["issues"]}, "no alternatives assessed"
+print("feasibility ok: mechanisms from materials, corrosion life, cost vs alternative, one site, options ranked, proposer")
+# technical panel: concerns derived from materials, processes, domains
+from tech_panel import derive
+hw = {"facts": {"technology": {"tags": ["copper", "sinter_debind", "vat_photopolymerization", "liquid_cooling"]}}}
+d = derive(hw); ids = {c["id"] for c in d["concerns"]}; disc = {p["discipline"] for p in d["panel"]}
+assert {"CU-H2", "CU-GALV", "CU-SOFT", "SI-SHRINK", "VP-FIELD", "LC-FILTER"} <= ids, ids
+assert "CU-ECM" not in ids and "AL-HOT" not in ids, "no bias, no 7xxx: not raised"
+assert {"metallurgy", "corrosion", "optics", "thermal_fluid", "process", "system_integration"} <= disc, disc
+sw = derive({"facts": {"technology": {"tags": ["saas"]}}}); sd = {p["discipline"] for p in sw["panel"]}
+assert {"frontend", "backend", "fullstack", "sre_ops", "security", "dba", "qa", "maintainer", "finops"} <= sd, sd
+tc = copy.deepcopy(json.load(open("case.startup.example.json"))); tc["facts"]["technology"] = {"tags": ["copper", "power_electronics"]}
+r = score(tc, {"personas": roster}); iss = {i["code"]: i["evidence"] for i in r["issues"]}
+assert "B44" in iss and "CU-ECM" in iss["B44"], "power electronics implies bias: migration raised"
+assert any(v["id"].startswith("T") for v in r["verdicts"]), "panel joins the review"
+tc["facts"]["technology"]["addressed"] = [c["id"] for c in derive(tc)["concerns"]]
+assert "B44" not in {i["code"] for i in score(tc, {"personas": roster})["issues"]}, "addressed concerns clear B44"
+print("technical panel ok: Cu + sintering raises hydrogen embrittlement, SaaS convenes front/back/full-stack/SRE/security/DBA/QA/maintainer/FinOps")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

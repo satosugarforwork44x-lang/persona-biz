@@ -85,6 +85,36 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Samsung ban on generative AI after source code was uploaded to ChatGPT (Bloomberg and others, May 2023). — data leaving the company (B27).
 - † MIT NANDA, *The GenAI Divide* (2025), as reported in the press: purchased AI tools reported to succeed about twice as often as in-house builds; selection effects noted by critics. — a counterweight in `ai.md`.
 
+## Intellectual property, funding, retention (outside the reading list)
+
+- † Teece, D. J. (1986). Profiting from technological innovation. *Research Policy*, 15(6), 285–305. — appropriability regime and complementary assets (B34).
+- † Haeussler, C., Harhoff, D., & Mueller, E. (2014). How patenting informs VC investors – The case of biotechnology. *Research Policy*, 43(8), 1286–1298. — patent filing and the examination process inform investors (B34, signals).
+- † Auerswald, P. E., & Branscomb, L. M. (2003). Valleys of death and Darwinian seas: Financing the invention to innovation transition in the United States. *Journal of Technology Transfer*, 28, 227–239. — gaps that deter private investment in early-stage technology (B35).
+- † Reichheld, F. F., & Sasser, W. E. (1990). Zero defections: Quality comes to services. *Harvard Business Review*, September–October. — retention and profit; the size of the effect has been disputed, so use the direction, not the number (B36).
+- † Japan Patent Act, Articles 64–65 (publication, request for early publication, compensation after publication). — signal catalogue.
+
+## Technology and competition
+
+- † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).
+- Christensen, C. M. (1997). *The Innovator's Dilemma*. Harvard Business School Press. — performance oversupply (B38).
+- † Porter, M. E. (1979). How competitive forces shape strategy. *Harvard Business Review*, 57(2), 137–145. — substitutes and new entrants (B39).
+- † Kandlikar, S. G. (2005). High flux heat removal with microchannels: A roadmap of challenges and opportunities. *Heat Transfer Engineering*, 26(8), 5–14. — pressure drop and fouling of fine channels (B38, worked example).
+
+- † Gruber, M., MacMillan, I. C., & Thompson, J. D. (2008). Look before you leap: Market opportunity identification in emerging technology firms. *Management Science*, 54(9), 1652–1665. — identify several markets before choosing the first (B43).
+- † Ansoff, H. I. (1957). Strategies for diversification. *Harvard Business Review*, 35(5), 113–124. — product–market paths (B43).
+- † Chopra, S., & Sodhi, M. S. (2004). Managing risk to avoid supply-chain breakdown. *MIT Sloan Management Review*, 46(1), 53–61. — supply risk categories and mitigation (B42).
+- † US DoD. *Manufacturing Readiness Level (MRL) Deskbook*. — readiness levels for production (B41).
+
+## Reliability
+
+- † Sandia National Laboratories. *Technical Reference for Hydrogen Compatibility of Materials: Copper*. — oxygen-bearing copper embrittles in hydrogen; oxide-free copper largely unaffected (technical panel, CU-H2).
+- † Wimmer, A., et al. (2023). Hot cracking susceptibility during the powder bed fusion of AA 7075 using a laser beam. *Progress in Additive Manufacturing*. — high-strength aluminium hot-cracks in PBF-LB (AL-HOT).
+- † Formlabs. SLA 3D printing: how pixel size impacts accuracy (DLP resolution falls as build volume grows). — VP-FIELD.
+
+- † ASHRAE TC 9.9 liquid-cooling guidance and OCP cold-plate / PG25 documents (wetted materials, inhibited fluids; OCP PG25 Guidelines v1.0.0, 2026). — mixed-metal loops and galvanic corrosion (B40).
+- † Lando, D. J., Mitchell, J. P., & Welsher, T. L. (1979). Conductive anodic filaments in reinforced polymeric dielectrics: Formation and prevention. *IRPS 1979*. — first naming of CAF (B40).
+- † IPC-TM-650 2.6.25 (CAF resistance test) and IPC-9691B user guide. — electrochemical migration tests (B40).
+
 ## Review meeting and personas
 
 - Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups. *JPSP*.

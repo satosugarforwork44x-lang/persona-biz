@@ -38,6 +38,18 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `regulations[]` | B22 | `{"name": "…", "plan": "…"}` |
 | `experiments[]` | B23 | `{"hypothesis": "…", "pass_line": "…"}` |
 | `ma.synergies[]`, `ma.integration.{key_people, identity, customers}` | B17, B18 | |
+| `venture_type` | report header | `deep_tech`, `hardware`, `software`, `service` |
+| `ip.{families, countries, pct, granted, international_market, licence: {exclusive, field}, fto, trade_secret_plan}` | B34 | `{"families": 1, "pct": false, "licence": {"exclusive": null}}` |
+| `funding.{cash, monthly_burn, months_to_revenue, capex_to_scale}` | B35 | same currency; capex to the first mass-production line |
+| `retention.{churn_monthly, repeat_rate, clv, cac}` | B36 | for parts makers, repeat orders count as retention |
+| `value_capture[]`, `complementary_assets[]` | B8 | a filed patent or licence alone does not pass when B34 finds the patent position thin |
+| `technology.{key_parameter, alternatives[], regions_checked, position_vs_substitutes, benchmarks[]}` | B37–B39 | see `technology.md`; the landscape is the reviewer's own research |
+| `reliability.{materials, loop_materials, mates_with, wetted, bias_voltage, thermal_cycling, additive, feature_um, wall_um, corrosion_um_per_year, life_years, mechanisms[]}` | B40 | `mechanisms[]`: `{name, test, result}`; required names come from `reliability.md` |
+| `manufacturing.{cost_per_unit, throughput_per_month, yield, mrl, alternative_costs{}, premium_justified}` | B41 | same currency and volume as the alternatives |
+| `supply.{sites[{location, status}], second_site_plan, critical_inputs[{name, sources, countries, mitigation}]}` | B42 | status `operating` or `planned` |
+| `technology.tags[]`, `technology.addressed` | B44, technical panel | tags for materials, processes, domains (`tech_concerns.json`); `addressed`: concern ids or `{id: evidence}` |
+| `options[]` | B43, alternatives table | `{market, need, unit, competition (low/medium/high), why_ours, source}`; the proposer's own research |
+| `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, implies: [codes]}`; inferences, see `signals.md` |
 
 ## oem
 

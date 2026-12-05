@@ -33,3 +33,14 @@ The scene decides which archetypes take part (`scenes` in `examples/roster.json`
 ## AI inside other scenes
 
 Add an `ai` block to the case when AI is part of it: an AI feature in a new business or startup (is the product only a wrapper? B25, B30), an AI quoting or design assistant in an OEM case (may customer drawings go into it? B27, persona R059), or the target's AI in an acquisition (who owns models, data and know-how? B30, B33).
+
+## Venture type: where each kind usually fails
+
+Set `facts.venture_type`; the report names the typical traps to look at first. A reading aid, not a score.
+
+| Type | Typical traps | Why | Sources |
+|---|---|---|---|
+| `deep_tech` (new materials, process, hardware from research) | B38 overshoot or no need, B37 no independent benchmark, B39 landscape (incl. China), B40 reliability, B41 cost and readiness, B43 alternatives, B35 funding gap to mass production, B10 ramp-up yield, B13 capability at qualification, B34 patent position | Lab success does not pay for a factory; private money avoids the gap between invention and innovation; yield decides the economics of a new process | Auerswald & Branscomb 2003; Bohn & Terwiesch 1999; Haeussler et al. 2014 |
+| `hardware` | B39 landscape, B40 reliability, B41 cost, B42 supply, B10, B15 single sources, B35, B13 | Tooling, suppliers and qualification take time and cash | Riordan & Williamson 1985; Fisher 1997 |
+| `software` (IT, SaaS, apps) | B36 retention, B30 lock-in (both directions), B8 copyable, B16 promotions | Winning the first customers is comparatively easy because there is no factory; keeping them is the business; copying is cheap | Reichheld & Sasser 1990 (effect size disputed); Kumar & Reinartz 2016; Grönroos 1994; Teece 2010 |
+| `service` | B36, B3, B20 | Value is created in each delivery; people and processes carry the quality | Grönroos 2006; Berry 1995 |
