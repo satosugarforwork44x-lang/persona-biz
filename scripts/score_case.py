@@ -5,7 +5,7 @@ Usage:
     python3 score_case.py case.json [--roster examples/roster.json] [-o REVIEW.md] [--json review.json]
 
 Steps: pick the roster archetypes for the case's scene, check the case facts against the
-issue rules B1-B24 (references/issues.md), assign each issue to the archetypes that care
+issue rules B1-B39 (references/issues.md), assign each issue to the archetypes that care
 about it, and rank by persona weight. Scores are split into use (deciders, targets,
 reviewers, people to persuade) and risk (guard personas). The report starts with the
 assumptions, lists what passed, and ends with a worksheet for the review meeting, where
@@ -46,9 +46,13 @@ TITLES = {
     "B34": "Patent position thin or unclear (families, countries, licence, freedom to operate)",
     "B35": "Funding gap to mass production (valley of death)",
     "B36": "Customer retention unproven (churn, repeat orders, lifetime value)",
+    "B37": "No independent head-to-head benchmark against the strongest alternative",
+    "B38": "Key parameter not tied to the application's need (overshoot) or substitutes ignored",
+    "B39": "Competitive landscape incomplete (other processes, regions incl. China, substitutes)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36"],
+    "Technology and differentiation": ["B37", "B38", "B39"],
     "Value capture and IP": ["B8", "B34"],
     "Scale-up and quality": ["B10", "B11", "B13", "B14", "B15", "B24"],
     "Finance": ["B3", "B4", "B12", "B35"],
@@ -57,7 +61,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "M&A": ["B17", "B18"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
-    "deep_tech": ["B35", "B10", "B13", "B34"], "hardware": ["B10", "B15", "B35", "B13"],
+    "deep_tech": ["B38", "B37", "B39", "B35", "B10", "B13", "B34"], "hardware": ["B39", "B10", "B15", "B35", "B13"],
     "software": ["B36", "B30", "B8", "B16"], "service": ["B36", "B3", "B20"],
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
@@ -72,6 +76,7 @@ APPLIES = {  # issue -> scenes where it is checked
     **{c: ("system",) for c in ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")},
     "B34": ("startup", "new_business", "ma", "oem"), "B35": ("startup", "new_business"),
     "B36": ("startup", "new_business", "system"),
+    **{c: ("startup", "new_business", "ma", "oem") for c in ("B37", "B38", "B39")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -88,7 +93,11 @@ NEEDS = {
     "B29": ["ai.governance"], "B30": ["ai.vendor"], "B31": ["ai.evaluation"], "B32": ["ai.model_change_plan"],
     "B33": ["ai.skills_retained"],
     "B34": ["facts.ip"], "B35": ["facts.funding"], "B36": ["facts.retention"],
+    # B39 has no NEEDS: the landscape is public, so the reviewer researches it instead of asking.
+    "B37": ["facts.technology.benchmarks"], "B38": ["facts.technology.key_parameter.need"],
 }
+REGIONS = ("US", "EU", "CN", "JP")  # regions a landscape must cover; CN is the largest metal-AM base (references/technology.md)
+OVERSHOOT = 3.0  # ours better than the need by more than this factor = overshoot (assumption, after Bower & Christensen 1995)
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
 
 
@@ -122,8 +131,6 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     fe = f.get("front_end") or {}
     skipped = [k for k in ("market_study", "screening", "preliminary_market_assessment") if not fe.get(k)]
     r["B7"] = (bool(skipped), f"skipped: {skipped}" if skipped else "front-end steps done")
-    vc = f.get("value_capture") or []
-    r["B8"] = (not vc, f"value capture: {vc or 'none stated'}")
     pt, sc = f.get("product_type"), f.get("supply_chain")
     mismatch = (pt == "functional" and sc == "responsive") or (pt == "innovative" and sc == "efficient")
     r["B9"] = (mismatch or pt is None or sc is None, f"product {pt}, chain {sc}")
@@ -172,6 +179,44 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     if not ip.get("fto"):
         why.append("no freedom-to-operate check")
     r["B34"] = (bool(why), "; ".join(why) if why else "families, countries, licence and freedom to operate covered")
+    vc, ca = f.get("value_capture") or [], f.get("complementary_assets") or []
+    # A filed patent or a licence is not value capture by itself: with a thin patent position it needs
+    # complementary assets (manufacturing, channel, qualification, data) the imitator lacks (Teece 1986).
+    r["B8"] = (not vc or (bool(why) and not ca),
+               f"value capture: {vc or 'none stated'}; complementary assets: {ca or 'none stated'}" + ("; patent position thin or not public (B34)" if why else ""))
+    tech = f.get("technology") or {}
+    alts = tech.get("alternatives") or []
+    best = [a for a in alts if a.get("maturity") == "production"] or alts
+    bms = tech.get("benchmarks") or []
+    good = [b for b in bms if b.get("independent") and b.get("result") == "better" and b.get("against") in {a.get("name") for a in best}]
+    r["B37"] = (not good, f"{len(bms)} benchmarks, {len(good)} independent wins against a production alternative "
+                f"({', '.join(a.get('name', '?') for a in best[:4]) or 'no alternative named'})")
+    kp = tech.get("key_parameter") or {}
+    ours, need = kp.get("ours"), kp.get("need")
+    subs = [a for a in alts if a.get("kind") == "substitute"]
+    why38 = []
+    if need is None:
+        why38.append(f"application need for {kp.get('name', 'the key parameter')} not stated")
+    elif ours is not None:
+        ratio = (need / ours) if kp.get("smaller_is_better") else (ours / need)
+        if ratio > OVERSHOOT and not kp.get("customer_pays_for_it"):
+            why38.append(f"{kp.get('name')} {ours} vs need {need} {kp.get('unit', '')}: {ratio:.0f}x beyond need, no customer paying for it (overshoot)")
+    if kp.get("cost_of_parameter") and not kp.get("cost_addressed"):
+        why38.append(f"cost of the parameter not addressed: {kp['cost_of_parameter']}")
+    if subs and not tech.get("position_vs_substitutes"):
+        why38.append(f"{len(subs)} substitute architectures without a stated position")
+    r["B38"] = (bool(why38), "; ".join(why38) if why38 else f"{kp.get('name')} tied to need; substitutes addressed")
+    regions = set(tech.get("regions_checked") or [])
+    kinds = {a.get("kind") for a in alts}
+    why39 = []
+    if len(alts) < 3:
+        why39.append(f"{len(alts)} alternatives named (3 is an assumption)")
+    if missing := [x for x in REGIONS if x not in regions]:
+        why39.append(f"regions not checked: {missing}")
+    if not {"other_process", "substitute"} <= kinds:
+        why39.append(f"kinds missing: {sorted({'other_process', 'substitute'} - kinds)}")
+    funded = [a.get("name") for a in alts if a.get("maturity") == "production" or a.get("funded")]
+    r["B39"] = (bool(why39), "; ".join(why39) if why39 else f"{len(alts)} alternatives over {sorted(regions)}; funded or in production: {funded}")
     fu = f.get("funding") or {}
     keys = ("cash", "monthly_burn", "months_to_revenue", "capex_to_scale")
     if any(fu.get(k) is None for k in keys):
@@ -266,7 +311,11 @@ def score(case: dict, roster: dict) -> dict:
 
 # Clearing a question needs direct evidence; proxies may only raise concern (references/evaluation.md).
 DIRECT = {"B35": {"funding"}, "B3": {"funding", "customer"}, "B34": {"patent"}, "B13": {"customer", "quality"},
-          "B1": {"customer"}, "B36": {"customer"}, "B10": {"quality", "facility"}, "B12": {"customer"}}
+          "B1": {"customer"}, "B36": {"customer"}, "B10": {"quality", "facility"}, "B12": {"customer"},
+          "B37": {"benchmark"}, "B38": {"customer", "benchmark"}}
+# Burden of proof: for these venture types the claimed technical edge is the company's to prove, so an
+# open question in the technology dimension counts against it, not as neutral (references/evaluation.md).
+BURDEN = {"deep_tech": {"B37", "B38", "B39"}, "hardware": {"B37", "B39"}}
 
 
 def infer(code: str, signals: list) -> dict:
@@ -293,6 +342,11 @@ def evaluate(res: dict) -> dict:
         inf = infer(u["code"], res["signals"])
         state[u["code"]] = ({"likely issue": "likely issue", "likely fine": "likely fine"}.get(inf["status"], "open"), inf["confidence"])
     value = {"issue": -1.0, "likely issue": -0.5, "open": 0.0, "likely fine": 0.5, "pass": 1.0}
+    burden = BURDEN.get(res.get("venture_type"), set())
+    for c in burden:
+        if state.get(c, ("",))[0] == "open":
+            state[c] = ("open (burden)", state[c][1])
+    value["open (burden)"] = -0.5
     dims = []
     for name, codes in DIMENSIONS.items():
         cs = [c for c in codes if c in state]
@@ -300,15 +354,18 @@ def evaluate(res: dict) -> dict:
             continue
         w = sum(weight[c] for c in cs)
         score = sum(value[state[c][0]] * weight[c] for c in cs) / w
-        known = sum(weight[c] for c in cs if state[c][0] != "open") / w
+        known = sum(weight[c] for c in cs if not state[c][0].startswith("open")) / w
         label = "unknown" if known < 0.34 else ("strong" if score >= 0.5 else "adequate" if score >= 0.1 else "weak" if score > -0.5 else "critical")
-        conf = "high" if known >= 0.75 and all(state[c][1] in ("high", "medium") for c in cs if state[c][0] != "open") else ("medium" if known >= 0.5 else "low")
+        burdened = any(state[c][0] == "open (burden)" for c in cs)
+        if burdened and known < 0.34:
+            label = "weak" if score > -0.5 else "critical"  # unproven claims do not hide behind "unknown"
+        conf = "high" if known >= 0.75 and all(state[c][1] in ("high", "medium") for c in cs if not state[c][0].startswith("open")) else ("medium" if known >= 0.5 else "low")
         dims.append({"dimension": name, "rating": label, "score": round(score, 2), "evidence": round(known, 2), "confidence": conf,
                      "codes": {c: state[c][0] for c in cs}})
     rated = [d for d in dims if d["rating"] != "unknown"]
     weakest = min(rated, key=lambda d: d["score"]) if rated else None
     strongest = max(rated, key=lambda d: d["score"]) if rated else None
-    swing = sorted((u for u in res["unknown"] if state[u["code"]][0] == "open" or state[u["code"]][0].startswith("likely")),
+    swing = sorted((u for u in res["unknown"] if state[u["code"]][0].startswith(("open", "likely"))),
                    key=lambda u: -u["score"])[:3]
     return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
 

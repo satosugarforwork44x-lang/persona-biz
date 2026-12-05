@@ -93,6 +93,13 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Reichheld, F. F., & Sasser, W. E. (1990). Zero defections: Quality comes to services. *Harvard Business Review*, September–October. — retention and profit; the size of the effect has been disputed, so use the direction, not the number (B36).
 - † Japan Patent Act, Articles 64–65 (publication, request for early publication, compensation after publication). — signal catalogue.
 
+## Technology and competition
+
+- † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).
+- Christensen, C. M. (1997). *The Innovator's Dilemma*. Harvard Business School Press. — performance oversupply (B38).
+- † Porter, M. E. (1979). How competitive forces shape strategy. *Harvard Business Review*, 57(2), 137–145. — substitutes and new entrants (B39).
+- † Kandlikar, S. G. (2005). High flux heat removal with microchannels: A roadmap of challenges and opportunities. *Heat Transfer Engineering*, 26(8), 5–14. — pressure drop and fouling of fine channels (B38, worked example).
+
 ## Review meeting and personas
 
 - Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups. *JPSP*.

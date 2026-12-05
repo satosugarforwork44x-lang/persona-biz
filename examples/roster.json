@@ -10,7 +10,8 @@
   "H": "Team and organisation (social dilemmas)",
   "I": "Critics and regulators",
   "J": "AI and information systems",
-  "K": "Intellectual property"
+  "K": "Intellectual property",
+  "L": "Technology and competition"
  },
  "personas": [
   {
@@ -35,7 +36,8 @@
     "B10",
     "B21",
     "B34",
-    "B35"
+    "B35",
+    "B37"
    ],
    "source": "MacMillan et al. 1985"
   },
@@ -678,7 +680,8 @@
    "stance": "persuade",
    "criteria": "Can it be copied; how will we respond",
    "likely_issues": [
-    "B8"
+    "B8",
+    "B39"
    ],
    "source": "Teece 2010; Casadesus-Masanell & Zhu 2013"
   },
@@ -1395,7 +1398,9 @@
    "likely_issues": [
     "B35",
     "B34",
-    "B10"
+    "B10",
+    "B37",
+    "B38"
    ],
    "source": "Auerswald & Branscomb 2003; Haeussler et al. 2014"
   },
@@ -1461,6 +1466,102 @@
     "B36"
    ],
    "source": "Grönroos 1994; Berry 1995"
+  },
+  {
+   "id": "R068",
+   "group": "L",
+   "title": {
+    "ja": "顧客側の熱・システムアーキテクト",
+    "en": "Customer's system architect (chooses the architecture)",
+    "de": "Systemarchitekt des Kunden"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "decider",
+   "criteria": "Which architecture solves my problem at the lowest total cost; what parameter do I actually need, and what does the extra margin cost me (pressure drop, clogging, qualification)",
+   "likely_issues": [
+    "B38",
+    "B37",
+    "B13"
+   ],
+   "source": "Bower & Christensen 1995; Kim & Mauborgne 2000"
+  },
+  {
+   "id": "R069",
+   "group": "L",
+   "title": {
+    "ja": "最有力代替技術の供給者",
+    "en": "Supplier of the strongest alternative",
+    "de": "Anbieter der stärksten Alternative"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "guard",
+   "criteria": "Already in production with a different process; wins on qualified capacity, Cpk and price before the newcomer's edge matters",
+   "likely_issues": [
+    "B37",
+    "B39",
+    "B8"
+   ],
+   "source": "Porter 1979; Bower & Christensen 1995"
+  },
+  {
+   "id": "R070",
+   "group": "L",
+   "title": {
+    "ja": "量産規模の海外競合（中国の金属AMメーカー等）",
+    "en": "Scale competitor abroad (e.g. Chinese metal-AM makers)",
+    "de": "Skalierter Wettbewerber im Ausland (z. B. chinesische Metall-AM-Hersteller)"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "guard",
+   "criteria": "Installed base, government support and cost; copies the application once it is proven",
+   "likely_issues": [
+    "B39",
+    "B8",
+    "B12"
+   ],
+   "source": "Porter 1979; Teece 1986"
+  },
+  {
+   "id": "R071",
+   "group": "L",
+   "title": {
+    "ja": "独立ベンチマーク評価者（試験機関・技術アナリスト）",
+    "en": "Independent benchmark evaluator (test lab, technology analyst)",
+    "de": "Unabhängiger Benchmark-Prüfer"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Same boundary conditions, same metric (thermal resistance at equal pumping power), against the best alternative, by someone without a stake",
+   "likely_issues": [
+    "B37",
+    "B38",
+    "B39"
+   ],
+   "source": "Kim & Mauborgne 2000; Bower & Christensen 1995"
   }
  ]
 }

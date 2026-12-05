@@ -11,12 +11,12 @@
 | B5 | Most numbers rest on assumptions | new_business, startup, ma, oem, system | half or more of `sources` are of type `assumption` | Marshall et al. 2015 (by analogy) | R004, R005, R006, R033, R044 |
 | B6 | Team evidence missing | startup, new_business | `team.evidence` empty | MacMillan et al. 1985 | R001, R002, R003 |
 | B7 | Front-end homework skipped | new_business, startup, oem | any of market study, screening, preliminary market assessment not done | Cooper & Kleinschmidt 1986; Koen et al. 2001 | R001, R002, R004 |
-| B8 | Value capture unclear (copyable, no complementary assets) | new_business, startup, ma | `value_capture` empty | Teece 2010; Gans & Stern 2003 | R003, R031, R032, R037, R044, R060, R062 |
+| B8 | Value capture unclear (copyable, no complementary assets) | new_business, startup, ma | `value_capture` empty, or patent position thin (B34) without `complementary_assets` | Teece 1986 †; Teece 2010; Gans & Stern 2003 | R003, R031, R032, R037, R044, R060, R062, R069, R070 |
 | B9 | Supply chain type does not fit the product | new_business, startup, oem | functional product with responsive chain, innovative with efficient chain, or either missing | Fisher 1997 | R007, R008, R011, R025 |
 | B10 | Ramp-up plans capacity before yield | oem, new_business, startup | `ramp.priority` = `capacity` or no `ramp.yield_plan` | Bohn & Terwiesch 1999 | R001, R014, R015, R020, R064 |
 | B11 | Cost-first spec: design mean misses a requirement | oem | a design mean is beyond its limit (`margin.py`) | Taguchi & Clausing 1990 | R013, R018 |
-| B12 | Quote above the customer's target (red flag) | oem | quoted price above target price | Cooper & Slagmulder 1997; Brandenburger & Stuart 1996 | R012, R016, R024 |
-| B13 | Capability below requirement: award without technical clearance | oem | any requirement below the required Cpk | AIAG/VDA practice (outside the list); Bohn & Terwiesch 1999 | R013, R014, R018, R019, R021, R024 |
+| B12 | Quote above the customer's target (red flag) | oem | quoted price above target price | Cooper & Slagmulder 1997; Brandenburger & Stuart 1996 | R012, R016, R024, R070 |
+| B13 | Capability below requirement: award without technical clearance | oem | any requirement below the required Cpk | AIAG/VDA practice (outside the list); Bohn & Terwiesch 1999 | R013, R014, R018, R019, R021, R024, R068 |
 | B14 | Change requests after award not priced | oem | no `oem.quote.change_contingency` | Cooper 2017 | R012, R015, R017, R022, R023 |
 | B15 | Single source or asset-specific dependency unmitigated | oem, new_business, startup | single source without mitigation | Riordan & Williamson 1985 | R022, R026 |
 | B16 | Relies on price promotions | new_business, startup | promotion share ≥ 30 % (assumption) | Yoo et al. 2000; Mela et al. 1997 | R010, R028, R029, R030 |
@@ -40,6 +40,9 @@
 | B34 | Patent position thin or unclear (families, countries, licence, freedom to operate) | startup, new_business, ma, oem | one patent family or fewer; international market without PCT or foreign filings; licence not exclusive or unknown; no freedom-to-operate check | Teece 1986 †; Gans & Stern 2003; Haeussler, Harhoff & Mueller 2014 † | R001, R060, R061, R062, R063, R064 |
 | B35 | Funding gap to mass production (valley of death) | startup, new_business | cash, burn, months to revenue or capex to scale missing, or cash below burn × months + capex | Auerswald & Branscomb 2003 †; Bohn & Terwiesch 1999 | R001, R005, R064, R065 |
 | B36 | Customer retention unproven (churn, repeat orders, lifetime value) | startup, new_business, system | no churn or repeat-order data, or CLV/CAC below 3 (assumption) | Reichheld & Sasser 1990 † (disputed size); Kumar & Reinartz 2016; Grönroos 1994 | R003, R028, R066, R067 |
+| B37 | No independent head-to-head benchmark against the strongest alternative | startup, new_business, ma, oem | no `technology.benchmarks` entry that is independent, `better`, and against a production alternative | Bower & Christensen 1995 †; Kim & Mauborgne 2000 | R001, R064, R068, R069, R071 |
+| B38 | Key parameter not tied to the application's need (overshoot) or substitutes ignored | startup, new_business, ma, oem | `key_parameter.need` missing; ours beyond need by more than 3x (assumption) with no customer paying; parameter cost not addressed; substitutes without `position_vs_substitutes` | Bower & Christensen 1995 †; Kandlikar 2005 † | R064, R068, R071 |
+| B39 | Competitive landscape incomplete (other processes, regions incl. China, substitutes) | startup, new_business, ma, oem | fewer than 3 alternatives (assumption); US, EU, CN or JP not checked; no `other_process` or no `substitute` alternative | Porter 1979 †; Teece 1986 † | R031, R069, R070, R071 |
 
 Every applicable issue has at least one owner in every scene; `examples/selftest.sh` checks this. If a report shows **Roster gap**, add an archetype before trusting the ranking.
 

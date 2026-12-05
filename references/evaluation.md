@@ -15,6 +15,7 @@ Dimension score = persona-weighted mean of its checks. Rating: strong ≥ 0.5, a
 | Dimension | Checks |
 |---|---|
 | Market and customer | B1, B2, B9, B16, B36 |
+| Technology and differentiation | B37, B38, B39 |
 | Value capture and IP | B8, B34 |
 | Scale-up and quality | B10, B11, B13, B14, B15, B24 |
 | Finance | B3, B4, B12, B35 |
@@ -34,3 +35,7 @@ Job postings, salaries, incubator residence and awards are proxies. They may mak
 - Draft verdicts per persona: `hold (inferred)` where signals lean to risk on their checks, `ask first` where their checks are open
 
 Write the narrative from these, and keep three things apart: what the facts show, what the signals suggest, and what is unknown. Never turn the evaluation into investment advice.
+
+## Burden of proof for technology claims
+
+For `deep_tech` and `hardware`, an open technology question (B37, B38, B39) counts as −0.5 instead of 0, and the dimension is rated `weak` or `critical` instead of `unknown`. The company claims the edge; until an independent benchmark against the strongest production alternative exists and the application's need for the key parameter is shown, the edge is unproven. Benchmarks the company ran itself are proxies: `benchmark` signals clear B37 or B38 only when independent (`technology.md`).

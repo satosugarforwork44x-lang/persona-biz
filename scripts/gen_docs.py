@@ -18,7 +18,7 @@ RULE = {
     "B1": "`facts.customer_evidence` empty", "B2": "`facts.pricing.method` missing or `cost_plus`",
     "B3": "price, unit cost or volume missing, or without `*_source`", "B4": "`costing.allocation` = `volume_based` with more than one variant",
     "B5": "half or more of `sources` are of type `assumption`", "B6": "`team.evidence` empty",
-    "B7": "any of market study, screening, preliminary market assessment not done", "B8": "`value_capture` empty",
+    "B7": "any of market study, screening, preliminary market assessment not done", "B8": "`value_capture` empty, or patent position thin (B34) without `complementary_assets`",
     "B9": "functional product with responsive chain, innovative with efficient chain, or either missing",
     "B10": "`ramp.priority` = `capacity` or no `ramp.yield_plan`", "B11": "a design mean is beyond its limit (`margin.py`)",
     "B12": "quoted price above target price", "B13": "any requirement below the required Cpk",
@@ -36,11 +36,14 @@ RULE = {
     "B34": "one patent family or fewer; international market without PCT or foreign filings; licence not exclusive or unknown; no freedom-to-operate check",
     "B35": "cash, burn, months to revenue or capex to scale missing, or cash below burn × months + capex",
     "B36": "no churn or repeat-order data, or CLV/CAC below 3 (assumption)",
+    "B37": "no `technology.benchmarks` entry that is independent, `better`, and against a production alternative",
+    "B38": "`key_parameter.need` missing; ours beyond need by more than 3x (assumption) with no customer paying; parameter cost not addressed; substitutes without `position_vs_substitutes`",
+    "B39": "fewer than 3 alternatives (assumption); US, EU, CN or JP not checked; no `other_process` or no `substitute` alternative",
 }
 SRC = {
     "B1": "Kim & Mauborgne 2000; Lilien et al. 2002", "B2": "Kim & Mauborgne 2000", "B3": "Cooper & Kleinschmidt 1986",
     "B4": "Cooper & Kaplan 1988; Kaplan & Anderson 2004", "B5": "Marshall et al. 2015 (by analogy)", "B6": "MacMillan et al. 1985",
-    "B7": "Cooper & Kleinschmidt 1986; Koen et al. 2001", "B8": "Teece 2010; Gans & Stern 2003", "B9": "Fisher 1997",
+    "B7": "Cooper & Kleinschmidt 1986; Koen et al. 2001", "B8": "Teece 1986 †; Teece 2010; Gans & Stern 2003", "B9": "Fisher 1997",
     "B10": "Bohn & Terwiesch 1999", "B11": "Taguchi & Clausing 1990", "B12": "Cooper & Slagmulder 1997; Brandenburger & Stuart 1996",
     "B13": "AIAG/VDA practice (outside the list); Bohn & Terwiesch 1999", "B14": "Cooper 2017", "B15": "Riordan & Williamson 1985",
     "B16": "Yoo et al. 2000; Mela et al. 1997", "B17": "Brandenburger & Stuart 1996",
@@ -52,6 +55,8 @@ SRC = {
     "B31": "Dell'Acqua et al. 2023", "B32": "assumption (provider terms change)", "B33": "Pisano & Shih 2009; Prahalad & Hamel 1990",
     "B34": "Teece 1986 †; Gans & Stern 2003; Haeussler, Harhoff & Mueller 2014 †", "B35": "Auerswald & Branscomb 2003 †; Bohn & Terwiesch 1999",
     "B36": "Reichheld & Sasser 1990 † (disputed size); Kumar & Reinartz 2016; Grönroos 1994",
+    "B37": "Bower & Christensen 1995 †; Kim & Mauborgne 2000", "B38": "Bower & Christensen 1995 †; Kandlikar 2005 †",
+    "B39": "Porter 1979 †; Teece 1986 †",
 }
 
 

@@ -42,6 +42,8 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `ip.{families, countries, pct, granted, international_market, licence: {exclusive, field}, fto, trade_secret_plan}` | B34 | `{"families": 1, "pct": false, "licence": {"exclusive": null}}` |
 | `funding.{cash, monthly_burn, months_to_revenue, capex_to_scale}` | B35 | same currency; capex to the first mass-production line |
 | `retention.{churn_monthly, repeat_rate, clv, cac}` | B36 | for parts makers, repeat orders count as retention |
+| `value_capture[]`, `complementary_assets[]` | B8 | a filed patent or licence alone does not pass when B34 finds the patent position thin |
+| `technology.{key_parameter, alternatives[], regions_checked, position_vs_substitutes, benchmarks[]}` | B37–B39 | see `technology.md`; the landscape is the reviewer's own research |
 | `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, implies: [codes]}`; inferences, see `signals.md` |
 
 ## oem

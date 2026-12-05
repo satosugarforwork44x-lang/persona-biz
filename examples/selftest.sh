@@ -84,6 +84,30 @@ risky = [{"kind": "hiring", "lean": "risk", "strength": 2, "implies": ["B10"], "
 assert infer("B10", risky)["status"] == "likely issue", "proxies may raise concern"
 assert score(oi2, {"personas": roster})["evaluation"]["dimensions"], "evaluation present"
 print("B35/B36 and signals ok; evaluation: proxies raise concern, only direct evidence clears")
+# technology: overshoot, independent benchmark, landscape, burden of proof, B8 needs complementary assets
+t = copy.deepcopy(json.load(open("case.startup.example.json")))
+alts = [{"name": "LPBF copper", "kind": "other_process", "maturity": "production", "region": "CN"},
+        {"name": "skived fins", "kind": "same_function", "maturity": "production", "region": "US"},
+        {"name": "immersion", "kind": "substitute", "maturity": "production", "region": "EU"}]
+t["facts"]["technology"] = {"key_parameter": {"name": "feature", "ours": 10, "need": 100, "unit": "um", "smaller_is_better": True},
+                            "alternatives": alts, "regions_checked": ["US", "EU", "CN", "JP"], "position_vs_substitutes": "works inside immersion tanks too",
+                            "benchmarks": [{"against": "LPBF copper", "independent": False, "result": "better"}]}
+codes = {i["code"] for i in score(t, {"personas": roster})["issues"]}
+assert {"B37", "B38"} <= codes and "B39" not in codes, "10 um vs need 100 is overshoot; own benchmark does not count"
+t["facts"]["technology"]["key_parameter"]["customer_pays_for_it"] = True
+t["facts"]["technology"]["benchmarks"][0]["independent"] = True
+codes = {i["code"] for i in score(t, {"personas": roster})["issues"]}
+assert not {"B37", "B38"} & codes, "independent win and a paying customer clear B37/B38"
+t["facts"]["technology"]["regions_checked"] = ["US", "JP"]
+assert "B39" in {i["code"] for i in score(t, {"personas": roster})["issues"]}, "landscape without CN/EU is incomplete"
+t["facts"]["value_capture"] = ["licence"]; t["facts"]["ip"] = {"families": 1}; t["facts"].pop("complementary_assets", None)
+assert "B8" in {i["code"] for i in score(t, {"personas": roster})["issues"]}, "licence + thin patents without complementary assets"
+b = copy.deepcopy(oi); b["facts"]["venture_type"] = "deep_tech"
+b["facts"]["technology"] = {"alternatives": alts, "regions_checked": ["US", "EU", "CN", "JP"]}
+dims = {d["dimension"]: d for d in score(b, {"personas": roster})["evaluation"]["dimensions"]}
+td = dims["Technology and differentiation"]
+assert td["rating"] in ("weak", "critical") and td["codes"]["B37"] == "open (burden)", f"deep tech cannot hide behind unknown: {td}"
+print("technology ok: overshoot, independent benchmark, landscape incl. CN, burden of proof, B8 needs complementary assets")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

@@ -40,7 +40,7 @@ Set `facts.venture_type`; the report names the typical traps to look at first. A
 
 | Type | Typical traps | Why | Sources |
 |---|---|---|---|
-| `deep_tech` (new materials, process, hardware from research) | B35 funding gap to mass production, B10 ramp-up yield, B13 capability at qualification, B34 patent position | Lab success does not pay for a factory; private money avoids the gap between invention and innovation; yield decides the economics of a new process | Auerswald & Branscomb 2003; Bohn & Terwiesch 1999; Haeussler et al. 2014 |
-| `hardware` | B10, B15 single sources, B35, B13 | Tooling, suppliers and qualification take time and cash | Riordan & Williamson 1985; Fisher 1997 |
+| `deep_tech` (new materials, process, hardware from research) | B38 overshoot or no need, B37 no independent benchmark, B39 landscape (incl. China), B35 funding gap to mass production, B10 ramp-up yield, B13 capability at qualification, B34 patent position | Lab success does not pay for a factory; private money avoids the gap between invention and innovation; yield decides the economics of a new process | Auerswald & Branscomb 2003; Bohn & Terwiesch 1999; Haeussler et al. 2014 |
+| `hardware` | B39 landscape, B10, B15 single sources, B35, B13 | Tooling, suppliers and qualification take time and cash | Riordan & Williamson 1985; Fisher 1997 |
 | `software` (IT, SaaS, apps) | B36 retention, B30 lock-in (both directions), B8 copyable, B16 promotions | Winning the first customers is comparatively easy because there is no factory; keeping them is the business; copying is cheap | Reichheld & Sasser 1990 (effect size disputed); Kumar & Reinartz 2016; Grönroos 1994; Teece 2010 |
 | `service` | B36, B3, B20 | Value is created in each delivery; people and processes carry the quality | Grönroos 2006; Berry 1995 |
