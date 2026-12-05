@@ -108,6 +108,27 @@ dims = {d["dimension"]: d for d in score(b, {"personas": roster})["evaluation"][
 td = dims["Technology and differentiation"]
 assert td["rating"] in ("weak", "critical") and td["codes"]["B37"] == "open (burden)", f"deep tech cannot hide behind unknown: {td}"
 print("technology ok: overshoot, independent benchmark, landscape incl. CN, burden of proof, B8 needs complementary assets")
+# feasibility, cost, supply, alternatives
+fz = copy.deepcopy(json.load(open("case.startup.example.json")))
+fz["facts"]["technology"] = {"key_parameter": {"name": "feature", "ours": 10, "need": 100, "unit": "um", "smaller_is_better": True}}
+fz["facts"]["reliability"] = {"materials": ["copper"], "loop_materials": ["aluminium", "stainless"], "mates_with": ["silicon"], "wetted": True,
+                              "additive": True, "wall_um": 50, "corrosion_um_per_year": 10, "life_years": 5,
+                              "mechanisms": [{"name": "erosion_corrosion", "result": "pass"}]}
+from score_case import required_mechanisms
+req = required_mechanisms(fz["facts"]["reliability"], fz["facts"]["technology"]["key_parameter"])
+assert {"galvanic", "thermal_fatigue", "clogging_fouling", "porosity_residue"} <= set(req), req
+fz["facts"]["manufacturing"] = {"cost_per_unit": 400, "throughput_per_month": 500, "yield": 0.7, "alternative_costs": {"skived": 120}}
+fz["facts"]["supply"] = {"sites": [{"location": "X", "status": "operating"}], "critical_inputs": [{"name": "gel", "sources": 1, "countries": ["JP"]}]}
+fz["facts"]["options"] = [{"market": "A", "need": 200}, {"market": "B", "need": 20, "competition": "low"}]
+r = score(fz, {"personas": roster})
+iss = {i["code"]: i["evidence"] for i in r["issues"]}
+assert "B40" in iss and "corrosion life ≈ 5.0 y" in iss["B40"], iss.get("B40")
+assert "B41" in iss and "B42" in iss and "B43" not in iss, "cost above alternative, one site, two options assessed"
+assert [o["fit"] for o in r["options"]] == ["needed", "overshoot"], "the market that needs 20 um comes first"
+assert any(v["id"] == "R076" and v["verdict"] == "propose alternatives" for v in r["verdicts"]), "proposer speaks up"
+fz["facts"]["options"] = []
+assert "B43" in {i["code"] for i in score(fz, {"personas": roster})["issues"]}, "no alternatives assessed"
+print("feasibility ok: mechanisms from materials, corrosion life, cost vs alternative, one site, options ranked, proposer")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

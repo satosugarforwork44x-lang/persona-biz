@@ -35,7 +35,7 @@ A technology review asks three questions, in this order. Answer them from the re
 
 ## Burden of proof
 
-For `deep_tech` (B37, B38, B39) and `hardware` (B37, B39), an open question counts as −0.5 and the dimension cannot be rated `unknown`: the claimed edge is the company's to prove. A review that cannot find an independent benchmark rates the technology `weak`, not "unknown".
+For `deep_tech` (B37–B41) and `hardware` (B37, B39–B42), an open question counts as −0.5 and the dimension cannot be rated `unknown`: the claimed edge is the company's to prove. A review that cannot find an independent benchmark rates the technology `weak`, not "unknown".
 
 ## Searches that should precede every technology review
 

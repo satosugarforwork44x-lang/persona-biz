@@ -14,8 +14,9 @@ Dimension score = persona-weighted mean of its checks. Rating: strong ≥ 0.5, a
 
 | Dimension | Checks |
 |---|---|
-| Market and customer | B1, B2, B9, B16, B36 |
+| Market and customer | B1, B2, B9, B16, B36, B43 |
 | Technology and differentiation | B37, B38, B39 |
+| Feasibility, cost and supply | B40, B41, B42 |
 | Value capture and IP | B8, B34 |
 | Scale-up and quality | B10, B11, B13, B14, B15, B24 |
 | Finance | B3, B4, B12, B35 |
@@ -38,4 +39,4 @@ Write the narrative from these, and keep three things apart: what the facts show
 
 ## Burden of proof for technology claims
 
-For `deep_tech` and `hardware`, an open technology question (B37, B38, B39) counts as −0.5 instead of 0, and the dimension is rated `weak` or `critical` instead of `unknown`. The company claims the edge; until an independent benchmark against the strongest production alternative exists and the application's need for the key parameter is shown, the edge is unproven. Benchmarks the company ran itself are proxies: `benchmark` signals clear B37 or B38 only when independent (`technology.md`).
+For `deep_tech` (B37–B41) and `hardware` (B37, B39–B42), an open technology or feasibility question counts as −0.5 instead of 0, and the dimension is rated `weak` or `critical` instead of `unknown`. The company claims the edge; until an independent benchmark against the strongest production alternative exists and the application's need for the key parameter is shown, the edge is unproven. Benchmarks the company ran itself are proxies: `benchmark` signals clear B37 or B38 only when independent (`technology.md`).

@@ -11,7 +11,8 @@
   "I": "Critics and regulators",
   "J": "AI and information systems",
   "K": "Intellectual property",
-  "L": "Technology and competition"
+  "L": "Technology and competition",
+  "M": "Market fit, feasibility and alternatives"
  },
  "personas": [
   {
@@ -37,7 +38,8 @@
     "B21",
     "B34",
     "B35",
-    "B37"
+    "B37",
+    "B41"
    ],
    "source": "MacMillan et al. 1985"
   },
@@ -1487,7 +1489,8 @@
    "likely_issues": [
     "B38",
     "B37",
-    "B13"
+    "B13",
+    "B40"
    ],
    "source": "Bower & Christensen 1995; Kim & Mauborgne 2000"
   },
@@ -1562,6 +1565,124 @@
     "B39"
    ],
    "source": "Kim & Mauborgne 2000; Bower & Christensen 1995"
+  },
+  {
+   "id": "R072",
+   "group": "M",
+   "title": {
+    "ja": "展開市場の技術動向アナリスト（代替技術の台頭を見る）",
+    "en": "Target-market technology analyst (watches rising alternatives)",
+    "de": "Technologieanalyst des Zielmarkts (beobachtet aufkommende Alternativen)"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Is the edge real in this market today and in three years: which alternatives are rising, how fast, with what money; is the technology feasible at the market's conditions",
+   "likely_issues": [
+    "B39",
+    "B37",
+    "B38",
+    "B41"
+   ],
+   "source": "Porter 1979; Bower & Christensen 1995; Gruber et al. 2008"
+  },
+  {
+   "id": "R073",
+   "group": "M",
+   "title": {
+    "ja": "量産原価・生産性エンジニア",
+    "en": "Manufacturing cost and productivity engineer",
+    "de": "Ingenieur für Serienkosten und Produktivität"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Cost per part, throughput, yield and readiness compared with the cheapest alternative at the same volume",
+   "likely_issues": [
+    "B41",
+    "B10",
+    "B3"
+   ],
+   "source": "Bohn & Terwiesch 1999; Cooper & Kaplan 1988; DoD MRL Deskbook †"
+  },
+  {
+   "id": "R074",
+   "group": "M",
+   "title": {
+    "ja": "供給安定性・生産拠点の担当",
+    "en": "Supply stability and site planner",
+    "de": "Verantwortlicher für Versorgungssicherheit und Standorte"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "Where it is made, how many sites, which inputs come from one source or one country, what happens when a site or an export route closes",
+   "likely_issues": [
+    "B42",
+    "B15"
+   ],
+   "source": "Chopra & Sodhi 2004 †; Riordan & Williamson 1985"
+  },
+  {
+   "id": "R075",
+   "group": "M",
+   "title": {
+    "ja": "信頼性・故障物理エンジニア",
+    "en": "Reliability and physics-of-failure engineer",
+    "de": "Zuverlässigkeits- und Physics-of-Failure-Ingenieur"
+   },
+   "weight": 3,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma",
+    "oem"
+   ],
+   "stance": "reviewer",
+   "criteria": "What fails over life: galvanic and erosion corrosion with mixed metals, electrochemical migration at fine pitch, thermal fatigue from CTE mismatch, clogging; finer features have less margin",
+   "likely_issues": [
+    "B40",
+    "B13"
+   ],
+   "source": "ASHRAE/OCP wetted-material guidance †; Lando et al. 1979 †"
+  },
+  {
+   "id": "R076",
+   "group": "M",
+   "title": {
+    "ja": "代替案の提案者（用途探索・転用）",
+    "en": "Alternatives proposer (application scout, pivot)",
+    "de": "Alternativen-Entwickler (Anwendungssuche, Pivot)"
+   },
+   "weight": 2,
+   "scenes": [
+    "startup",
+    "new_business",
+    "ma"
+   ],
+   "stance": "proposer",
+   "criteria": "If the target market is weak, where is the key parameter actually needed; which path reuses the know-how (other market, licence, component, process service)",
+   "likely_issues": [
+    "B43",
+    "B38",
+    "B37"
+   ],
+   "source": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †; Ries 2011"
   }
  ]
 }

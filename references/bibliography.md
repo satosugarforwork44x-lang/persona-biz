@@ -100,6 +100,17 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Porter, M. E. (1979). How competitive forces shape strategy. *Harvard Business Review*, 57(2), 137–145. — substitutes and new entrants (B39).
 - † Kandlikar, S. G. (2005). High flux heat removal with microchannels: A roadmap of challenges and opportunities. *Heat Transfer Engineering*, 26(8), 5–14. — pressure drop and fouling of fine channels (B38, worked example).
 
+- † Gruber, M., MacMillan, I. C., & Thompson, J. D. (2008). Look before you leap: Market opportunity identification in emerging technology firms. *Management Science*, 54(9), 1652–1665. — identify several markets before choosing the first (B43).
+- † Ansoff, H. I. (1957). Strategies for diversification. *Harvard Business Review*, 35(5), 113–124. — product–market paths (B43).
+- † Chopra, S., & Sodhi, M. S. (2004). Managing risk to avoid supply-chain breakdown. *MIT Sloan Management Review*, 46(1), 53–61. — supply risk categories and mitigation (B42).
+- † US DoD. *Manufacturing Readiness Level (MRL) Deskbook*. — readiness levels for production (B41).
+
+## Reliability
+
+- † ASHRAE TC 9.9 liquid-cooling guidance and OCP cold-plate / PG25 documents (wetted materials, inhibited fluids; OCP PG25 Guidelines v1.0.0, 2026). — mixed-metal loops and galvanic corrosion (B40).
+- † Lando, D. J., Mitchell, J. P., & Welsher, T. L. (1979). Conductive anodic filaments in reinforced polymeric dielectrics: Formation and prevention. *IRPS 1979*. — first naming of CAF (B40).
+- † IPC-TM-650 2.6.25 (CAF resistance test) and IPC-9691B user guide. — electrochemical migration tests (B40).
+
 ## Review meeting and personas
 
 - Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups. *JPSP*.
