@@ -1,0 +1,79 @@
+{
+ "name": "Example: a carmaker's recovery plan (fictional)",
+ "scene": "turnaround",
+ "stage": "year 2 of a two-year plan",
+ "perspective": "outside_in",
+ "sources": {
+  "F1": {
+   "type": "document",
+   "text": "Fictional annual report"
+  },
+  "F2": {
+   "type": "document",
+   "text": "Fictional rating report"
+  }
+ },
+ "facts": {
+  "status": {
+   "checked": true,
+   "sources": [
+    "F1",
+    "F2"
+   ],
+   "net_assets": 3000,
+   "revenue": 100000,
+   "net_loss": 4000,
+   "rating": "BB"
+  },
+  "turnaround": {
+   "plan": {
+    "name": "Plan X",
+    "start": "Y1",
+    "end": "Y2",
+    "elapsed_share": 0.75
+   },
+   "cost": {
+    "target": 5000,
+    "achieved": 3000,
+    "from_deferral": 1200
+   },
+   "profit": {
+    "reported_op": 600,
+    "one_offs": [
+     {
+      "name": "provision release",
+      "amount": 900
+     }
+    ]
+   },
+   "liquidity": {
+    "cash": 20000,
+    "undrawn_lines": 20000,
+    "fcf_annual": -5000,
+    "maturities_24m": 4000
+   },
+   "volume": {
+    "initial_guidance": 3100,
+    "current_guidance": 2950,
+    "market_exposure": {
+     "China": {
+      "trend": "down",
+      "note": "price war"
+     }
+    }
+   },
+   "pipeline": {
+    "paused_programs": "advanced programmes after the plan",
+    "restart_plan": null,
+    "lineup_age_years": 5.5
+   },
+   "portfolio": {
+    "models_before": 56,
+    "models_after": 45,
+    "families": 3,
+    "families_share": 0.8
+   }
+  },
+  "signals": []
+ }
+}

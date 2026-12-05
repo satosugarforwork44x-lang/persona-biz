@@ -98,6 +98,13 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Beaver, W. H. (1966). Financial ratios as predictors of failure. *Journal of Accounting Research*, 4, 71–111. — ratios signal failure years ahead (B46).
 - † Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. *Journal of Finance*, 23(4), 589–609. — Z-score (B46).
 
+## Turnaround
+
+- † Hambrick, D. C., & D'Aveni, R. A. (1988). Large corporate failures as downward spirals. *Administrative Science Quarterly*, 33(1), 1–23. (B47, B51)
+- † Slatter, S., & Lovett, D. (1999). *Corporate Turnaround: Managing Companies in Distress*. Penguin. (B48, B50)
+- † Kotter, J. P. (1995). Leading change: Why transformation efforts fail. *Harvard Business Review*, 73(2), 59–67. (B47)
+- † Clark, K. B., & Fujimoto, T. (1991). *Product Development Performance*. Harvard Business School Press. (B50, B51)
+
 ## Technology and competition
 
 - † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).

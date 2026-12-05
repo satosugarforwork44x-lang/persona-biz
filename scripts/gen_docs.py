@@ -45,6 +45,12 @@ RULE = {
     "B43": "fewer than 2 alternative markets or paths assessed (assumption)",
     "B45": "a `substitute` alternative in production, or one marked `bundled_free` (an incumbent gives it away), and no `position_vs_substitutes`",
     "B46": "`status` not checked; or payment default, restructuring, liquidation, business transferred, negative net assets, net loss above 10x revenue (assumption), capital reduction to cover a deficit. Failed (default, liquidation, sale, or restructuring with negative net assets) is a knock-out for the overall verdict",
+    "B47": "reported operating profit missing; one-offs ≥ 50 % of it (assumption) or underlying profit ≤ 0",
+    "B48": "savings trail the elapsed share of the plan by more than 10 points, or more than 30 % come from deferral (assumptions)",
+    "B49": "cash plus committed lines below 1.5x (two years of burn + 24-month maturities) (assumption)",
+    "B50": "volume guidance cut ≥ 3 %, average line-up age above 5 years, or a key market falling (assumptions)",
+    "B51": "development paused or engineering cut without a restart plan",
+    "B52": "models cut without a volume-transfer estimate (or below 50 %), no growth-segment coverage stated, or more powertrains per model without variant cost",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
@@ -69,6 +75,9 @@ SRC = {
     "B43": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †",
     "B45": "Porter 1979 † (substitutes); Bower & Christensen 1995 †",
     "B46": "Beaver 1966 †; Altman 1968 †; TSR / Teikoku Databank reports and official gazette notices (practice)",
+    "B47": "Kotter 1995 †; Hambrick & D'Aveni 1988 †", "B48": "Slatter & Lovett 1999 †", "B49": "Altman 1968 †; rating-agency practice",
+    "B50": "Slatter & Lovett 1999 †; Clark & Fujimoto 1991 †", "B51": "Hambrick & D'Aveni 1988 †; Clark & Fujimoto 1991 †",
+    "B52": "Cooper & Kaplan 1988 (complexity cost); Fisher 1997",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 

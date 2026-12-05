@@ -44,3 +44,7 @@ Set `facts.venture_type`; the report names the typical traps to look at first. A
 | `hardware` | B39 landscape, B40 reliability, B41 cost, B42 supply, B10, B15 single sources, B35, B13 | Tooling, suppliers and qualification take time and cash | Riordan & Williamson 1985; Fisher 1997 |
 | `software` (IT, SaaS, apps) | B36 retention, B30 lock-in (both directions), B8 copyable, B16 promotions | Winning the first customers is comparatively easy because there is no factory; keeping them is the business; copying is cheap | Reichheld & Sasser 1990 (effect size disputed); Kumar & Reinartz 2016; Grönroos 1994; Teece 2010 |
 | `service` | B36, B3, B20 | Value is created in each delivery; people and processes carry the quality | Grönroos 2006; Berry 1995 |
+
+## turnaround
+
+A large company's recovery or restructuring plan (cost cuts, plant closures, portfolio pruning, partnerships). Checks B47–B51 (`turnaround.md`) plus B46 going concern (a speculative-grade rating puts it in doubt), B19 spec cuts, B20 dissent, B3/B5 sourced numbers, B44 technical concerns. Archetypes in group N: rating analyst, transformation office, Tier-1 supplier, union, product planner, dealers, plant towns, board.

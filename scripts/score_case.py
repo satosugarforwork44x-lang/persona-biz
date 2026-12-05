@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from margin import analyse as margin_analyse  # noqa: E402
 import tech_panel  # noqa: E402
 
-SCENES = ("new_business", "startup", "ma", "oem", "system")
+SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround")
 TITLES = {
     "B1": "No evidence that customers have the problem", "B2": "Price built from cost, not from customer value",
     "B3": "Unit economics missing or unsourced", "B4": "Cost allocation distorts low-volume variants",
@@ -57,6 +57,12 @@ TITLES = {
     "B44": "Expected technical concerns not addressed (derived from materials, processes and domains)",
     "B45": "Substitutes or incumbent platforms can replace or bundle the offer; no stated position",
     "B46": "Going concern failed or in doubt (default, insolvency, restructuring, liquidation, business sold)",
+    "B47": "Profit recovery rests on one-off items (underlying profit not shown or negative)",
+    "B48": "Cost cuts behind plan, or bought by deferring investment and specification",
+    "B49": "Liquidity does not cover cash burn and maturities with margin",
+    "B50": "Revenue engine weak (volume guidance cut, ageing line-up, market exposure)",
+    "B51": "Future capability traded for the plan (paused development, engineering cuts without a restart plan)",
+    "B52": "Portfolio pruning unchecked (where the cut models' customers go, growth segments covered, variant complexity)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43"],
@@ -68,6 +74,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Team and organisation": ["B6", "B19", "B20", "B21", "B23"],
     "AI and systems": ["B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33"],
     "M&A": ["B17", "B18"],
+    "Turnaround": ["B47", "B48", "B49", "B50", "B51", "B52"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -75,7 +82,7 @@ TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a readin
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
-    "B1": ("new_business", "startup"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem"),
+    "B1": ("new_business", "startup"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem", "turnaround"),
     "B5": SCENES, "B6": ("startup", "new_business"), "B7": ("new_business", "startup", "oem"),
     "B8": ("new_business", "startup", "ma"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business", "startup"),
     "B11": ("oem",), "B12": ("oem",), "B13": ("oem",), "B14": ("oem",), "B15": ("oem", "new_business", "startup"),
@@ -89,7 +96,8 @@ APPLIES = {  # issue -> scenes where it is checked
     "B43": ("startup", "new_business", "ma"),
     "B44": SCENES,
     "B45": ("startup", "new_business", "ma", "oem"),
-    "B46": ("startup", "ma", "oem", "system"),  # the company, the target, the supplier, the vendor must still exist
+    "B46": ("startup", "ma", "oem", "system", "turnaround"),  # the company, the target, the supplier, the vendor must still exist
+    **{c: ("turnaround",) for c in ("B47", "B48", "B49", "B50", "B51", "B52")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -110,7 +118,10 @@ NEEDS = {
     "B37": ["facts.technology.benchmarks"], "B38": ["facts.technology.key_parameter.need"],
     "B40": ["facts.reliability"], "B41": ["facts.manufacturing"], "B42": ["facts.supply"],
     "B44": ["facts.technology.addressed"],
-    "B46": ["facts.status"],  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
+    "B46": ["facts.status"],
+    "B47": ["facts.turnaround.profit"], "B48": ["facts.turnaround.cost"], "B49": ["facts.turnaround.liquidity"],
+    "B50": ["facts.turnaround.volume"], "B51": ["facts.turnaround.pipeline"],
+    "B52": ["facts.turnaround.portfolio.volume_transfer"],  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -120,6 +131,13 @@ CTE_GAP = 5.0  # ppm/K mismatch that requires a thermal-cycling test (assumption
 FINE = 100.0  # um: features at or below this need clogging and migration checks (assumption)
 LIFE_SAFETY = 2.0  # estimated life must reach twice the required life (assumption)
 REGIONS = ("US", "EU", "CN", "JP")  # regions a landscape must cover; CN is the largest metal-AM base (references/technology.md)
+ONE_OFF_SHARE = 0.5  # one-off items above half of reported profit: recovery not shown (assumption)
+COST_LAG = 0.1  # cost savings may trail the elapsed share of the plan by 10 points (assumption)
+DEFERRAL_SHARE = 0.3  # savings from deferring investment above 30 % weaken the plan (assumption)
+LIQUIDITY_COVER = 1.5  # cash and committed lines over two years of burn plus 24-month maturities (assumption)
+VOLUME_CUT = 0.03  # a volume guidance cut of 3 % or more is a signal (assumption)
+LINEUP_AGE = 5.0  # average model age in years above which the line-up is ageing (assumption)
+INVESTMENT = ("A", "BBB", "Baa")  # S&P/Fitch AAA-BBB-, Moody's Aaa-Baa3; anything else is speculative grade
 LOSS_TO_REVENUE = 10.0  # net loss above 10x revenue puts going concern in doubt (assumption)
 OVERSHOOT = 3.0  # ours better than the need by more than this factor = overshoot (assumption, after Bower & Christensen 1995)
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
@@ -248,6 +266,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r["B39"] = (bool(why39), "; ".join(why39) if why39 else f"{len(alts)} alternatives over {sorted(regions)}; funded or in production: {funded}")
     r.update(feasibility(f, kp, alts))
     r["B46"] = going_concern(f.get("status"))
+    r.update(turnaround(f.get("turnaround") or {}))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -362,6 +381,76 @@ def feasibility(f: dict, kp: dict, alts: list) -> dict[str, tuple[bool, str]]:
     return r
 
 
+def turnaround(t: dict) -> dict[str, tuple[bool, str]]:
+    """B47-B51: is the recovery real, on time, funded, sold, and does it leave a future (references/turnaround.md)."""
+    r: dict[str, tuple[bool, str]] = {}
+    pr = t.get("profit") or {}
+    rep_op, offs = pr.get("reported_op"), pr.get("one_offs") or []
+    one = sum(o.get("amount", 0) for o in offs)
+    if rep_op is None:
+        r["B47"] = (True, "reported profit not given")
+    else:
+        under = rep_op - one
+        share = one / rep_op if rep_op > 0 else float("inf") if one > 0 else 0.0
+        r["B47"] = (under <= 0 or share >= ONE_OFF_SHARE,
+                    f"reported {rep_op:,}, one-offs {one:,} ({', '.join(o.get('name', '?') for o in offs) or 'none listed'}), underlying {under:,}")
+    co = t.get("cost") or {}
+    tgt, ach, el = co.get("target"), co.get("achieved"), (t.get("plan") or {}).get("elapsed_share")
+    why = []
+    if not tgt or ach is None:
+        why.append("target or achieved savings missing")
+    else:
+        if el is not None and ach / tgt < el - COST_LAG:
+            why.append(f"{ach / tgt:.0%} of savings at {el:.0%} of the plan")
+        if co.get("from_deferral") and co["from_deferral"] / max(ach, 1e-9) > DEFERRAL_SHARE:
+            why.append(f"{co['from_deferral'] / ach:.0%} of savings from deferring investment or specification")
+    r["B48"] = (bool(why), "; ".join(why) or f"{ach:,} of {tgt:,} saved" + (f" at {el:.0%} of the plan" if el is not None else ""))
+    lq = t.get("liquidity") or {}
+    if lq.get("cash") is None:
+        r["B49"] = (True, "cash not given")
+    else:
+        need = 2 * max(0, -(lq.get("fcf_annual") or 0)) + (lq.get("maturities_24m") or 0)
+        have = lq["cash"] + (lq.get("undrawn_lines") or 0)
+        cover = have / need if need else float("inf")
+        r["B49"] = (cover < LIQUIDITY_COVER, f"cash and lines {have:,} cover two years of burn plus 24-month maturities {need:,} {cover:.1f}x"
+                    + ("" if "maturities_24m" in lq else "; maturities not given"))
+    vo = t.get("volume") or {}
+    why = []
+    ini, cur = vo.get("initial_guidance"), vo.get("current_guidance")
+    if ini and cur and (ini - cur) / ini >= VOLUME_CUT:
+        why.append(f"volume guidance cut {(ini - cur) / ini:.1%} ({ini:,} to {cur:,})")
+    if vo.get("revisions_down"):
+        why.append(f"volume guidance revised down {vo['revisions_down']} time(s){': ' + vo['revision_note'] if vo.get('revision_note') else ''}")
+    pl = t.get("pipeline") or {}
+    if pl.get("lineup_age_years") and pl["lineup_age_years"] > LINEUP_AGE:
+        why.append(f"average line-up age {pl['lineup_age_years']} years")
+    for m, sh in (vo.get("market_exposure") or {}).items():
+        if sh.get("trend") == "down":
+            why.append(f"{m} sales falling ({sh.get('note', '')})")
+    if not vo:
+        why.append("volume guidance not given")
+    r["B50"] = (bool(why), "; ".join(why) or "volume guidance held; line-up current")
+    why = []
+    if pl.get("paused_programs") and not pl.get("restart_plan"):
+        why.append(f"paused: {pl['paused_programs']}; no restart plan")
+    if pl.get("engineering_cut_share") and not pl.get("restart_plan"):
+        why.append(f"engineering headcount cut {pl['engineering_cut_share']:.0%}")
+    r["B51"] = (bool(why), "; ".join(why) or "development continues or restart planned")
+    po = t.get("portfolio") or {}
+    why = []
+    if po.get("models_after") is not None and po.get("models_before") and po["models_after"] < po["models_before"]:
+        if po.get("volume_transfer") is None:
+            why.append(f"{po['models_before'] - po['models_after']} models cut; share of their volume expected to move to remaining models not stated")
+        elif po["volume_transfer"] < 0.5:
+            why.append(f"only {po['volume_transfer']:.0%} of the cut models' volume expected to transfer")
+    if po and not po.get("growth_coverage"):
+        why.append("coverage of growing segments (by market and powertrain) not stated")
+    if po.get("powertrains_per_model_up") and not po.get("variant_cost"):
+        why.append("more powertrains per model move complexity from models into variants; variant cost not shown (see B4)")
+    r["B52"] = (bool(why), "; ".join(why) or "transfer, coverage and variant cost stated")
+    return r
+
+
 def going_concern(st: dict | None) -> tuple[bool, str]:
     """B46. Failed: default, liquidation, business sold, or restructuring with negative net assets. In doubt: other
     distress. Not checked counts as a hit: credit reports, gazette notices and filed accounts are public (signals.md)."""
@@ -377,6 +466,8 @@ def going_concern(st: dict | None) -> tuple[bool, str]:
         why.append(f"net assets {na:,} (insolvent on the balance sheet)")
     if rev is not None and loss and loss > LOSS_TO_REVENUE * max(rev, 1e-9):
         why.append(f"net loss {loss:,} = {loss / max(rev, 1e-9):.0f}x revenue {rev:,}")
+    if st.get("rating") and not st["rating"].strip().startswith(INVESTMENT):  # first agency listed
+        why.append(f"speculative-grade rating {st['rating']}")
     if st.get("capital_reduction_to_cover_deficit"):
         why.append("capital reduction to cover a deficit")
     failed = bool(st.get("default") or st.get("liquidation") or st.get("business_transferred_to")
@@ -461,7 +552,7 @@ def score(case: dict, roster: dict) -> dict:
     out = {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
             "unknown": unknown, "perspective": case.get("perspective", "inside"),
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type"),
-            "options": rank_options(case), "tech_panel": panel, "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
+            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
     st = g(case, "facts.status") or {}
     out["evaluation"]["overall"] = overall(out["evaluation"], failed, st.get("business_transferred_to"),
@@ -474,7 +565,7 @@ def score(case: dict, roster: dict) -> dict:
 
 
 # Clearing a question needs direct evidence; proxies may only raise concern (references/evaluation.md).
-DIRECT = {"B46": {"credit", "filing"}, "B35": {"funding", "credit", "filing"}, "B3": {"funding", "customer"}, "B34": {"patent"}, "B13": {"customer", "quality"},
+DIRECT = {"B47": {"filing"}, "B49": {"credit", "filing"}, "B46": {"credit", "filing"}, "B35": {"funding", "credit", "filing"}, "B3": {"funding", "customer"}, "B34": {"patent"}, "B13": {"customer", "quality"},
           "B1": {"customer"}, "B36": {"customer"}, "B10": {"quality", "facility"}, "B12": {"customer"},
           "B37": {"benchmark"}, "B38": {"customer", "benchmark"},
           "B40": {"reliability", "quality"}, "B41": {"cost", "quality"}, "B42": {"facility", "supply"}}
@@ -510,6 +601,8 @@ def evaluate(res: dict) -> dict:
         st = {"likely issue": "likely issue", "likely fine": "likely fine", "issue (event)": "issue"}.get(inf["status"], "open")
         state[u["code"]] = (st, "high" if st == "issue" else inf["confidence"])
     value = {"issue": -1.0, "likely issue": -0.5, "open": 0.0, "likely fine": 0.5, "pass": 1.0}
+    if state.get("B46", ("",))[0] == "issue" and not res.get("going_concern_failed"):
+        state["B46"] = ("likely issue", state["B46"][1])  # in doubt (e.g. speculative rating) weighs half of a failure
     burden = BURDEN.get(res.get("venture_type"), set())
     for c in burden:
         if state.get(c, ("",))[0] == "open":
@@ -538,7 +631,7 @@ def evaluate(res: dict) -> dict:
     return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:

@@ -12,7 +12,8 @@
   "J": "AI and information systems",
   "K": "Intellectual property",
   "L": "Technology and competition",
-  "M": "Market fit, feasibility and alternatives"
+  "M": "Market fit, feasibility and alternatives",
+  "N": "Turnaround and restructuring"
  },
  "personas": [
   {
@@ -1697,6 +1698,178 @@
     "B45"
    ],
    "source": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †; Ries 2011"
+  },
+  {
+   "id": "R077",
+   "group": "N",
+   "title": {
+    "ja": "格付けアナリスト（信用調査）",
+    "en": "Credit rating analyst",
+    "de": "Rating-Analyst"
+   },
+   "weight": 3,
+   "scenes": [
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Recurring cash flow, liquidity against maturities, whether profit is underlying or one-off",
+   "likely_issues": [
+    "B49",
+    "B46",
+    "B47"
+   ],
+   "source": "Altman 1968 †; agency criteria (practice)"
+  },
+  {
+   "id": "R078",
+   "group": "N",
+   "title": {
+    "ja": "再建の推進責任者（変革オフィス・CRO）",
+    "en": "Transformation office lead (chief restructuring officer)",
+    "de": "Leiter Transformation (Chief Restructuring Officer)"
+   },
+   "weight": 3,
+   "scenes": [
+    "turnaround"
+   ],
+   "stance": "decider",
+   "criteria": "Savings delivered on time, by structure not by deferral; spec cuts named as such",
+   "likely_issues": [
+    "B48",
+    "B47",
+    "B19"
+   ],
+   "source": "Slatter & Lovett 1999 †; Kotter 1995 †"
+  },
+  {
+   "id": "R079",
+   "group": "N",
+   "title": {
+    "ja": "主要サプライヤーの営業責任者（Tier 1）",
+    "en": "Key account manager at a Tier-1 supplier",
+    "de": "Key-Account-Manager eines Tier-1-Lieferanten"
+   },
+   "weight": 2,
+   "scenes": [
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Variable-cost cuts land as price-downs and volume cuts on suppliers; who pays for spec changes and stranded tooling",
+   "likely_issues": [
+    "B50",
+    "B48",
+    "B19",
+    "B5",
+    "B52"
+   ],
+   "source": "assumption (supplier practice)"
+  },
+  {
+   "id": "R080",
+   "group": "N",
+   "title": {
+    "ja": "労働組合・従業員代表",
+    "en": "Labour union and works council",
+    "de": "Gewerkschaft und Betriebsrat"
+   },
+   "weight": 2,
+   "scenes": [
+    "turnaround"
+   ],
+   "stance": "persuade",
+   "criteria": "Job cuts, plant closures, who keeps the know-how; dissent heard",
+   "likely_issues": [
+    "B51",
+    "B48",
+    "B20"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R081",
+   "group": "N",
+   "title": {
+    "ja": "商品企画・チーフエンジニア",
+    "en": "Product planner and chief engineer",
+    "de": "Produktplaner und Chefingenieur"
+   },
+   "weight": 2,
+   "scenes": [
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Line-up age, models launched within the plan, what was paused and when it restarts",
+   "likely_issues": [
+    "B50",
+    "B51",
+    "B44",
+    "B19",
+    "B52",
+    "B4"
+   ],
+   "source": "Clark & Fujimoto 1991 †"
+  },
+  {
+   "id": "R082",
+   "group": "N",
+   "title": {
+    "ja": "販売会社（ディーラー網）",
+    "en": "Dealer network",
+    "de": "Händlernetz"
+   },
+   "weight": 2,
+   "scenes": [
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Fewer models, fresh product, incentives; can dealers stay profitable",
+   "likely_issues": [
+    "B50",
+    "B52"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R083",
+   "group": "N",
+   "title": {
+    "ja": "工場立地の自治体",
+    "en": "Local government of plant towns",
+    "de": "Kommune am Werksstandort"
+   },
+   "weight": 1,
+   "scenes": [
+    "turnaround"
+   ],
+   "stance": "persuade",
+   "criteria": "Jobs, suppliers and tax base when plants close",
+   "likely_issues": [
+    "B48"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R084",
+   "group": "N",
+   "title": {
+    "ja": "株主・取締役会",
+    "en": "Shareholders and board",
+    "de": "Aktionäre und Aufsichtsrat"
+   },
+   "weight": 3,
+   "scenes": [
+    "turnaround"
+   ],
+   "stance": "decider",
+   "criteria": "Recovery that is underlying, funded and repeatable; numbers that rest on evidence",
+   "likely_issues": [
+    "B47",
+    "B49",
+    "B3",
+    "B5",
+    "B46"
+   ],
+   "source": "Hambrick & D'Aveni 1988 †"
   }
  ]
 }

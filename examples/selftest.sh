@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"
 python3 ../scripts/margin.py case.oem_rfq.example.json -o "$OUT/MARGIN.md"
 python3 ../scripts/ai_tco.py case.system.example.json -o "$OUT/TCO.md"
-for c in oem_rfq startup ma system; do
+for c in oem_rfq startup ma system turnaround; do
   python3 ../scripts/score_case.py "case.$c.example.json" -o "$OUT/REVIEW.$c.md" --json "$OUT/review.$c.json"
 done
 python3 - <<'EOF'
@@ -187,6 +187,22 @@ mt = derive({"name": "NdFeB magnet rotor for EV, exported to Europe", "facts": {
 assert {"magnet_ndfeb", "market_eu"} <= set(mt), mt
 assert "metals_3tg" not in derive({"name": "testing a continuous process", "facts": {}})["missing_tags"], "tin is not testing"
 print(f"catalogue ok: {len(ids)} concerns with sources; markets raise their regulations with check dates; untagged terms are flagged")
+# turnaround: one-offs, cost pace and deferral, liquidity cover, volume and line-up, paused development
+tc = json.load(open("case.turnaround.example.json"))
+r = score(tc, {"personas": roster}); iss = {i["code"]: i["evidence"] for i in r["issues"]}
+assert "underlying -300" in iss["B47"], iss["B47"]
+assert "60% of savings at 75%" in iss["B48"] and "40% of savings from deferring" in iss["B48"], iss["B48"]
+assert "B49" not in iss, "40,000 covers 14,000 2.9x"
+assert "guidance cut 4.8%" in iss["B50"] and "no restart plan" in iss["B51"]
+assert "speculative-grade rating BB" in iss["B46"], iss["B46"]
+assert r["evaluation"]["overall"]["verdict"] != "failed (going concern)", "in doubt, not failed"
+bbb = copy.deepcopy(tc); bbb["facts"]["status"]["rating"] = "BBB-"
+assert "speculative" not in {i["code"]: i["evidence"] for i in score(bbb, {"personas": roster})["issues"]}.get("B46", ""), "BBB- is investment grade"
+pf = copy.deepcopy(tc); pf["perspective"] = "inside"; pf["facts"]["turnaround"]["portfolio"].update({"powertrains_per_model_up": True})
+ev52 = {i["code"]: i["evidence"] for i in score(pf, {"personas": roster})["issues"]}["B52"]
+assert "11 models cut" in ev52 and "variant cost not shown" in ev52, ev52
+assert any(u["code"] == "B52" for u in score(tc, {"personas": roster})["unknown"]), "outside-in: transfer estimate is a question"
+print("turnaround ok: one-offs, cost pace and deferral, liquidity cover, volume cut, paused development, rating grade")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

@@ -35,7 +35,7 @@ def load(path: Path | None = None) -> dict:
 def tags_of(case: dict, cat: dict) -> set[str]:
     f = case.get("facts", {})
     tags = set((f.get("technology") or {}).get("tags") or [])
-    tags |= {f"market_{m.lower()}" for m in f.get("markets") or []}  # facts.markets: ["EU", "US", "CN", "JP", "KR"]
+    tags |= {f"market_{m.lower()}" for m in (f.get("markets") or case.get("markets") or [])}  # facts.markets: ["EU", "US", "CN", "JP", "KR"]
     rel = f.get("reliability") or {}
     tags |= set(rel.get("materials") or []) | set(rel.get("loop_materials") or [])
     for k in ("wetted", "bias_voltage", "additive"):
