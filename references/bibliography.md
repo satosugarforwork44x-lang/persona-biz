@@ -93,6 +93,11 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Reichheld, F. F., & Sasser, W. E. (1990). Zero defections: Quality comes to services. *Harvard Business Review*, September–October. — retention and profit; the size of the effect has been disputed, so use the direction, not the number (B36).
 - † Japan Patent Act, Articles 64–65 (publication, request for early publication, compensation after publication). — signal catalogue.
 
+## Going concern
+
+- † Beaver, W. H. (1966). Financial ratios as predictors of failure. *Journal of Accounting Research*, 4, 71–111. — ratios signal failure years ahead (B46).
+- † Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. *Journal of Finance*, 23(4), 589–609. — Z-score (B46).
+
 ## Technology and competition
 
 - † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).

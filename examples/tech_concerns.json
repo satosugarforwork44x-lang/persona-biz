@@ -29,6 +29,13 @@
   "saas": [
    "web_app"
   ],
+  "protein_fiber": [
+   "textile"
+  ],
+  "biosignal_electrode": [
+   "skin_contact",
+   "wearable"
+  ],
   "hydrogen": [
    "reducing_atmosphere"
   ],
@@ -376,6 +383,160 @@
    "text": "CAF and solder-joint fatigue at fine pitch",
    "check": "THB test; thermal cycling of joints",
    "source": "IPC-9691B"
+  },
+  {
+   "id": "FER-SCALE",
+   "requires": [
+    "precision_fermentation"
+   ],
+   "discipline": "bioprocess",
+   "severity": "high",
+   "text": "Cost per kg is set by titer, yield, productivity and fermenter utilisation at scale; lab titers rarely survive scale-up",
+   "check": "Titer (g/L), yield, cycle time and cost per kg at the largest run, against the target price of the incumbent material",
+   "source": "Sacra (Microsilk cost chain); Vegconomist 2026 (Spiber titer 50 g/L at commercial scale)"
+  },
+  {
+   "id": "FER-DSP",
+   "requires": [
+    "precision_fermentation"
+   ],
+   "discipline": "bioprocess",
+   "severity": "high",
+   "text": "Downstream recovery and purification often dominate cost; solvents must be recovered",
+   "check": "Downstream share of cost; recovery yield; solvent recovery rate",
+   "source": "Sacra (gene design, fermentation, isolation, purification, spinning)"
+  },
+  {
+   "id": "FER-CONTAM",
+   "requires": [
+    "precision_fermentation"
+   ],
+   "discipline": "bioprocess",
+   "severity": "medium",
+   "text": "Contamination and strain stability in large fermenters",
+   "check": "Batch failure rate; strain stability over generations",
+   "source": "assumption (bioprocess practice)"
+  },
+  {
+   "id": "FER-FEED",
+   "requires": [
+    "precision_fermentation"
+   ],
+   "discipline": "commodity",
+   "severity": "medium",
+   "text": "Sugar feedstock price and origin move cost and the sustainability claim",
+   "check": "Feedstock price index; origin and certification",
+   "source": "assumption"
+  },
+  {
+   "id": "PF-SPIN",
+   "requires": [
+    "protein_fiber"
+   ],
+   "discipline": "textile",
+   "severity": "high",
+   "text": "Expressing the protein is easier than spinning it into a strong, uniform fiber at textile speed",
+   "check": "Spinning speed, tenacity and its scatter, denier uniformity per lot",
+   "source": "Axial on Bolt Threads (assembling proteins into fiber is the hard part)"
+  },
+  {
+   "id": "PF-WET",
+   "requires": [
+    "protein_fiber"
+   ],
+   "discipline": "textile",
+   "severity": "high",
+   "text": "Protein fibers swell, shrink or weaken when wet; washing and dyeing change dimensions and hand",
+   "check": "Wet strength, shrinkage after washing and dyeing (ISO 6330 style), colour fastness",
+   "source": "assumption (protein-fiber practice: wool, silk)"
+  },
+  {
+   "id": "TX-BLEND",
+   "requires": [
+    "textile"
+   ],
+   "discipline": "quality",
+   "severity": "medium",
+   "text": "Blends dilute the new fiber; claims must match the share actually used",
+   "check": "Fiber share per product; claim wording",
+   "source": "assumption"
+  },
+  {
+   "id": "TX-CLAIM",
+   "requires": [
+    "sustainability_claim"
+   ],
+   "discipline": "compliance",
+   "severity": "high",
+   "text": "Environmental claims need a third-party life-cycle assessment and wording that survives green-claims rules",
+   "check": "Verified LCA; claim review against the target markets' rules",
+   "source": "assumption (EU green-claims practice)"
+  },
+  {
+   "id": "CP-WASH",
+   "requires": [
+    "conductive_polymer"
+   ],
+   "discipline": "chemistry",
+   "severity": "high",
+   "text": "Conductive polymer coatings lose conductivity with washing, abrasion, sweat, humidity and age",
+   "check": "Resistance after N washes and abrasion cycles; drift at humidity; benchmark against a competitor's stated wash count",
+   "source": "Toray/NTT hitoe (PEDOT:PSS on nanofiber; 100 washes stated)"
+  },
+  {
+   "id": "CP-SUPPLY",
+   "requires": [
+    "conductive_polymer"
+   ],
+   "discipline": "commodity",
+   "severity": "medium",
+   "text": "The conductive polymer (for example PEDOT:PSS) comes from few suppliers",
+   "check": "Sources and countries of the polymer; second source",
+   "source": "assumption"
+  },
+  {
+   "id": "WR-SIGNAL",
+   "requires": [
+    "biosignal_electrode"
+   ],
+   "discipline": "electrical",
+   "severity": "high",
+   "text": "Dry textile electrodes have higher and changing skin impedance and motion artefacts; the reference is the gel Ag/AgCl electrode",
+   "check": "Signal quality (noise, artefacts) against Ag/AgCl at rest and in motion, independent test",
+   "source": "assumption (biomedical practice)"
+  },
+  {
+   "id": "WR-INTEG",
+   "requires": [
+    "wearable"
+   ],
+   "discipline": "system_integration",
+   "severity": "medium",
+   "text": "Connection between textile and electronics breaks first; electronics limit washing",
+   "check": "Connector life; wash test with electronics removed and attached",
+   "source": "assumption"
+  },
+  {
+   "id": "MD-REG",
+   "requires": [
+    "medical_device"
+   ],
+   "discipline": "medical_regulatory",
+   "severity": "high",
+   "text": "Medical claims need clearance (PMDA, FDA, MDR), clinical data and a quality system (ISO 13485)",
+   "check": "Device class and route; clinical plan; QMS",
+   "source": "assumption (regulatory practice)"
+  },
+  {
+   "id": "MD-BIO",
+   "requires": [
+    "skin_contact"
+   ],
+   "discipline": "medical_regulatory",
+   "severity": "high",
+   "text": "Long skin contact needs biocompatibility (ISO 10993); textile labels such as Oeko-Tex do not replace it for medical use",
+   "check": "ISO 10993 tests for the contact duration",
+   "source": "assumption (regulatory practice)"
   },
   {
    "id": "LC-METRIC",
@@ -818,6 +979,52 @@
     "B38"
    ],
    "criteria": "Customer qualification, interfaces, materials lists"
+  },
+  {
+   "discipline": "bioprocess",
+   "title": {
+    "ja": "バイオプロセス（発酵・精製）の技術者",
+    "en": "Bioprocess engineer (fermentation, purification)",
+    "de": "Bioverfahrensingenieur (Fermentation, Aufreinigung)"
+   },
+   "from_tech": [
+    "P115"
+   ],
+   "issues": [
+    "B41",
+    "B10"
+   ],
+   "criteria": "Titer, yield, cycle time, downstream cost, scale-up"
+  },
+  {
+   "discipline": "textile",
+   "title": {
+    "ja": "繊維・紡糸・染色の技術者",
+    "en": "Textile engineer (spinning, dyeing, finishing)",
+    "de": "Textilingenieur (Spinnen, Färben, Ausrüstung)"
+   },
+   "from_tech": [],
+   "issues": [
+    "B41",
+    "B13"
+   ],
+   "criteria": "Spinning speed, strength scatter, wet behaviour, dyeing, washing"
+  },
+  {
+   "discipline": "medical_regulatory",
+   "title": {
+    "ja": "医療機器の薬事・規制の担当",
+    "en": "Medical device regulatory affairs",
+    "de": "Regulatory Affairs Medizinprodukte"
+   },
+   "from_tech": [
+    "P144"
+   ],
+   "issues": [
+    "B22",
+    "B13"
+   ],
+   "criteria": "Device class, clearance route, clinical data, biocompatibility, QMS"
   },
   {
    "discipline": "frontend",

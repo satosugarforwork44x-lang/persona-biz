@@ -38,3 +38,17 @@ Public statements are not all there is. What a company does — whom it hires, h
 - Prefer two independent signals before leaning on a reading.
 - Paywalled databases (company registries, funding databases) can hold the facts; say when a fact sits behind one rather than guessing it.
 - Never present an inference as a finding in a report that leaves the reviewer's hands.
+
+## Distress: check before anything else (B46)
+
+Public records show distress before the press does. Search them first, in this order, and record each as a signal of kind `credit` or `filing` (direct evidence); mark events that happened `confirmed: true`.
+
+| Source | What to look for | Reading |
+|---|---|---|
+| Credit research (Tokyo Shoko Research, Teikoku Databank; abroad: Dun & Bradstreet, Creditreform) | Bankruptcy, restructuring, sponsor search, business transfer, special liquidation | Failed or in doubt |
+| Official gazette notices (官報: 決算公告, 減資公告, 合併・解散公告) | Capital and reserves cut to zero or near zero; negative net assets in published accounts | A capital reduction that wipes out reserves usually covers accumulated losses: distress, months before a workout |
+| Filed accounts | Revenue against net loss (loss above 10x revenue at commercial stage), negative net assets, debt maturities | In doubt |
+| Securitisations and large loans | Maturity dates and amounts | A wall of debt at a fixed date |
+| Company news | "New management", "new company", "business succession" | Often the polite announcement of a transfer after failure |
+
+Self-reported valuations and press saying "unicorn status retained" are proxies (kind `valuation`): they cannot clear B35 or B46. After a business transfer, the old entity's investors and creditors carry the loss; the new owner bought the business, usually for a fraction of the capital invested.

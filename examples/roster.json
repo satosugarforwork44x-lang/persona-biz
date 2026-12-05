@@ -30,6 +30,7 @@
    "stance": "decider",
    "criteria": "Team track record, market familiarity, six risk types",
    "likely_issues": [
+    "B46",
     "B6",
     "B3",
     "B23",
@@ -283,6 +284,7 @@
    "stance": "decider",
    "criteria": "Quote within target, cost breakdown credible, no surprises after award",
    "likely_issues": [
+    "B46",
     "B12",
     "B14",
     "B4",
@@ -702,6 +704,7 @@
    "stance": "decider",
    "criteria": "Added value of the target, complementary assets",
    "likely_issues": [
+    "B46",
     "B8",
     "B17"
    ],
@@ -722,6 +725,7 @@
    "stance": "reviewer",
    "criteria": "Every synergy has a source; cost allocation of the target",
    "likely_issues": [
+    "B46",
     "B17",
     "B4",
     "B5"
@@ -1027,6 +1031,7 @@
    "stance": "decider",
    "criteria": "Who owns it, exit plan, running cost over years",
    "likely_issues": [
+    "B46",
     "B29",
     "B30",
     "B26",
@@ -1246,6 +1251,7 @@
    "stance": "reviewer",
    "criteria": "Tokens, servers, maintenance hours; price changes",
    "likely_issues": [
+    "B46",
     "B26",
     "B32",
     "B25"
@@ -1399,6 +1405,7 @@
    "stance": "reviewer",
    "criteria": "Lab to factory: yield, capex, months to revenue; patents behind the claims",
    "likely_issues": [
+    "B46",
     "B35",
     "B34",
     "B10",
@@ -1491,7 +1498,8 @@
     "B38",
     "B37",
     "B13",
-    "B40"
+    "B40",
+    "B45"
    ],
    "source": "Bower & Christensen 1995; Kim & Mauborgne 2000"
   },
@@ -1515,7 +1523,8 @@
    "likely_issues": [
     "B37",
     "B39",
-    "B8"
+    "B8",
+    "B45"
    ],
    "source": "Porter 1979; Bower & Christensen 1995"
   },
@@ -1589,7 +1598,8 @@
     "B37",
     "B38",
     "B41",
-    "B44"
+    "B44",
+    "B45"
    ],
    "source": "Porter 1979; Bower & Christensen 1995; Gruber et al. 2008"
   },
@@ -1683,7 +1693,8 @@
    "likely_issues": [
     "B43",
     "B38",
-    "B37"
+    "B37",
+    "B45"
    ],
    "source": "Gruber, MacMillan & Thompson 2008 †; Ansoff 1957 †; Ries 2011"
   }

@@ -6,13 +6,13 @@ Starting point, not an answer: replace criteria and weights with your own source
 
 | ID | 日本語 | English | Deutsch | W | Scenes | Stance | Checks | Issues |
 |---|---|---|---|---|---|---|---|---|
-| R001 | ベンチャー投資家 | Venture capital partner | Risikokapitalgeber | 3 | startup | decider | Team track record, market familiarity, six risk types | B6, B3, B23, B7, B10, B21, B34, B35, B37, B41 |
+| R001 | ベンチャー投資家 | Venture capital partner | Risikokapitalgeber | 3 | startup | decider | Team track record, market familiarity, six risk types | B46, B6, B3, B23, B7, B10, B21, B34, B35, B37, B41 |
 | R002 | エンジェル投資家 | Angel investor | Business Angel | 2 | startup | decider | Founder fit, first customers, how far the money goes | B1, B6, B3, B7, B21 |
 | R003 | 事業部長（新規事業の承認者） | Business unit head approving a venture | Bereichsleiter, der ein neues Geschäft freigibt | 3 | new_business, ma, system | decider | Strategic fit, portfolio load, payback | B21, B3, B8, B6, B36 |
 | R004 | ゲート審査員 | Gatekeeper at a stage gate | Gate-Keeper im Stage-Gate | 3 | new_business, oem, system | decider | Front-end homework done, go/kill criteria met | B7, B1, B5 |
 | R005 | 財務責任者（CFO） | Chief financial officer | Finanzvorstand | 3 | new_business, startup, ma, oem, system | decider | Unit economics, cash, sensitivity, cost allocation | B3, B4, B5, B35 |
 | R006 | 懐疑的な取締役 | Sceptical board member | Skeptisches Vorstandsmitglied | 2 | new_business, ma, startup, system | persuade | What happens if the main assumption is wrong | B5, B23, B20 |
-| R064 | 投資家の技術デューデリジェンス担当 | Investor's technical due diligence | Technische Due Diligence des Investors | 3 | startup, ma | reviewer | Lab to factory: yield, capex, months to revenue; patents behind the claims | B35, B34, B10, B37, B38 |
+| R064 | 投資家の技術デューデリジェンス担当 | Investor's technical due diligence | Technische Due Diligence des Investors | 3 | startup, ma | reviewer | Lab to factory: yield, capex, months to revenue; patents behind the claims | B46, B35, B34, B10, B37, B38 |
 | R065 | 銀行・政府系金融機関（融資審査） | Bank or public lender (loan review) | Bank oder Förderbank (Kreditprüfung) | 2 | startup, new_business | reviewer | Cash flow to repay, collateral, grants and subsidies | B35, B3 |
 
 ## B Customers and buyers
@@ -31,7 +31,7 @@ Starting point, not an answer: replace criteria and weights with your own source
 
 | ID | 日本語 | English | Deutsch | W | Scenes | Stance | Checks | Issues |
 |---|---|---|---|---|---|---|---|---|
-| R012 | 客先調達（目標価格の番人） | Customer purchasing (guards the target price) | Einkauf des Kunden (wacht über den Zielpreis) | 3 | oem | decider | Quote within target, cost breakdown credible, no surprises after award | B12, B14, B4, B2 |
+| R012 | 客先調達（目標価格の番人） | Customer purchasing (guards the target price) | Einkauf des Kunden (wacht über den Zielpreis) | 3 | oem | decider | Quote within target, cost breakdown credible, no surprises after award | B46, B12, B14, B4, B2 |
 | R013 | 客先技術（仕様の番人） | Customer engineering (guards the specification) | Entwicklung des Kunden (wacht über die Spezifikation) | 3 | oem | decider | Requirements met with margin, prototype data, change history | B11, B13 |
 | R014 | 客先品質（SQE・PPAP） | Customer supplier quality (SQE, PPAP) | Lieferantenqualität des Kunden (SQE, PPAP/PPF) | 3 | oem | decider | Process capability, measurement system, launch readiness | B13, B10 |
 | R015 | 客先のプログラム管理 | Customer programme manager | Programmleiter des Kunden | 2 | oem | reviewer | Milestones, change control, SOP date | B14, B10 |
@@ -71,8 +71,8 @@ Starting point, not an answer: replace criteria and weights with your own source
 
 | ID | 日本語 | English | Deutsch | W | Scenes | Stance | Checks | Issues |
 |---|---|---|---|---|---|---|---|---|
-| R032 | 買収側の戦略担当 | Acquirer's strategy lead | Strategieleiter des Käufers | 3 | ma | decider | Added value of the target, complementary assets | B8, B17 |
-| R033 | デューデリジェンス担当 | Due diligence analyst | Due-Diligence-Analyst | 3 | ma | reviewer | Every synergy has a source; cost allocation of the target | B17, B4, B5 |
+| R032 | 買収側の戦略担当 | Acquirer's strategy lead | Strategieleiter des Käufers | 3 | ma | decider | Added value of the target, complementary assets | B46, B8, B17 |
+| R033 | デューデリジェンス担当 | Due diligence analyst | Due-Diligence-Analyst | 3 | ma | reviewer | Every synergy has a source; cost allocation of the target | B46, B17, B4, B5 |
 | R034 | 統合担当（PMI） | Post-merger integration lead | Leiter Post-Merger-Integration | 3 | ma | target | Fit of practices, shared identity, keeping key people | B18, B17 |
 | R035 | 買収先の創業者 | Founder of the target | Gründer des Zielunternehmens | 2 | ma | persuade | Autonomy, recognition, earn-out fairness | B18 |
 | R036 | 買収先の中核技術者（離職リスク） | Key engineer at the target (may leave) | Schlüsselingenieur im Zielunternehmen (Abwanderungsrisiko) | 2 | ma | persuade | Whether their know-how is valued after integration | B18 |
@@ -101,7 +101,7 @@ Starting point, not an answer: replace criteria and weights with your own source
 
 | ID | 日本語 | English | Deutsch | W | Scenes | Stance | Checks | Issues |
 |---|---|---|---|---|---|---|---|---|
-| R047 | 情報システム責任者（CIO・ITガバナンス） | CIO / IT governance | CIO / IT-Governance | 3 | system | decider | Who owns it, exit plan, running cost over years | B29, B30, B26, B25, B33 |
+| R047 | 情報システム責任者（CIO・ITガバナンス） | CIO / IT governance | CIO / IT-Governance | 3 | system | decider | Who owns it, exit plan, running cost over years | B46, B29, B30, B26, B25, B33 |
 | R048 | 情報セキュリティ責任者（ISMS・TISAX） | Information security officer (ISMS, TISAX) | Informationssicherheitsbeauftragter (ISMS, TISAX) | 3 | system, oem | decider | Where data goes, who can reach it, injection tested | B27, B28, B29 |
 | R049 | 法務・個人情報保護 | Legal and data protection | Recht und Datenschutz | 2 | system, oem, ma | reviewer | Contract: training use, retention, subprocessors, IP of outputs, exit | B27, B30 |
 | R050 | 社内開発者（内製チーム） | In-house developer | Interner Entwickler | 3 | system | target | Own evaluation set, version pinning, can maintain after the first release | B31, B32, B33, B44 |
@@ -111,7 +111,7 @@ Starting point, not an answer: replace criteria and weights with your own source
 | R054 | AIに懐疑的な社員 | Employee sceptical of AI | KI-skeptischer Mitarbeiter | 2 | system | persuade | Asks where it was wrong and who noticed | B31, B20 |
 | R055 | シャドーAI利用者（社外の生成AIに機密を貼る） | Shadow AI user (pastes confidential data into public chatbots) | Schatten-KI-Nutzer (kopiert Vertrauliches in öffentliche Chatbots) | 2 | system, oem, new_business | guard | Uses whatever is fastest when the approved tool is missing or slow | B29, B27 |
 | R056 | プロンプトインジェクションの攻撃者 | Prompt injection attacker | Angreifer per Prompt-Injection | 2 | system | guard | Hides instructions in documents the AI reads to pull data out | B28 |
-| R057 | 経理（クラウド費・モデル費の管理） | Finance controller for cloud and model spend | Controller für Cloud- und Modellkosten | 2 | system | reviewer | Tokens, servers, maintenance hours; price changes | B26, B32, B25 |
+| R057 | 経理（クラウド費・モデル費の管理） | Finance controller for cloud and model spend | Controller für Cloud- und Modellkosten | 2 | system | reviewer | Tokens, servers, maintenance hours; price changes | B46, B26, B32, B25 |
 | R058 | モデル提供元（価格改定・提供終了） | Model provider (changes prices, retires models) | Modellanbieter (ändert Preise, stellt Modelle ein) | 1 | system | reviewer | Acts on its own schedule | B32, B30 |
 | R059 | 客先の情報セキュリティ監査（図面をAIに入れてよいか） | Customer information security audit (may drawings go into an AI?) | Informationssicherheitsaudit des Kunden (dürfen Zeichnungen in eine KI?) | 3 | oem, system | decider | Customer data never leaves approved systems | B27, B29 |
 
@@ -128,8 +128,8 @@ Starting point, not an answer: replace criteria and weights with your own source
 
 | ID | 日本語 | English | Deutsch | W | Scenes | Stance | Checks | Issues |
 |---|---|---|---|---|---|---|---|---|
-| R068 | 顧客側の熱・システムアーキテクト | Customer's system architect (chooses the architecture) | Systemarchitekt des Kunden | 3 | startup, new_business, ma, oem | decider | Which architecture solves my problem at the lowest total cost; what parameter do I actually need, and what does the extra margin cost me (pressure drop, clogging, qualification) | B38, B37, B13, B40 |
-| R069 | 最有力代替技術の供給者 | Supplier of the strongest alternative | Anbieter der stärksten Alternative | 2 | startup, new_business, ma, oem | guard | Already in production with a different process; wins on qualified capacity, Cpk and price before the newcomer's edge matters | B37, B39, B8 |
+| R068 | 顧客側の熱・システムアーキテクト | Customer's system architect (chooses the architecture) | Systemarchitekt des Kunden | 3 | startup, new_business, ma, oem | decider | Which architecture solves my problem at the lowest total cost; what parameter do I actually need, and what does the extra margin cost me (pressure drop, clogging, qualification) | B38, B37, B13, B40, B45 |
+| R069 | 最有力代替技術の供給者 | Supplier of the strongest alternative | Anbieter der stärksten Alternative | 2 | startup, new_business, ma, oem | guard | Already in production with a different process; wins on qualified capacity, Cpk and price before the newcomer's edge matters | B37, B39, B8, B45 |
 | R070 | 量産規模の海外競合（中国の金属AMメーカー等） | Scale competitor abroad (e.g. Chinese metal-AM makers) | Skalierter Wettbewerber im Ausland (z. B. chinesische Metall-AM-Hersteller) | 2 | startup, new_business, ma, oem | guard | Installed base, government support and cost; copies the application once it is proven | B39, B8, B12 |
 | R071 | 独立ベンチマーク評価者（試験機関・技術アナリスト） | Independent benchmark evaluator (test lab, technology analyst) | Unabhängiger Benchmark-Prüfer | 2 | startup, new_business, ma, oem | reviewer | Same boundary conditions, same metric (thermal resistance at equal pumping power), against the best alternative, by someone without a stake | B37, B38, B39 |
 
@@ -137,8 +137,8 @@ Starting point, not an answer: replace criteria and weights with your own source
 
 | ID | 日本語 | English | Deutsch | W | Scenes | Stance | Checks | Issues |
 |---|---|---|---|---|---|---|---|---|
-| R072 | 展開市場の技術動向アナリスト（代替技術の台頭を見る） | Target-market technology analyst (watches rising alternatives) | Technologieanalyst des Zielmarkts (beobachtet aufkommende Alternativen) | 3 | startup, new_business, ma, oem | reviewer | Is the edge real in this market today and in three years: which alternatives are rising, how fast, with what money; is the technology feasible at the market's conditions | B39, B37, B38, B41, B44 |
+| R072 | 展開市場の技術動向アナリスト（代替技術の台頭を見る） | Target-market technology analyst (watches rising alternatives) | Technologieanalyst des Zielmarkts (beobachtet aufkommende Alternativen) | 3 | startup, new_business, ma, oem | reviewer | Is the edge real in this market today and in three years: which alternatives are rising, how fast, with what money; is the technology feasible at the market's conditions | B39, B37, B38, B41, B44, B45 |
 | R073 | 量産原価・生産性エンジニア | Manufacturing cost and productivity engineer | Ingenieur für Serienkosten und Produktivität | 2 | startup, new_business, ma, oem | reviewer | Cost per part, throughput, yield and readiness compared with the cheapest alternative at the same volume | B41, B10, B3 |
 | R074 | 供給安定性・生産拠点の担当 | Supply stability and site planner | Verantwortlicher für Versorgungssicherheit und Standorte | 2 | startup, new_business, ma, oem | reviewer | Where it is made, how many sites, which inputs come from one source or one country, what happens when a site or an export route closes | B42, B15 |
 | R075 | 信頼性・故障物理エンジニア | Reliability and physics-of-failure engineer | Zuverlässigkeits- und Physics-of-Failure-Ingenieur | 3 | startup, new_business, ma, oem | reviewer | What fails over life: galvanic and erosion corrosion with mixed metals, electrochemical migration at fine pitch, thermal fatigue from CTE mismatch, clogging; finer features have less margin | B40, B13, B44 |
-| R076 | 代替案の提案者（用途探索・転用） | Alternatives proposer (application scout, pivot) | Alternativen-Entwickler (Anwendungssuche, Pivot) | 2 | startup, new_business, ma | proposer | If the target market is weak, where is the key parameter actually needed; which path reuses the know-how (other market, licence, component, process service) | B43, B38, B37 |
+| R076 | 代替案の提案者（用途探索・転用） | Alternatives proposer (application scout, pivot) | Alternativen-Entwickler (Anwendungssuche, Pivot) | 2 | startup, new_business, ma | proposer | If the target market is weak, where is the key parameter actually needed; which path reuses the know-how (other market, licence, component, process service) | B43, B38, B37, B45 |

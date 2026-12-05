@@ -37,6 +37,14 @@ Job postings, salaries, incubator residence and awards are proxies. They may mak
 
 Write the narrative from these, and keep three things apart: what the facts show, what the signals suggest, and what is unknown. Never turn the evaluation into investment advice.
 
+## Overall verdict: knock-outs first, never an average
+
+The report opens with an overall verdict. A failed going concern (B46: default, liquidation, business sold, or restructuring with negative net assets) is a knock-out: the verdict is "failed (going concern)" whatever the other dimensions say, and deciders vote kill. If the business moved to a new owner, review that entity as a separate case. Otherwise the weakest core dimensions decide: two critical ones mean "not viable as is", one means "critical gap", weak ones "unproven". A dimension counts as critical only when at least half of it rests on evidence; critical mostly by burden of proof counts as unproven. An unchecked going concern marks the verdict provisional. Strengths elsewhere never offset a fatal flaw; brand partners and good fermenters did not repay a loan.
+
+## Events are facts, not leans
+
+A signal marked `"confirmed": true` records something that already happened (a default, a write-off, a restructuring, a recall). When its kind is direct evidence for the code, the code is rated `issue` with high confidence, whatever the other signals say. A restructured company that later raised new money still had a funding gap: record the new money as a separate signal and judge the next gap from it.
+
 ## Burden of proof for technology claims
 
 For `deep_tech` (B37–B41) and `hardware` (B37, B39–B42), an open technology or feasibility question counts as −0.5 instead of 0, and the dimension is rated `weak` or `critical` instead of `unknown`. The company claims the edge; until an independent benchmark against the strongest production alternative exists and the application's need for the key parameter is shown, the edge is unproven. Benchmarks the company ran itself are proxies: `benchmark` signals clear B37 or B38 only when independent (`technology.md`).

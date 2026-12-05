@@ -48,8 +48,9 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `manufacturing.{cost_per_unit, throughput_per_month, yield, mrl, alternative_costs{}, premium_justified}` | B41 | same currency and volume as the alternatives |
 | `supply.{sites[{location, status}], second_site_plan, critical_inputs[{name, sources, countries, mitigation}]}` | B42 | status `operating` or `planned` |
 | `technology.tags[]`, `technology.addressed` | B44, technical panel | tags for materials, processes, domains (`tech_concerns.json`); `addressed`: concern ids or `{id: evidence}` |
+| `status.{checked, sources[], net_assets, revenue, net_loss, default, restructuring, liquidation, business_transferred_to, capital_reduction_to_cover_deficit}` | B46, overall verdict | same currency and year; `checked` only after credit research, gazette notices and filed accounts were searched |
 | `options[]` | B43, alternatives table | `{market, need, unit, competition (low/medium/high), why_ours, source}`; the proposer's own research |
-| `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, implies: [codes]}`; inferences, see `signals.md` |
+| `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, lean, strength, implies: [codes], confirmed}`; `confirmed: true` for events that already happened; inferences, see `signals.md` |
 
 ## oem
 
