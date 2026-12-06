@@ -31,6 +31,7 @@ import remedies  # noqa: E402
 import industry  # noqa: E402
 import corporate_unit  # noqa: E402
 import product_strategy  # noqa: E402
+import public_backing  # noqa: E402
 import cast as cast_mod  # noqa: E402
 
 SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business", "marketing")
@@ -100,6 +101,7 @@ TITLES = {
     "B82": "Missing capabilities have no sourcing path (build, buy, partner, license in) within the market window",
     "B83": "One-hit product: no follow-on products, slower cycle than the market, no shared platform",
     "B84": "Buyer base not renewing (few first-time buyers, ageing base, low awareness among the young)",
+    "B86": "Public money keeps a losing business going (no dated exit, slow decisions, sunk-cost reasons)",
     "B85": "Product dating against rivals (slower model changes, weaker specification at the same price)",
     "B78": "Unit has no kill criteria, no funding to a date, or hangs on one sponsor",
     "B79": "Cannibalisation of the core business not estimated or not settled",
@@ -119,7 +121,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Turnaround": ["B47", "B48", "B49", "B50", "B51", "B52"],
     "Small business": ["B53", "B55", "B56", "B57", "B59", "B60"],
     "Demand and local market": ["B61", "B62", "B66"],
-    "Governance and reputation": ["B64", "B65", "B67"],
+    "Governance and reputation": ["B64", "B65", "B67", "B86"],
     "Primary production": ["B68", "B69", "B70", "B71", "B72", "B73"],
     "Business model and trajectory": ["B74", "B75", "B76"],
     "Industry fundamentals": ["B77"],
@@ -163,7 +165,7 @@ APPLIES = {  # issue -> scenes where it is checked
     "B77": SCENES,
     **{c: ("new_business", "ma", "turnaround") for c in ("B78", "B79", "B80")},
     "B81": ("new_business", "ma"), "B82": ("new_business", "startup", "ma"), "B83": ("new_business", "startup", "marketing", "ma"),
-    "B84": ("marketing", "turnaround", "ma", "small_business"), "B85": ("marketing", "turnaround", "ma"),
+    "B84": ("marketing", "turnaround", "ma", "small_business"), "B86": ("turnaround", "new_business", "startup", "ma", "marketing", "small_business"), "B85": ("marketing", "turnaround", "ma"),
     **{c: ("small_business", "new_business", "startup", "ma", "turnaround") for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
@@ -221,6 +223,7 @@ CCC_LIMIT = 90  # cash conversion cycle in days (assumption)
 # Checks that only make sense for some businesses: applied when the profile fits or the facts are given.
 # Words that suggest a gated-out check may matter after all: the case text mentions it but the facts that open the gate are missing.
 GATE_HINTS = {
+    "B86": r"state fund|government[- ]backed|public fund|national champion|INCJ|JIC|官民ファンド|産業革新|国策|日の丸|政府系|公的資金",
     "B46": r"insolven|bankrupt|default|restructur|liquidat|倒産|破産|民事再生|会社更生|債務超過|経営危機",
     "B61": r"birth|population|catchment|enrol|出生|人口|学区|園児|檀家|利用者数",
     "B62": r"closures? of (?:local|nearby)|local providers|閉園|廃寺|統廃合|事業所数",
@@ -285,6 +288,7 @@ def gate_hints(case: dict, gated: set) -> list[dict]:
 GATES = {
     # a product line inside a going company: the company's survival is not the question unless its status is given
     "B46": lambda pr, c: not (pr["unit"] and set(pr["scenes"]) <= {"marketing", "new_business"}) or g(c, "facts.status") is not None,
+    "B86": lambda pr, c: g(c, "facts.public_backing") is not None,
     "B84": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.customer_base") is not None,
     "B85": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.rivals") is not None,
     "B81": lambda pr, c: pr["unit"] or g(c, "facts.fit") is not None,
@@ -451,6 +455,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(industry.judge(case))
     r.update(corporate_unit.judge(case))
     r.update(product_strategy.judge(case))
+    r.update(public_backing.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -816,6 +821,7 @@ def score(case: dict, roster: dict) -> dict:
             "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "industry_critical": industry.critical(case) if "B77" not in gated else [], "case_warnings": case_warnings(case), "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
             "groups": roster.get("groups", {}), "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
+    out["_b86"] = any(i["code"] == "B86" and not i.get("not_known") for i in issues)
     out["remedies"] = remedies.options(out, case)  # what can be done; ranked by the state, not by preference
     st = g(case, "facts.status") or {}
     out["evaluation"]["overall"] = overall(out["evaluation"], failed, st.get("business_transferred_to"),

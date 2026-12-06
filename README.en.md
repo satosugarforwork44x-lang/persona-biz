@@ -2,7 +2,7 @@
 
 [日本語](README.md) · **English** · [Deutsch](README.de.md)
 
-Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company (including company fit and how to source what is missing), a marketing department whose product is losing sales, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, a new system or AI tool (build, buy or host), a large company's recovery plan (turnaround), a small firm or sole proprietor (small business), a local or publicly funded operator (welfare, temples), or primary production. Investors can use it, and so can owners and employees reviewing their own company. The case facts are checked against 85 issue rules (B1–B85) drawn from innovation, cost, production, marketing, business-model, industry and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
+Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company (including company fit and how to source what is missing), a marketing department whose product is losing sales, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, a new system or AI tool (build, buy or host), a large company's recovery plan (turnaround), a small firm or sole proprietor (small business), a local or publicly funded operator (welfare, temples), or primary production. Investors can use it, and so can owners and employees reviewing their own company. The case facts are checked against 86 issue rules (B1–B86) drawn from innovation, cost, production, marketing, business-model, industry and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
 
 ## How the four skills split the work
 
@@ -11,7 +11,7 @@ Review a business case with the personas who decide, buy, check, resist or misus
 | persona-builder | who the product is for | design personas from research |
 | persona-validation | consumer products | sampled user populations |
 | persona-tech | technical tools | engineering task personas |
-| **persona-biz** (this) | business cases | 133 business archetypes in 22 groups |
+| **persona-biz** (this) | business cases | 135 business archetypes in 22 groups |
 
 ## What it does
 
@@ -22,7 +22,7 @@ Review a business case with the personas who decide, buy, check, resist or misus
 | OEM margin | per requirement: distance of the mean to the limit, $C_{pk}$, share out of limit, cost to the required capability, the capability reachable within the target price (sweet spot) |
 | AI total cost | build, buy or host, split into model fees, servers, maintenance people, vendor fees and exit; usage and maintenance-hour scenarios, model price changes; prices need source and date |
 | Indirect signals | job postings, how patents are filed (families, PCT, early publication, licences), funding (rounds, grants, capital, loans), facilities, customers; recorded as dated inferences that sharpen questions, never answer them |
-| Score | B1–B85; missing information counts as a hit; use and risk weighted separately |
+| Score | B1–B86; missing information counts as a hit; use and risk weighted separately |
 | Review meeting | each persona writes alone first, then the group integrates, then each votes alone; dissent is minuted |
 | Choose the reviewers | personas chosen from the business profile; checks that do not fit are left out; the report opens with the verdict and a summary (three issues that decide it, three questions to ask first) |
 | Review from outside | public information only (outside_in); facts that are not public become questions, not faults; first check that the company still exists |
@@ -57,7 +57,7 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Procedure and rules |
 | `references/scenes.md` | Scenes, stages, sources per scene |
 | `references/case_schema.md` | Case file fields |
-| `references/issues.md` | Issues B1–B85 with rules, sources and owners |
+| `references/issues.md` | Issues B1–B86 with rules, sources and owners |
 | `references/ai.md` | AI build, buy or host: cost formula, evidence, risks, questions for vendors |
 | `references/evaluation.md` | From questions to an evaluation (dimensions, confidence, proxies vs direct evidence) |
 | `references/technology.md` | Technology review: alternatives incl. China, what the application needs, independent benchmarks, burden of proof |
@@ -65,6 +65,7 @@ cd examples && ./selftest.sh
 | `references/alternatives.md` | Alternatives when the target market is weak: where the key parameter is needed, other paths |
 | `references/tech_panel.md` | Technical panel (catalogue in `examples/tech_concerns/`; chemical regulation for JP, US, EU, CN, KR and IMDS/JAPIA; untagged-term warnings): concerns each discipline raises from materials, processes and domains (copper, sintering, liquid cooling, SaaS), mapped to persona-tech archetypes |
 | `references/corporate_unit.md` | A new business inside a company (unit, division, joint venture): kill criteria and funding horizon, sponsor dependence, cannibalisation, run like the core (B78–B80); exits: stop at the gate, spin off or sell, fold in, continue |
+| `references/public_backing.md` | A losing business kept alive by public money (state fund, policy bank, guarantees): no dated exit, slow decisions, sunk-cost or policy reasons (B86; soft budget constraint, escalation); options: agree the exit with the public owner, separate the policy goal from the company, sell or license the technology |
 | `references/product_strategy.md` | Company fit of a new business (channel, customer overlap, brand, decision maker, missing capabilities), sourcing them (build, buy, partner, license in), one-hit products (B81–B83); marketing: new and young buyers or an ageing base, product dating against rivals on specification, price and cycle (B84, B85); options: close the product gap, license the brand or patents, supply rivals, services on the installed base, harvest honestly and exit |
 | `references/industry.md` | The few indicators each industry lives by (25 industries: bank capital and liquidity, contractor overruns, airline load factor, hospital rent, drug patent cliff, ...); a regulatory minimum breached knocks out the verdict (B77) |
 | `references/business_model.md` | How a business model is built (value proposition, profit formula, resources, processes; pattern prerequisites) and the trajectory (slow squeeze) (B74–B76) |
@@ -78,7 +79,7 @@ cd examples && ./selftest.sh
 | `references/signals.md` | Catalogue of indirect signals with other explanations |
 | `references/oem.md` | The cost–spec squeeze, $C_{pk}$ and sweet spot, levers besides moving the mean |
 | `references/review.md` | Review meeting (individual → group → individual) |
-| `references/roster.md` | 133 archetypes (ja / en / de) |
+| `references/roster.md` | 135 archetypes (ja / en / de) |
 | `references/bibliography.md` | Bibliography (PDFs not included; † outside the reading list) |
 | `scripts/` | Review and margin calculation |
 | `examples/` | Roster, industry and demand catalogues, 15 fictional cases (OEM quote, startup, acquisition, AI adoption, turnaround, small business, kodomo-en, temple, day service, rice farm, two self-reviews, a unit inside a company, a new business that may not fit, a marketing revival), self-test |

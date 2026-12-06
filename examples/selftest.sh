@@ -431,6 +431,19 @@ rd = score_case.score(dt, roster)
 assert "B35" not in {i["code"] for i in rd["issues"]} and "B63" not in {i["code"] for i in rd["issues"]}, rd["issues"]
 assert rd["remedies"]["state"] != "distressed" and rd["remedies"]["strategic"][0]["option"] == "Pass the next gate only on evidence", rd["remedies"]["strategic"][:1]
 assert product_strategy.recommend_paths(dt["facts"])[0]["suggest"].startswith("license_in (chosen) — slower"), product_strategy.recommend_paths(dt["facts"])
+# public backing: losses without a dated exit and a sunk-cost reason hit B86; the options start with the exit date
+import public_backing
+pbc = copy.deepcopy(mk); pbc["scene"] = "turnaround"
+pbc["facts"]["public_backing"] = {"owner": "state fund", "owner_share": 0.4, "rescue_rounds": 2, "loss_years": 6, "kill_criteria": None, "exit_date": None,
+                                  "decision_lead_months": 18, "justification": "national strategic industry"}
+jb = public_backing.judge(pbc)["B86"]
+assert jb[0] and "soft budget" in jb[1] and "18 months" in jb[1] and "policy" in jb[1], jb
+rp = score_case.score(pbc, roster)
+assert rp["remedies"]["strategic"][0]["option"] == "Agree the exit with the public owner now", rp["remedies"]["strategic"][:1]
+assert any(p["id"] in ("R134", "R135") for p in rp["selection"]["cast"])
+assert "B63" not in {i["code"] for i in rp["issues"] + rp["unknown"]}, "a state owner is not public fee revenue"
+ok = copy.deepcopy(pbc); ok["facts"]["public_backing"].update(exit_date="2027-03", decision_lead_months=6, justification="return on the next round")
+assert public_backing.judge(ok)["B86"][0] is False
 print("scenes ok: fit (channel, overlap, brand), sourcing (license in, buy, partner, build), one-hit product; marketing: product gap first, IP licensing, ageing base said plainly")
 PY
 python3 ../scripts/check_repo.py

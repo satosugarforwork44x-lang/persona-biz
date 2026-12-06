@@ -163,6 +163,13 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - Sharp, B. (2010). *How Brands Grow*. Oxford University Press; Romaniuk, J., & Sharp, B. (2016). *How Brands Grow Part 2*. — growth from new and light buyers, mental and physical availability (B84).
 - Keller, K. L. (1993). Conceptualizing, measuring, and managing customer-based brand equity. *Journal of Marketing*, 57(1). — brand equity; licensing needs quality control (B84, options).
 
+## Public backing (`public_backing.md`)
+
+- Kornai, J. (1986). The soft budget constraint. *Kyklos*, 39(1). — losses do not stop the money (B86).
+- Staw, B. M. (1976). Knee-deep in the big muddy. *Organizational Behavior and Human Performance*, 16(1). — escalation of commitment (B86).
+- Arkes, H. R., & Blumer, C. (1985). The psychology of sunk cost. *OBHDP*, 35(1). (B86)
+- Shleifer, A., & Vishny, R. W. (1994). Politicians and firms. *Quarterly Journal of Economics*, 109(4). (B86)
+
 ## Review meeting and personas
 
 - Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups. *JPSP*.

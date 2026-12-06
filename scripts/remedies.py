@@ -42,6 +42,7 @@ FIX = {
     "B72": "extend leases to cover the payback or invest only what pays back within the lease",
     "B73": "name a successor; plan for the 2027 foreign-worker scheme; secure seasonal labour early",
     "B74": "fix the profit formula first: price, cost per unit, volume, fixed cost; growth only after it closes",
+    "B86": "agree a dated exit and a kill criterion with the public owner; judge each new round on its own return, not on what was spent",
     "B81": "find the channel and the customers first (partner, distributor, acquisition) or drop the idea",
     "B82": "choose a path for each missing capability (build, buy, partner, license in) that beats the market window",
     "B83": "plan the second and third product on a shared platform before launching the first, or license the first",
@@ -204,6 +205,17 @@ def options(res: dict, case: dict) -> dict:
         blunt.append("Without a successor the business ends with the owner; a sale or a planned closure is better decided now than by illness.")
     if res.get("going_concern_failed"):
         blunt.append("The company has already failed as a going concern; the options are about what is left (the business, the people, the assets).")
+    if res.get("_b86"):  # public money that cannot say no: name the exits it keeps postponing
+        pub = [{"option": "Agree the exit with the public owner now", "why": "A dated kill criterion and a last round, written down with the state fund or ministry; past that date the business is sold, merged or closed.",
+                "when": "public backing with several loss years and no exit (B86)"},
+               {"option": "Separate the policy goal from the company", "why": "If the goal (a domestic supply, a technology) matters, fund the goal through contracts or grants open to any maker; let the company stand or fall on its own.",
+                "when": "the policy goal and the company's survival have become the same thing"},
+               {"option": "Sell or license the technology while it is worth something", "why": "Technology, patents and teams lose value with every year of losses; a licence or a sale to a maker with volume saves what can be saved.",
+                "when": "the technology works but the company cannot make money with it"}]
+        if res.get("going_concern_failed"):  # too late for an exit date: what is left is the technology
+            pub = pub[2:]
+        strategic = pub + [o for o in strategic if o["option"] not in {x["option"] for x in pub}]
+        blunt_extra.insert(0, "Public money that cannot say no is a soft budget: the losses no longer stop the spending, so someone has to set the date when they will.")
     blunt += blunt_extra
     return {"state": state, "trajectory": t, "strategic": strategic, "fixes": fixes, "blunt": blunt,
             "sourcing": product_strategy.recommend_paths(f),
