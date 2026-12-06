@@ -119,6 +119,15 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Agency for Cultural Affairs (2026). Survey of inactive religious corporations (5,286 at end-2025). (B62)
 - † National Institute of Population and Social Security Research. Regional population projections. (B61)
 
+## Local businesses
+
+- † Huff, D. L. (1964). Defining and estimating a trading area. *Journal of Marketing*, 28(3), 34–38. (B66)
+- † Applebaum, W. (1966). Methods for determining store trade areas, market penetration, and potential sales. *Journal of Marketing Research*, 3(2), 127–141. (B66)
+- † MHLW. Care fee revisions (2024 +1.59 %; FY2026 interim +2.03 %; FY2027 under discussion). (B63)
+- † Tokyo Shoko Research (2026). Care-business bankruptcies 2025 (176; home care 91). (B63)
+- † Children and Families Agency (2026). After-school clubs: 1,602,037 registered children (May 2026, preliminary). (presets)
+- † Corporation Tax Act art. 34(2) and Order art. 70: unreasonably high officer pay. (B65)
+
 ## Technology and competition
 
 - † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).

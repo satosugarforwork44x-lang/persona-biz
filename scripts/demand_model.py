@@ -23,6 +23,7 @@ import json
 import math
 from pathlib import Path
 
+PRESETS = Path(__file__).resolve().parent.parent / "examples" / "demand_presets.json"
 PLAN_TOLERANCE = 0.10  # plan above the driver-based projection by more than 10 % needs a stated reason (assumption)
 
 
@@ -102,9 +103,22 @@ def consolidation(mk: dict) -> dict:
                           "unserved": round(rest - n_small * small, 1)}}
 
 
+def preset(d: dict) -> dict:
+    """Business-type defaults: driver, price type, reputation, buzz (examples/demand_presets.json)."""
+    name = d.get("preset")
+    if not name:
+        return {}
+    return json.loads(PRESETS.read_text(encoding="utf-8"))["types"].get(name, {})
+
+
 def analyse(case: dict) -> dict:
     d = (case.get("facts") or {}).get("demand") or {}
     out: dict = {}
+    pr = preset(d)
+    if pr:
+        out["preset"] = {"name": d["preset"], **pr}
+        if pr.get("price") in ("public", "insurance", "subsidy_fee") and "price" not in d:
+            out["price_regulated"] = True
     if d.get("driver"):
         out["driver"] = driver_projection(d["driver"])
     if d.get("stock"):
@@ -133,7 +147,9 @@ def judge(case: dict) -> dict[str, tuple[bool, str]]:
     r: dict[str, tuple[bool, str]] = {}
     why = []
     if not (a.get("driver") or a.get("stock")):
-        why.append("no demand driver modelled (population, births, deaths, households: whichever the revenue follows)")
+        pr = a.get("preset")
+        why.append(f"no demand driver modelled: for {pr['name']} add the series for {pr['driver']}" if pr
+                   else "no demand driver modelled (population, births, deaths, households: whichever the revenue follows)")
     if a.get("driver"):
         f = a["driver"]["fit"]
         if f.get("n", 0) < 3:
@@ -143,6 +159,16 @@ def judge(case: dict) -> dict[str, tuple[bool, str]]:
     for y, gap in sorted((a.get("plan_gap") or {}).items()):
         if gap > PLAN_TOLERANCE and not a.get("plan_reason"):
             why.append(f"plan {y} is {gap:+.0%} above what {a['driver']['driver']} supports, with no stated reason (share gain, new catchment)")
+    basis = " ".join(d.get("plan_basis") or []) if isinstance(d.get("plan_basis"), list) else str(d.get("plan_basis") or "")
+    if any(w in basis.lower() for w in ("buzz", "media", "tv", "sns", "viral", "バズ", "報道")) and (a.get("preset") or {}).get("buzz") != "core":
+        why.append("plan counts on media attention or buzz: that is marketing, not a demand base")
+    tiers = (a.get("preset") or {}).get("tiers")
+    if tiers and a.get("stock"):
+        base = a["stock"]["rows"][-1]["stock"]
+        if base < tiers["near_closure"]:
+            why.append(f"base ends at {base:g}, below {tiers['near_closure']} (near-closure tier, practitioner estimate)")
+        elif base < tiers["part_time"]:
+            why.append(f"base ends at {base:g}: supports a part-time operator only (practitioner estimate)")
     if a.get("stock"):
         rows = a["stock"]["rows"]
         first, last = rows[0], rows[-1]
@@ -188,6 +214,9 @@ def to_md(a: dict) -> str:
                 f"Likely structure: {s['large']} large (~{s['large_size']:g}) and {s['small']} small (~{s['small_size']:g}); unserved {s['unserved']:g}."]
     if a.get("price_regulated"):
         out += ["", "Price is regulated or subsidy-based: there is no price lever, so the volume decline is the revenue decline."]
+    if a.get("preset"):
+        pr = a["preset"]
+        out += ["", f"Business type `{pr['name']}`: driver {pr['driver']}; price {pr['price']}; reputation {pr['reputation']}; buzz {pr['buzz']}. {pr['notes']}"]
     return "\n".join(out) + "\n"
 
 

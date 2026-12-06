@@ -229,10 +229,25 @@ assert j["B62"][0] and "3 exit or merge" in j["B62"][1] and "2 × ~140 and 3 × 
 kg2 = copy.deepcopy(kg); kg2["facts"]["demand"]["plan_reason"] = "absorbs a closing neighbour's catchment"
 assert "B61" not in {i["code"] for i in score(kg2, {"personas": roster})["issues"]}, "a stated reason clears the plan gap"
 tp = json.load(open("case.demand_temple.example.json")); jt = demand_model.judge(tp)
-assert jt["B61"][0] and "below fixed cost" in jt["B61"][1] and "falls 34%" in jt["B61"][1], jt["B61"]
+assert jt["B61"][0] and "below fixed cost" in jt["B61"][1] and "falls 34%" in jt["B61"][1] and "near-closure tier" in jt["B61"][1], jt["B61"]
 nd = copy.deepcopy(kg); nd["perspective"] = "outside_in"; nd["facts"].pop("demand")
 assert any(u["code"] == "B61" for u in score(nd, {"personas": roster})["unknown"]), "no model outside-in: a question, not a penalty"
 print("demand ok: births drive enrolment (r>0.95), plan gap, regulated price, 3 exits and 2 large + 3 small, member base below fixed cost")
+# public funding, governance, owner and family pay, location (Huff) and access
+import local_business
+dsc = json.load(open("case.local_dayservice.example.json"))
+j = local_business.judge(dsc)
+assert j["B63"][0] and "90% of revenue" in j["B63"][1] and "FY2027" in j["B63"][1], j["B63"]
+assert j["B64"][0] and "turnover 32%" in j["B64"][1] and "fall during bathing" in j["B64"][1], j["B64"]
+e = j["B65"][1]
+assert j["B65"][0] and "2.3x the market wage" in e and "takes 88%" in e and "spouse" in e and "son" not in e and "rent" in e, e
+rows = local_business.location(dsc["facts"])[2]
+assert abs(sum(r["captured"] for r in rows) - 27.3) < 1.5 and j["B66"][0] and "parking 3 where 6" in j["B66"][1] and "oncoming traffic" in j["B66"][1], (sum(r["captured"] for r in rows), j["B66"])
+r = score(dsc, {"personas": roster}); a = demand_model.analyse(dsc)
+assert a.get("price_regulated") and any(d["dimension"] == "Governance and reputation" for d in r["evaluation"]["dimensions"])
+bz2 = copy.deepcopy(kg); bz2["facts"]["demand"]["plan_basis"] = ["TV feature expected"]
+assert "buzz" in demand_model.judge(bz2)["B61"][1], "media is marketing, not demand"
+print("local business ok: 90% public fees without a revision scenario, incidents and turnover, owner pay 2.3x and family without a role, Huff capture below break-even, parking and entry faults")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

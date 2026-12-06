@@ -1,0 +1,116 @@
+{
+ "name": "Example: family-run elderly day service on a suburban road (fictional)",
+ "scene": "small_business",
+ "stage": "year 6",
+ "perspective": "inside",
+ "markets": [
+  "JP"
+ ],
+ "sources": {
+  "F1": {
+   "type": "document",
+   "text": "Fictional accounts and site survey"
+  },
+  "S1": {
+   "type": "document",
+   "text": "Care fee revisions: 2024 +1.59 %, interim 2026 +2.03 %, next FY2027 (MHLW)"
+  }
+ },
+ "facts": {
+  "venture_type": "sme",
+  "customers": {
+   "top1_share": 0.04,
+   "top3_share": 0.1
+  },
+  "demand": {
+   "preset": "day_service_elderly",
+   "local": true
+  },
+  "funding_mix": {
+   "public_share": 0.9,
+   "sensitivity_tested": false,
+   "sources": [
+    {
+     "name": "long-term care insurance fees",
+     "share": 0.9,
+     "next_revision": "FY2027"
+    }
+   ]
+  },
+  "governance": {
+   "third_party_evaluation": false,
+   "accounts_published": false,
+   "complaints_process": true,
+   "incidents": [
+    "fall during bathing reported to the city (2025)"
+   ],
+   "staff_turnover": 0.32
+  },
+  "owner_comp": {
+   "amount": 14000000,
+   "market_wage_for_role": 6000000,
+   "profit_before_comp": 16000000,
+   "family_paid": [
+    {
+     "role": "director (spouse)",
+     "amount": 4800000,
+     "works": false
+    },
+    {
+     "role": "office (son)",
+     "amount": 3600000,
+     "works": true
+    }
+   ],
+   "related_party": [
+    {
+     "what": "rent to the owner's family for the building",
+     "amount": 4200000,
+     "market_rate": 3000000
+    }
+   ]
+  },
+  "location": {
+   "breakeven_volume": 28,
+   "our_attractiveness": 1.0,
+   "rival_attractiveness": [
+    1.5,
+    1.0
+   ],
+   "lambda": 2.0,
+   "zones": [
+    {
+     "name": "own district",
+     "population": 4200,
+     "segment_share": 0.18,
+     "usage_rate": 0.05,
+     "minutes_to_us": 5,
+     "minutes_to_rivals": [
+      8,
+      12
+     ]
+    },
+    {
+     "name": "next district",
+     "population": 6000,
+     "segment_share": 0.17,
+     "usage_rate": 0.05,
+     "minutes_to_us": 12,
+     "minutes_to_rivals": [
+      6,
+      9
+     ]
+    }
+   ],
+   "access": {
+    "car_dependent": true,
+    "parking_spaces": 3,
+    "parking_needed": 6,
+    "entry_across_oncoming_traffic_only": true,
+    "main_road_frontage": true,
+    "visibility": "high"
+   }
+  },
+  "signals": []
+ }
+}

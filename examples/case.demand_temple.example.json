@@ -25,7 +25,7 @@
   "demand": {
    "local": true,
    "stock": {
-    "stock": 300,
+    "stock": 140,
     "unit": "member households",
     "start_year": 2026,
     "years": 20,
@@ -47,9 +47,10 @@
      }
     ],
     "one_off_per_exit": 150000,
-    "fixed_cost": 12000000,
+    "fixed_cost": 6000000,
     "source": "S1 (exit growth), S2"
-   }
+   },
+   "preset": "member_temple"
   },
   "signals": []
  }

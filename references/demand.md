@@ -12,13 +12,18 @@ Many businesses do not choose their demand: a kindergarten follows births in its
 
 B61 fails when no driver is modelled, the link is shown on fewer than 3 years or is weak (r below 0.5), the plan sits more than 10 % above the projection without a stated reason (assumption), recurring revenue falls more than 30 %, or revenue drops below fixed cost. A regulated or subsidy-based price is noted: with no price lever, the volume decline is the revenue decline. B62 fails when more providers share the demand than can reach their minimum viable size. Outside-in, a missing model is a question for the reviewer, not a penalty for the business.
 
+Set `demand.preset` to a business type (`examples/demand_presets.json`, `local_business.md`): it supplies the driver, price type, reputation sensitivity and whether buzz matters. A plan that counts on media attention or buzz fails B61 unless the type is tourism. For member temples the preset adds size tiers (practitioner estimate): a base ending under about 100 households is near closure, under about 300 supports a part-time priest only.
+
 ## Statistics to start from (Japan)
 
 | Business | Driver | Source |
 |---|---|---|
 | Kindergartens, certified centres, nurseries | Births in the catchment, lag about 3–5 years; public price (no price lever) | MHLW vital statistics (births 671,270 in 2025, tenth consecutive record low); MEXT School Basic Survey (kindergartens falling for decades, certified centres rising); municipal childcare plans |
 | Member-household temples | Member households; deaths (memorial services); grave relocations (exits, with a one-off leaving fee) | MHLW Report on Public Health Administration (relocations 72,040 in FY2002, 176,105 in FY2024); Agency for Cultural Affairs (inactive religious corporations 5,286 at end-2025, +267) |
-| Prayer and pilgrimage temples, shrines | Visitors: regional population, tourism, faith | Tourism statistics; visitor counts (different driver from member households) |
+| Prayer and pilgrimage temples, shrines | Visitors: regional population, tourism, faith; trends and attention matter | Tourism statistics; visitor counts (different driver from member households: belongs with tourism) |
+| After-school clubs | Children aged 6–11 × dual-income rate; still rising nationally | Children and Families Agency (1,602,037 registered, May 2026 preliminary; peak expected around 2030) |
+| Day service, home care, rehabilitation, nursing homes | Population 75+ or 85+ × care-need certification; care fees set by revision | MHLW care statistics and fee revisions; IPSS projections |
+| Play facilities for children | Children 0–12 within drive time; discretionary | Census, municipal statistics |
 | Funeral and memorial services | Deaths, household size | MHLW vital statistics |
 | Driving schools, cram schools | Cohort aged 18 or school-age population | MEXT, IPSS projections |
 

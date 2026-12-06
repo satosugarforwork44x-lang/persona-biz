@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from margin import analyse as margin_analyse  # noqa: E402
 import tech_panel  # noqa: E402
 import demand_model  # noqa: E402
+import local_business  # noqa: E402
 
 SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
 TITLES = {
@@ -74,6 +75,10 @@ TITLES = {
     "B60": "Working capital ties up more cash than the business holds",
     "B61": "Revenue plan not tied to its demand drivers (population, births, deaths, households) or above what they support",
     "B62": "More local providers than the shrinking demand can keep (consolidation ahead)",
+    "B63": "Revenue set by public prices, insurance fees or subsidies without a revision scenario",
+    "B64": "Governance and reputation unproven (incidents, sanctions, turnover, evaluation, published accounts)",
+    "B65": "Owner and family pay not benchmarked against the role, the profit and comparable firms",
+    "B66": "Location and access do not support the volume (trade area, parking, entry, visibility)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
@@ -81,13 +86,14 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Feasibility, cost and supply": ["B40", "B41", "B42", "B44"],
     "Value capture and IP": ["B8", "B34"],
     "Scale-up and quality": ["B10", "B11", "B13", "B14", "B15", "B24"],
-    "Finance": ["B46", "B3", "B4", "B12", "B35"],
+    "Finance": ["B46", "B3", "B4", "B12", "B35", "B63"],
     "Team and organisation": ["B6", "B19", "B20", "B21", "B23"],
     "AI and systems": ["B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33"],
     "M&A": ["B17", "B18"],
     "Turnaround": ["B47", "B48", "B49", "B50", "B51", "B52"],
     "Small business": ["B53", "B55", "B56", "B57", "B59", "B60"],
-    "Demand and local market": ["B61", "B62"],
+    "Demand and local market": ["B61", "B62", "B66"],
+    "Governance and reputation": ["B64", "B65"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -114,6 +120,8 @@ APPLIES = {  # issue -> scenes where it is checked
     **{c: ("small_business",) for c in ("B53", "B55", "B56", "B57", "B59", "B60")},
     "B54": ("small_business", "startup", "new_business", "oem"), "B58": ("small_business", "startup", "new_business"),
     "B61": ("small_business", "new_business", "startup", "ma", "turnaround"), "B62": ("small_business", "new_business", "ma", "turnaround"),
+    "B63": ("small_business", "new_business", "startup", "ma", "turnaround"), "B64": ("small_business", "new_business", "ma", "turnaround"),
+    "B65": ("small_business", "ma"), "B66": ("small_business", "new_business", "startup"),
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -140,7 +148,8 @@ NEEDS = {
     "B52": ["facts.turnaround.portfolio.volume_transfer"],
     "B53": ["facts.small.key_person"], "B54": ["facts.customers.top1_share"], "B55": ["facts.small.succession"], "B56": ["facts.small.pass_through"],
     "B57": ["facts.small.workforce"], "B58": ["facts.channels"], "B59": ["facts.owner"], "B60": ["facts.working_capital"],
-    "B61": ["facts.demand"], "B62": ["facts.demand"],  # the statistics are public: an absent model is the reviewer's question  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
+    "B61": ["facts.demand"], "B62": ["facts.demand"],
+    "B63": ["facts.funding_mix"], "B64": ["facts.governance"], "B65": ["facts.owner_comp"], "B66": ["facts.location"],  # the statistics are public: an absent model is the reviewer's question  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -164,7 +173,7 @@ OLD_WORKFORCE = 0.3  # share of staff aged 60+ (assumption)
 TOP_CHANNEL = 0.5  # share of sales through one platform (assumption)
 MAX_HOURS = 60  # owner's weekly hours (assumption)
 CCC_LIMIT = 90  # cash conversion cycle in days (assumption)
-SOLO_SKIP = {"B6", "B19", "B20", "B23", "B57"}  # team, dissent and workforce checks do not apply to a one-person business
+SOLO_SKIP = {"B6", "B19", "B20", "B23", "B57", "B65"}  # team, dissent and workforce checks do not apply to a one-person business
 LOSS_TO_REVENUE = 10.0  # net loss above 10x revenue puts going concern in doubt (assumption)
 OVERSHOOT = 3.0  # ours better than the need by more than this factor = overshoot (assumption, after Bower & Christensen 1995)
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
@@ -296,6 +305,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(turnaround(f.get("turnaround") or {}))
     r.update(small_business(f))
     r.update(demand_model.judge(case))
+    r.update(local_business.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -721,7 +731,7 @@ def evaluate(res: dict) -> dict:
     return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:
@@ -807,6 +817,8 @@ def to_md(res: dict, case: dict, lang: str) -> str:
             out.append("No alternatives assessed although the technology is rated weak: list at least two markets where the key parameter is needed, and paths that reuse the know-how without the weak claim (license, component, process service).")
     if g(case, "facts.demand"):
         out += ["", demand_model.to_md(demand_model.analyse(case)).rstrip()]
+    if g(case, "facts.location.zones"):
+        out += ["", local_business.location_md(case).rstrip()]
     if res["tech_panel"]["concerns"]:
         out += ["", tech_panel.to_md(res["tech_panel"], lang).rstrip()]
     if res["mechanisms"]:

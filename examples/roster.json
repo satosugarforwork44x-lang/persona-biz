@@ -15,7 +15,8 @@
   "M": "Market fit, feasibility and alternatives",
   "N": "Turnaround and restructuring",
   "O": "Small business and sole proprietors",
-  "P": "Demand drivers and local markets"
+  "P": "Demand drivers and local markets",
+  "Q": "Public funding, governance and location"
  },
  "personas": [
   {
@@ -1896,7 +1897,10 @@
     "B55",
     "B60",
     "B61",
-    "B62"
+    "B62",
+    "B63",
+    "B65",
+    "B66"
    ],
    "source": "assumption"
   },
@@ -1918,7 +1922,8 @@
     "B60",
     "B55",
     "B46",
-    "B5"
+    "B5",
+    "B65"
    ],
    "source": "assumption (lending practice)"
   },
@@ -2141,7 +2146,123 @@
    "stance": "target",
    "criteria": "What we pay, what we get, and whether our children or heirs will stay",
    "likely_issues": [
-    "B61"
+    "B61",
+    "B64"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R097",
+   "group": "Q",
+   "title": {
+    "ja": "自治体の指導監査担当（福祉・保育・介護）",
+    "en": "Municipal inspector (welfare, childcare, care)",
+    "de": "Kommunale Aufsicht (Wohlfahrt, Betreuung, Pflege)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround",
+    "startup"
+   ],
+   "stance": "reviewer",
+   "criteria": "Staffing ratios, incidents, complaints, accounts; whether the subsidy is spent as intended",
+   "likely_issues": [
+    "B64",
+    "B63"
+   ],
+   "source": "assumption (inspection practice)"
+  },
+  {
+   "id": "R098",
+   "group": "Q",
+   "title": {
+    "ja": "ケアマネジャー・紹介元",
+    "en": "Care manager or referral source",
+    "de": "Pflegeberater oder Zuweiser"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround",
+    "startup"
+   ],
+   "stance": "target",
+   "criteria": "Whom I can recommend without worry: incidents, staff stability, the manager's attitude",
+   "likely_issues": [
+    "B64",
+    "B66"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R099",
+   "group": "Q",
+   "title": {
+    "ja": "出店・立地の担当（不動産・商圏分析）",
+    "en": "Site and trade-area analyst",
+    "de": "Standort- und Einzugsgebietsanalyst"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround",
+    "startup"
+   ],
+   "stance": "reviewer",
+   "criteria": "Catchment population, competitors, travel time, parking, entry and visibility; what closes shops",
+   "likely_issues": [
+    "B66",
+    "B62"
+   ],
+   "source": "Huff 1964 †; Applebaum 1966 †"
+  },
+  {
+   "id": "R100",
+   "group": "Q",
+   "title": {
+    "ja": "税務調査の担当（役員給与・同族取引）",
+    "en": "Tax examiner (owner pay, related-party deals)",
+    "de": "Betriebsprüfer (Gesellschaftervergütung, nahestehende Personen)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Pay against duties, profit, staff pay and similar firms; related-party rent and family pay",
+   "likely_issues": [
+    "B65"
+   ],
+   "source": "Corporation Tax Act art. 34; Order art. 70 (practice)"
+  },
+  {
+   "id": "R101",
+   "group": "Q",
+   "title": {
+    "ja": "地域住民（評判・うわさ）",
+    "en": "Local residents (word of mouth)",
+    "de": "Anwohner (Mundpropaganda)"
+   },
+   "weight": 1,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround",
+    "startup"
+   ],
+   "stance": "persuade",
+   "criteria": "What the neighbourhood says after an incident; it outlasts any advertisement",
+   "likely_issues": [
+    "B64"
    ],
    "source": "assumption"
   }
