@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Options when the review comes out badly: fix, shrink, sell, merge, close; and, for a worker, what to do personally.
+
+Written for owners and workers who review their own company (perspective "self"), and shown to investors as
+what management could do. The options are ranked by the state of the business, not by what the reader would
+like to hear: a slow squeeze is named as such, and selling or closing in good order is listed whenever the
+evidence points there. Value is usually highest early: buyers pay for customers, people and licences that are
+still there, and a closure is orderly only while assets still cover debts (Slatter 1984; Robbins & Pearce 1992;
+SME Agency business-succession guidelines; Guidelines for Personal Guarantees, 2013, revised 2022).
+Standard library only. See references/remedies.md.
+"""
+from __future__ import annotations
+
+import business_model
+
+# Remedy by issue code: what to do about that specific weakness.
+FIX = {
+    "B1": "talk to ten target customers before building more; stop what nobody asks for",
+    "B3": "write the unit economics with sources; stop products that lose money per unit",
+    "B16": "cut promotions that buy volume at a loss; test price with a small group first",
+    "B35": "raise or cut burn now, while the runway still allows a choice",
+    "B36": "find why customers leave (exit interviews, cohort data) before spending on new ones",
+    "B53": "write down what only the owner knows; train a second person for each key task",
+    "B54": "win a second and third customer before the largest one renegotiates",
+    "B55": "name a successor or a buyer within two years; talk to the public business-succession centre",
+    "B56": "ask for price revisions with cost evidence (the subcontracting rules require the buyer to discuss them)",
+    "B57": "fix pay and hours before hiring; the people who leave tell you why",
+    "B58": "build one channel you own (direct customers, own site) beside the platform",
+    "B59": "price your own hours: if the owner earns less than staff, the business pays the owner in hope",
+    "B60": "shorten collection, lengthen supplier terms, cut stock; cash, not profit, ends small firms",
+    "B61": "plan volume from the demand driver's forecast, not from the past",
+    "B62": "join or lead the consolidation before it happens to you: merge, take over a neighbour, or sell",
+    "B63": "model the next fee revision; add revenue the public price does not set",
+    "B64": "publish accounts and a complaints process; get a third-party evaluation",
+    "B66": "move, add parking or visibility, or plan volume for the site you have",
+    "B67": "staff to the ratio with permanent people where it matters; spend add-ons on staff, visibly",
+    "B68": "insure the bad year (revenue or yield insurance) or keep a cash buffer for it",
+    "B69": "sell part of the output at agreed prices; plan at the mean price",
+    "B70": "pass input costs on by formula, hedge, or change inputs; for indoor farms, price against field-grown",
+    "B71": "split stock over sites, enforce hygiene zones, insure; know what compensation does not pay",
+    "B72": "extend leases to cover the payback or invest only what pays back within the lease",
+    "B73": "name a successor; plan for the 2027 foreign-worker scheme; secure seasonal labour early",
+    "B74": "fix the profit formula first: price, cost per unit, volume, fixed cost; growth only after it closes",
+    "B75": "make the pattern's prerequisite true (retention, lock-in, contract length) or change the pattern",
+}
+
+# Strategic options. fits: states where the option belongs; why and conditions are shown to the reader.
+OPTIONS = [
+    ("Fix or strengthen the core", ("stagnating", "declining", "healthy", "recovering"),
+     "Only with named changes, an owner for each, a deadline and a kill criterion: if the margin has not turned by the deadline, move to the next option.",
+     "the core still earns a margin per unit and the cause is fixable (price, cost, mix), not structural (demand, technology, regulation)"),
+    ("Shrink to what pays", ("declining", "distressed", "stagnating", "recovering"),
+     "Close or sell loss-making sites, products or segments; keep the part that earns its cost of capital. Smaller and profitable beats larger and bleeding.",
+     "segment or site figures show which parts lose money"),
+    ("Sell the business or a division while it has value", ("declining", "distressed", "stagnating", "recovering"),
+     "Buyers pay for customers, people, licences and sites that are still there; the price falls with every year of decline. A strategic buyer may run it better (scale, channels).",
+     "a buyer would gain something you cannot (scale, a region, a channel); no successor; capital needed beyond your means"),
+    ("Merge with a peer or join a group", ("declining", "stagnating"),
+     "Where demand shrinks for everyone, fewer and larger providers survive; merging early lets you choose the partner.",
+     "a shrinking or consolidating market (B62) or sub-scale fixed cost"),
+    ("Change the business model", ("declining", "stagnating", "healthy", "recovering"),
+     "Keep the customers and capabilities, change how money is made: asset-light instead of long leases, service contracts instead of one-off sales, a channel you own.",
+     "the profit formula or the pattern fails (B74, B75) but customers still value the offer"),
+    ("Buy time (refinance, cut burn)", ("distressed", "declining"),
+     "Only worth it if the formula closes and a dated change will turn the trend; otherwise it spends the money that a sale or closure would preserve.",
+     "the margin per unit is positive and the plan names what changes"),
+    ("Close in good order", ("distressed", "declining"),
+     "Stop while assets still cover debts: pay staff and suppliers, settle leases and guarantees. Late closure turns an orderly exit into insolvency.",
+     "no buyer, losses with no fixable cause, and assets that still cover debts"),
+]
+
+WORKER = [
+    ("Check your own position", "Compare your pay, hours and unpaid work with the market for your role; a declining employer usually freezes pay first."),
+    ("Make your skills portable", "Document what you do, get the qualification that proves it, keep your network outside the company."),
+    ("Ask the questions this review raises", "Ask management the 'Ask first' questions; how they answer tells you whether a plan exists."),
+    ("Prepare an exit before you need one", "In a declining or distressed business, apply while you can choose; transfers within a buyer's group are an option if the business is sold."),
+]
+
+
+def options(res: dict, case: dict) -> dict:
+    f = case.get("facts") or {}
+    t = business_model.trajectory(f)
+    state = t["state"]
+    issues = [i["code"] for i in res.get("issues", [])]
+    if res.get("going_concern_failed"):
+        state, t = "distressed", dict(t, why="the company has failed as a going concern (B46)")
+    elif state == "unknown" and any(c in issues for c in ("B46", "B49", "B35")):
+        state, t = "distressed", dict(t, why="going concern or liquidity in doubt (" + ", ".join(c for c in ("B46", "B49", "B35") if c in issues) + ")")
+    # what applies, in order: the state decides the strategic options; issues decide the fixes
+    small = f.get("venture_type") in ("sme", "sole_proprietor") or "small_business" in [case.get("scene"), *case.get("also_scenes", [])]
+    strategic = [{"option": n, "why": w, "when": c} for n, fits, w, c in OPTIONS if state in fits or state == "unknown"]
+    if not small and not res.get("going_concern_failed"):  # a large group closes units, not itself: that is "shrink" or "sell"
+        strategic = [o for o in strategic if o["option"] != "Close in good order"]
+    if small and "JP" in (case.get("markets") or []):
+        for o in strategic:
+            if o["option"] == "Close in good order":
+                o["why"] += " In Japan, owners with personal guarantees can settle them with the main bank under the Guidelines for Personal Guarantees."
+            if o["option"].startswith("Sell"):
+                o["why"] += " Public business-succession centres help find buyers for small firms."
+    if state in ("declining", "distressed"):  # do not lead with the option the reader would like best
+        order = ["Shrink to what pays", "Sell the business or a division while it has value", "Close in good order",
+                 "Merge with a peer or join a group", "Change the business model", "Buy time (refinance, cut burn)", "Fix or strengthen the core"]
+        strategic.sort(key=lambda o: order.index(o["option"]) if o["option"] in order else 99)
+    segs = [s for s in f.get("segments") or [] if s.get("operating_profit") is not None and s["operating_profit"] < 0]
+    if segs:
+        for o in strategic:
+            if o["option"] in ("Shrink to what pays", "Sell the business or a division while it has value"):
+                o["targets"] = [s["name"] for s in segs]
+    fixes = [{"code": c, "fix": FIX[c]} for c in issues if c in FIX]
+    me = f.get("self") or {}
+    blunt = []
+    if state in ("declining", "distressed"):
+        blunt.append(f"The business is {state} ({t['why']}). Carrying on as before is not one of the options.")
+    if state == "recovering":
+        blunt.append(f"Back in profit after losses ({t['why']}). Fragile: set the point at which you switch to shrinking or selling if the trend turns again.")
+    if me.get("personal_guarantee") and state in ("declining", "distressed"):
+        blunt.append("You guarantee the company's debts personally: each year of losses can come out of your own assets. Talk to the main bank about the guarantee guidelines before, not after, the cash runs out.")
+    if "B55" in issues or (me.get("owner_age") or 0) >= 65 and not me.get("successor"):
+        blunt.append("Without a successor the business ends with the owner; a sale or a planned closure is better decided now than by illness.")
+    if res.get("going_concern_failed"):
+        blunt.append("The company has already failed as a going concern; the options are about what is left (the business, the people, the assets).")
+    return {"state": state, "trajectory": t, "strategic": strategic, "fixes": fixes, "blunt": blunt,
+            "worker": WORKER if me.get("role") == "worker" else []}
+
+
+def to_md(o: dict, case: dict) -> str:
+    me = (case.get("facts") or {}).get("self") or {}
+    who = {"owner": "for the owner", "worker": "for the company and for you as an employee"}.get(me.get("role"), "for management")
+    L = [f"## What can be done ({who})", "",
+         f"State of the business: **{o['state']}**" + (f" — {o['trajectory']['why']}" if o["trajectory"].get("why") else "") + ".", ""]
+    if o["blunt"]:
+        L += ["**What the figures say, plainly**", ""] + [f"- {b}" for b in o["blunt"]] + [""]
+    if o["strategic"]:
+        L += ["| Option | What it means | When it fits | Targets |", "|---|---|---|---|"]
+        L += [f"| {s['option']} | {s['why']} | {s['when']} | {', '.join(s.get('targets', [])) or '-'} |" for s in o["strategic"]]
+        L.append("")
+    if o["fixes"]:
+        L += ["**Fixes for the issues found**", ""] + [f"- {x['code']}: {x['fix']}" for x in o["fixes"]] + [""]
+    if o["worker"]:
+        L += ["**For you as an employee**", ""] + [f"- {n}: {w}" for n, w in o["worker"]] + [""]
+    L += ["Options are ranked by the state of the business, not by preference; none is advice to act (references/remedies.md).", ""]
+    return "\n".join(L)

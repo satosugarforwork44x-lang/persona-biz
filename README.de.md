@@ -58,6 +58,8 @@ cd examples && ./selftest.sh
 | `references/reliability.md` | Zuverlässigkeit über die Lebensdauer: galvanische Korrosion, Migration, thermische Ermüdung, Verstopfung; je feiner, desto weniger Reserve |
 | `references/alternatives.md` | Alternativen bei schwachem Zielmarkt: wo der Schlüsselparameter gebraucht wird, andere Wege |
 | `references/tech_panel.md` | Technik-Panel (Katalog in `examples/tech_concerns/`; Chemikalienrecht JP, US, EU, CN, KR sowie IMDS/JAPIA; Warnung bei fehlenden Tags): Bedenken jeder Disziplin aus Werkstoffen, Verfahren und Domänen (Kupfer, Sintern, Flüssigkühlung, SaaS), zugeordnet zu persona-tech-Archetypen |
+| `references/business_model.md` | Aufbau eines Geschäftsmodells (Nutzenversprechen, Gewinnformel, Ressourcen, Prozesse; Voraussetzungen je Muster) und Verlauf (schleichender Niedergang) (B74–B76) |
+| `references/remedies.md` | Optionen bei schlechtem Ergebnis: sanieren, verkleinern, verkaufen, fusionieren, Modell ändern, Zeit kaufen, geordnet schließen; und für Beschäftigte. Nach Lage gereiht, nicht nach Wunsch |
 | `references/primary.md` | Urproduktion (Landwirtschaft, Tierhaltung, Indoor-Farming, Fischerei, Aquakultur, Forst): Ertrag eines guten Jahres und Preis eines Spitzenjahres, Weitergabe der Betriebsmittelkosten, Seuchen, Land, Wasser und Quoten, wer die Arbeit macht (B68–B73) |
 | `references/cast.md` | Zuerst die Personas für den Fall wählen (passende Gruppen, jede anwendbare Prüfung abgedeckt); der Bericht beginnt mit einer Zusammenfassung |
 | `references/local_business.md` | Lokale, öffentlich finanzierte und Familienbetriebe: amtliche Preise und Revisionen, Governance und Ruf, Inhaber- und Familienvergütung, Einzugsgebiet (Huff) und Zugang |

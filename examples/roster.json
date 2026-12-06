@@ -17,7 +17,8 @@
   "O": "Small business and sole proprietors",
   "P": "Demand drivers and local markets",
   "Q": "Public funding, governance and location",
-  "R": "Primary industry (farming, livestock, fishing, forestry)"
+  "R": "Primary industry (farming, livestock, fishing, forestry)",
+  "S": "Business model and exit options"
  },
  "personas": [
   {
@@ -2533,6 +2534,131 @@
     "B68"
    ],
    "source": "assumption (proposer role)"
+  },
+  {
+   "id": "R113",
+   "group": "S",
+   "title": {
+    "ja": "ビジネスモデル設計者",
+    "en": "Business model designer",
+    "de": "Geschäftsmodell-Designer"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "small_business",
+    "turnaround"
+   ],
+   "stance": "proposer",
+   "criteria": "Customer value proposition, profit formula, key resources and processes; which known pattern fits; what has to be true for it",
+   "likely_issues": [
+    "B74",
+    "B75",
+    "B76"
+   ],
+   "source": "Johnson, Christensen & Kagermann 2008; Osterwalder & Pigneur 2010; Gassmann et al. 2014"
+  },
+  {
+   "id": "R114",
+   "group": "S",
+   "title": {
+    "ja": "売り手側のM&A・事業承継アドバイザー",
+    "en": "Sell-side M&A and succession adviser",
+    "de": "M&A- und Nachfolgeberater (Verkäuferseite)"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "small_business",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "What a buyer would pay for now and in two years; who would buy; what lowers the price each year of decline",
+   "likely_issues": [
+    "B76",
+    "B55",
+    "B62"
+   ],
+   "source": "SME Agency business-succession guidelines; public business-succession centres"
+  },
+  {
+   "id": "R115",
+   "group": "S",
+   "title": {
+    "ja": "事業再生の専門家",
+    "en": "Turnaround specialist",
+    "de": "Sanierungsberater"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "small_business",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Cash runway, loss-making segments, fixable versus structural causes, deadlines and kill criteria",
+   "likely_issues": [
+    "B76",
+    "B74",
+    "B60"
+   ],
+   "source": "Slatter 1984; Robbins & Pearce 1992; SME revitalisation councils"
+  },
+  {
+   "id": "R116",
+   "group": "S",
+   "title": {
+    "ja": "廃業・清算と経営者保証に詳しい弁護士",
+    "en": "Lawyer for orderly closure and personal guarantees",
+    "de": "Anwalt für geordnete Schließung und persönliche Bürgschaften"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "small_business",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Whether assets still cover debts; how guarantees are settled under the guidelines; what staff and suppliers are owed",
+   "likely_issues": [
+    "B76",
+    "B46",
+    "B55"
+   ],
+   "source": "Guidelines for Personal Guarantees (2013; revised 2022)"
+  },
+  {
+   "id": "R117",
+   "group": "S",
+   "title": {
+    "ja": "従業員代表・労働組合",
+    "en": "Employee representative or union",
+    "de": "Betriebsrat oder Gewerkschaft"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "small_business",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Jobs, pay and hours through a sale, merger or closure; whether staff learn in time",
+   "likely_issues": [
+    "B76",
+    "B57",
+    "B67"
+   ],
+   "source": "labour practice"
   }
  ]
 }

@@ -58,6 +58,8 @@ cd examples && ./selftest.sh
 | `references/reliability.md` | Reliability over life: galvanic corrosion, migration, thermal fatigue, clogging; finer means less margin |
 | `references/alternatives.md` | Alternatives when the target market is weak: where the key parameter is needed, other paths |
 | `references/tech_panel.md` | Technical panel (catalogue in `examples/tech_concerns/`; chemical regulation for JP, US, EU, CN, KR and IMDS/JAPIA; untagged-term warnings): concerns each discipline raises from materials, processes and domains (copper, sintering, liquid cooling, SaaS), mapped to persona-tech archetypes |
+| `references/business_model.md` | How a business model is built (value proposition, profit formula, resources, processes; pattern prerequisites) and the trajectory (slow squeeze) (B74–B76) |
+| `references/remedies.md` | Options when the result is bad: turn around, shrink, sell, merge, change the model, buy time, close in good order; and for employees. Ranked by the state, not by preference |
 | `references/primary.md` | Primary industry (farming, livestock, indoor farming, fishing, aquaculture, forestry): good-year yield and peak-year price, input pass-through, disease, land, water and quota, who does the work (B68–B73) |
 | `references/cast.md` | Choosing the personas for the case first (groups that fit the profile, every applicable check covered); report opens with a summary |
 | `references/local_business.md` | Local, publicly funded and family-run businesses: public prices and revisions, governance and reputation, owner and family pay, trade area (Huff) and access |

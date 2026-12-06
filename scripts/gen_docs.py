@@ -71,6 +71,9 @@ RULE = {
     "B71": "animal stock on one site, without biosecurity plan, or without mutual aid, insurance or a check of public compensation; outbreaks nearby",
     "B72": "lease ends before payback; company not eligible to own farmland; no water rights; fishing right or quota not stated; forest boundaries not fixed",
     "B73": "owner ≥ 65 without successor; > 30 % on foreign-worker schemes without a plan for the 2027 scheme change; > 50 % seasonal without a secured source (assumptions)",
+    "B74": "price or variable cost per unit missing; margin per unit ≤ 0; volume below break-even (fixed cost / margin per unit)",
+    "B75": "pattern not named or prerequisites unmet: monthly churn > 3 %, lifetime margin < 3x acquisition cost, payback > 18 months; device at a loss with < 80 % subscribing; take rate > 20 % on mostly repeat pairs; conversion < 2 %; compatible consumables; franchisee payback > 5 years; commitments > 2x customer contract length; > 20 % projects overrun; cost quartile 3-4 (assumptions)",
+    "B76": "three or more years of history: operating loss in 2 of the last 3 years, or revenue falling with a falling margin (declining); losses in all 3 or cash for under 1.5 years (distressed); and the plan does not say what changes the trend",
     "B67": "part-time > 60 %; staffing below ratio; add-on not fully spent on staff; add-on to officers; > 50 % to managers; officer pay > 4x staff average; margin > 2x sector average unexplained (assumptions)",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
@@ -109,6 +112,8 @@ SRC = {
     "B68": "MAFF crop statistics (yield by prefecture); revenue insurance (since 2019) and agricultural mutual aid", "B69": "MAFF price statistics; wholesale market data",
     "B70": "MAFF agricultural price index (inputs); feed price stabilisation scheme", "B71": "Act on Domestic Animal Infectious Diseases Control (culling, compensation); MAFF outbreak records",
     "B72": "Agricultural Land Act (eligible farmland-owning corporations); Fishery Act (2018 reform: quotas); Forest Act", "B73": "MAFF agricultural structure statistics (farmer age); Act of 2024 on the employment-for-skill-development system (in force April 2027)",
+    "B74": "Johnson, Christensen & Kagermann 2008 (profit formula); Osterwalder & Pigneur 2010", "B75": "Gassmann, Frankenberger & Csik 2014 (patterns); practitioner SaaS benchmarks (assumption)",
+    "B76": "Slatter 1984; Robbins & Pearce 1992 (retrenchment); Altman 1968 (distress)",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 

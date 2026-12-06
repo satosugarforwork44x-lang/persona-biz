@@ -35,7 +35,9 @@ def profile(case: dict) -> dict:
     return {
         "scenes": scenes, "venture_type": vt, "preset": preset,
         "welfare": preset in WELFARE, "religious": preset in RELIGIOUS, "tourism": preset in TOURISM,
-        "tech": vt in ("deep_tech", "hardware", "software") or any(k in tech for k in ("key_parameter", "alternatives", "benchmarks"))
+        # a software or platform business competes on product and model, not on a measured technical parameter
+        "digital": vt == "software" or (f.get("model") or {}).get("pattern") in ("saas", "subscription", "marketplace", "platform_ads", "freemium"),
+        "tech": vt in ("deep_tech", "hardware") or any(k in tech for k in ("key_parameter", "alternatives", "benchmarks"))
                 or bool(f.get("reliability") or f.get("manufacturing") or f.get("options")),
         "hardware": vt in ("deep_tech", "hardware") or bool(f.get("reliability") or f.get("manufacturing") or f.get("supply"))
                     or any(t in (tech.get("tags") or []) for t in ("copper", "lpbf", "sinter_debind", "automotive", "battery", "sheet_metal", "machining")),
@@ -44,7 +46,7 @@ def profile(case: dict) -> dict:
         "primary": vt == "primary" or preset in PRIMARY or bool(f.get("primary")),
         "local": bool((f.get("demand") or {}).get("local") or f.get("location") or (preset and preset not in PRIMARY)),
         "family": bool(f.get("owner_comp")), "small": "small_business" in scenes or vt in ("sme", "sole_proprietor"),
-        "outside_in": case.get("perspective") == "outside_in",
+        "outside_in": case.get("perspective") == "outside_in", "self": case.get("perspective") == "self",
     }
 
 
@@ -62,13 +64,14 @@ def group_fit(g: str, pr: dict) -> tuple[float, str]:
         "G": (1.5 if "ma" in sc else 0, "M&A"),
         "N": (1.5 if "turnaround" in sc else 0, "recovery plan"),
         "J": (1.5 if pr["ai"] or "system" in sc else 0, "AI and systems"),
-        "L": (1.5 if pr["tech"] else 0, "technology venture"),
-        "M": (1.0 if pr["tech"] or pr["primary"] else (0.5 if pr["small"] else 0), "feasibility and alternatives"),
-        "K": (1.0 if pr["tech"] or "startup" in sc else (0 if pr["welfare"] or pr["religious"] else 0.5), "intellectual property"),
+        "L": (1.5 if pr["tech"] else (1.0 if pr["digital"] else 0), "technology venture"),
+        "M": (1.0 if pr["tech"] or pr["primary"] else (0.5 if pr["small"] or pr["digital"] else 0), "feasibility and alternatives"),
+        "K": (1.0 if pr["tech"] or pr["digital"] or "startup" in sc else (0 if pr["welfare"] or pr["religious"] else 0.5), "intellectual property"),
         "R": (1.5 if pr["primary"] else 0, "primary industry"),
+        "S": (1.5 if pr["self"] or "turnaround" in sc or "small_business" in sc else 1.0, "business model and exit options"),
         "E": (1.0 if pr["hardware"] or pr["oem"] or pr["primary"] else (0 if pr["welfare"] or pr["religious"] else 0.5), "production and supply"),
         "O": (1.5 if pr["small"] else 0, "small business"),
-        "P": (1.5 if pr["local"] else 0, "local demand"),
+        "P": (1.5 if pr["local"] else (0.5 if pr["small"] else 0), "local demand"),
         "Q": (1.5 if pr["public_funding"] or pr["family"] or pr["welfare"] or pr["religious"] else (1.0 if pr["local"] else 0), "public funding, governance, location"),
         "F": (0.5 if pr["welfare"] or pr["religious"] else 1.0, "market and brand (buzz matters little in welfare)"),
         "I": (1.5 if pr["welfare"] or pr["public_funding"] else 1.0, "critics and regulators"),

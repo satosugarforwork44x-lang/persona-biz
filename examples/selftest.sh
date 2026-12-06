@@ -319,5 +319,36 @@ for f in ("oem_rfq", "system", "local_dayservice"):
         assert not any(c in {i["code"] for i in rv["issues"]} for c in ("B68", "B69", "B70", "B71", "B72", "B73")), f
 print("primary ok: B68-B73 on a rice farm, closed elsewhere; group R seated")
 PY
+# self-review: a declining firm gets shrink / sell / close first and a plain statement; a worker gets personal options; a healthy one does not lead with a sale
+python3 - <<'PY'
+import json, sys, copy
+sys.path.insert(0, "../scripts")
+import score_case, remedies
+roster = json.load(open("roster.json"))
+case = json.load(open("case.self_printing.example.json"))
+res = score_case.score(case, roster)
+o = res["remedies"]
+assert o["state"] in ("declining", "distressed"), o["state"]
+assert [x["option"] for x in o["strategic"]][:3] == ["Shrink to what pays", "Sell the business or a division while it has value", "Close in good order"], o["strategic"]
+assert any("not one of the options" in b for b in o["blunt"]) and any("personally" in b for b in o["blunt"])
+assert "offset printing of flyers and catalogues" in o["strategic"][0].get("targets", [])
+assert "B76" in {i["code"] for i in res["issues"]} and "B74" in {p["code"] for p in res["passed"]} | {i["code"] for i in res["issues"]}
+md = score_case.to_md(res, case, "en")
+assert md.index("## What can be done") < md.index("## Cast"), "options come before the cast for a self-review"
+w = copy.deepcopy(case); w["facts"]["self"] = {"role": "worker"}
+assert remedies.options(score_case.score(w, roster), w)["worker"], "worker options"
+h = copy.deepcopy(case)
+h["facts"]["history"] = {str(y): {"revenue": 1000 * 1.06 ** i, "operating_profit": 80 * 1.08 ** i, "cash": 300 + 20 * i} for i, y in enumerate(range(2021, 2026))}
+oh = remedies.options(score_case.score(h, roster), h)
+assert oh["state"] == "healthy" and oh["strategic"][0]["option"] == "Fix or strengthen the core" and not oh["blunt"][:1] or "not one of the options" not in " ".join(oh["blunt"]), oh
+big = copy.deepcopy(case); big["facts"]["venture_type"] = "hardware"; big["scene"] = "turnaround"; big["facts"].pop("self")
+assert "Close in good order" not in [x["option"] for x in remedies.options(score_case.score(big, roster), big)["strategic"]], "a large group closes units, not itself"
+rec = copy.deepcopy(case); rec["facts"]["history"]["2025"].update(operating_profit=60000)
+orc = remedies.options(score_case.score(rec, roster), rec)
+assert orc["state"] == "recovering" and any("Fragile" in b for b in orc["blunt"]), orc["state"]
+wk = copy.deepcopy(case); wk["facts"]["self"] = {"role": "worker"}; wk["facts"].pop("customers")
+assert "B54" in {u["code"] for u in score_case.score(wk, roster)["unknown"]}, "a worker's missing internal facts are questions"
+print("remedies ok: declining self-review leads with shrink, sell, close and says so plainly; worker options; healthy case not pushed to sell")
+PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"
