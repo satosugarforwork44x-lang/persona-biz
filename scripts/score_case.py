@@ -30,9 +30,10 @@ import business_model  # noqa: E402
 import remedies  # noqa: E402
 import industry  # noqa: E402
 import corporate_unit  # noqa: E402
+import product_strategy  # noqa: E402
 import cast as cast_mod  # noqa: E402
 
-SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
+SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business", "marketing")
 TITLES = {
     "B1": "No evidence that customers have the problem", "B2": "Price built from cost, not from customer value",
     "B3": "Unit economics missing or unsourced", "B4": "Cost allocation distorts low-volume variants",
@@ -95,6 +96,11 @@ TITLES = {
     "B74": "Profit formula does not close (margin per unit, break-even volume)",
     "B75": "Business model pattern lacks its prerequisite (retention, lock-in, take rate, contract length)",
     "B76": "Slow squeeze or worse, and the plan does not say what changes the trend",
+    "B81": "Poor fit with the company (no channel to the buyers, few customers in common, brand does not carry, capabilities missing)",
+    "B82": "Missing capabilities have no sourcing path (build, buy, partner, license in) within the market window",
+    "B83": "One-hit product: no follow-on products, slower cycle than the market, no shared platform",
+    "B84": "Buyer base not renewing (few first-time buyers, ageing base, low awareness among the young)",
+    "B85": "Product dating against rivals (slower model changes, weaker specification at the same price)",
     "B78": "Unit has no kill criteria, no funding to a date, or hangs on one sponsor",
     "B79": "Cannibalisation of the core business not estimated or not settled",
     "B80": "Unit run like the core (targets, approvals, overhead, borrowed staff) though it must work differently",
@@ -118,6 +124,8 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Business model and trajectory": ["B74", "B75", "B76"],
     "Industry fundamentals": ["B77"],
     "Unit inside the company": ["B78", "B79", "B80"],
+    "Fit, sourcing and product cycle": ["B81", "B82", "B83"],
+    "Buyers and rivals": ["B84", "B85"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -127,21 +135,22 @@ TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a readin
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
-    "B1": ("new_business", "startup"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem", "turnaround"),
+    "B1": ("new_business", "startup", "marketing"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem", "turnaround"),
     "B5": SCENES, "B6": ("startup", "new_business"), "B7": ("new_business", "startup", "oem"),
-    "B8": ("new_business", "startup", "ma"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business", "startup"),
+    "B8": ("new_business", "startup", "ma", "marketing"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business", "startup"),
     "B11": ("oem",), "B12": ("oem",), "B13": ("oem",), "B14": ("oem",), "B15": ("oem", "new_business", "startup"),
-    "B16": ("new_business", "startup"), "B17": ("ma",), "B18": ("ma",), "B19": SCENES, "B20": SCENES,
-    "B21": ("new_business", "ma", "system", "startup"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
+    "B16": ("new_business", "startup", "marketing"), "B17": ("ma",), "B18": ("ma",), "B19": SCENES, "B20": SCENES,
+    "B21": ("new_business", "ma", "system", "startup", "marketing"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
     "B24": ("new_business", "oem", "startup"),
     **{c: ("system",) for c in ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")},
-    "B34": ("startup", "new_business", "ma", "oem"), "B35": ("startup", "new_business"),
-    "B36": ("startup", "new_business", "system"),
+    "B34": ("startup", "new_business", "ma", "oem", "marketing"), "B35": ("startup", "new_business"),
+    "B36": ("startup", "new_business", "system", "marketing"),
     **{c: ("startup", "new_business", "ma", "oem") for c in ("B37", "B38", "B39", "B40", "B41", "B42")},
-    "B43": ("startup", "new_business", "ma"),
+    "B39": ("startup", "new_business", "ma", "oem", "marketing"),
+    "B43": ("startup", "new_business", "ma", "marketing"),
     "B44": SCENES,
-    "B45": ("startup", "new_business", "ma", "oem"),
-    "B46": ("startup", "ma", "oem", "system", "turnaround", "small_business"),  # the company, the target, the supplier, the vendor must still exist
+    "B45": ("startup", "new_business", "ma", "oem", "marketing"),
+    "B46": ("startup", "ma", "oem", "system", "turnaround", "small_business", "marketing"),  # the company, the target, the supplier, the vendor must still exist
     **{c: ("turnaround",) for c in ("B47", "B48", "B49", "B50", "B51", "B52")},
     **{c: ("small_business",) for c in ("B53", "B55", "B56", "B57", "B59", "B60")},
     "B54": ("small_business", "startup", "new_business", "oem"), "B58": ("small_business", "startup", "new_business"),
@@ -149,10 +158,12 @@ APPLIES = {  # issue -> scenes where it is checked
     "B63": ("small_business", "new_business", "startup", "ma", "turnaround"), "B64": ("small_business", "new_business", "ma", "turnaround"),
     "B65": ("small_business", "ma"), "B66": ("small_business", "new_business", "startup"),
     "B67": ("small_business", "new_business", "ma", "turnaround"),
-    "B74": ("new_business", "startup", "ma", "small_business", "turnaround"), "B75": ("new_business", "startup", "ma", "small_business", "turnaround"),
-    "B76": ("ma", "small_business", "turnaround", "new_business"),
+    "B74": ("new_business", "startup", "ma", "small_business", "turnaround", "marketing"), "B75": ("new_business", "startup", "ma", "small_business", "turnaround", "marketing"),
+    "B76": ("ma", "small_business", "turnaround", "new_business", "marketing"),
     "B77": SCENES,
     **{c: ("new_business", "ma", "turnaround") for c in ("B78", "B79", "B80")},
+    "B81": ("new_business", "ma"), "B82": ("new_business", "startup", "ma"), "B83": ("new_business", "startup", "marketing", "ma"),
+    "B84": ("marketing", "turnaround", "ma", "small_business"), "B85": ("marketing", "turnaround", "ma"),
     **{c: ("small_business", "new_business", "startup", "ma", "turnaround") for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
@@ -210,6 +221,7 @@ CCC_LIMIT = 90  # cash conversion cycle in days (assumption)
 # Checks that only make sense for some businesses: applied when the profile fits or the facts are given.
 # Words that suggest a gated-out check may matter after all: the case text mentions it but the facts that open the gate are missing.
 GATE_HINTS = {
+    "B46": r"insolven|bankrupt|default|restructur|liquidat|倒産|破産|民事再生|会社更生|債務超過|経営危機",
     "B61": r"birth|population|catchment|enrol|出生|人口|学区|園児|檀家|利用者数",
     "B62": r"closures? of (?:local|nearby)|local providers|閉園|廃寺|統廃合|事業所数",
     "B66": r"\bstores?\b|shop front|footfall|walk-in|店舗|立地|駅前|商圏|幹線道路|駐車場",
@@ -220,6 +232,11 @@ GATE_HINTS = {
     **{c: r"farm|harvest|crop|livestock|cattle|poultry|fishery|fishing|aquaculture|forestry|農業|農家|農園|牧場|畜産|養鶏|酪農|漁業|漁協|養殖|林業|収穫|作付" for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
     **{c: r"division|business unit|joint venture|corporate venture|new business inside|事業部|新規事業|社内ベンチャー|合弁|子会社" for c in ("B78", "B79", "B80")},
     "B77": r"bank|insurer|insurance company|construction|contractor|airline|hospital|pharma|utility|telecom|retailer|restaurant|hotel|developer|logistics|trucking|shipping|staffing|publisher|university|銀行|保険会社|建設|ゼネコン|航空|病院|製薬|電力|ガス|通信|小売|外食|ホテル|不動産|物流|運送|海運|人材派遣|出版|新聞|大学|学校",
+    "B83": r"one-hit|follow-on product|product cycle|一発屋|後継製品|製品サイクル|モデルチェンジ",
+    "B84": r"ageing customers|older buyers|young (?:people|buyers)|first-time buyers|若年層|若い世代|固定客|高齢化|新規顧客|認知度",
+    "B85": r"model change|rivals? (?:release|launch)|commoditi|obsolete|陳腐化|モデルチェンジ|中国(?:勢|メーカー)|中華系|新興メーカー",
+    "B81": r"sales channel|commercial route|customer base|商流|販路|既存顧客|適社性",
+    "B82": r"capabilit|in-licen|acqui|M&A|ライセンス|買収|提携|不足するリソース",
     "B35": r"runway|cash burn|burn rate|資金繰り|手元資金|資金調達",
     "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
 }
@@ -266,6 +283,13 @@ def gate_hints(case: dict, gated: set) -> list[dict]:
 
 
 GATES = {
+    # a product line inside a going company: the company's survival is not the question unless its status is given
+    "B46": lambda pr, c: not (pr["unit"] and set(pr["scenes"]) <= {"marketing", "new_business"}) or g(c, "facts.status") is not None,
+    "B84": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.customer_base") is not None,
+    "B85": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.rivals") is not None,
+    "B81": lambda pr, c: pr["unit"] or g(c, "facts.fit") is not None,
+    "B83": lambda pr, c: bool({"new_business", "startup", "marketing"} & set(pr["scenes"])) or g(c, "facts.product_cycle") is not None,
+    "B82": lambda pr, c: pr["unit"] or "startup" in pr["scenes"] or g(c, "facts.fit") is not None,
     # a unit funded by its parent has a funding horizon (B78), not a startup's cash runway
     "B35": lambda pr, c: not (pr["unit"] and "startup" not in pr["scenes"] and g(c, "facts.funding") is None),
     **{c: (lambda pr, c: pr["unit"]) for c in ("B78", "B79", "B80")},
@@ -282,7 +306,7 @@ GATES = {
     "B64": lambda pr, c: pr["welfare"] or pr["religious"] or pr["public_funding"] or g(c, "facts.governance") is not None,
     "B65": lambda pr, c: pr["family"] or pr["religious"] or g(c, "facts.owner_comp") is not None,
     **{k: (lambda pr, c: pr["tech"]) for k in ("B37", "B38", "B40", "B41", "B42")},
-    **{k: (lambda pr, c: pr["tech"] or pr["digital"]) for k in ("B39", "B43", "B45")},  # landscape, other markets, free substitutes matter for software too
+    **{k: (lambda pr, c: pr["tech"] or pr["digital"] or "marketing" in pr["scenes"]) for k in ("B39", "B43", "B45")},  # landscape, other markets, free substitutes matter for software too
     "B15": lambda pr, c: pr["hardware"] or pr["oem"] or g(c, "facts.supply") is not None or bool(g(c, "facts.single_source")),
     # markets alone raise product and chemical rules only for things that are made and shipped
     "B44": lambda pr, c: pr["tech"] or bool(g(c, "facts.technology.tags")) or ((pr["hardware"] or pr["oem"]) and bool(c.get("markets") or g(c, "facts.markets"))),
@@ -402,6 +426,8 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r["B45"] = (bool(strong) and not tech.get("position_vs_substitutes"),
                 f"{len(names)} production substitutes or free bundles ({', '.join(names[:4])}); position: {tech.get('position_vs_substitutes') or 'none stated'}"
                 if strong else "no production substitute or free bundle found")
+    if not subs and not alts:  # nothing researched is not the same as no substitute
+        r["B45"] = (None, "substitutes and free bundles not researched (technology.alternatives)")
     regions = set(tech.get("regions_checked") or [])
     needed_regions = tech.get("regions_relevant") or REGIONS  # a domestic service may narrow this, with a reason
     kinds = {a.get("kind") for a in alts}
@@ -424,6 +450,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(business_model.judge(case))
     r.update(industry.judge(case))
     r.update(corporate_unit.judge(case))
+    r.update(product_strategy.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -797,7 +824,7 @@ def score(case: dict, roster: dict) -> dict:
     if crit and not failed:  # a regulatory minimum breached can end the business whatever else looks fine
         out["evaluation"]["overall"] = {"verdict": "knock-out (regulatory minimum breached)", "reason": ", ".join(crit),
                                         "text": "Below a regulatory minimum the supervisor can restrict or close the business; nothing else in the review offsets that."}
-    if any(sc in APPLIES["B46"] for sc in scenes) and not st.get("checked"):
+    if any(sc in APPLIES["B46"] for sc in scenes) and "B46" not in gated and not st.get("checked"):
         out["evaluation"]["overall"]["verdict"] += " (provisional: going concern not checked)"
         out["evaluation"]["overall"]["text"] = ("Check credit research, gazette notices and filed accounts before using this verdict (B46). "
                                                 + out["evaluation"]["overall"]["text"])
@@ -908,7 +935,7 @@ def summary(res: dict) -> list[str]:
     return out
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals", "Unit inside the company")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals", "Unit inside the company", "Fit, sourcing and product cycle", "Buyers and rivals")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:
@@ -947,7 +974,7 @@ def to_md(res: dict, case: dict, lang: str) -> str:
            *(["## Overall", "", f"**{res['evaluation']['overall']['verdict']}** — {res['evaluation']['overall']['text']} Reason: {res['evaluation']['overall']['reason']}", ""]
              if res.get("evaluation", {}).get("overall") else []),
            *summary(res),
-           *([remedies.to_md(res["remedies"], case)] if res.get("remedies") and (res["perspective"] == "self" or res["remedies"]["state"] in ("declining", "distressed", "recovering")) else []),
+           *([remedies.to_md(res["remedies"], case)] if res.get("remedies") and (res["perspective"] == "self" or res["remedies"]["state"] in ("declining", "distressed", "recovering") or res["scene"] in ("marketing",) or bool(res["remedies"].get("sourcing"))) else []),
            *([cast_mod.to_md(res["selection"], res.get("groups", {}), lang)] if res.get("selection") else [])]
     assumptions = ["## Assumptions", "", "| Assumption | Value | Status |", "|---|---|---|",
            "| weights | decider/target 3, reviewer 2, peripheral 1 (roster) | assumption (persona-weighted priority, after Pruitt & Grudin 2003) |",
@@ -989,7 +1016,7 @@ def to_md(res: dict, case: dict, lang: str) -> str:
                 + ("; ".join(f"{sg.get('reading', '')} ({sg.get('source', '')})" for sg in by_code.get(u["code"], [])) or "-") + " |"
                 for u in res["unknown"]]
     out += ["", "---", "", "# Appendix: details behind the summary", ""] + assumptions
-    if res.get("remedies") and not (res["perspective"] == "self" or res["remedies"]["state"] in ("declining", "distressed", "recovering")):
+    if res.get("remedies") and not (res["perspective"] == "self" or res["remedies"]["state"] in ("declining", "distressed", "recovering") or res["scene"] in ("marketing",) or bool(res["remedies"].get("sourcing"))):
         out += ["", remedies.to_md(res["remedies"], case)]
     if res["signals"]:
         out += ["", f"## Signals ({len(res['signals'])}; inferences, not facts)", "",

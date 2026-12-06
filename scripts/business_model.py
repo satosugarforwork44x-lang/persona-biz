@@ -119,6 +119,8 @@ def pattern_fit(m: dict) -> tuple[bool | None, str]:
 def trajectory(f: dict) -> dict:
     """Direction of the business from its own history: healthy, stagnating, declining (slow squeeze) or distressed."""
     h = f.get("history") or {}
+    if isinstance(h, list):  # also accept [{"year": 2024, "revenue": ..., ...}, ...]
+        h = {str(x["year"]): x for x in h if isinstance(x, dict) and "year" in x}
     yrs = sorted(h, key=int)
     if len(yrs) == 2:  # two years can show a fall, not a trend: only an operating loss on falling revenue counts
         (r0, o0), (r1, o1) = [(h[y].get("revenue"), h[y].get("operating_profit")) for y in yrs]

@@ -58,6 +58,11 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `markets[]` | technical panel (regulation) | `EU`, `US`, `CN`, `JP`, `KR`: raises each market's chemical and product rules |
 | `technology.tags[]`, `technology.addressed` | B44, technical panel | tags for materials, processes, domains (`tech_concerns/`); `addressed`: concern ids or `{id: evidence}` |
 | `status.{checked, sources[], net_assets, revenue, net_loss, default, restructuring, liquidation, business_transferred_to, capital_reduction_to_cover_deficit}` | B46, overall verdict | same currency and year; `checked` only after credit research, gazette notices and filed accounts were searched |
+| `fit.{channel_to_target, channel_plan, customer_overlap, brand_fit, decision_maker_reachable, window_months, capabilities.missing[]}` | B81, B82, sourcing table | `missing[]`: `{name, kind (channel, patent, team, technology), build_months, core, blocking_ip, path, months}`; see `product_strategy.md` |
+| `product_cycle.{own_cycle_months, market_cycle_months, pipeline_count, platform_reuse}` | B83 | one product and no pipeline is a one-hit product |
+| `customer_base.{new_customer_share, buyer_median_age, market_median_age, awareness_by_age{}}` | B84 | `awareness_by_age`: `{"20-29": 0.22, "60+": 0.85}` |
+| `own_product.{cycle_months, spec_index, price_index}`, `rivals[]` | B85 | `rivals[]`: `{name, cycle_months, spec_index, price_index}`; indices relative to your own product (1.0) |
+| `history` | B76, trajectory | `{year: {revenue, operating_profit}}` or a list of `{year, revenue, operating_profit}` |
 | `options[]` | B43, alternatives table | `{market, need, unit, competition (low/medium/high), why_ours, source}`; the proposer's own research |
 | `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, lean, strength, implies: [codes], confirmed}`; `confirmed: true` for events that already happened; inferences, see `signals.md` |
 

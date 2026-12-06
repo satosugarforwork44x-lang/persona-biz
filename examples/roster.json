@@ -20,7 +20,8 @@
   "R": "Primary industry (farming, livestock, fishing, forestry)",
   "S": "Business model and exit options",
   "U": "Industry analysts and supervisors",
-  "V": "Corporate parent of a new unit"
+  "V": "Corporate parent of a new unit",
+  "W": "Product renewal, new buyers and monetising IP"
  },
  "personas": [
   {
@@ -88,7 +89,8 @@
    "scenes": [
     "new_business",
     "ma",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "decider",
    "criteria": "Strategic fit, portfolio load, payback",
@@ -113,7 +115,8 @@
    "scenes": [
     "new_business",
     "oem",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "decider",
    "criteria": "Front-end homework done, go/kill criteria met",
@@ -138,7 +141,8 @@
     "startup",
     "ma",
     "oem",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "decider",
    "criteria": "Unit economics, cash, sensitivity, cost allocation",
@@ -164,7 +168,8 @@
     "new_business",
     "ma",
     "startup",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "persuade",
    "criteria": "What happens if the main assumption is wrong",
@@ -186,7 +191,8 @@
    "weight": 3,
    "scenes": [
     "new_business",
-    "startup"
+    "startup",
+    "marketing"
    ],
    "stance": "target",
    "criteria": "Low price, reliable delivery, no surprises",
@@ -207,7 +213,8 @@
    "weight": 3,
    "scenes": [
     "new_business",
-    "startup"
+    "startup",
+    "marketing"
    ],
    "stance": "target",
    "criteria": "Exceptional utility, novelty, availability at launch",
@@ -228,7 +235,8 @@
    "weight": 2,
    "scenes": [
     "new_business",
-    "startup"
+    "startup",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Solves own problem ahead of the market",
@@ -248,7 +256,8 @@
    "weight": 1,
    "scenes": [
     "new_business",
-    "startup"
+    "startup",
+    "marketing"
    ],
    "stance": "target",
    "criteria": "Price promotions; low loyalty",
@@ -269,7 +278,8 @@
    "scenes": [
     "new_business",
     "startup",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "target",
    "criteria": "Variant on demand without long wait",
@@ -625,7 +635,8 @@
    "weight": 2,
    "scenes": [
     "new_business",
-    "startup"
+    "startup",
+    "marketing"
    ],
    "stance": "target",
    "criteria": "Segment, message, channel, diffusion",
@@ -648,7 +659,8 @@
    "scenes": [
     "new_business",
     "startup",
-    "ma"
+    "ma",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Price and promotion do not erode the brand",
@@ -668,7 +680,8 @@
    "weight": 1,
    "scenes": [
     "new_business",
-    "startup"
+    "startup",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Margin for the channel, direct sales conflict",
@@ -690,7 +703,8 @@
     "new_business",
     "startup",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "persuade",
    "criteria": "Can it be copied; how will we respond",
@@ -835,7 +849,8 @@
     "startup",
     "ma",
     "oem",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "guard",
    "criteria": "Contribution invisible; benefits anyway",
@@ -858,7 +873,8 @@
     "startup",
     "ma",
     "oem",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "persuade",
    "criteria": "Sees others free ride, withdraws effort",
@@ -881,7 +897,8 @@
     "startup",
     "ma",
     "oem",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "persuade",
    "criteria": "Raises the risk nobody wants to hear",
@@ -905,7 +922,8 @@
     "startup",
     "ma",
     "oem",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "persuade",
    "criteria": "Reports a known spec or data problem",
@@ -927,7 +945,8 @@
    "scenes": [
     "oem",
     "new_business",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "guard",
    "criteria": "Euphemism hides the cost to the customer",
@@ -950,7 +969,8 @@
     "startup",
     "ma",
     "oem",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "guard",
    "criteria": "Cooperates inside, blocks across functions",
@@ -1326,7 +1346,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "decider",
    "criteria": "Patent families and countries, PCT, claims vs products, licence exclusivity and field, freedom to operate, trade secrets",
@@ -1347,7 +1368,8 @@
    "weight": 2,
    "scenes": [
     "startup",
-    "ma"
+    "ma",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Exclusivity, field of use, milestones, royalties, sublicensing",
@@ -1369,7 +1391,8 @@
     "startup",
     "new_business",
     "oem",
-    "ma"
+    "ma",
+    "marketing"
    ],
    "stance": "persuade",
    "criteria": "Design-arounds, oppositions, prior art, own blocking patents",
@@ -1391,7 +1414,8 @@
    "scenes": [
     "startup",
     "new_business",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "guard",
    "criteria": "Sues once the product sells; no freedom-to-operate check is an opening",
@@ -1458,7 +1482,8 @@
    "scenes": [
     "startup",
     "new_business",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "target",
    "criteria": "Keeps getting value after the first month; switching is easy",
@@ -1479,7 +1504,8 @@
    "scenes": [
     "startup",
     "new_business",
-    "system"
+    "system",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Onboarding, usage, renewals, churn reasons",
@@ -1501,7 +1527,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "decider",
    "criteria": "Which architecture solves my problem at the lowest total cost; what parameter do I actually need, and what does the extra margin cost me (pressure drop, clogging, qualification)",
@@ -1527,7 +1554,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "guard",
    "criteria": "Already in production with a different process; wins on qualified capacity, Cpk and price before the newcomer's edge matters",
@@ -1552,7 +1580,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "guard",
    "criteria": "Installed base, government support and cost; copies the application once it is proven",
@@ -1576,7 +1605,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Same boundary conditions, same metric (thermal resistance at equal pumping power), against the best alternative, by someone without a stake",
@@ -1600,7 +1630,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Is the edge real in this market today and in three years: which alternatives are rising, how fast, with what money; is the technology feasible at the market's conditions",
@@ -1627,7 +1658,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Cost per part, throughput, yield and readiness compared with the cheapest alternative at the same volume",
@@ -1651,7 +1683,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Where it is made, how many sites, which inputs come from one source or one country, what happens when a site or an export route closes",
@@ -1674,7 +1707,8 @@
     "startup",
     "new_business",
     "ma",
-    "oem"
+    "oem",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "What fails over life: galvanic and erosion corrosion with mixed metals, electrochemical migration at fine pitch, thermal fatigue from CTE mismatch, clogging; finer features have less margin",
@@ -1697,7 +1731,8 @@
    "scenes": [
     "startup",
     "new_business",
-    "ma"
+    "ma",
+    "marketing"
    ],
    "stance": "proposer",
    "criteria": "If the target market is weak, where is the key parameter actually needed; which path reuses the know-how (other market, licence, component, process service)",
@@ -2030,7 +2065,8 @@
    "scenes": [
     "small_business",
     "startup",
-    "new_business"
+    "new_business",
+    "marketing"
    ],
    "stance": "guard",
    "criteria": "Fees, ranking and account rules it can change alone",
@@ -2551,7 +2587,8 @@
     "startup",
     "ma",
     "small_business",
-    "turnaround"
+    "turnaround",
+    "marketing"
    ],
    "stance": "proposer",
    "criteria": "Customer value proposition, profit formula, key resources and processes; which known pattern fits; what has to be true for it",
@@ -2576,7 +2613,8 @@
     "startup",
     "ma",
     "small_business",
-    "turnaround"
+    "turnaround",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "What a buyer would pay for now and in two years; who would buy; what lowers the price each year of decline",
@@ -2601,7 +2639,8 @@
     "startup",
     "ma",
     "small_business",
-    "turnaround"
+    "turnaround",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Cash runway, loss-making segments, fixable versus structural causes, deadlines and kill criteria",
@@ -2626,7 +2665,8 @@
     "startup",
     "ma",
     "small_business",
-    "turnaround"
+    "turnaround",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Whether assets still cover debts; how guarantees are settled under the guidelines; what staff and suppliers are owed",
@@ -2651,7 +2691,8 @@
     "startup",
     "ma",
     "small_business",
-    "turnaround"
+    "turnaround",
+    "marketing"
    ],
    "stance": "target",
    "criteria": "Jobs, pay and hours through a sale, merger or closure; whether staff learn in time",
@@ -2678,7 +2719,8 @@
     "oem",
     "system",
     "turnaround",
-    "small_business"
+    "small_business",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "The few indicators this industry lives by, against peers and the cycle",
@@ -2705,7 +2747,8 @@
     "oem",
     "system",
     "turnaround",
-    "small_business"
+    "small_business",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Capital, liquidity, licences and safety rules; what happens below the minimum",
@@ -2732,7 +2775,8 @@
     "oem",
     "system",
     "turnaround",
-    "small_business"
+    "small_business",
+    "marketing"
    ],
    "stance": "reviewer",
    "criteria": "Leverage, coverage, liquidity, refinancing wall; what a downturn does to them",
@@ -2832,6 +2876,227 @@
     "B23"
    ],
    "source": "Ries 2011; Burgelman 1983"
+  },
+  {
+   "id": "R125",
+   "group": "W",
+   "title": {
+    "ja": "初めて買う若い購買者",
+    "en": "Young first-time buyer",
+    "de": "Junger Erstkäufer"
+   },
+   "weight": 3,
+   "scenes": [
+    "marketing",
+    "new_business",
+    "turnaround",
+    "ma",
+    "small_business"
+   ],
+   "stance": "target",
+   "criteria": "Do I even think of this brand? Is it where I look (social, marketplaces, friends)? Is the entry model good enough at my price?",
+   "likely_issues": [
+    "B84",
+    "B85",
+    "B16"
+   ],
+   "source": "Sharp 2010; Romaniuk & Sharp 2016"
+  },
+  {
+   "id": "R126",
+   "group": "W",
+   "title": {
+    "ja": "長年の固定客（年齢層が高い）",
+    "en": "Long-time loyal customer (older)",
+    "de": "Langjähriger Stammkunde (älter)"
+   },
+   "weight": 2,
+   "scenes": [
+    "marketing",
+    "new_business",
+    "turnaround",
+    "ma",
+    "small_business"
+   ],
+   "stance": "target",
+   "criteria": "What I liked must stay; I buy every few years; I will not bring my children to the brand by myself",
+   "likely_issues": [
+    "B84",
+    "B36"
+   ],
+   "source": "Keller 1993"
+  },
+  {
+   "id": "R127",
+   "group": "W",
+   "title": {
+    "ja": "モデルチェンジの速い競合（新興メーカー）の商品企画",
+    "en": "Product planner at a fast-cycle rival",
+    "de": "Produktplaner eines schnellen Wettbewerbers"
+   },
+   "weight": 3,
+   "scenes": [
+    "marketing",
+    "new_business",
+    "turnaround",
+    "ma"
+   ],
+   "stance": "guard",
+   "criteria": "We change the model every year on shared platforms and ODM partners; where is your specification behind at the same price?",
+   "likely_issues": [
+    "B85",
+    "B83",
+    "B39",
+    "B45"
+   ],
+   "source": "Fine 1998 (clockspeed); Christensen 1997"
+  },
+  {
+   "id": "R128",
+   "group": "W",
+   "title": {
+    "ja": "ブランドマネージャー",
+    "en": "Brand manager",
+    "de": "Markenmanager"
+   },
+   "weight": 3,
+   "scenes": [
+    "marketing",
+    "new_business",
+    "turnaround",
+    "ma"
+   ],
+   "stance": "decider",
+   "criteria": "Mental and physical availability among new buyers; sub-brand or not; what the brand may stretch to without harm",
+   "likely_issues": [
+    "B84",
+    "B81",
+    "B8"
+   ],
+   "source": "Keller 1993; Romaniuk & Sharp 2016"
+  },
+  {
+   "id": "R129",
+   "group": "W",
+   "title": {
+    "ja": "SNS・EC の販売担当",
+    "en": "Social and e-commerce sales lead",
+    "de": "Social- und E-Commerce-Vertrieb"
+   },
+   "weight": 2,
+   "scenes": [
+    "marketing",
+    "new_business",
+    "turnaround",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Where young buyers find and compare products; reviews, creators and marketplaces; launch cadence online",
+   "likely_issues": [
+    "B84",
+    "B58",
+    "B16"
+   ],
+   "source": "practice"
+  },
+  {
+   "id": "R130",
+   "group": "W",
+   "title": {
+    "ja": "ODM・EMS の協業先",
+    "en": "ODM or EMS partner",
+    "de": "ODM- oder EMS-Partner"
+   },
+   "weight": 2,
+   "scenes": [
+    "marketing",
+    "new_business",
+    "turnaround",
+    "ma",
+    "startup"
+   ],
+   "stance": "proposer",
+   "criteria": "Shorter cycles on our platforms; what you keep (design, brand, software) and what you hand over",
+   "likely_issues": [
+    "B85",
+    "B83",
+    "B82",
+    "B10"
+   ],
+   "source": "Fine 1998"
+  },
+  {
+   "id": "R131",
+   "group": "W",
+   "title": {
+    "ja": "知財・ブランドのライセンス担当（ライセンスアウト）",
+    "en": "IP and brand licensing manager (out-licensing)",
+    "de": "Lizenzmanager für IP und Marke"
+   },
+   "weight": 3,
+   "scenes": [
+    "marketing",
+    "new_business",
+    "turnaround",
+    "ma",
+    "startup"
+   ],
+   "stance": "proposer",
+   "criteria": "Which patents and brand rights earn more licensed than used; royalty bases; quality control of licensees",
+   "likely_issues": [
+    "B8",
+    "B34",
+    "B76",
+    "B43"
+   ],
+   "source": "Chesbrough 2006; Teece 1986"
+  },
+  {
+   "id": "R132",
+   "group": "W",
+   "title": {
+    "ja": "事業開発（M&A・ライセンスイン・提携）",
+    "en": "Business development (M&A, in-licensing, alliances)",
+    "de": "Business Development (M&A, Einlizenzierung, Allianzen)"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma"
+   ],
+   "stance": "proposer",
+   "criteria": "Build, borrow or buy for each missing capability; who owns the channel, team or patent we need",
+   "likely_issues": [
+    "B82",
+    "B81",
+    "B34",
+    "B43"
+   ],
+   "source": "Capron & Mitchell 2012"
+  },
+  {
+   "id": "R133",
+   "group": "W",
+   "title": {
+    "ja": "既存の販売チャネル（商流）の責任者",
+    "en": "Head of the existing sales channel",
+    "de": "Leiter des bestehenden Vertriebskanals"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "marketing"
+   ],
+   "stance": "guard",
+   "criteria": "Can my channel sell this, to whom, at what margin; does it compete with what we already sell",
+   "likely_issues": [
+    "B81",
+    "B79"
+   ],
+   "source": "practice"
   }
  ]
 }

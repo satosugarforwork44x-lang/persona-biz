@@ -374,5 +374,42 @@ ro = score_case.score(o, roster)
 assert "B78" in {u["code"] for u in ro["unknown"]} and "B78" not in {i["code"] for i in ro["issues"]}, "kill criteria are not public: a question"
 print("unit ok: kill criteria, cannibalisation and organisation checked; exits of a unit; outside-in questions")
 PY
+# scene 1: a new business that may not fit the company; scene 2: a product losing sales in a market that is still there
+python3 - <<'PY'
+import json, sys, copy
+sys.path.insert(0, "../scripts")
+import score_case, product_strategy
+roster = json.load(open("roster.json"))
+nb = json.load(open("case.new_business_fit.example.json"))
+r = score_case.score(nb, roster)
+hit = {i["code"] for i in r["issues"]}
+assert {"B81", "B82", "B83"} <= hit, hit
+src = {x["capability"]: x["suggest"] for x in r["remedies"]["sourcing"]}
+assert any("license in" in v for v in src.values()) and any(v.startswith("buy") for v in src.values()), src
+assert any(v.startswith("partner") for v in src.values()) and "build" in src.values(), src
+opts = [o["option"] for o in r["remedies"]["strategic"]]
+assert opts[0].startswith("License the technology") and "Do not enter: it is not our business" in opts, opts
+assert any("launch, not a business" in b for b in r["remedies"]["blunt"])
+assert any(p["group"] == "W" for p in r["selection"]["cast"])
+ok = copy.deepcopy(nb); ok["facts"]["fit"] = {"channel_to_target": True, "customer_overlap": 0.6, "capabilities": {"missing": []}}
+ok["facts"]["product_cycle"] = {"own_cycle_months": 12, "market_cycle_months": 12, "pipeline_count": 3, "platform_reuse": True}
+j = product_strategy.judge(ok)
+assert j["B81"][0] is False and j["B82"][0] is False and j["B83"][0] is False, j
+mk = json.load(open("case.marketing_revival.example.json"))
+r = score_case.score(mk, roster)
+hit = {i["code"] for i in r["issues"]}
+assert {"B84", "B85"} <= hit, hit
+assert "B46" not in hit and "provisional" not in r["evaluation"]["overall"]["verdict"], "a product line inside a going company"
+opts = [o["option"] for o in r["remedies"]["strategic"]]
+assert opts[0] == "Close the product gap first" and "Change the model: license the brand or patents" in opts[:3], opts
+assert "Harvest honestly, then sell or close the line" in opts and "Reach new buyers where they look" in opts
+assert any("slow decline, not a market" in b for b in r["remedies"]["blunt"])
+assert not any(p["id"] in ("R001", "R002") for p in r["selection"]["cast"]), "no venture investors on a product-line review"
+assert any(p["group"] == "W" for p in r["selection"]["cast"])
+y = copy.deepcopy(mk); y["facts"]["rivals"] = [{"cycle_months": 30, "spec_index": 1.0, "price_index": 1.0}]
+oy = [o["option"] for o in score_case.score(y, roster)["remedies"]["strategic"]]
+assert oy[0] == "Reach new buyers where they look", oy
+print("scenes ok: fit (channel, overlap, brand), sourcing (license in, buy, partner, build), one-hit product; marketing: product gap first, IP licensing, ageing base said plainly")
+PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"

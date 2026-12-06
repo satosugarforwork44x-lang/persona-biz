@@ -12,6 +12,7 @@ Standard library only. See references/remedies.md.
 from __future__ import annotations
 
 import business_model
+import product_strategy
 
 # Remedy by issue code: what to do about that specific weakness.
 FIX = {
@@ -41,6 +42,11 @@ FIX = {
     "B72": "extend leases to cover the payback or invest only what pays back within the lease",
     "B73": "name a successor; plan for the 2027 foreign-worker scheme; secure seasonal labour early",
     "B74": "fix the profit formula first: price, cost per unit, volume, fixed cost; growth only after it closes",
+    "B81": "find the channel and the customers first (partner, distributor, acquisition) or drop the idea",
+    "B82": "choose a path for each missing capability (build, buy, partner, license in) that beats the market window",
+    "B83": "plan the second and third product on a shared platform before launching the first, or license the first",
+    "B84": "measure first-time buyers by age; build mental and physical availability where young buyers compare",
+    "B85": "match rivals' cycle and specification at the price (platform, ODM), or move to where you still lead",
     "B78": "set the kill criterion and the date the money runs to before the next gate; name a deputy sponsor",
     "B79": "estimate what the unit takes from the core and agree who keeps the customer and the credit",
     "B80": "give the unit its own targets, short approvals, charges only for services used, and its own people",
@@ -110,6 +116,50 @@ def options(res: dict, case: dict) -> dict:
                       "when": "learning milestones met; paying customers growing"}] + [o for o in strategic if o["option"] == "Change the business model"]
         if state in ("healthy", "unknown") and "B78" not in issues:
             strategic.insert(0, strategic.pop(3))
+    scenes = [case.get("scene"), *case.get("also_scenes", [])]
+    blunt_extra = []
+    ps = product_strategy.judge(case)  # options follow confirmed findings only, not facts that are merely missing
+    shown = {c for c, (hit, _) in ps.items() if hit is True}
+    if "marketing" in scenes:  # an existing product losing sales in a market that is still there
+        gap, renew = "B85" in shown, "B84" in shown
+        line = [
+            {"option": "Close the product gap first", "why": "Shorten the model cycle on a shared platform or with an ODM partner; match rivals' specification at the price, or price for the gap.",
+             "when": "specification or cycle behind rivals (B85)", "key": "gap"},
+            {"option": "Reach new buyers where they look", "why": "An entry model or sub-brand at their price, sold and reviewed where young buyers compare (social, marketplaces, creators); measure first-time buyers, not brand liking.",
+             "when": "the product is competitive but young buyers do not think of the brand (B84)", "key": "renew"},
+            {"option": "Change the model: license the brand or patents", "why": "Let licensees build and sell at their cycle and cost; earn royalties on the brand and patents, with quality control in the contract.",
+             "when": "the brand and patents are worth more than your ability to build the product at rivals' pace", "key": "ip"},
+            {"option": "Supply the rivals instead", "why": "Sell modules, components, software or know-how to the faster makers; compete where your technology still leads.",
+             "when": "your parts or software lead even though your finished product lags", "key": "supply"},
+            {"option": "Earn from the installed base", "why": "Repair, upgrades, consumables, service plans for the loyal base; plan for its decline, not its growth.",
+             "when": "a large, loyal installed base", "key": "base"},
+            {"option": "Harvest honestly, then sell or close the line", "why": "Fewer models, premium price for the loyal base, no growth spending; sell the line or the brand while it still has value.",
+             "when": "both a product gap and an ageing base, and no partner or licensee in sight", "key": "harvest"},
+        ]
+        order = (["gap", "ip", "supply", "renew", "base", "harvest"] if gap and renew else
+                 ["gap", "ip", "supply", "base", "renew", "harvest"] if gap else
+                 ["renew", "base", "ip", "supply", "gap", "harvest"])
+        if state in ("declining", "distressed") and gap and renew:
+            order = ["gap", "ip", "supply", "harvest", "base", "renew"]
+        line.sort(key=lambda o: order.index(o["key"]))
+        strategic = line
+        if gap:
+            blunt_extra.append("Marketing cannot sell a product that is behind rivals on specification at the same price; fix the product or change what you sell.")
+        if renew:
+            blunt_extra.append("A loyal base that only gets older is a slow decline, not a market: each year fewer of them buy again.")
+    if "new_business" in scenes and ({"B81", "B83"} & shown):  # an idea that may not be ours to build
+        idea = []
+        if "B83" in shown:
+            idea.append({"option": "License the technology or sell the product idea", "why": "A one-hit product does not carry a business; earn on it once through a licence or a sale to someone with a product line.",
+                         "when": "no follow-on products or a slower cycle than the market (B83)"})
+        if "B81" in shown:
+            idea.append({"option": "Enter with a partner, or buy one", "why": "Borrow or buy the channel, customers and team you lack (see the sourcing table).",
+                         "when": "the idea is good but the company lacks the channel or capabilities (B81)"})
+            idea.append({"option": "Do not enter: it is not our business", "why": "Pass the idea to a partner or spin it out; spend the budget where the channel and customers already are.",
+                         "when": "several fit problems at once and no partner"})
+        strategic = idea + strategic
+        if "B83" in shown:
+            blunt_extra.append("One product with nothing behind it is a launch, not a business.")
     if not small and not res.get("going_concern_failed"):  # a large group closes units, not itself: that is "shrink" or "sell"
         strategic = [o for o in strategic if o["option"] != "Close in good order"]
     owner_view = me.get("role") != "worker"
@@ -141,7 +191,9 @@ def options(res: dict, case: dict) -> dict:
         blunt.append("Without a successor the business ends with the owner; a sale or a planned closure is better decided now than by illness.")
     if res.get("going_concern_failed"):
         blunt.append("The company has already failed as a going concern; the options are about what is left (the business, the people, the assets).")
+    blunt += blunt_extra
     return {"state": state, "trajectory": t, "strategic": strategic, "fixes": fixes, "blunt": blunt,
+            "sourcing": product_strategy.recommend_paths(f),
             "worker": WORKER if me.get("role") == "worker" else []}
 
 
@@ -156,6 +208,9 @@ def to_md(o: dict, case: dict) -> str:
         L += ["| Option | What it means | When it fits | Targets |", "|---|---|---|---|"]
         L += [f"| {s['option']} | {s['why']} | {s['when']} | {', '.join(s.get('targets', [])) or '-'} |" for s in o["strategic"]]
         L.append("")
+    if o.get("sourcing"):
+        L += ["**Sourcing what is missing (build, buy, partner, license in)**", "", "| Capability | First suggestion | Why |", "|---|---|---|"]
+        L += [f"| {x['capability']} | {x['suggest']} | {x['why']} |" for x in o["sourcing"]] + [""]
     if o["fixes"]:
         L += ["**Fixes for the issues found**", ""] + [f"- {x['code']}: {x['fix']}" for x in o["fixes"]] + [""]
     if o["worker"]:

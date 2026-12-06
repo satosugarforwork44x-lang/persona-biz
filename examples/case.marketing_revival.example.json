@@ -1,0 +1,124 @@
+{
+ "name": "Example: a home-appliance brand's robot vacuum line losing sales to fast-cycle rivals (fictional)",
+ "scene": "marketing",
+ "stage": "annual product plan",
+ "perspective": "inside",
+ "markets": [
+  "JP",
+  "DE"
+ ],
+ "sources": {
+  "F1": {
+   "type": "document",
+   "text": "Fictional sales and buyer-survey data, five years"
+  },
+  "F2": {
+   "type": "survey",
+   "text": "Brand awareness survey by age (fictional)",
+   "n": 2000
+  },
+  "F3": {
+   "type": "document",
+   "text": "Fictional teardown and price comparison of rival models"
+  }
+ },
+ "facts": {
+  "history": {
+   "2021": {
+    "revenue": 18000000000,
+    "operating_profit": 1400000000
+   },
+   "2022": {
+    "revenue": 16500000000,
+    "operating_profit": 900000000
+   },
+   "2023": {
+    "revenue": 14800000000,
+    "operating_profit": 300000000
+   },
+   "2024": {
+    "revenue": 13100000000,
+    "operating_profit": -200000000
+   }
+  },
+  "unit": {
+   "sponsor": "head of the home-appliance division",
+   "uses_parent_assets": true
+  },
+  "customer_base": {
+   "new_customer_share": 0.12,
+   "buyer_median_age": 56,
+   "market_median_age": 41,
+   "awareness_by_age": {
+    "20-29": 0.22,
+    "30-39": 0.35,
+    "50-59": 0.78,
+    "60+": 0.85
+   }
+  },
+  "own_product": {
+   "cycle_months": 30,
+   "spec_index": 1.0,
+   "price_index": 1.0
+  },
+  "rivals": [
+   {
+    "name": "fast-cycle rival A (fictional)",
+    "cycle_months": 9,
+    "spec_index": 1.3,
+    "price_index": 0.8
+   },
+   {
+    "name": "fast-cycle rival B (fictional)",
+    "cycle_months": 12,
+    "spec_index": 1.2,
+    "price_index": 0.85
+   },
+   {
+    "name": "established rival C (fictional)",
+    "cycle_months": 18,
+    "spec_index": 1.1,
+    "price_index": 1.05
+   }
+  ],
+  "product_cycle": {
+   "own_cycle_months": 30,
+   "market_cycle_months": 12,
+   "pipeline_count": 1,
+   "platform_reuse": false
+  },
+  "review": {
+   "dissent_recorded": true
+  },
+  "unit_economics": {
+   "price": 69800,
+   "price_source": "F1",
+   "unit_cost": 52000,
+   "unit_cost_source": "F1",
+   "volume": 190000,
+   "volume_source": "F1"
+  },
+  "value_capture": [
+   "brand premium",
+   "service network"
+  ],
+  "ip": {
+   "families": 38,
+   "countries": [
+    "JP",
+    "US",
+    "DE",
+    "CN"
+   ],
+   "international_market": true,
+   "fto": true
+  },
+  "complementary_assets": [
+   "nationwide repair network",
+   "retail shelf space"
+  ],
+  "customer_evidence": [
+   "F2: lapsed buyers aged 30-39 chose rival A for app features and price"
+  ]
+ }
+}

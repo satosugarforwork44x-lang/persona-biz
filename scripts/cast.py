@@ -47,6 +47,7 @@ def profile(case: dict) -> dict:
         "local": bool((f.get("demand") or {}).get("local") or f.get("location") or (preset and preset not in PRIMARY)),
         "family": bool(f.get("owner_comp")), "small": "small_business" in scenes or vt in ("sme", "sole_proprietor"),
         "unit": bool(f.get("unit")) or "new_business" in scenes,
+        "fit": bool(f.get("fit")),
         "industry": bool((f.get("industry") or {}).get("type")),
         "outside_in": case.get("perspective") == "outside_in", "self": case.get("perspective") == "self",
     }
@@ -54,7 +55,7 @@ def profile(case: dict) -> dict:
 
 # Groups set by what the business is (its sector, market, technology), not by why it is reviewed (M&A, approval,
 # turnaround): their questions come first in "Ask first", because they are about the business itself.
-BUSINESS_GROUPS = {"C", "D", "E", "I", "K", "L", "M", "O", "P", "Q", "R", "U", "V"}
+BUSINESS_GROUPS = {"C", "D", "E", "I", "K", "L", "M", "O", "P", "Q", "R", "U", "V", "W"}
 
 
 def group_fit(g: str, pr: dict) -> tuple[float, str]:
@@ -68,16 +69,17 @@ def group_fit(g: str, pr: dict) -> tuple[float, str]:
         "J": (1.5 if pr["ai"] or "system" in sc else 0, "AI and systems"),
         "L": (1.5 if pr["tech"] else (1.0 if pr["digital"] else 0), "technology venture"),
         "M": (1.0 if pr["tech"] or pr["primary"] else (0.5 if pr["small"] or pr["digital"] else 0), "feasibility and alternatives"),
-        "K": (1.0 if pr["tech"] or pr["digital"] or "startup" in sc else (0 if pr["welfare"] or pr["religious"] else 0.5), "intellectual property"),
+        "K": (1.0 if pr["tech"] or pr["digital"] or "startup" in sc or "marketing" in sc else (0 if pr["welfare"] or pr["religious"] else 0.5), "intellectual property"),
         "R": (1.5 if pr["primary"] else 0, "primary industry"),
         "V": (1.5 if pr["unit"] else 0, "corporate parent of a new unit"),
+        "W": (1.5 if "marketing" in sc or pr["unit"] or bool(pr.get("fit")) else (1.0 if "startup" in sc or "ma" in sc else 0), "product renewal, new buyers, sourcing and IP"),
         "U": (1.5 if pr["industry"] else 0, "industry analysts and supervisors"),
         "S": (1.5 if pr["self"] or "turnaround" in sc or "small_business" in sc else 1.0, "business model and exit options"),
         "E": (1.0 if pr["hardware"] or pr["oem"] or pr["primary"] else (0 if pr["welfare"] or pr["religious"] else 0.5), "production and supply"),
         "O": (1.5 if pr["small"] else 0, "small business"),
         "P": (1.5 if pr["local"] else (0.5 if pr["small"] else 0), "local demand"),
         "Q": (1.5 if pr["public_funding"] or pr["family"] or pr["welfare"] or pr["religious"] else (1.0 if pr["local"] else 0), "public funding, governance, location"),
-        "F": (0.5 if pr["welfare"] or pr["religious"] else 1.0, "market and brand (buzz matters little in welfare)"),
+        "F": (0.5 if pr["welfare"] or pr["religious"] else (1.5 if "marketing" in sc else 1.0), "market and brand"),
         "I": (1.5 if pr["welfare"] or pr["public_funding"] else 1.0, "critics and regulators"),
         "A": (0.5 if pr["welfare"] or pr["religious"] or pr["venture_type"] == "sole_proprietor" else 1.0, "approvers and investors"),
     }

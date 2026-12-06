@@ -153,6 +153,16 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Lando, D. J., Mitchell, J. P., & Welsher, T. L. (1979). Conductive anodic filaments in reinforced polymeric dielectrics: Formation and prevention. *IRPS 1979*. — first naming of CAF (B40).
 - † IPC-TM-650 2.6.25 (CAF resistance test) and IPC-9691B user guide. — electrochemical migration tests (B40).
 
+## Company fit, sourcing and product renewal (`product_strategy.md`)
+
+- Teece, D. J. (1986). Profiting from technological innovation. *Research Policy*, 15(6). — complementary assets decide who captures the value (B81).
+- Capron, L., & Mitchell, W. (2012). *Build, Borrow, or Buy*. Harvard Business Review Press. — choosing the path for each missing resource (B82).
+- Chesbrough, H. (2006). *Open Business Models*. Harvard Business School Press. — licensing in and out (B82, IP options).
+- Fine, C. H. (1998). *Clockspeed*. Perseus. — industry cycle speed (B83, B85).
+- Wheelwright, S. C., & Clark, K. B. (1992). *Revolutionizing Product Development*. Free Press. — product platforms and follow-on products (B83).
+- Sharp, B. (2010). *How Brands Grow*. Oxford University Press; Romaniuk, J., & Sharp, B. (2016). *How Brands Grow Part 2*. — growth from new and light buyers, mental and physical availability (B84).
+- Keller, K. L. (1993). Conceptualizing, measuring, and managing customer-based brand equity. *Journal of Marketing*, 57(1). — brand equity; licensing needs quality control (B84, options).
+
 ## Review meeting and personas
 
 - Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups. *JPSP*.
