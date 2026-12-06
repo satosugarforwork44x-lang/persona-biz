@@ -82,7 +82,8 @@
     "small_size": 35,
     "max_large": 2,
     "note": "one school district of the city (22 % of the city's 3-5 year olds, fictional)"
-   }
+   },
+   "preset": "kindergarten_or_kodomoen"
   },
   "signals": []
  }

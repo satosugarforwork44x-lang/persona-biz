@@ -250,6 +250,20 @@ assert "buzz" in demand_model.judge(bz2)["B61"][1], "media is marketing, not dem
 e67 = local_business.judge(dsc)["B67"][1]
 assert "72% of staff part-time" in e67 and "only 3,100,000 spent" in e67 and "officer pay (not allowed" in e67 and "55% of the add-on to managers" in e67 and "4.8x" in e67 and "15%" in e67 and "no recorded working hours" in e67 and "take-home work" in e67, e67
 print("local business ok: 90% public fees without a revision scenario, incidents and turnover, owner pay 2.3x and family without a role, Huff capture below break-even, parking and entry faults")
+# cast: chosen for the case, covering every applicable check
+import glob
+for fn in sorted(glob.glob("case.*.example.json")):
+    rr = score(json.load(open(fn)), {"personas": roster})
+    sel = rr["selection"]; groups = {p["group"] for p in sel["cast"]}
+    assert not sel["uncovered"], (fn, sel["uncovered"])
+    assert len(sel["cast"]) <= 26, (fn, len(sel["cast"]))
+    if "temple" in fn or "dayservice" in fn or "kodomoen" in fn:
+        assert not {"C", "D", "L", "G", "N"} & groups and {"P", "Q"} <= groups, (fn, sorted(groups))
+    if "oem_rfq" in fn:
+        assert {"C", "D"} <= groups and not {"O", "P", "N"} & groups, (fn, sorted(groups))
+md = to_md(score(json.load(open("case.local_dayservice.example.json")), {"personas": roster}), json.load(open("case.local_dayservice.example.json")), "ja")
+assert md.index("## In short") < md.index("## Cast") < md.index("## Evaluation") < md.index("# Appendix"), "summary first, details last"
+print("cast ok: chosen per case (no OEM or tech personas at a temple; no small-business personas in an RFQ), every applicable check covered; summary first")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF
