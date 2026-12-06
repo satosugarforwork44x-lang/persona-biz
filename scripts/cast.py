@@ -46,6 +46,7 @@ def profile(case: dict) -> dict:
         "primary": vt == "primary" or preset in PRIMARY or bool(f.get("primary")),
         "local": bool((f.get("demand") or {}).get("local") or f.get("location") or (preset and preset not in PRIMARY)),
         "family": bool(f.get("owner_comp")), "small": "small_business" in scenes or vt in ("sme", "sole_proprietor"),
+        "unit": bool(f.get("unit")) or "new_business" in scenes,
         "industry": bool((f.get("industry") or {}).get("type")),
         "outside_in": case.get("perspective") == "outside_in", "self": case.get("perspective") == "self",
     }
@@ -53,7 +54,7 @@ def profile(case: dict) -> dict:
 
 # Groups set by what the business is (its sector, market, technology), not by why it is reviewed (M&A, approval,
 # turnaround): their questions come first in "Ask first", because they are about the business itself.
-BUSINESS_GROUPS = {"C", "D", "E", "I", "K", "L", "M", "O", "P", "Q", "R", "U"}
+BUSINESS_GROUPS = {"C", "D", "E", "I", "K", "L", "M", "O", "P", "Q", "R", "U", "V"}
 
 
 def group_fit(g: str, pr: dict) -> tuple[float, str]:
@@ -69,6 +70,7 @@ def group_fit(g: str, pr: dict) -> tuple[float, str]:
         "M": (1.0 if pr["tech"] or pr["primary"] else (0.5 if pr["small"] or pr["digital"] else 0), "feasibility and alternatives"),
         "K": (1.0 if pr["tech"] or pr["digital"] or "startup" in sc else (0 if pr["welfare"] or pr["religious"] else 0.5), "intellectual property"),
         "R": (1.5 if pr["primary"] else 0, "primary industry"),
+        "V": (1.5 if pr["unit"] else 0, "corporate parent of a new unit"),
         "U": (1.5 if pr["industry"] else 0, "industry analysts and supervisors"),
         "S": (1.5 if pr["self"] or "turnaround" in sc or "small_business" in sc else 1.0, "business model and exit options"),
         "E": (1.0 if pr["hardware"] or pr["oem"] or pr["primary"] else (0 if pr["welfare"] or pr["religious"] else 0.5), "production and supply"),

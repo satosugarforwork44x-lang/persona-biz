@@ -74,6 +74,9 @@ RULE = {
     "B74": "price or variable cost per unit missing; margin per unit ≤ 0; volume below break-even (fixed cost / margin per unit)",
     "B75": "pattern not named or prerequisites unmet: monthly churn > 3 %, lifetime margin < 3x acquisition cost, payback > 18 months; device at a loss with < 80 % subscribing; take rate > 20 % on mostly repeat pairs; conversion < 2 %; compatible consumables; franchisee payback > 5 years; commitments > 2x customer contract length; > 20 % projects overrun; cost quartile 3-4 (assumptions)",
     "B76": "three or more years of history (two years count only for an operating loss on falling revenue): operating loss in 2 of the last 3 years, or revenue falling with a falling margin (declining); losses in all 3 or cash for under 1.5 years (distressed); and the plan does not say what changes the trend",
+    "B78": "no kill criteria; funding not committed to a date; one sponsor without deputy; progress reported in vanity metrics (registrations, page views)",
+    "B79": "cannibalisation share not estimated; > 30 % of the unit's revenue from the core without an agreement; the core's channel can veto (assumption)",
+    "B80": "parent overhead > 15 % of the unit's cost; judged on the core's targets; > 3 approval layers; > 50 % staff on loan; no parent asset used (assumptions)",
     "B77": "an industry indicator outside its usual range in `examples/industries.json` (25 industries); regulatory minima (bank capital and liquidity, insurer solvency) are critical and knock out the overall verdict; missing indicators are questions",
     "B67": "part-time > 60 %; staffing below ratio; add-on not fully spent on staff; add-on to officers; > 50 % to managers; officer pay > 4x staff average; margin > 2x sector average unexplained (assumptions)",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
@@ -115,6 +118,8 @@ SRC = {
     "B72": "Agricultural Land Act (eligible farmland-owning corporations); Fishery Act (2018 reform: quotas); Forest Act", "B73": "MAFF agricultural structure statistics (farmer age); Act of 2024 on the employment-for-skill-development system (in force April 2027)",
     "B74": "Johnson, Christensen & Kagermann 2008 (profit formula); Osterwalder & Pigneur 2010", "B75": "Gassmann, Frankenberger & Csik 2014 (patterns); practitioner SaaS benchmarks (assumption)",
     "B76": "Slatter 1984; Robbins & Pearce 1992 (retrenchment); Altman 1968 (distress)",
+    "B78": "Cooper 1990 (stage-gate); McGrath & MacMillan 1995 (discovery-driven planning)", "B79": "Christensen 1997; O'Reilly & Tushman 2004",
+    "B80": "Govindarajan & Trimble 2010 (The Other Side of Innovation); Burgelman 1983",
     "B77": "per indicator in `industries.json` (Basel III, Solvency II, Japanese supervisory lines, practitioner rules)",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }

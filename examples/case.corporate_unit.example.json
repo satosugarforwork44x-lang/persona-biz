@@ -1,0 +1,37 @@
+{
+ "name": "Example: a food maker's direct-to-consumer meal-kit subscription unit, year 2 (fictional)",
+ "scene": "new_business",
+ "stage": "gate 3 (scale-up decision)",
+ "perspective": "inside",
+ "markets": ["JP"],
+ "sources": {
+  "F1": {"type": "document", "text": "Fictional unit accounts and cohort data"},
+  "F2": {"type": "interview", "text": "Interviews with lapsed subscribers (fictional)", "n": 14},
+  "A1": {"type": "assumption", "text": "Customer acquisition cost from two paid campaigns"}
+ },
+ "facts": {
+  "customer_evidence": ["F2: 9 of 14 lapsed subscribers paused because of price; 5 bought the parent's retail packs instead"],
+  "pricing": {"method": "value_based"},
+  "unit_economics": {"price": 5800, "price_source": "F1", "unit_cost": 4100, "volume": 52000},
+  "model": {"pattern": "subscription", "unit": {"price": 5800, "variable_cost": 4100, "volume": 52000, "churn_monthly": 0.09, "cac": 9000, "gross_margin_per_month": 1700}, "fixed_cost": 120000000},
+  "unit": {
+   "sponsor": "executive officer for consumer business",
+   "sponsor_backup": null,
+   "kill_criteria": null,
+   "funding_committed_until": null,
+   "cannibalisation_share": 0.4,
+   "core_conflict_plan": null,
+   "core_channel_veto": true,
+   "overhead_allocation_share": 0.22,
+   "core_kpis": true,
+   "approval_layers": 5,
+   "staff_on_loan_share": 0.6,
+   "uses_parent_assets": true
+  },
+  "industry": {"type": "food_manufacturing", "kpis": {"gross_margin": 0.29}},
+  "team": {"evidence": ["two members from a meal-kit startup"]},
+  "front_end": {"market_study": true, "screening": true, "preliminary_market_assessment": true},
+  "experiments": [{"hypothesis": "A lower-priced plan halves churn", "pass_line": "monthly churn below 5 % in the test cohort"}],
+  "review": {"dissent_recorded": true}
+ }
+}

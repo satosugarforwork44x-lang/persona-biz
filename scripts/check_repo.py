@@ -96,6 +96,22 @@ def problems() -> list[str]:
         for readme in ("README.md", "README.en.md", "README.de.md"):
             if md.name not in (ROOT / readme).read_text(encoding="utf-8"):
                 out.append(f"{readme}: does not list references/{md.name}")
+    nb, np_, ng = len(codes), len(roster["personas"]), len(groups)
+    for readme in ("README.md", "README.en.md", "README.de.md", "SKILL.md"):
+        t = (ROOT / readme).read_text(encoding="utf-8")
+        for m in re.findall(r"B1[–〜-]B(\d+)", t):
+            if int(m) != nb:
+                out.append(f"{readme}: says B1–B{m}, the rules have B1–B{nb}")
+        for m in re.findall(r"(\d+) (?:business )?(?:archetypes|Archetypen|Geschäfts-Archetypen)|(\d+)種類の", t):
+            n = int(next(x for x in m if x))
+            if n != np_:
+                out.append(f"{readme}: says {n} archetypes, the roster has {np_}")
+    ncase = len(list((ROOT / "examples").glob("case.*.json")))
+    for readme in ("README.md", "README.en.md", "README.de.md"):
+        for m in re.findall(r"(\d+) fictional cases|(\d+) fiktive Fälle|案件(\d+)件", (ROOT / readme).read_text(encoding="utf-8")):
+            n = int(next(x for x in m if x))
+            if n != ncase:
+                out.append(f"{readme}: says {n} example cases, examples/ has {ncase}")
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     out += [f"SKILL.md: does not list scripts/{py.name}" for py in sorted((ROOT / "scripts").glob("*.py")) if py.name not in skill]
     for src in [ROOT / "SKILL.md", *(ROOT / "references").glob("*.md"), *(ROOT / "scripts").glob("*.py")]:

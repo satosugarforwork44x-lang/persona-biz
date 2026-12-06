@@ -19,7 +19,8 @@
   "Q": "Public funding, governance and location",
   "R": "Primary industry (farming, livestock, fishing, forestry)",
   "S": "Business model and exit options",
-  "U": "Industry analysts and supervisors"
+  "U": "Industry analysts and supervisors",
+  "V": "Corporate parent of a new unit"
  },
  "personas": [
   {
@@ -2741,6 +2742,96 @@
     "B46"
    ],
    "source": "rating agency methodologies"
+  },
+  {
+   "id": "R121",
+   "group": "V",
+   "title": {
+    "ja": "親会社の財務担当（予算の出し手）",
+    "en": "Parent-company finance (funds the unit)",
+    "de": "Finanzbereich der Muttergesellschaft"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "decider",
+   "criteria": "Money committed to which date and gate; what is cut first when group earnings fall; overhead charged",
+   "likely_issues": [
+    "B78",
+    "B80"
+   ],
+   "source": "Govindarajan & Trimble 2010"
+  },
+  {
+   "id": "R122",
+   "group": "V",
+   "title": {
+    "ja": "本業の事業部長",
+    "en": "Head of the core business",
+    "de": "Leiter des Kerngeschäfts"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "guard",
+   "criteria": "Which of my customers and sales the unit takes; whether my channel must sell it",
+   "likely_issues": [
+    "B79",
+    "B80"
+   ],
+   "source": "Christensen 1997; O'Reilly & Tushman 2004"
+  },
+  {
+   "id": "R123",
+   "group": "V",
+   "title": {
+    "ja": "新規事業のスポンサー役員",
+    "en": "Executive sponsor of the new unit",
+    "de": "Sponsor im Vorstand"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "decider",
+   "criteria": "Kill criteria at each gate; who takes over if I move; what the unit may do differently",
+   "likely_issues": [
+    "B78",
+    "B80",
+    "B79"
+   ],
+   "source": "Cooper 1990; McGrath & MacMillan 1995"
+  },
+  {
+   "id": "R124",
+   "group": "V",
+   "title": {
+    "ja": "新規事業推進室・CVC担当",
+    "en": "New-business office or corporate venture team",
+    "de": "Corporate-Venture-Team"
+   },
+   "weight": 2,
+   "scenes": [
+    "new_business",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Learning milestones, not core KPIs; paying customers, not registrations; when to spin off, sell or fold in",
+   "likely_issues": [
+    "B78",
+    "B80",
+    "B23"
+   ],
+   "source": "Ries 2011; Burgelman 1983"
   }
  ]
 }

@@ -15,7 +15,7 @@ PATTERNS = {
     "subscription": ("customers stay long enough to repay what it cost to win them", ["churn_monthly", "cac", "gross_margin_per_month"]),
     "saas": ("as subscription, plus net revenue retention and payback within about 18 months", ["churn_monthly", "cac", "gross_margin_per_month"]),
     "hardware_plus_subscription": ("the device is sold at or below cost only if enough buyers subscribe and stay", ["attach_rate", "churn_monthly", "hardware_margin"]),
-    "marketplace": ("both sides find each other often enough; the take rate stays below what makes them deal around the platform", ["take_rate", "repeat_share_same_pair", "gmv"]),
+    "marketplace": ("both sides find each other often enough, above all the scarce side; the take rate stays below what makes them deal around the platform", ["take_rate", "scarce_side_vs_leader", "gmv"]),
     "platform_ads": ("enough engaged users times revenue per user covers content and serving cost", ["users", "arpu", "cost_per_user"]),
     "freemium": ("enough free users convert to paid to carry the free ones", ["conversion_rate", "cost_per_free_user", "arpu_paid"]),
     "razor_blade": ("the consumable is bought from you, not from a compatible supplier, for the life of the device", ["consumable_share_of_profit", "lock_in"]),
@@ -88,6 +88,8 @@ def pattern_fit(m: dict) -> tuple[bool | None, str]:
         why.append(f"device sold at a loss ({u['hardware_margin']:.0%}) with only {u.get('attach_rate', 0):.0%} subscribing")
     if pat == "marketplace" and (u.get("take_rate") or 0) > TAKE and (u.get("repeat_share_same_pair") or 0) > REPEAT:
         why.append(f"take rate {u['take_rate']:.0%} on mostly repeat pairs ({u['repeat_share_same_pair']:.0%}): buyers and sellers will deal around the platform")
+    if pat == "marketplace" and u.get("scarce_side_vs_leader") is not None and u["scarce_side_vs_leader"] < 0.5:
+        why.append(f"the scarce side (e.g. employers, sellers) is {u['scarce_side_vs_leader']:.0%} of the leader's: users follow the side with more offers, so the gap widens")
     if pat == "freemium" and u.get("conversion_rate") is not None and u["conversion_rate"] < CONVERSION:
         why.append(f"conversion {u['conversion_rate']:.1%}")
     if pat == "razor_blade" and u.get("lock_in") is False:

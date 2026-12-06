@@ -2,7 +2,7 @@
 
 [日本語](README.md) · [English](README.en.md) · **Deutsch**
 
-Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, sich widersetzen oder ihn missbrauchen: ein neues Geschäft im Unternehmen, eine Startup-Idee, eine Übernahme (M&A) ein Angebot eines OEM-Zulieferers von der Anfrage (RFQ) bis zur Vergabe und zum Serienanlauf die Einführung eines neuen Systems oder KI-Werkzeugs (selbst bauen, zukaufen, selbst betreiben) der Sanierungsplan eines großen Unternehmens (Turnaround) oder ein kleines Unternehmen bzw. Einzelunternehmer (Small Business). Die Fakten des Falls werden gegen 67 Prüfregeln (B1–B67) aus der Innovations-, Kosten-, Produktions-, Marketing- und Sozialdilemma-Forschung geprüft und nach Persona-Gewicht gereiht. Für OEM-Angebote berechnet der Skill Spezifikationsreserve, Prozessfähigkeit und die Kosten, die Lücke zu schließen, und findet den Sweet Spot zwischen einer roten Flagge des Einkaufs und einer Vergabe ohne technische Absicherung.
+Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, sich widersetzen oder ihn missbrauchen: ein neues Geschäft im Unternehmen, eine Startup-Idee, eine Übernahme (M&A) ein Angebot eines OEM-Zulieferers von der Anfrage (RFQ) bis zur Vergabe und zum Serienanlauf die Einführung eines neuen Systems oder KI-Werkzeugs (selbst bauen, zukaufen, selbst betreiben) der Sanierungsplan eines großen Unternehmens (Turnaround), ein kleines Unternehmen bzw. Einzelunternehmer (Small Business), ein lokaler oder öffentlich finanzierter Betrieb (Wohlfahrt, Tempel) oder die Urproduktion. Investoren können ihn nutzen, ebenso Inhaber und Beschäftigte, die ihr eigenes Unternehmen prüfen. Die Fakten des Falls werden gegen 80 Prüfregeln (B1–B80) aus der Innovations-, Kosten-, Produktions-, Marketing-, Geschäftsmodell-, Branchen- und Sozialdilemma-Forschung geprüft und nach Persona-Gewicht gereiht. Für OEM-Angebote berechnet der Skill Spezifikationsreserve, Prozessfähigkeit und die Kosten, die Lücke zu schließen, und findet den Sweet Spot zwischen einer roten Flagge des Einkaufs und einer Vergabe ohne technische Absicherung.
 
 ## Aufgabenteilung der vier Skills
 
@@ -11,7 +11,7 @@ Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, s
 | persona-builder | für wen das Produkt ist | Design-Personas aus Forschung |
 | persona-validation | Endkundenprodukte | erzeugte Nutzerpopulationen |
 | persona-tech | technische Werkzeuge | Aufgaben-Personas für Ingenieure |
-| **persona-biz** (dieser) | Business Cases | 103 Geschäfts-Archetypen in siebzehn Gruppen |
+| **persona-biz** (dieser) | Business Cases | 124 Geschäfts-Archetypen in 21 Gruppen |
 
 ## Funktionen
 
@@ -22,8 +22,14 @@ Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, s
 | OEM-Reserve | je Anforderung: Abstand des Mittelwerts zur Grenze, $C_{pk}$, Anteil außerhalb, Kosten bis zur geforderten Fähigkeit, im Zielpreis erreichbare Fähigkeit (Sweet Spot) |
 | KI-Gesamtkosten | selbst bauen, zukaufen, selbst betreiben; aufgeteilt in Modellgebühren, Server, Wartungspersonal, Dienstleistergebühren und Ausstieg; Szenarien für Nutzung und Wartungsstunden, Modellpreisänderungen; Preise mit Quelle und Datum |
 | Indirekte Signale | Stellenanzeigen, Art der Patentanmeldungen (Familien, PCT, vorzeitige Offenlegung, Lizenzen), Finanzierung (Runden, Fördermittel, Kapital, Kredite), Anlagen, Kunden; als datierte Schlüsse erfasst, die Fragen schärfen, nie beantworten |
-| Bewertung | B1–B67; fehlende Information zählt als Treffer; Nutzen und Risiko getrennt gewichtet |
+| Bewertung | B1–B80; fehlende Information zählt als Treffer; Nutzen und Risiko getrennt gewichtet |
 | Review-Sitzung | jede Persona schreibt zuerst allein, dann führt die Gruppe zusammen, dann stimmt jede allein ab; Widerspruch wird protokolliert |
+| Prüfer wählen | Personas nach dem Profil des Geschäfts; unpassende Prüfungen entfallen; der Bericht beginnt mit Urteil und Kurzfassung (drei entscheidende Punkte, drei erste Fragen) |
+| Von außen prüfen | nur öffentliche Informationen (outside_in); nicht öffentliche Fakten werden Fragen, keine Mängel; zuerst prüfen, ob das Unternehmen noch besteht |
+| Geschäftsmodell und Verlauf | schließt die Gewinnformel, Voraussetzung des Musters (Abo, Marktplatz, lange Mietverträge, Bank), schleichender Niedergang aus drei oder mehr Jahren (B74–B76) |
+| Branchenkennzahlen | Kennzahlen aus 25 Branchen gegen ihren üblichen Bereich; ein unterschrittenes regulatorisches Minimum ist ein K.-o. (B77) |
+| Lokal, öffentlich, familiengeführt, Urproduktion | Nachfrage aus Statistiken, Einzugsgebiet, öffentliche Preise, Governance, Familiengehälter, Margen in der Wohlfahrt; Ertrag, Preis, Seuchen, Land, Nachfolge (B61–B73) |
+| Das eigene Unternehmen prüfen | Inhaber und Beschäftigte (self); bei schlechtem Ergebnis werden Verkleinern, Verkaufen, Fusion und geordnete Schließung nach Lage gereiht, nicht nach Wunsch; auch Optionen für Beschäftigte |
 
 ## Was bei OEM-Angeboten passiert (Beispiel)
 
@@ -51,13 +57,14 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Vorgehen und Regeln |
 | `references/scenes.md` | Szenen, Phasen, Quellen je Szene |
 | `references/case_schema.md` | Felder der Falldatei |
-| `references/issues.md` | Prüfregeln B1–B67 mit Quellen und zuständigen Personas |
+| `references/issues.md` | Prüfregeln B1–B80 mit Quellen und zuständigen Personas |
 | `references/ai.md` | KI selbst bauen, zukaufen, selbst betreiben: Kostenformel, Belege, Risiken, Fragen an Dienstleister |
 | `references/evaluation.md` | Von Fragen zur Bewertung (Dimensionen, Konfidenz, indirekte vs. direkte Belege) |
 | `references/technology.md` | Technologiebewertung: Alternativen inkl. China, tatsächlicher Bedarf der Anwendung, unabhängige Vergleiche, Beweislast |
 | `references/reliability.md` | Zuverlässigkeit über die Lebensdauer: galvanische Korrosion, Migration, thermische Ermüdung, Verstopfung; je feiner, desto weniger Reserve |
 | `references/alternatives.md` | Alternativen bei schwachem Zielmarkt: wo der Schlüsselparameter gebraucht wird, andere Wege |
 | `references/tech_panel.md` | Technik-Panel (Katalog in `examples/tech_concerns/`; Chemikalienrecht JP, US, EU, CN, KR sowie IMDS/JAPIA; Warnung bei fehlenden Tags): Bedenken jeder Disziplin aus Werkstoffen, Verfahren und Domänen (Kupfer, Sintern, Flüssigkühlung, SaaS), zugeordnet zu persona-tech-Archetypen |
+| `references/corporate_unit.md` | Neues Geschäft im Unternehmen (Einheit, Sparte, Joint Venture): Abbruchkriterien und Finanzierungshorizont, Sponsor-Abhängigkeit, Kannibalisierung, wie das Kerngeschäft geführt (B78–B80); Ausstiege: am Gate stoppen, ausgliedern oder verkaufen, eingliedern, fortführen |
 | `references/industry.md` | Die wenigen Kennzahlen, von denen jede Branche lebt (25 Branchen); ein unterschrittenes regulatorisches Minimum ist ein K.-o. (B77) |
 | `references/business_model.md` | Aufbau eines Geschäftsmodells (Nutzenversprechen, Gewinnformel, Ressourcen, Prozesse; Voraussetzungen je Muster) und Verlauf (schleichender Niedergang) (B74–B76) |
 | `references/remedies.md` | Optionen bei schlechtem Ergebnis: sanieren, verkleinern, verkaufen, fusionieren, Modell ändern, Zeit kaufen, geordnet schließen; und für Beschäftigte. Nach Lage gereiht, nicht nach Wunsch |
@@ -70,10 +77,10 @@ cd examples && ./selftest.sh
 | `references/signals.md` | Katalog indirekter Signale mit anderen Erklärungen |
 | `references/oem.md` | Zielkonflikt Kosten–Spezifikation, $C_{pk}$ und Sweet Spot, Hebel außer der Verschiebung des Mittelwerts |
 | `references/review.md` | Review-Sitzung (einzeln → Gruppe → einzeln) |
-| `references/roster.md` | 103 Archetypen (ja / en / de) |
+| `references/roster.md` | 124 Archetypen (ja / en / de) |
 | `references/bibliography.md` | Literatur (PDFs nicht enthalten; † außerhalb der Leseliste) |
 | `scripts/` | Bewertung und Reserveberechnung |
-| `examples/` | Archetypen, vier fiktive Fälle (OEM-Angebot, Startup, Übernahme, KI-Einführung), Selbsttest |
+| `examples/` | Archetypen, Branchen- und Nachfragekataloge, 13 fiktive Fälle (OEM-Angebot, Startup, Übernahme, KI-Einführung, Sanierung, Kleinunternehmen, Kita, Tempel, Tagespflege, Reisbetrieb, zwei Selbstprüfungen, eine Einheit im Unternehmen), Selbsttest |
 
 ## Grenzen
 
@@ -81,6 +88,9 @@ cd examples && ./selftest.sh
 - Fähigkeitsziele, Schwellen und die Kosten einer Mittelwertverschiebung sind Annahmen, sofern Kunde oder eigene Daten sie nicht liefern.
 - „Die Konstruktion bestimmt 70–80 % der Kosten“ hat eine umstrittene Herkunft; argumentieren Sie mit den Zahlen des Falls.
 - Team- und Organisations-Personas (Gruppe H) beschreiben Situationen; nie auf reale Personen abbilden.
+- Branchenbereiche und Mustergrenzen (Kündigungsrate 3 % usw.) sind meist Faustregeln; mit Statistiken von Branche, Land und Größenklasse prüfen.
+- Die meisten Tests an realen Unternehmen sind im Nachhinein gelaufen; ob die Prüfung ein Scheitern vorher erkannt hätte, ist gesondert zu prüfen.
+- Die Optionen (verkleinern, verkaufen, schließen) zeigen, was die Zahlen stützen; sie sind keine Beratung.
 - KI-Kostenvergleiche hängen stark von Preisen und Wartungsstunden ab; Preise jedes Mal mit Quelle und Datum prüfen.
 
 ## Lizenz

@@ -41,6 +41,9 @@ FIX = {
     "B72": "extend leases to cover the payback or invest only what pays back within the lease",
     "B73": "name a successor; plan for the 2027 foreign-worker scheme; secure seasonal labour early",
     "B74": "fix the profit formula first: price, cost per unit, volume, fixed cost; growth only after it closes",
+    "B78": "set the kill criterion and the date the money runs to before the next gate; name a deputy sponsor",
+    "B79": "estimate what the unit takes from the core and agree who keeps the customer and the credit",
+    "B80": "give the unit its own targets, short approvals, charges only for services used, and its own people",
     "B77": "bring the industry's key indicator back into range first (capital, liquidity, overruns, load factor, rent); it is what lenders and supervisors watch",
     "B75": "make the pattern's prerequisite true (retention, lock-in, contract length) or change the pattern",
 }
@@ -96,6 +99,17 @@ def options(res: dict, case: dict) -> dict:
                       "when": "the company has failed; parts of the business still serve customers"},
                      {"option": "Wind down the rest in order", "why": "Protect wages, pensions and customer deposits as far as the law allows; return what belongs to others; keep records for creditors.",
                       "when": "parts that no one will take over"}]
+    if f.get("unit"):  # a unit inside a company has exits a company does not
+        strategic = [{"option": "Stop at the next gate", "why": "Close the unit when its kill criterion is missed; hand customers to a partner, move people back or out, and write down what was learnt.",
+                      "when": "a kill criterion is missed, or the gap to the leader keeps widening"},
+                     {"option": "Spin off, sell or find a partner", "why": "A buyer or partner may value the customers, data and team more than the parent does; it also frees the unit from the core's targets.",
+                      "when": "the unit works but does not fit the parent's priorities or capital"},
+                     {"option": "Fold into the core business", "why": "Run it as a feature or channel of the core when it mainly serves the core's customers.",
+                      "when": "cannibalisation is high and the unit has no separate market"},
+                     {"option": "Continue to the next gate", "why": "Only with a dated kill criterion, committed funding and the organisational fixes it needs.",
+                      "when": "learning milestones met; paying customers growing"}] + [o for o in strategic if o["option"] == "Change the business model"]
+        if state in ("healthy", "unknown") and "B78" not in issues:
+            strategic.insert(0, strategic.pop(3))
     if not small and not res.get("going_concern_failed"):  # a large group closes units, not itself: that is "shrink" or "sell"
         strategic = [o for o in strategic if o["option"] != "Close in good order"]
     owner_view = me.get("role") != "worker"

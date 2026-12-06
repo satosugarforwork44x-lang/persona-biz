@@ -29,6 +29,7 @@ import primary  # noqa: E402
 import business_model  # noqa: E402
 import remedies  # noqa: E402
 import industry  # noqa: E402
+import corporate_unit  # noqa: E402
 import cast as cast_mod  # noqa: E402
 
 SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
@@ -94,6 +95,9 @@ TITLES = {
     "B74": "Profit formula does not close (margin per unit, break-even volume)",
     "B75": "Business model pattern lacks its prerequisite (retention, lock-in, take rate, contract length)",
     "B76": "Slow squeeze or worse, and the plan does not say what changes the trend",
+    "B78": "Unit has no kill criteria, no funding to a date, or hangs on one sponsor",
+    "B79": "Cannibalisation of the core business not estimated or not settled",
+    "B80": "Unit run like the core (targets, approvals, overhead, borrowed staff) though it must work differently",
     "B77": "Industry fundamentals outside their usual range (capital, overruns, load factor, rent, patent cliff, ...)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
@@ -113,6 +117,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Primary production": ["B68", "B69", "B70", "B71", "B72", "B73"],
     "Business model and trajectory": ["B74", "B75", "B76"],
     "Industry fundamentals": ["B77"],
+    "Unit inside the company": ["B78", "B79", "B80"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -147,6 +152,7 @@ APPLIES = {  # issue -> scenes where it is checked
     "B74": ("new_business", "startup", "ma", "small_business", "turnaround"), "B75": ("new_business", "startup", "ma", "small_business", "turnaround"),
     "B76": ("ma", "small_business", "turnaround", "new_business"),
     "B77": SCENES,
+    **{c: ("new_business", "ma", "turnaround") for c in ("B78", "B79", "B80")},
     **{c: ("small_business", "new_business", "startup", "ma", "turnaround") for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
@@ -212,7 +218,9 @@ GATE_HINTS = {
     "B64": r"incident|complaint|sanction|rumou?r|事故|苦情|行政処分|指導監査|評判|うわさ",
     "B65": r"family|heir|hereditary|owner pay|offering|同族|世襲|家族|役員報酬|お布施|賽銭",
     **{c: r"farm|harvest|crop|livestock|cattle|poultry|fishery|fishing|aquaculture|forestry|農業|農家|農園|牧場|畜産|養鶏|酪農|漁業|漁協|養殖|林業|収穫|作付" for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
+    **{c: r"division|business unit|joint venture|corporate venture|new business inside|事業部|新規事業|社内ベンチャー|合弁|子会社" for c in ("B78", "B79", "B80")},
     "B77": r"bank|insurer|insurance company|construction|contractor|airline|hospital|pharma|utility|telecom|retailer|restaurant|hotel|developer|logistics|trucking|shipping|staffing|publisher|university|銀行|保険会社|建設|ゼネコン|航空|病院|製薬|電力|ガス|通信|小売|外食|ホテル|不動産|物流|運送|海運|人材派遣|出版|新聞|大学|学校",
+    "B35": r"runway|cash burn|burn rate|資金繰り|手元資金|資金調達",
     "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
 }
 
@@ -258,6 +266,9 @@ def gate_hints(case: dict, gated: set) -> list[dict]:
 
 
 GATES = {
+    # a unit funded by its parent has a funding horizon (B78), not a startup's cash runway
+    "B35": lambda pr, c: not (pr["unit"] and "startup" not in pr["scenes"] and g(c, "facts.funding") is None),
+    **{c: (lambda pr, c: pr["unit"]) for c in ("B78", "B79", "B80")},
     "B77": lambda pr, c: pr["industry"],
     **{c: (lambda pr, c: pr["primary"]) for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
     # a farm or fishery sells into a national or world market: price (B69), not a local driver, is the demand risk,
@@ -412,6 +423,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(primary.judge(case))
     r.update(business_model.judge(case))
     r.update(industry.judge(case))
+    r.update(corporate_unit.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -896,7 +908,7 @@ def summary(res: dict) -> list[str]:
     return out
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals", "Unit inside the company")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:

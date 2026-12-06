@@ -356,5 +356,23 @@ assert not any("Guidelines for Personal Guarantees" in x["why"] for x in ru["rem
 assert (ru["evaluation"].get("strongest") or {}).get("dimension") != "Finance", "three loss years are not a strong finance"
 print("remedies ok: declining self-review leads with shrink, sell, close and says so plainly; worker options; healthy case not pushed to sell")
 PY
+# a unit inside a company: its own checks and exits; a startup's cash runway does not apply; outside-in, unknown unit facts are questions
+python3 - <<'PY'
+import json, sys, copy
+sys.path.insert(0, "../scripts")
+import score_case
+roster = json.load(open("roster.json"))
+case = json.load(open("case.corporate_unit.example.json"))
+res = score_case.score(case, roster)
+hit = {i["code"] for i in res["issues"]}
+assert {"B78", "B79", "B80"} <= hit, hit
+assert "B35" not in hit | {p["code"] for p in res["passed"]}, "a parent-funded unit has no startup runway check"
+assert res["remedies"]["strategic"][0]["option"] == "Stop at the next gate", res["remedies"]["strategic"][0]
+assert any(p["group"] == "V" for p in res["selection"]["cast"])
+o = copy.deepcopy(case); o["perspective"] = "outside_in"; o["facts"]["unit"] = {"uses_parent_assets": True}
+ro = score_case.score(o, roster)
+assert "B78" in {u["code"] for u in ro["unknown"]} and "B78" not in {i["code"] for i in ro["issues"]}, "kill criteria are not public: a question"
+print("unit ok: kill criteria, cannibalisation and organisation checked; exits of a unit; outside-in questions")
+PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"
