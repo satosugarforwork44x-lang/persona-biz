@@ -68,6 +68,16 @@
      "label": "Share of the 200-year catastrophe loss reinsured",
      "source": "assumption",
      "min": 0.5
+    },
+    "reserve_deficiency_to_surplus": {
+     "label": "Reserve shortfall vs actuarial estimate / surplus",
+     "max": 0.1,
+     "source": "assumption"
+    },
+    "single_region_share": {
+     "label": "Premiums from one catastrophe region",
+     "max": 0.5,
+     "source": "assumption"
     }
    },
    "notes": "Underwriting losses hide behind investment income until rates or markets turn."
@@ -264,6 +274,11 @@
      "label": "FFO / debt",
      "source": "assumption",
      "min": 0.12
+    },
+    "disaster_liability_to_equity": {
+     "label": "Estimated disaster or accident liability / equity",
+     "max": 0.3,
+     "source": "assumption (strict-liability regimes, e.g. California wildfires)"
     }
    },
    "notes": "Tariffs lag fuel costs; nuclear and grid capex; disaster liabilities."
@@ -734,6 +749,16 @@
      "label": "Average fleet age",
      "source": "assumption",
      "max": 15
+    },
+    "ebitda_interest_cover": {
+     "label": "EBITDA / interest",
+     "min": 2.0,
+     "source": "assumption"
+    },
+    "debt_to_equity": {
+     "label": "Debt / equity",
+     "max": 2.0,
+     "source": "assumption"
     }
    },
    "notes": "Freight rates swing with fleet supply; new fuel rules age the fleet."

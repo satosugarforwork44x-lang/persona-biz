@@ -37,7 +37,7 @@ The Business Model Canvas (Osterwalder & Pigneur 2010) spreads the same thing ov
 
 ## B76: trajectory
 
-`facts.history.{year: {revenue, operating_profit, cash}}`, three years or more. **Declining** (a slow squeeze): operating loss in two of the last three years, or revenue falling with a falling margin. **Distressed**: losses in all three, or cash for less than 1.5 years at last year's burn. **Stagnating**: revenue flat (±2 % a year) with a flat or falling margin. B76 fails when the state is declining or distressed and `facts.plan.what_changes` is empty: a plan that extends the past is not a plan.
+`facts.history.{year: {revenue, operating_profit, cash}}`, three years or more. **Declining** (a slow squeeze): operating loss in two of the last three years, or revenue falling with a falling margin. **Distressed**: losses in all three, or cash for less than 1.5 years at last year's burn. **Stagnating**: revenue flat (±2 % a year) with a flat or falling margin. With only two years, an operating loss on falling revenue counts as declining, marked "two years only"; anything else stays unknown. B76 fails when the state is declining or distressed and `facts.plan.what_changes` is empty: a plan that extends the past is not a plan.
 
 The state drives the options in `remedies.md`.
 

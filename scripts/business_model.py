@@ -118,7 +118,13 @@ def trajectory(f: dict) -> dict:
     """Direction of the business from its own history: healthy, stagnating, declining (slow squeeze) or distressed."""
     h = f.get("history") or {}
     yrs = sorted(h, key=int)
-    if len(yrs) < 3:
+    if len(yrs) == 2:  # two years can show a fall, not a trend: only an operating loss on falling revenue counts
+        (r0, o0), (r1, o1) = [(h[y].get("revenue"), h[y].get("operating_profit")) for y in yrs]
+        if None not in (r0, o0, r1, o1) and o1 < 0 and r1 < r0:
+            return {"state": "declining", "why": f"two years only: revenue {r1 / r0 - 1:+.1%}, operating result {o0:,.0f} → {o1:,.0f}; give a third year to tell a dip from a trend",
+                    "cagr": r1 / r0 - 1, "margins": [o0 / r0, o1 / r1], "runway": None, "losses": 1}
+        return {"state": "unknown", "why": "two years only; give three or more to judge the trend"}
+    if len(yrs) < 2:
         return {"state": "unknown", "why": "fewer than three years of revenue and operating profit given"}
     rev = [h[y].get("revenue") for y in yrs]
     op = [h[y].get("operating_profit") for y in yrs]
