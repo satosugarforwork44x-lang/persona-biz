@@ -59,6 +59,13 @@ RULE = {
     "B58": "one platform or channel above 50 % of sales (assumption)",
     "B59": "owner's profit per hour worked below target, or more than 60 hours a week (assumption)",
     "B60": "cash conversion cycle above 90 days or longer than the cash covers (assumption)",
+    "B61": "no driver modelled; link on fewer than 3 years or r below 0.5; plan more than 10 % above projection without a reason; recurring revenue down more than 30 % or below fixed cost (assumptions)",
+    "B62": "more providers than demand / minimum viable size",
+    "B63": "public share > 50 % without a revision scenario, or a subsidy ending without replacement (assumption)",
+    "B64": "incidents or sanctions; turnover > 25 %; no third-party evaluation, published accounts or complaints process (assumption)",
+    "B65": "owner pay outside 0.5-2x market wage, > 80 % of pre-pay profit, family paid without a role, related party > 20 % above market (assumptions)",
+    "B66": "Huff capture below break-even; parking, entry across traffic, no frontage and low visibility, far from transit",
+    "B67": "part-time > 60 %; staffing below ratio; add-on not fully spent on staff; add-on to officers; > 50 % to managers; officer pay > 4x staff average; margin > 2x sector average unexplained (assumptions)",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
@@ -89,6 +96,10 @@ SRC = {
     "B53": "assumption (small-business practice)", "B54": "assumption (credit practice)", "B55": "Teikoku Databank 2025 successor survey; SME Agency 2025",
     "B56": "Act on Fair Subcontracting (2026); JFTC labour-cost guideline", "B57": "assumption", "B58": "assumption (platform practice)",
     "B59": "assumption", "B60": "assumption (working-capital practice)",
+    "B61": "MHLW vital statistics; IPSS regional projections; MHLW public-health administration report (grave relocations)", "B62": "MEXT School Basic Survey; Agency for Cultural Affairs (inactive religious corporations)",
+    "B63": "MHLW care fee revisions (2024, 2026 interim, FY2027); TSR care-business bankruptcies 2025", "B64": "assumption (inspection and referral practice)",
+    "B65": "Corporation Tax Act art. 34 and Order art. 70 (duties, profit, staff pay, comparable firms)", "B66": "Huff 1964 †; Applebaum 1966 †",
+    "B67": "MHLW wage add-on rules (2024 unification; flexible allocation, no markedly skewed allocation); childcare add-on: no officer pay; municipal audit guidance",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 

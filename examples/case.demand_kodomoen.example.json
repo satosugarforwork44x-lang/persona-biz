@@ -1,0 +1,89 @@
+{
+ "name": "Example: certified centre for early childhood (kodomo-en) in a Kanto city (fictional)",
+ "scene": "small_business",
+ "stage": "established",
+ "perspective": "outside_in",
+ "markets": [
+  "JP"
+ ],
+ "sources": {
+  "S1": {
+   "type": "document",
+   "text": "National births: MHLW vital statistics (2016-2025, 2025 = 671,270); city births scaled from the national series (fictional city)"
+  },
+  "S2": {
+   "type": "assumption",
+   "text": "Births forecast -2.5 %/yr (between the 2025 change of -2.2 % and the 2022-2024 rate of about -5 %)"
+  }
+ },
+ "facts": {
+  "venture_type": "sme",
+  "customers": {
+   "top1_share": 0.01,
+   "top3_share": 0.03
+  },
+  "demand": {
+   "local": true,
+   "driver": {
+    "name": "births in the city",
+    "history": {
+     "2016": 1000,
+     "2017": 968,
+     "2018": 940,
+     "2019": 885,
+     "2020": 860,
+     "2021": 831,
+     "2022": 789,
+     "2023": 744,
+     "2024": 702,
+     "2025": 687
+    },
+    "forecast": {
+     "2026": 670,
+     "2027": 653,
+     "2028": 637,
+     "2029": 621,
+     "2030": 605,
+     "2031": 590,
+     "2032": 575,
+     "2033": 561,
+     "2034": 547,
+     "2035": 533
+    },
+    "lag_years": 4,
+    "outcome": {
+     "name": "enrolment age 3-5, all providers",
+     "history": {
+      "2020": 2830,
+      "2021": 2720,
+      "2022": 2695,
+      "2023": 2479,
+      "2024": 2455,
+      "2025": 2356,
+      "2026": 2209
+     }
+    },
+    "model": "ratio",
+    "source": "S1, S2"
+   },
+   "plan": {
+    "2030": 2600
+   },
+   "price": {
+    "regulated": true,
+    "note": "public price under the childcare support system; fees cannot be raised"
+   },
+   "market": {
+    "demand_from_year": 2031,
+    "share": 0.22,
+    "providers": 9,
+    "min_viable": 60,
+    "large_size": 140,
+    "small_size": 35,
+    "max_large": 2,
+    "note": "one school district of the city (22 % of the city's 3-5 year olds, fictional)"
+   }
+  },
+  "signals": []
+ }
+}

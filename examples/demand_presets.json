@@ -1,0 +1,202 @@
+{
+ "note": "Business types whose demand follows public statistics. price: public (set by the state), insurance (care or medical fee schedule), subsidy_fee (subsidy plus capped fee), market, donation. reputation: how word of mouth, incidents and the operator's conduct move demand. buzz: whether media attention matters (core only for tourism). Values marked assumption or practitioner estimate need local checking.",
+ "types": {
+  "kindergarten_or_kodomoen": {
+   "driver": "births in the catchment",
+   "segment": "ages 3-5",
+   "lag_years": 4,
+   "price": "public",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Public price under the childcare support system: fees cannot be raised; volume decline is revenue decline. Municipal kindergartens closing first; certified centres remain and compete for children.",
+   "sources": [
+    "MHLW vital statistics",
+    "MEXT School Basic Survey"
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+  },
+  "nursery": {
+   "driver": "births in the catchment x dual-income rate",
+   "segment": "ages 0-2",
+   "lag_years": 1,
+   "price": "public",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Demand also follows the share of working mothers; waiting lists can hide a falling birth cohort.",
+   "sources": [
+    "MHLW vital statistics",
+    "CFA childcare statistics"
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+  },
+  "after_school_club": {
+   "driver": "children aged 6-11 x dual-income rate",
+   "segment": "primary school",
+   "lag_years": 0,
+   "price": "subsidy_fee",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Registrations still rising nationally while children fall: the dual-income rate drives it; the national plan targets a peak around 2030. Privately run clubs earn very little: subsidy plus capped fees barely cover staff; most margin, if any, comes from staffing mix.",
+   "sources": [
+    "Children and Families Agency after-school club survey (2026)"
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+  },
+  "kids_play_facility": {
+   "driver": "children aged 0-12 within drive time",
+   "segment": "families",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "medium",
+   "buzz": "marketing",
+   "notes": "Discretionary; weather, holidays and novelty matter; repeat visits decay after opening.",
+   "sources": [
+    "assumption"
+   ]
+  },
+  "day_service_elderly": {
+   "driver": "population 75+ x care-need certification rate",
+   "segment": "75+",
+   "lag_years": 0,
+   "price": "insurance",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Care fees revised about every three years (2024 +1.59 %, interim 2026 +2.03 %, next FY2027); referrals come through care managers; staffing limits capacity.",
+   "sources": [
+    "MHLW care fee revisions",
+    "TSR care-business bankruptcies"
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+  },
+  "home_care": {
+   "driver": "population 75+ living at home x certification rate",
+   "segment": "75+",
+   "lag_years": 0,
+   "price": "insurance",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Helper shortage is the binding constraint; bankruptcies at record highs for three years. Bundling visits in one building (housing for the elderly) lifts margins; fees are cut for it (same-building reduction).",
+   "sources": [
+    "TSR (2025: 91 home-care bankruptcies)"
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+  },
+  "rehabilitation_outpatient": {
+   "driver": "population 65+ x post-acute and chronic conditions",
+   "segment": "65+",
+   "lag_years": 0,
+   "price": "insurance",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Medical and care fee schedules; referral from hospitals and care managers.",
+   "sources": [
+    "assumption"
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+  },
+  "nursing_home": {
+   "driver": "population 85+ x care level 3+",
+   "segment": "85+",
+   "lag_years": 0,
+   "price": "insurance",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Occupancy and staffing ratios decide margin; incidents travel fast locally.",
+   "sources": [
+    "assumption"
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+  },
+  "member_temple": {
+   "driver": "member households (danka) x faith x local population",
+   "segment": "member households",
+   "lag_years": 0,
+   "price": "donation",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Revenue from memorial services, grave fees and leaving fees; exits grow with grave relocations. Size tiers (practitioner estimate): under 100 households near closure; 100-300 supports a part-time priest; about 1,000 or more supports a family of about two generations. Most small temples are run alongside other work; pay is drawn from offerings and is rarely transparent.",
+   "sources": [
+    "MHLW grave relocations",
+    "Agency for Cultural Affairs",
+    "practitioner estimate"
+   ],
+   "tiers": {
+    "near_closure": 100,
+    "part_time": 300,
+    "family_living": 1000
+   }
+  },
+  "prayer_temple_or_tourist_shrine": {
+   "driver": "visitors: faith x regional population x tourism",
+   "segment": "visitors",
+   "lag_years": 0,
+   "price": "donation",
+   "reputation": "medium",
+   "buzz": "core",
+   "notes": "Belongs with tourism: trends and media attention matter, and fade.",
+   "sources": [
+    "tourism statistics"
+   ]
+  },
+  "local_shrine": {
+   "driver": "parishioner households x faith x local population",
+   "segment": "households",
+   "lag_years": 0,
+   "price": "donation",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Festivals and offerings; same population logic as member temples.",
+   "sources": [
+    "Agency for Cultural Affairs"
+   ]
+  },
+  "funeral_service": {
+   "driver": "deaths in the catchment x share of local households",
+   "segment": "deaths",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Deaths peak around 2040; smaller funerals lower spend per death.",
+   "sources": [
+    "MHLW vital statistics"
+   ]
+  },
+  "driving_school": {
+   "driver": "population turning 18",
+   "segment": "18-year-olds",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "medium",
+   "buzz": "marketing",
+   "notes": "Cohort falls with births 18 years earlier.",
+   "sources": [
+    "MHLW vital statistics"
+   ]
+  },
+  "cram_school": {
+   "driver": "children aged 10-18 x income",
+   "segment": "school age",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "medium",
+   "buzz": "marketing",
+   "notes": "Results and word of mouth drive share.",
+   "sources": [
+    "MEXT"
+   ]
+  },
+  "dental_clinic": {
+   "driver": "population within catchment",
+   "segment": "all ages",
+   "lag_years": 0,
+   "price": "insurance",
+   "reputation": "high",
+   "buzz": "irrelevant",
+   "notes": "Medical fee schedule; density of clinics against population decides share.",
+   "sources": [
+    "assumption"
+   ]
+  }
+ }
+}

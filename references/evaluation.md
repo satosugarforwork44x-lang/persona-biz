@@ -19,9 +19,11 @@ Dimension score = persona-weighted mean of its checks. Rating: strong ≥ 0.5, a
 | Feasibility, cost and supply | B40, B41, B42, B44 |
 | Turnaround | B47, B48, B49, B50, B51, B52 |
 | Small business | B53, B55, B56, B57, B59, B60 |
+| Demand and local market | B61, B62, B66 |
+| Governance and reputation | B64, B65, B67 |
 | Value capture and IP | B8, B34 |
 | Scale-up and quality | B10, B11, B13, B14, B15, B24 |
-| Finance | B3, B4, B12, B35 |
+| Finance | B3, B4, B12, B35, B46, B63 |
 | Team and organisation | B6, B19, B20, B21, B23 |
 | AI and systems | B25–B33 |
 | M&A | B17, B18 |

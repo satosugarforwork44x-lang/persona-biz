@@ -14,7 +14,9 @@
   "L": "Technology and competition",
   "M": "Market fit, feasibility and alternatives",
   "N": "Turnaround and restructuring",
-  "O": "Small business and sole proprietors"
+  "O": "Small business and sole proprietors",
+  "P": "Demand drivers and local markets",
+  "Q": "Public funding, governance and location"
  },
  "personas": [
   {
@@ -1893,7 +1895,13 @@
     "B59",
     "B53",
     "B55",
-    "B60"
+    "B60",
+    "B61",
+    "B62",
+    "B63",
+    "B65",
+    "B66",
+    "B67"
    ],
    "source": "assumption"
   },
@@ -1915,7 +1923,8 @@
     "B60",
     "B55",
     "B46",
-    "B5"
+    "B5",
+    "B65"
    ],
    "source": "assumption (lending practice)"
   },
@@ -2047,6 +2056,263 @@
     "B54"
    ],
    "source": "SME Agency; JFTC (2026)"
+  },
+  {
+   "id": "R093",
+   "group": "P",
+   "title": {
+    "ja": "地域人口・統計の分析者（デモグラファー）",
+    "en": "Regional demographer and statistician",
+    "de": "Regionaldemograf und Statistiker"
+   },
+   "weight": 3,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Which statistic drives this revenue, with what lag; what the official projection says; whether the plan fits it",
+   "likely_issues": [
+    "B61",
+    "B62"
+   ],
+   "source": "IPSS regional projections; MHLW vital statistics"
+  },
+  {
+   "id": "R094",
+   "group": "P",
+   "title": {
+    "ja": "自治体の計画担当（子ども・子育て、都市計画）",
+    "en": "Local government planner (childcare, land use)",
+    "de": "Kommunaler Planer (Kinderbetreuung, Stadtplanung)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Planned capacity against projected need; which facilities the plan keeps",
+   "likely_issues": [
+    "B62",
+    "B61"
+   ],
+   "source": "Municipal childcare plans (practice)"
+  },
+  {
+   "id": "R095",
+   "group": "P",
+   "title": {
+    "ja": "同じ商圏の競合事業者",
+    "en": "Competing provider in the same catchment",
+    "de": "Wettbewerber im selben Einzugsgebiet"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "guard",
+   "criteria": "Takes the shrinking demand first: price is fixed, so it competes on service and location",
+   "likely_issues": [
+    "B62"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R096",
+   "group": "P",
+   "title": {
+    "ja": "顧客基盤の代表（保護者会・檀家総代・会員）",
+    "en": "Representative of the customer base (parents, member households)",
+    "de": "Vertreter der Kundenbasis (Eltern, Mitgliedshaushalte)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "What we pay, what we get, and whether our children or heirs will stay",
+   "likely_issues": [
+    "B61",
+    "B64"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R097",
+   "group": "Q",
+   "title": {
+    "ja": "自治体の指導監査担当（福祉・保育・介護）",
+    "en": "Municipal inspector (welfare, childcare, care)",
+    "de": "Kommunale Aufsicht (Wohlfahrt, Betreuung, Pflege)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround",
+    "startup"
+   ],
+   "stance": "reviewer",
+   "criteria": "Staffing ratios, incidents, complaints, accounts; whether the subsidy is spent as intended",
+   "likely_issues": [
+    "B64",
+    "B63"
+   ],
+   "source": "assumption (inspection practice)"
+  },
+  {
+   "id": "R098",
+   "group": "Q",
+   "title": {
+    "ja": "ケアマネジャー・紹介元",
+    "en": "Care manager or referral source",
+    "de": "Pflegeberater oder Zuweiser"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround",
+    "startup"
+   ],
+   "stance": "target",
+   "criteria": "Whom I can recommend without worry: incidents, staff stability, the manager's attitude",
+   "likely_issues": [
+    "B64",
+    "B66"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R099",
+   "group": "Q",
+   "title": {
+    "ja": "出店・立地の担当（不動産・商圏分析）",
+    "en": "Site and trade-area analyst",
+    "de": "Standort- und Einzugsgebietsanalyst"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround",
+    "startup"
+   ],
+   "stance": "reviewer",
+   "criteria": "Catchment population, competitors, travel time, parking, entry and visibility; what closes shops",
+   "likely_issues": [
+    "B66",
+    "B62"
+   ],
+   "source": "Huff 1964 †; Applebaum 1966 †"
+  },
+  {
+   "id": "R100",
+   "group": "Q",
+   "title": {
+    "ja": "税務調査の担当（役員給与・同族取引）",
+    "en": "Tax examiner (owner pay, related-party deals)",
+    "de": "Betriebsprüfer (Gesellschaftervergütung, nahestehende Personen)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Pay against duties, profit, staff pay and similar firms; related-party rent and family pay",
+   "likely_issues": [
+    "B65"
+   ],
+   "source": "Corporation Tax Act art. 34; Order art. 70 (practice)"
+  },
+  {
+   "id": "R101",
+   "group": "Q",
+   "title": {
+    "ja": "地域住民（評判・うわさ）",
+    "en": "Local residents (word of mouth)",
+    "de": "Anwohner (Mundpropaganda)"
+   },
+   "weight": 1,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround",
+    "startup"
+   ],
+   "stance": "persuade",
+   "criteria": "What the neighbourhood says after an incident; it outlasts any advertisement",
+   "likely_issues": [
+    "B64"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R102",
+   "group": "Q",
+   "title": {
+    "ja": "現場の職員（保育士・介護職・支援員）",
+    "en": "Frontline staff (childcare, care, after-school)",
+    "de": "Fachkräfte vor Ort (Betreuung, Pflege, Hort)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Whether the wage add-on reaches me, whether I am kept part-time, whether staffing is safe",
+   "likely_issues": [
+    "B67",
+    "B64"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R103",
+   "group": "Q",
+   "title": {
+    "ja": "労働基準監督署・補助金の監査担当",
+    "en": "Labour inspector and subsidy auditor",
+    "de": "Arbeitsaufsicht und Zuschussprüfer"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Wage ledgers against the add-on, allocation, officer pay, staffing ratios; refunds and sanctions",
+   "likely_issues": [
+    "B67",
+    "B63",
+    "B65"
+   ],
+   "source": "MHLW and municipal audit guidance (2024-2026)"
   }
  ]
 }

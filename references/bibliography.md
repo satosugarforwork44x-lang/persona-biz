@@ -111,6 +111,26 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Japan Fair Trade Commission and SME Agency (2026). Act on Fair Subcontracting (in force 2026-01-01). (B56)
 - † National Tax Agency. Qualified invoice system, transitional measures after the 2026 tax reform. (panel: JP-INVOICE)
 
+## Demand drivers
+
+- † Ministry of Health, Labour and Welfare. *Vital Statistics* (births 671,270 in 2025). (B61)
+- † Ministry of Health, Labour and Welfare. *Report on Public Health Administration* (grave relocations: 176,105 in FY2024). (B61)
+- † MEXT. *School Basic Survey*; MEXT (2026) study on the decline of public kindergartens (about 5,500 to about 2,400 in roughly 20 years). (B62)
+- † Agency for Cultural Affairs (2026). Survey of inactive religious corporations (5,286 at end-2025). (B62)
+- † National Institute of Population and Social Security Research. Regional population projections. (B61)
+
+## Local businesses
+
+- † Huff, D. L. (1964). Defining and estimating a trading area. *Journal of Marketing*, 28(3), 34–38. (B66)
+- † Applebaum, W. (1966). Methods for determining store trade areas, market penetration, and potential sales. *Journal of Marketing Research*, 3(2), 127–141. (B66)
+- † MHLW. Care fee revisions (2024 +1.59 %; FY2026 interim +2.03 %; FY2027 under discussion). (B63)
+- † Tokyo Shoko Research (2026). Care-business bankruptcies 2025 (176; home care 91). (B63)
+- † Children and Families Agency (2026). After-school clubs: 1,602,037 registered children (May 2026, preliminary). (presets)
+- † Corporation Tax Act art. 34(2) and Order art. 70: unreasonably high officer pay. (B65)
+
+- † MHLW. Unified care-worker wage add-on (2024): wage improvement above the add-on; flexible allocation within the facility, no markedly skewed allocation. (B67)
+- † Municipal guidance on childcare wage add-ons (e.g. Kawasaki City): officers who also work as staff are covered, but the add-on may not fund officer pay. (B67)
+
 ## Technology and competition
 
 - † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).
