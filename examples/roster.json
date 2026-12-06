@@ -18,7 +18,8 @@
   "P": "Demand drivers and local markets",
   "Q": "Public funding, governance and location",
   "R": "Primary industry (farming, livestock, fishing, forestry)",
-  "S": "Business model and exit options"
+  "S": "Business model and exit options",
+  "U": "Industry analysts and supervisors"
  },
  "personas": [
   {
@@ -2659,6 +2660,87 @@
     "B67"
    ],
    "source": "labour practice"
+  },
+  {
+   "id": "R118",
+   "group": "U",
+   "title": {
+    "ja": "業界アナリスト（セクター担当）",
+    "en": "Sector analyst",
+    "de": "Branchenanalyst"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem",
+    "system",
+    "turnaround",
+    "small_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "The few indicators this industry lives by, against peers and the cycle",
+   "likely_issues": [
+    "B77",
+    "B76",
+    "B75"
+   ],
+   "source": "industry statistics and peer filings"
+  },
+  {
+   "id": "R119",
+   "group": "U",
+   "title": {
+    "ja": "監督官庁・規制当局",
+    "en": "Supervisor or regulator",
+    "de": "Aufsichtsbehörde"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem",
+    "system",
+    "turnaround",
+    "small_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Capital, liquidity, licences and safety rules; what happens below the minimum",
+   "likely_issues": [
+    "B77",
+    "B46",
+    "B22"
+   ],
+   "source": "Basel III; Solvency II; Japanese supervisory guidelines"
+  },
+  {
+   "id": "R120",
+   "group": "U",
+   "title": {
+    "ja": "格付・与信の担当",
+    "en": "Credit analyst",
+    "de": "Kreditanalyst"
+   },
+   "weight": 3,
+   "scenes": [
+    "new_business",
+    "startup",
+    "ma",
+    "oem",
+    "system",
+    "turnaround",
+    "small_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Leverage, coverage, liquidity, refinancing wall; what a downturn does to them",
+   "likely_issues": [
+    "B77",
+    "B49",
+    "B46"
+   ],
+   "source": "rating agency methodologies"
   }
  ]
 }

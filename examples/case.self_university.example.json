@@ -1,0 +1,22 @@
+{
+ "name": "Example: a staff member reviews their small regional private university (fictional)",
+ "scene": "turnaround",
+ "stage": "FY2025",
+ "perspective": "self",
+ "markets": ["JP"],
+ "sources": {"F1": {"type": "document", "text": "Fictional accounts and enrolment 2021-2025"}, "F2": {"type": "document", "text": "18-year-old population falling from about 1.09m (2026) to about 0.98m (2034) (official estimates as reported)"}},
+ "facts": {
+  "venture_type": "sme",
+  "self": {"role": "worker"},
+  "status": {"checked": true},
+  "industry": {"type": "education_private", "kpis": {"enrolment_fill": 0.78, "subsidy_share": 0.14, "operating_margin": -0.06}},
+  "history": {
+   "2021": {"revenue": 4200, "operating_profit": 60, "cash": 3100},
+   "2022": {"revenue": 4050, "operating_profit": -20, "cash": 2980},
+   "2023": {"revenue": 3900, "operating_profit": -110, "cash": 2800},
+   "2024": {"revenue": 3700, "operating_profit": -190, "cash": 2560},
+   "2025": {"revenue": 3550, "operating_profit": -230, "cash": 2290}
+  },
+  "segments": [{"name": "faculty of humanities", "operating_profit": -260}, {"name": "faculty of nursing", "operating_profit": 70}]
+ }
+}

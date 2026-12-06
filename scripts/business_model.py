@@ -25,6 +25,8 @@ PATTERNS = {
     "direct_sales_product": ("the margin per unit covers the cost of selling it", ["price", "variable_cost"]),
     "commodity": ("cost position in the lower half of the industry cost curve", ["cost_quartile"]),
     "licensing": ("licensees pay on volume they would not reach without you; the IP holds", ["royalty_rate", "licensees"]),
+    "balance_sheet_lender": ("funding stays when rates or confidence move: deposits that can leave fast do not fund assets that cannot be sold at par", ["duration_gap_years", "uninsured_deposit_share"]),
+    "risk_pooling": ("premiums cover claims and expenses over the cycle; reserves and reinsurance cover the bad year", ["combined_ratio", "catastrophe_reinsured_share"]),
     "public_price_service": ("the public price covers cost at the staffing the rules require (B63, B67)", []),
 }
 CHURN = 0.03  # monthly churn above 3 % (assumption; consumer subscriptions run higher)
@@ -96,6 +98,11 @@ def pattern_fit(m: dict) -> tuple[bool | None, str]:
         if u["commitment_years"] > 2 * max(u["customer_contract_years"], 0.1):
             why.append(f"commits for {u['commitment_years']} years against customer contracts of {u['customer_contract_years']}: "
                        "a downturn leaves the cost and takes the revenue")
+    if pat == "balance_sheet_lender":
+        if (u.get("uninsured_deposit_share") or 0) > 0.5 and (u.get("duration_gap_years") or 0) > 3:
+            why.append(f"{u['uninsured_deposit_share']:.0%} of deposits uninsured funding assets {u['duration_gap_years']} years longer: a run meets assets that only sell at a loss")
+    if pat == "risk_pooling" and (u.get("combined_ratio") or 0) > 1.0:
+        why.append(f"combined ratio {u['combined_ratio']:.0%}: underwriting loses money before investment income")
     if pat == "project_contract" and (u.get("overrun_share") or 0) > 0.2:
         why.append(f"{u['overrun_share']:.0%} of projects overrun")
     if pat == "commodity" and u.get("cost_quartile") in (3, 4):
@@ -137,6 +144,9 @@ def trajectory(f: dict) -> dict:
             why.append("profit came back while revenue keeps falling: cost cuts end, a falling revenue trend does not")
     elif losses >= 2 or (cagr < 0 and margins[-1] < margins[0]):
         state = "declining"
+    elif margins[0] > 0 and margins[-1] < 0.5 * margins[0] and margins[-1] < 0.03:
+        state = "declining"  # revenue holds but the margin has more than halved to a thin one: a squeeze
+        why.append("margin more than halved")
     elif abs(cagr) < 0.02 and margins[-1] <= margins[0]:
         state = "stagnating"
     else:
@@ -155,5 +165,8 @@ def trajectory_check(f: dict) -> tuple[bool | None, str]:
 
 def judge(case: dict) -> dict[str, tuple[bool | None, str]]:
     f = case.get("facts") or {}
-    m = f.get("model") or {}
+    m = dict(f.get("model") or {})
+    if not m.get("pattern") and (f.get("industry") or {}).get("type"):  # the industry's usual pattern, if the case names none
+        import industry
+        m["pattern"] = (industry.catalogue().get(f["industry"]["type"]) or {}).get("pattern")
     return {"B74": profit_formula(m), "B75": pattern_fit(m), "B76": trajectory_check(f)}

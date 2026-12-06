@@ -1,0 +1,769 @@
+{
+ "note": "Industry fundamentals for B77: key indicators with the range a healthy business usually stays in. Ranges marked assumption are practitioner rules of thumb to check against the industry's own statistics; 'critical' marks regulatory minima or limits whose breach can end the business. Ratios as fractions (0.08 = 8 %).",
+ "industries": {
+  "bank": {
+   "label": "Bank",
+   "pattern": "balance_sheet_lender",
+   "traps": [
+    "B46",
+    "B49",
+    "B77"
+   ],
+   "kpis": {
+    "cet1_ratio": {
+     "label": "Common equity tier 1 ratio",
+     "source": "Basel III: 4.5 % minimum plus 2.5 % conservation buffer",
+     "min": 0.07,
+     "critical": true
+    },
+    "uninsured_deposit_share": {
+     "label": "Share of deposits above the insured limit",
+     "source": "assumption",
+     "max": 0.5
+    },
+    "unrealised_loss_to_equity": {
+     "label": "Unrealised securities losses / equity",
+     "source": "assumption",
+     "max": 0.5
+    },
+    "loan_to_deposit": {
+     "label": "Loans / deposits",
+     "source": "assumption",
+     "max": 1.0
+    },
+    "npl_ratio": {
+     "label": "Non-performing loans / loans",
+     "source": "assumption",
+     "max": 0.05
+    },
+    "liquidity_coverage": {
+     "label": "Liquidity coverage ratio",
+     "source": "Basel III LCR ≥ 100 %",
+     "min": 1.0,
+     "critical": true
+    }
+   },
+   "notes": "Rate rises turn long fixed-rate securities into losses; uninsured deposits leave in days (SVB 2023)."
+  },
+  "insurer": {
+   "label": "Insurer",
+   "pattern": "risk_pooling",
+   "traps": [
+    "B46",
+    "B77"
+   ],
+   "kpis": {
+    "solvency_ratio": {
+     "label": "Solvency margin ratio (Japan) or SCR coverage (EU)",
+     "source": "Japan: 200 % supervisory line; EU Solvency II SCR ≥ 100 %",
+     "min": 2.0,
+     "critical": true
+    },
+    "combined_ratio": {
+     "label": "Claims plus expenses / premiums (non-life)",
+     "source": "assumption",
+     "max": 1.0
+    },
+    "catastrophe_reinsured_share": {
+     "label": "Share of the 200-year catastrophe loss reinsured",
+     "source": "assumption",
+     "min": 0.5
+    }
+   },
+   "notes": "Underwriting losses hide behind investment income until rates or markets turn."
+  },
+  "construction": {
+   "label": "Construction and engineering",
+   "pattern": "project_contract",
+   "traps": [
+    "B74",
+    "B75",
+    "B60",
+    "B77"
+   ],
+   "kpis": {
+    "operating_margin": {
+     "label": "Operating margin",
+     "source": "assumption",
+     "min": 0.03
+    },
+    "overrun_share": {
+     "label": "Projects over budget",
+     "source": "assumption",
+     "max": 0.2
+    },
+    "backlog_months": {
+     "label": "Backlog / monthly revenue",
+     "source": "assumption",
+     "min": 12
+    },
+    "receivable_days": {
+     "label": "Receivable days (incl. contract assets)",
+     "source": "assumption",
+     "max": 120
+    },
+    "fixed_price_share": {
+     "label": "Share of fixed-price contracts on large projects",
+     "source": "assumption",
+     "max": 0.7
+    }
+   },
+   "notes": "Thin margins on fixed-price contracts; contract assets booked ahead of cash (Carillion 2018)."
+  },
+  "trucking_logistics": {
+   "label": "Trucking and logistics",
+   "pattern": "project_contract",
+   "traps": [
+    "B57",
+    "B70",
+    "B77"
+   ],
+   "kpis": {
+    "operating_ratio": {
+     "label": "Operating expenses / revenue",
+     "source": "US trucking practice",
+     "max": 0.95
+    },
+    "net_debt_to_ebitda": {
+     "label": "Net debt / EBITDA",
+     "source": "assumption",
+     "max": 4.0
+    },
+    "driver_turnover": {
+     "label": "Annual driver turnover",
+     "source": "assumption",
+     "max": 0.9
+    },
+    "fuel_pass_through": {
+     "label": "Fuel cost passed on by surcharge",
+     "source": "assumption",
+     "min": 0.8
+    }
+   },
+   "notes": "Japan: driver overtime capped at 960 h a year from April 2024; union and pension costs (Yellow 2023)."
+  },
+  "airline": {
+   "label": "Airline",
+   "pattern": "asset_heavy_lease",
+   "traps": [
+    "B49",
+    "B70",
+    "B77"
+   ],
+   "kpis": {
+    "load_factor": {
+     "label": "Passenger load factor",
+     "source": "assumption",
+     "min": 0.8
+    },
+    "rask_minus_cask": {
+     "label": "Revenue minus cost per seat-km (share of revenue per seat-km)",
+     "source": "assumption",
+     "min": 0.0
+    },
+    "liquidity_months": {
+     "label": "Cash and lines / monthly revenue",
+     "source": "assumption",
+     "min": 3.0
+    },
+    "fuel_hedged_share": {
+     "label": "Next 12 months fuel hedged",
+     "source": "assumption",
+     "min": 0.3
+    },
+    "net_debt_to_ebitdar": {
+     "label": "Net debt incl. leases / EBITDAR",
+     "source": "assumption",
+     "max": 4.0
+    }
+   },
+   "notes": "High fixed cost, fuel and currency exposure; ultra-low-cost carriers squeezed when demand shifts to premium (Spirit 2024-2025)."
+  },
+  "hospital": {
+   "label": "Hospital and health system",
+   "pattern": "public_price_service",
+   "traps": [
+    "B63",
+    "B67",
+    "B77"
+   ],
+   "kpis": {
+    "bed_occupancy": {
+     "label": "Bed occupancy",
+     "source": "assumption",
+     "min": 0.75
+    },
+    "rent_to_revenue": {
+     "label": "Rent / revenue (after sale-leasebacks)",
+     "source": "assumption",
+     "max": 0.08
+    },
+    "operating_margin": {
+     "label": "Operating margin",
+     "source": "assumption",
+     "min": 0.0
+    },
+    "nurse_turnover": {
+     "label": "Nurse turnover",
+     "source": "assumption",
+     "max": 0.15
+    },
+    "days_cash_on_hand": {
+     "label": "Days cash on hand",
+     "source": "assumption",
+     "min": 100
+    }
+   },
+   "notes": "Public or insurer prices; sale-leasebacks turn property into rent that never ends (Steward 2024)."
+  },
+  "pharma": {
+   "label": "Pharmaceuticals",
+   "pattern": "licensing",
+   "traps": [
+    "B34",
+    "B77"
+   ],
+   "kpis": {
+    "revenue_losing_exclusivity_3y": {
+     "label": "Revenue from products losing exclusivity within 3 years",
+     "source": "assumption",
+     "max": 0.3
+    },
+    "late_stage_programmes": {
+     "label": "Phase 3 programmes",
+     "source": "assumption",
+     "min": 3
+    },
+    "rd_to_revenue": {
+     "label": "R&D / revenue",
+     "source": "assumption",
+     "min": 0.12
+    }
+   },
+   "notes": "The patent cliff decides revenue more than this year's sales."
+  },
+  "utility": {
+   "label": "Electric, gas and water utility",
+   "pattern": "public_price_service",
+   "traps": [
+    "B63",
+    "B77"
+   ],
+   "kpis": {
+    "net_debt_to_ebitda": {
+     "label": "Net debt / EBITDA",
+     "source": "assumption",
+     "max": 5.5
+    },
+    "regulated_share": {
+     "label": "Revenue under regulated tariffs",
+     "source": "assumption",
+     "min": 0.5
+    },
+    "funds_from_operations_to_debt": {
+     "label": "FFO / debt",
+     "source": "assumption",
+     "min": 0.12
+    }
+   },
+   "notes": "Tariffs lag fuel costs; nuclear and grid capex; disaster liabilities."
+  },
+  "renewable_developer": {
+   "label": "Renewable energy developer",
+   "pattern": "asset_heavy_lease",
+   "traps": [
+    "B41",
+    "B42",
+    "B77"
+   ],
+   "kpis": {
+    "contracted_share": {
+     "label": "Output sold under long-term contracts or subsidies",
+     "source": "assumption",
+     "min": 0.7
+    },
+    "capex_overrun": {
+     "label": "Capex over budget",
+     "source": "assumption",
+     "max": 0.15
+    },
+    "rate_sensitivity": {
+     "label": "Value lost per +1 point interest rate",
+     "source": "assumption",
+     "max": 0.1
+    },
+    "supply_chain_single_source": {
+     "label": "Turbines or modules from one supplier",
+     "source": "assumption",
+     "max": 0.6
+    }
+   },
+   "notes": "Fixed-price bids before rates and turbine prices rose (Ørsted 2023 US offshore impairments)."
+  },
+  "telecom": {
+   "label": "Telecommunications",
+   "pattern": "subscription",
+   "traps": [
+    "B36",
+    "B49",
+    "B77"
+   ],
+   "kpis": {
+    "capex_to_revenue": {
+     "label": "Capex / revenue",
+     "source": "assumption",
+     "max": 0.2
+    },
+    "net_debt_to_ebitda": {
+     "label": "Net debt / EBITDA",
+     "source": "assumption",
+     "max": 3.0
+    },
+    "churn_monthly": {
+     "label": "Monthly churn",
+     "source": "assumption",
+     "max": 0.015
+    },
+    "ebitda_margin": {
+     "label": "EBITDA margin",
+     "source": "assumption",
+     "min": 0.25
+    }
+   },
+   "notes": "Network build costs come before subscribers; a late entrant needs scale to cover the network."
+  },
+  "retail": {
+   "label": "Retail (stores)",
+   "pattern": "direct_sales_product",
+   "traps": [
+    "B66",
+    "B60",
+    "B77"
+   ],
+   "kpis": {
+    "like_for_like_growth": {
+     "label": "Like-for-like sales growth",
+     "source": "assumption",
+     "min": 0.0
+    },
+    "inventory_days": {
+     "label": "Inventory days",
+     "source": "assumption",
+     "max": 120
+    },
+    "rent_to_sales": {
+     "label": "Rent / sales",
+     "source": "assumption",
+     "max": 0.12
+    },
+    "online_share": {
+     "label": "Online share of sales",
+     "source": "assumption",
+     "min": 0.1
+    }
+   },
+   "notes": "Footfall moves online; store leases outlast the stores' profits."
+  },
+  "restaurant_chain": {
+   "label": "Restaurant chain",
+   "pattern": "franchise",
+   "traps": [
+    "B75",
+    "B66",
+    "B77"
+   ],
+   "kpis": {
+    "fl_ratio": {
+     "label": "Food plus labour cost / sales",
+     "source": "Japanese restaurant practice (FL ratio 60 %)",
+     "max": 0.6
+    },
+    "same_store_sales": {
+     "label": "Same-store sales growth",
+     "source": "assumption",
+     "min": 0.0
+    },
+    "store_payback_years": {
+     "label": "Store payback years",
+     "source": "assumption",
+     "max": 4
+    },
+    "closures_share": {
+     "label": "Stores closed in the year",
+     "source": "assumption",
+     "max": 0.1
+    }
+   },
+   "notes": "Fast openings on a fad cannibalise and then close (Ikinari Steak 2019-2020)."
+  },
+  "hotel": {
+   "label": "Hotel",
+   "pattern": "asset_heavy_lease",
+   "traps": [
+    "B66",
+    "B77"
+   ],
+   "kpis": {
+    "occupancy": {
+     "label": "Occupancy",
+     "source": "assumption",
+     "min": 0.7
+    },
+    "gop_margin": {
+     "label": "Gross operating profit margin",
+     "source": "assumption",
+     "min": 0.25
+    },
+    "lease_fixed_share": {
+     "label": "Fixed rent share of rent",
+     "source": "assumption",
+     "max": 0.7
+    }
+   },
+   "notes": "Fixed leases on variable demand."
+  },
+  "real_estate_developer": {
+   "label": "Real estate developer",
+   "pattern": "project_contract",
+   "traps": [
+    "B49",
+    "B60",
+    "B77"
+   ],
+   "kpis": {
+    "ltv": {
+     "label": "Loan to value",
+     "source": "assumption",
+     "max": 0.6
+    },
+    "interest_coverage": {
+     "label": "EBIT / interest",
+     "source": "assumption",
+     "min": 2.0
+    },
+    "presold_share": {
+     "label": "Units presold before completion",
+     "source": "assumption",
+     "min": 0.5
+    },
+    "short_term_debt_share": {
+     "label": "Debt due within a year",
+     "source": "assumption",
+     "max": 0.4
+    }
+   },
+   "notes": "Presales fund construction; when sales stop the cycle reverses (China developers 2021-)."
+  },
+  "manufacturing": {
+   "label": "Manufacturing",
+   "pattern": "direct_sales_product",
+   "traps": [
+    "B41",
+    "B42",
+    "B77"
+   ],
+   "kpis": {
+    "capacity_utilisation": {
+     "label": "Capacity utilisation",
+     "source": "assumption",
+     "min": 0.75
+    },
+    "inventory_days": {
+     "label": "Inventory days",
+     "source": "assumption",
+     "max": 100
+    },
+    "operating_margin": {
+     "label": "Operating margin",
+     "source": "assumption",
+     "min": 0.05
+    },
+    "top_customer_share": {
+     "label": "Largest customer share",
+     "source": "assumption",
+     "max": 0.3
+    }
+   },
+   "notes": "Fixed cost needs volume; a lost customer leaves an empty line."
+  },
+  "automotive_supplier": {
+   "label": "Automotive supplier",
+   "pattern": "project_contract",
+   "traps": [
+    "B12",
+    "B13",
+    "B54",
+    "B77"
+   ],
+   "kpis": {
+    "operating_margin": {
+     "label": "Operating margin",
+     "source": "assumption",
+     "min": 0.04
+    },
+    "top_customer_share": {
+     "label": "Largest OEM share",
+     "source": "assumption",
+     "max": 0.4
+    },
+    "ev_exposure_share": {
+     "label": "Revenue from parts EVs no longer need",
+     "source": "assumption",
+     "max": 0.5
+    },
+    "price_down_pass": {
+     "label": "Annual price-downs offset by productivity",
+     "source": "assumption",
+     "min": 1.0
+    }
+   },
+   "notes": "Annual price-downs; parts that EVs do not need."
+  },
+  "chemicals": {
+   "label": "Chemicals",
+   "pattern": "commodity",
+   "traps": [
+    "B22",
+    "B70",
+    "B77"
+   ],
+   "kpis": {
+    "ebitda_margin": {
+     "label": "EBITDA margin",
+     "source": "assumption",
+     "min": 0.12
+    },
+    "cost_quartile": {
+     "label": "Cost-curve quartile",
+     "source": "assumption",
+     "max": 2
+    },
+    "regulated_substance_share": {
+     "label": "Revenue from substances under restriction",
+     "source": "assumption",
+     "max": 0.2
+    }
+   },
+   "notes": "Commodity cycles and Chinese capacity; REACH and PFAS restrictions."
+  },
+  "food_manufacturing": {
+   "label": "Food manufacturing",
+   "pattern": "direct_sales_product",
+   "traps": [
+    "B56",
+    "B70",
+    "B77"
+   ],
+   "kpis": {
+    "gross_margin": {
+     "label": "Gross margin",
+     "source": "assumption",
+     "min": 0.25
+    },
+    "retailer_top_share": {
+     "label": "Largest retailer share",
+     "source": "assumption",
+     "max": 0.3
+    },
+    "price_pass_through": {
+     "label": "Input cost passed on",
+     "source": "assumption",
+     "min": 0.8
+    }
+   },
+   "notes": "Retailer bargaining power; commodity inputs."
+  },
+  "it_services": {
+   "label": "IT services and system integration",
+   "pattern": "project_contract",
+   "traps": [
+    "B57",
+    "B75",
+    "B77"
+   ],
+   "kpis": {
+    "utilisation": {
+     "label": "Billable utilisation",
+     "source": "assumption",
+     "min": 0.75
+    },
+    "overrun_share": {
+     "label": "Projects over budget",
+     "source": "assumption",
+     "max": 0.15
+    },
+    "subcontract_share": {
+     "label": "Work subcontracted",
+     "source": "assumption",
+     "max": 0.5
+    },
+    "attrition": {
+     "label": "Engineer attrition",
+     "source": "assumption",
+     "max": 0.2
+    }
+   },
+   "notes": "Fixed-price overruns; multi-layer subcontracting hides cost and quality."
+  },
+  "staffing": {
+   "label": "Staffing",
+   "pattern": "marketplace",
+   "traps": [
+    "B57",
+    "B77"
+   ],
+   "kpis": {
+    "gross_margin": {
+     "label": "Gross margin",
+     "source": "assumption",
+     "min": 0.18
+    },
+    "fill_rate": {
+     "label": "Orders filled",
+     "source": "assumption",
+     "min": 0.7
+    },
+    "regulatory_compliance": {
+     "label": "Dispatch-law compliance findings",
+     "source": "assumption",
+     "max": 0
+    }
+   },
+   "notes": "Margin set by the spread between bill and pay rates; regulation of dispatch periods."
+  },
+  "media_publishing": {
+   "label": "Media and publishing",
+   "pattern": "platform_ads",
+   "traps": [
+    "B36",
+    "B76",
+    "B77"
+   ],
+   "kpis": {
+    "digital_share": {
+     "label": "Digital share of revenue",
+     "source": "assumption",
+     "min": 0.3
+    },
+    "print_revenue_decline": {
+     "label": "Annual print revenue decline",
+     "source": "assumption",
+     "max": 0.08
+    },
+    "subscriber_churn_monthly": {
+     "label": "Digital subscriber churn",
+     "source": "assumption",
+     "max": 0.03
+    }
+   },
+   "notes": "Print declines faster than digital grows."
+  },
+  "education_private": {
+   "label": "Private school or university",
+   "pattern": "public_price_service",
+   "traps": [
+    "B61",
+    "B62",
+    "B77"
+   ],
+   "kpis": {
+    "enrolment_fill": {
+     "label": "Enrolment / capacity",
+     "source": "assumption",
+     "min": 0.9
+    },
+    "subsidy_share": {
+     "label": "Public subsidy share of revenue",
+     "source": "assumption",
+     "max": 0.3
+    },
+    "operating_margin": {
+     "label": "Operating margin",
+     "source": "assumption",
+     "min": 0.0
+    }
+   },
+   "notes": "Japan: 18-year-olds falling; more than half of private universities below capacity."
+  },
+  "game_studio": {
+   "label": "Game studio",
+   "pattern": "freemium",
+   "traps": [
+    "B75",
+    "B36",
+    "B77"
+   ],
+   "kpis": {
+    "top_title_share": {
+     "label": "Revenue from the largest title",
+     "source": "assumption",
+     "max": 0.5
+    },
+    "live_ops_retention_d30": {
+     "label": "Day-30 retention",
+     "source": "assumption",
+     "min": 0.1
+    },
+    "dev_cost_to_revenue": {
+     "label": "Development cost / revenue of the title",
+     "source": "assumption",
+     "max": 0.5
+    }
+   },
+   "notes": "Hit-driven; one title carries the company."
+  },
+  "shipping": {
+   "label": "Shipping",
+   "pattern": "asset_heavy_lease",
+   "traps": [
+    "B49",
+    "B77"
+   ],
+   "kpis": {
+    "charter_cover_12m": {
+     "label": "Fleet days chartered for the next 12 months",
+     "source": "assumption",
+     "min": 0.5
+    },
+    "net_debt_to_ebitda": {
+     "label": "Net debt / EBITDA",
+     "source": "assumption",
+     "max": 4.0
+    },
+    "fleet_age_years": {
+     "label": "Average fleet age",
+     "source": "assumption",
+     "max": 15
+    }
+   },
+   "notes": "Freight rates swing with fleet supply; new fuel rules age the fleet."
+  },
+  "saas": {
+   "label": "Software as a service",
+   "pattern": "saas",
+   "traps": [
+    "B36",
+    "B75",
+    "B77"
+   ],
+   "kpis": {
+    "net_revenue_retention": {
+     "label": "Net revenue retention",
+     "source": "assumption",
+     "min": 1.0
+    },
+    "rule_of_40": {
+     "label": "Growth plus free-cash-flow margin",
+     "source": "practitioner rule",
+     "min": 0.4
+    },
+    "gross_margin": {
+     "label": "Gross margin",
+     "source": "assumption",
+     "min": 0.7
+    }
+   },
+   "notes": "Growth is cheap to buy and expensive to keep."
+  }
+ }
+}

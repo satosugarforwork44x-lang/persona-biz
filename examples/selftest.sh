@@ -329,7 +329,9 @@ case = json.load(open("case.self_printing.example.json"))
 res = score_case.score(case, roster)
 o = res["remedies"]
 assert o["state"] in ("declining", "distressed"), o["state"]
-assert [x["option"] for x in o["strategic"]][:3] == ["Shrink to what pays", "Sell the business or a division while it has value", "Close in good order"], o["strategic"]
+top = [x["option"] for x in o["strategic"]][:4]
+assert top[:2] == ["Shrink to what pays", "Sell the business or a division while it has value"] and "Close in good order" in top, top
+assert "Fix or strengthen the core" not in top, "a distressed firm is not led to 'fix the core'"
 assert any("not one of the options" in b for b in o["blunt"]) and any("personally" in b for b in o["blunt"])
 assert "offset printing of flyers and catalogues" in o["strategic"][0].get("targets", [])
 assert "B76" in {i["code"] for i in res["issues"]} and "B74" in {p["code"] for p in res["passed"]} | {i["code"] for i in res["issues"]}
@@ -348,6 +350,10 @@ orc = remedies.options(score_case.score(rec, roster), rec)
 assert orc["state"] == "recovering" and any("Fragile" in b for b in orc["blunt"]), orc["state"]
 wk = copy.deepcopy(case); wk["facts"]["self"] = {"role": "worker"}; wk["facts"].pop("customers")
 assert "B54" in {u["code"] for u in score_case.score(wk, roster)["unknown"]}, "a worker's missing internal facts are questions"
+uni = json.load(open("case.self_university.example.json")); ru = score_case.score(uni, roster)
+assert ru["remedies"]["worker"] and "Merge with a peer or join a group" in [x["option"] for x in ru["remedies"]["strategic"]]
+assert not any("Guidelines for Personal Guarantees" in x["why"] for x in ru["remedies"]["strategic"]), "guarantee advice is for owners"
+assert (ru["evaluation"].get("strongest") or {}).get("dimension") != "Finance", "three loss years are not a strong finance"
 print("remedies ok: declining self-review leads with shrink, sell, close and says so plainly; worker options; healthy case not pushed to sell")
 PY
 python3 ../scripts/check_repo.py

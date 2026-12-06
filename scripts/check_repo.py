@@ -82,6 +82,15 @@ def problems() -> list[str]:
         out += [f"catalogue: {t} implies {u}, which no concern uses and implies nothing" for u in imp
                 if u not in used and u not in idx.get("implies", {})]
 
+    # 5b. industry catalogue: traps are known checks, patterns are known patterns
+    import business_model
+    inds = json.loads((ROOT / "examples/industries.json").read_text(encoding="utf-8"))["industries"]
+    for k, v in inds.items():
+        out += [f"industry {k}: unknown trap {c}" for c in v["traps"] if c not in codes]
+        if v["pattern"] not in business_model.PATTERNS:
+            out.append(f"industry {k}: unknown pattern {v['pattern']}")
+        out += [f"industry {k}.{n}: no min or max" for n, d in v["kpis"].items() if "min" not in d and "max" not in d]
+
     # 6. documentation: every reference and script is listed
     for md in sorted((ROOT / "references").glob("*.md")):
         for readme in ("README.md", "README.en.md", "README.de.md"):

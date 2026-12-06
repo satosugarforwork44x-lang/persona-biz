@@ -41,6 +41,7 @@ FIX = {
     "B72": "extend leases to cover the payback or invest only what pays back within the lease",
     "B73": "name a successor; plan for the 2027 foreign-worker scheme; secure seasonal labour early",
     "B74": "fix the profit formula first: price, cost per unit, volume, fixed cost; growth only after it closes",
+    "B77": "bring the industry's key indicator back into range first (capital, liquidity, overruns, load factor, rent); it is what lenders and supervisors watch",
     "B75": "make the pattern's prerequisite true (retention, lock-in, contract length) or change the pattern",
 }
 
@@ -55,7 +56,7 @@ OPTIONS = [
     ("Sell the business or a division while it has value", ("declining", "distressed", "stagnating", "recovering"),
      "Buyers pay for customers, people, licences and sites that are still there; the price falls with every year of decline. A strategic buyer may run it better (scale, channels).",
      "a buyer would gain something you cannot (scale, a region, a channel); no successor; capital needed beyond your means"),
-    ("Merge with a peer or join a group", ("declining", "stagnating"),
+    ("Merge with a peer or join a group", ("declining", "stagnating", "distressed"),
      "Where demand shrinks for everyone, fewer and larger providers survive; merging early lets you choose the partner.",
      "a shrinking or consolidating market (B62) or sub-scale fixed cost"),
     ("Change the business model", ("declining", "stagnating", "healthy", "recovering"),
@@ -87,26 +88,33 @@ def options(res: dict, case: dict) -> dict:
     elif state == "unknown" and any(c in issues for c in ("B46", "B49", "B35")):
         state, t = "distressed", dict(t, why="going concern or liquidity in doubt (" + ", ".join(c for c in ("B46", "B49", "B35") if c in issues) + ")")
     # what applies, in order: the state decides the strategic options; issues decide the fixes
+    me = f.get("self") or {}
     small = f.get("venture_type") in ("sme", "sole_proprietor") or "small_business" in [case.get("scene"), *case.get("also_scenes", [])]
     strategic = [{"option": n, "why": w, "when": c} for n, fits, w, c in OPTIONS if state in fits or state == "unknown"]
+    if res.get("going_concern_failed"):  # nothing left to turn around: what remains is who takes over what
+        strategic = [{"option": "Transfer what still works", "why": "Sell units, contracts, sites and teams to operators who keep staff and customers; the insolvency practitioner or court decides, but early bidders shape it.",
+                      "when": "the company has failed; parts of the business still serve customers"},
+                     {"option": "Wind down the rest in order", "why": "Protect wages, pensions and customer deposits as far as the law allows; return what belongs to others; keep records for creditors.",
+                      "when": "parts that no one will take over"}]
     if not small and not res.get("going_concern_failed"):  # a large group closes units, not itself: that is "shrink" or "sell"
         strategic = [o for o in strategic if o["option"] != "Close in good order"]
-    if small and "JP" in (case.get("markets") or []):
+    owner_view = me.get("role") != "worker"
+    if small and "JP" in (case.get("markets") or []) and owner_view:
         for o in strategic:
             if o["option"] == "Close in good order":
                 o["why"] += " In Japan, owners with personal guarantees can settle them with the main bank under the Guidelines for Personal Guarantees."
             if o["option"].startswith("Sell"):
                 o["why"] += " Public business-succession centres help find buyers for small firms."
     if state in ("declining", "distressed"):  # do not lead with the option the reader would like best
-        order = ["Shrink to what pays", "Sell the business or a division while it has value", "Close in good order",
-                 "Merge with a peer or join a group", "Change the business model", "Buy time (refinance, cut burn)", "Fix or strengthen the core"]
+        order = ["Shrink to what pays", "Sell the business or a division while it has value", "Merge with a peer or join a group",
+                 "Close in good order", "Change the business model", "Buy time (refinance, cut burn)", "Fix or strengthen the core"]
         strategic.sort(key=lambda o: order.index(o["option"]) if o["option"] in order else 99)
     segs = [s for s in f.get("segments") or [] if s.get("operating_profit") is not None and s["operating_profit"] < 0]
     if segs:
         for o in strategic:
             if o["option"] in ("Shrink to what pays", "Sell the business or a division while it has value"):
                 o["targets"] = [s["name"] for s in segs]
-    fixes = [{"code": c, "fix": FIX[c]} for c in issues if c in FIX]
+    fixes = [{"code": c, "fix": FIX[c]} for c in issues if c in FIX] if not res.get("going_concern_failed") else []
     me = f.get("self") or {}
     blunt = []
     if state in ("declining", "distressed"):

@@ -28,6 +28,7 @@ import local_business  # noqa: E402
 import primary  # noqa: E402
 import business_model  # noqa: E402
 import remedies  # noqa: E402
+import industry  # noqa: E402
 import cast as cast_mod  # noqa: E402
 
 SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
@@ -93,6 +94,7 @@ TITLES = {
     "B74": "Profit formula does not close (margin per unit, break-even volume)",
     "B75": "Business model pattern lacks its prerequisite (retention, lock-in, take rate, contract length)",
     "B76": "Slow squeeze or worse, and the plan does not say what changes the trend",
+    "B77": "Industry fundamentals outside their usual range (capital, overruns, load factor, rent, patent cliff, ...)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
@@ -100,7 +102,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Feasibility, cost and supply": ["B40", "B41", "B42", "B44"],
     "Value capture and IP": ["B8", "B34"],
     "Scale-up and quality": ["B10", "B11", "B13", "B14", "B15", "B24"],
-    "Finance": ["B46", "B3", "B4", "B12", "B35", "B63"],
+    "Finance": ["B46", "B3", "B4", "B12", "B35", "B63", "B76"],
     "Team and organisation": ["B6", "B19", "B20", "B21", "B23"],
     "AI and systems": ["B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33"],
     "M&A": ["B17", "B18"],
@@ -110,6 +112,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Governance and reputation": ["B64", "B65", "B67"],
     "Primary production": ["B68", "B69", "B70", "B71", "B72", "B73"],
     "Business model and trajectory": ["B74", "B75", "B76"],
+    "Industry fundamentals": ["B77"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -143,6 +146,7 @@ APPLIES = {  # issue -> scenes where it is checked
     "B67": ("small_business", "new_business", "ma", "turnaround"),
     "B74": ("new_business", "startup", "ma", "small_business", "turnaround"), "B75": ("new_business", "startup", "ma", "small_business", "turnaround"),
     "B76": ("ma", "small_business", "turnaround", "new_business"),
+    "B77": SCENES,
     **{c: ("small_business", "new_business", "startup", "ma", "turnaround") for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
@@ -208,6 +212,7 @@ GATE_HINTS = {
     "B64": r"incident|complaint|sanction|rumou?r|事故|苦情|行政処分|指導監査|評判|うわさ",
     "B65": r"family|heir|hereditary|owner pay|offering|同族|世襲|家族|役員報酬|お布施|賽銭",
     **{c: r"farm|harvest|crop|livestock|cattle|poultry|fishery|fishing|aquaculture|forestry|農業|農家|農園|牧場|畜産|養鶏|酪農|漁業|漁協|養殖|林業|収穫|作付" for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
+    "B77": r"bank|insurer|insurance company|construction|contractor|airline|hospital|pharma|utility|telecom|retailer|restaurant|hotel|developer|logistics|trucking|shipping|staffing|publisher|university|銀行|保険会社|建設|ゼネコン|航空|病院|製薬|電力|ガス|通信|小売|外食|ホテル|不動産|物流|運送|海運|人材派遣|出版|新聞|大学|学校",
     "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
 }
 
@@ -253,6 +258,7 @@ def gate_hints(case: dict, gated: set) -> list[dict]:
 
 
 GATES = {
+    "B77": lambda pr, c: pr["industry"],
     **{c: (lambda pr, c: pr["primary"]) for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
     # a farm or fishery sells into a national or world market: price (B69), not a local driver, is the demand risk,
     # unless the case models a driver or states a volume plan
@@ -405,6 +411,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(local_business.judge(case))
     r.update(primary.judge(case))
     r.update(business_model.judge(case))
+    r.update(industry.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -767,13 +774,17 @@ def score(case: dict, roster: dict) -> dict:
     out = {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
             "unknown": unknown, "perspective": case.get("perspective", "inside"),
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type"),
-            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "case_warnings": case_warnings(case), "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
+            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "industry_critical": industry.critical(case) if "B77" not in gated else [], "case_warnings": case_warnings(case), "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
             "groups": roster.get("groups", {}), "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
     out["remedies"] = remedies.options(out, case)  # what can be done; ranked by the state, not by preference
     st = g(case, "facts.status") or {}
     out["evaluation"]["overall"] = overall(out["evaluation"], failed, st.get("business_transferred_to"),
                                            next((i["evidence"] for i in issues if i["code"] == "B46"), None))
+    crit = industry.critical(case) if "B77" not in gated else []
+    if crit and not failed:  # a regulatory minimum breached can end the business whatever else looks fine
+        out["evaluation"]["overall"] = {"verdict": "knock-out (regulatory minimum breached)", "reason": ", ".join(crit),
+                                        "text": "Below a regulatory minimum the supervisor can restrict or close the business; nothing else in the review offsets that."}
     if any(sc in APPLIES["B46"] for sc in scenes) and not st.get("checked"):
         out["evaluation"]["overall"]["verdict"] += " (provisional: going concern not checked)"
         out["evaluation"]["overall"]["text"] = ("Check credit research, gazette notices and filed accounts before using this verdict (B46). "
@@ -820,6 +831,9 @@ def evaluate(res: dict) -> dict:
     value = {"issue": -1.0, "likely issue": -0.5, "open": 0.0, "likely fine": 0.5, "pass": 1.0}
     if state.get("B46", ("",))[0] == "issue" and not res.get("going_concern_failed"):
         state["B46"] = ("likely issue", state["B46"][1])  # in doubt (e.g. speculative rating) weighs half of a failure
+    res["events"] = sorted(c for c, (st, _) in state.items() if st == "issue" and c not in {i["code"] for i in res["issues"]})
+    if state.get("B77", ("",))[0] == "issue" and not res.get("industry_critical"):
+        state["B77"] = ("likely issue", state["B77"][1])  # an indicator off its usual range weighs half; a regulatory minimum is a knock-out (overall)
     burden = BURDEN.get(res.get("venture_type"), set())
     for c in burden:
         if state.get(c, ("",))[0] == "open":
@@ -846,7 +860,7 @@ def evaluate(res: dict) -> dict:
     strongest = max(good, key=lambda d: d["score"]) if good else None  # a weak dimension is never called the strongest
     swing = sorted((u for u in res["unknown"] if state[u["code"]][0].startswith(("open", "likely"))),
                    key=lambda u: -u["score"])[:3]
-    return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
+    return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing], "events": res.get("events", [])}
 
 
 def summary(res: dict) -> list[str]:
@@ -856,12 +870,12 @@ def summary(res: dict) -> list[str]:
     state = {c: st for d in ev.get("dimensions", []) for c, st in d["codes"].items()}
     events = [dict(u, evidence="confirmed event: " + "; ".join(sg.get("observation") or sg.get("reading", "") for sg in res.get("signals", [])
                                                              if sg.get("confirmed") and u["code"] in (sg.get("implies") or [])))
-              for u in res["unknown"] if state.get(u["code"]) == "issue"]
+              for u in res["unknown"] if u["code"] in ev.get("events", [])]
     top = sorted(res["issues"] + events, key=lambda i: (i["code"] != "B46", -i["score"]))[:3]
     unknown = {u["code"]: u for u in res["unknown"]}
     # questions raised by the groups central to this business first, then by how much they would move the evaluation
     swing = {c: n for n, c in enumerate(ev.get("swing", []))}
-    asks = sorted([u for u in res["unknown"] if state.get(u["code"]) != "issue"], key=lambda u: (not u.get("business"), -u.get("fit", 1.0), swing.get(u["code"], 99), -u["score"]))[:3]
+    asks = sorted([u for u in res["unknown"] if u["code"] not in ev.get("events", [])], key=lambda u: (not u.get("business"), -u.get("fit", 1.0), swing.get(u["code"], 99), -u["score"]))[:3]
     out = ["## In short", ""]
     if res.get("case_warnings"):
         out += ["**Case warnings**: " + "; ".join(res["case_warnings"]) + ".", ""]
@@ -882,7 +896,7 @@ def summary(res: dict) -> list[str]:
     return out
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:
