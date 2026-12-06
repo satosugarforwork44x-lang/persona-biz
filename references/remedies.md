@@ -29,3 +29,8 @@ Each issue found has a concrete fix (`FIX` in `remedies.py`), e.g. B56 ask for p
 Check your pay, hours and unpaid work against the market for your role; make your skills portable (documents, qualifications, a network outside the firm); ask management the "Ask first" questions and judge the answers; in a declining or distressed business, prepare an exit while you can still choose.
 
 Options are not advice to act; they show what the evidence supports. Sources: Slatter (1984) Corporate Recovery; Robbins & Pearce (1992) Turnaround: retrenchment and recovery, Strategic Management Journal; Hofer (1980) Turnaround strategies, Journal of Business Strategy; Altman (1968) Financial ratios, discriminant analysis and the prediction of corporate bankruptcy, Journal of Finance; SME Agency business-succession guidelines; Guidelines for Personal Guarantees (2013, revised 2022).
+
+## A venture before revenue
+
+A startup or new business with no track record (state unknown) is not offered shrinking, merging or refinancing: it gets gate options — pass the next gate only on named evidence, bring in a partner or anchor customer, narrow to the first market that pays, license or sell the technology instead, or stop before the large spend. Missing funding figures (B35) are a question, never a sign of distress by themselves; only a confirmed liquidity finding moves the state to distressed. A sourcing path the company has already chosen is judged against the window, not replaced.
+

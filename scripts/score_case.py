@@ -464,8 +464,8 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
                 else "no materials, processes or domains tagged (facts.technology.tags): nothing to derive")
     fu = f.get("funding") or {}
     keys = ("cash", "monthly_burn", "months_to_revenue", "capex_to_scale")
-    if any(fu.get(k) is None for k in keys):
-        r["B35"] = (True, f"missing: {[k for k in keys if fu.get(k) is None]}")
+    if any(fu.get(k) is None for k in keys):  # not known: a question outside-in, a finding inside (never a sign of distress by itself)
+        r["B35"] = (None, f"missing: {[k for k in keys if fu.get(k) is None]}")
     else:
         need = fu["monthly_burn"] * fu["months_to_revenue"] + fu["capex_to_scale"]
         runway = fu["cash"] / fu["monthly_burn"] if fu["monthly_burn"] else float("inf")

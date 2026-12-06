@@ -92,10 +92,11 @@ def options(res: dict, case: dict) -> dict:
     t = business_model.trajectory(f)
     state = t["state"]
     issues = [i["code"] for i in res.get("issues", [])]
+    known = [i["code"] for i in res.get("issues", []) if not i.get("not_known")]
     if res.get("going_concern_failed"):
         state, t = "distressed", dict(t, why="the company has failed as a going concern (B46)")
-    elif state == "unknown" and any(c in issues for c in ("B46", "B49", "B35")):
-        state, t = "distressed", dict(t, why="going concern or liquidity in doubt (" + ", ".join(c for c in ("B46", "B49", "B35") if c in issues) + ")")
+    elif state == "unknown" and any(c in known for c in ("B46", "B49", "B35")):  # missing figures are not distress
+        state, t = "distressed", dict(t, why="going concern or liquidity in doubt (" + ", ".join(c for c in ("B46", "B49", "B35") if c in known) + ")")
     # what applies, in order: the state decides the strategic options; issues decide the fixes
     me = f.get("self") or {}
     small = f.get("venture_type") in ("sme", "sole_proprietor") or "small_business" in [case.get("scene"), *case.get("also_scenes", [])]
@@ -105,6 +106,18 @@ def options(res: dict, case: dict) -> dict:
                       "when": "the company has failed; parts of the business still serve customers"},
                      {"option": "Wind down the rest in order", "why": "Protect wages, pensions and customer deposits as far as the law allows; return what belongs to others; keep records for creditors.",
                       "when": "parts that no one will take over"}]
+    early = state == "unknown" and bool({"new_business", "startup"} & {case.get("scene"), *case.get("also_scenes", [])})
+    if early and not f.get("unit") and not res.get("going_concern_failed"):  # before a track record, shrinking or merging is not the question
+        strategic = [{"option": "Pass the next gate only on evidence", "why": "Name the evidence the next stage needs (signed customers, yield, unit cost) and the date; release money stage by stage.",
+                      "when": "a venture before revenue or before a track record"},
+                     {"option": "Bring in a partner or anchor customer", "why": "A committed customer or partner carries part of the risk and proves demand; their terms show what the market will pay.",
+                      "when": "the product works but demand is not yet committed"},
+                     {"option": "Narrow to the first market that pays", "why": "One application, one customer group, one site, until it earns; spread later.",
+                      "when": "too many markets or paths for the money and people available"},
+                     {"option": "License or sell the technology instead", "why": "If the volume business cannot be financed or won in time, the technology may still earn through licences or a sale.",
+                      "when": "the technology works but the business around it does not close"},
+                     {"option": "Stop before the large spend", "why": "Stop while what has been learnt and built can still be sold or reused; the most expensive stage is the one to avoid entering blind.",
+                      "when": "the evidence for the next gate is not there by its date"}] + [o for o in strategic if o["option"] == "Change the business model"]
     if f.get("unit"):  # a unit inside a company has exits a company does not
         strategic = [{"option": "Stop at the next gate", "why": "Close the unit when its kill criterion is missed; hand customers to a partner, move people back or out, and write down what was learnt.",
                       "when": "a kill criterion is missed, or the gap to the leader keeps widening"},

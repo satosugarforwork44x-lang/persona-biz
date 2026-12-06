@@ -105,6 +105,12 @@ def recommend_paths(f: dict) -> list[dict]:
         c = {"name": c} if isinstance(c, str) else c
         kind = c.get("kind", "")
         build_m = c.get("build_months")
+        if c.get("path") in PATHS:  # a path already chosen: judge it, do not replace it
+            late = window and c.get("months") and c["months"] > window
+            out.append({"capability": c["name"], "suggest": f"{c['path']} (chosen)" + (" — slower than the window" if late else ""),
+                        "why": (f"takes {c['months']} months against a {window}-month window: add a second path (partner, buy) or accept a later entry"
+                                if late else "chosen path fits the window")})
+            continue
         if kind == "patent" or c.get("blocking_ip"):
             s, why = "license in (or design around)", "a third party's patent blocks the product; a licence is faster than litigation or redesign"
         elif kind == "channel":

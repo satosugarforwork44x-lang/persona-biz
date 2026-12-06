@@ -66,6 +66,8 @@ def funding(f: dict, th: dict | None = None) -> tuple[bool, str]:
         why.append(f"equity ratio {eq:.0%}: thin buffer against a fee cut or a subsidy change")
     if share is None:
         why.append("funding mix not given")
+    if share is None and not why[:-1]:  # not given is not known: a question outside-in, a finding inside
+        return None, "funding mix not given (share of revenue from public prices, insurance fees or subsidies)"
     hit = (share is None) or (share > th["public_share"] and not fm.get("sensitivity_tested")) or (share is not None and share > th["public_share"] and eq is not None and eq < th["equity_buffer"]) or any(s.get("ends") and not s.get("replacement") for s in fm.get("sources") or [])
     return hit, "; ".join(why) or f"public share {share:.0%}"
 

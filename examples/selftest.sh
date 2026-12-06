@@ -423,6 +423,14 @@ assert product_strategy.sourcing(oi, outside_in=True)[0] is None and product_str
 # a failed company gets no marketing plan, only what is left
 fl = copy.deepcopy(mk); fl["facts"]["status"] = {"checked": True, "default": True}
 assert "Close the product gap first" not in [o["option"] for o in score_case.score(fl, roster)["remedies"]["strategic"]]
+# hard cases: missing funding figures are a question, not distress; a venture before revenue gets gate options; a chosen path is judged, not replaced
+dt = {"name": "deep-tech venture before revenue", "scene": "startup", "perspective": "outside_in",
+      "facts": {"venture_type": "deep_tech", "funding": {"cash": None}, "funding_mix": {"public_share": None},
+                "fit": {"window_months": 24, "capabilities": {"missing": [{"name": "process", "kind": "technology", "path": "license_in", "months": 36}]}}}}
+rd = score_case.score(dt, roster)
+assert "B35" not in {i["code"] for i in rd["issues"]} and "B63" not in {i["code"] for i in rd["issues"]}, rd["issues"]
+assert rd["remedies"]["state"] != "distressed" and rd["remedies"]["strategic"][0]["option"] == "Pass the next gate only on evidence", rd["remedies"]["strategic"][:1]
+assert product_strategy.recommend_paths(dt["facts"])[0]["suggest"].startswith("license_in (chosen) — slower"), product_strategy.recommend_paths(dt["facts"])
 print("scenes ok: fit (channel, overlap, brand), sourcing (license in, buy, partner, build), one-hit product; marketing: product gap first, IP licensing, ageing base said plainly")
 PY
 python3 ../scripts/check_repo.py
