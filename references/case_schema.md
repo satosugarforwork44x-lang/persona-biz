@@ -57,9 +57,12 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `funding_mix`, `governance`, `owner_comp`, `location` | B63–B66 | see `local_business.md` |
 | `markets[]` | technical panel (regulation) | `EU`, `US`, `CN`, `JP`, `KR`: raises each market's chemical and product rules |
 | `technology.tags[]`, `technology.addressed` | B44, technical panel | tags for materials, processes, domains (`tech_concerns/`); `addressed`: concern ids or `{id: evidence}` |
-| `status.{checked, sources[], net_assets, revenue, net_loss, default, restructuring, liquidation, business_transferred_to, capital_reduction_to_cover_deficit}` | B46, overall verdict | same currency and year; `checked` only after credit research, gazette notices and filed accounts were searched |
+| `talent_outflow[]` | B86 evidence, options, worker view | `{to, field, count, source}`: where engineers went; moves the technology sale or licence to the top of the options |
+| `public_backing.{owner, owner_share, rescue_rounds, guarantee, loss_years, kill_criteria, exit_date, decision_lead_months, justification}` | B86 | a state fund, policy bank or ministry as owner, lender or guarantor; see `public_backing.md` |
+| `status.{checked, sources[], net_assets, revenue, net_loss, default, restructuring, liquidation, business_transferred_to, capital_reduction_to_cover_deficit}` | B46, overall verdict | same currency and year; `checked` only after credit research, gazette notices and filed accounts were searched ; `restructuring` means a legal procedure (civil rehabilitation, corporate reorganisation, Chapter 11), not job cuts or plant closures |
 | `fit.{channel_to_target, channel_plan, customer_overlap, brand_fit, decision_maker_reachable, window_months, capabilities.missing[]}` | B81, B82, sourcing table | `missing[]`: `{name, kind (channel, patent, team, technology), build_months, core, blocking_ip, path, months}`; see `product_strategy.md` |
 | `product_cycle.{own_cycle_months, market_cycle_months, pipeline_count, platform_reuse}` | B83 | one product and no pipeline is a one-hit product |
+| `product_category`, `renewal_thresholds` | B83–B85 thresholds | a key of `renewal` in `examples/industries.json` (e.g. `consumer_electronics`, `b2b_components`); overrides per case |
 | `customer_base.{new_customer_share, buyer_median_age, market_median_age, awareness_by_age{}}` | B84 | `awareness_by_age`: `{"20-29": 0.22, "60+": 0.85}` |
 | `own_product.{cycle_months, spec_index, price_index}`, `rivals[]` | B85 | `rivals[]`: `{name, cycle_months, spec_index, price_index}`; indices relative to your own product (1.0) |
 | `history` | B76, trajectory | `{year: {revenue, operating_profit}}` or a list of `{year, revenue, operating_profit}` |

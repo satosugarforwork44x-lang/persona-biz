@@ -409,6 +409,45 @@ assert any(p["group"] == "W" for p in r["selection"]["cast"])
 y = copy.deepcopy(mk); y["facts"]["rivals"] = [{"cycle_months": 30, "spec_index": 1.0, "price_index": 1.0}]
 oy = [o["option"] for o in score_case.score(y, roster)["remedies"]["strategic"]]
 assert oy[0] == "Reach new buyers where they look", oy
+# thresholds by product category: B2B buyers are accounts (no age checks); the category gives the market cycle
+b2b = {"product_category": "b2b_components", "customer_base": {"new_customer_share": 0.08, "buyer_median_age": 58, "market_median_age": 40}}
+assert product_strategy.customer_renewal(b2b)[0] is False, product_strategy.customer_renewal(b2b)
+assert product_strategy.customer_renewal(dict(b2b, product_category="consumer_electronics"))[0] is True
+car = {"product_category": "automotive_vehicle", "product_cycle": {"own_cycle_months": 84, "pipeline_count": 2}}
+h = product_strategy.product_cycle(car)
+assert h[0] and "usual for automotive_vehicle" in h[1], h
+assert product_strategy.product_cycle(dict(car, renewal_thresholds={"cycle_ratio": 2.0}))[0] is False
+# outside-in: sourcing paths are not public, so B82 is a question; low overlap with a channel plan is not a misfit
+oi = {"fit": {"channel_to_target": False, "channel_plan": "own mail order", "customer_overlap": 0.05, "capabilities": {"missing": [{"name": "marketing team", "kind": "team"}]}}}
+assert product_strategy.sourcing(oi, outside_in=True)[0] is None and product_strategy.company_fit(oi)[0] is False
+# a failed company gets no marketing plan, only what is left
+fl = copy.deepcopy(mk); fl["facts"]["status"] = {"checked": True, "default": True}
+assert "Close the product gap first" not in [o["option"] for o in score_case.score(fl, roster)["remedies"]["strategic"]]
+# hard cases: missing funding figures are a question, not distress; a venture before revenue gets gate options; a chosen path is judged, not replaced
+dt = {"name": "deep-tech venture before revenue", "scene": "startup", "perspective": "outside_in",
+      "facts": {"venture_type": "deep_tech", "funding": {"cash": None}, "funding_mix": {"public_share": None},
+                "fit": {"window_months": 24, "capabilities": {"missing": [{"name": "process", "kind": "technology", "path": "license_in", "months": 36}]}}}}
+rd = score_case.score(dt, roster)
+assert "B35" not in {i["code"] for i in rd["issues"]} and "B63" not in {i["code"] for i in rd["issues"]}, rd["issues"]
+assert rd["remedies"]["state"] != "distressed" and rd["remedies"]["strategic"][0]["option"] == "Pass the next gate only on evidence", rd["remedies"]["strategic"][:1]
+assert product_strategy.recommend_paths(dt["facts"])[0]["suggest"].startswith("license_in (chosen) — slower"), product_strategy.recommend_paths(dt["facts"])
+# public backing: losses without a dated exit and a sunk-cost reason hit B86; the options start with the exit date
+import public_backing
+pbc = copy.deepcopy(mk); pbc["scene"] = "turnaround"
+pbc["facts"]["public_backing"] = {"owner": "state fund", "owner_share": 0.4, "rescue_rounds": 2, "loss_years": 6, "kill_criteria": None, "exit_date": None,
+                                  "decision_lead_months": 18, "justification": "national strategic industry"}
+jb = public_backing.judge(pbc)["B86"]
+assert jb[0] and "soft budget" in jb[1] and "18 months" in jb[1] and "policy" in jb[1], jb
+rp = score_case.score(pbc, roster)
+assert rp["remedies"]["strategic"][0]["option"] == "Agree the exit with the public owner now", rp["remedies"]["strategic"][:1]
+assert any(p["id"] in ("R134", "R135") for p in rp["selection"]["cast"])
+assert "B63" not in {i["code"] for i in rp["issues"] + rp["unknown"]}, "a state owner is not public fee revenue"
+ok = copy.deepcopy(pbc); ok["facts"]["public_backing"].update(exit_date="2027-03", decision_lead_months=6, justification="return on the next round")
+assert public_backing.judge(ok)["B86"][0] is False
+to = copy.deepcopy(pbc); to["facts"]["talent_outflow"] = [{"to": "carmaker A", "field": "in-car displays"}, {"to": "chemical maker B", "field": "printed solar cells"}]
+rt = score_case.score(to, roster)
+assert "carmaker A" in public_backing.judge(to)["B86"][1] and any("leaves for nothing" in b for b in rt["remedies"]["blunt"])
+assert rt["remedies"]["strategic"][0]["option"].startswith("Sell or license the technology"), rt["remedies"]["strategic"][:1]
 print("scenes ok: fit (channel, overlap, brand), sourcing (license in, buy, partner, build), one-hit product; marketing: product gap first, IP licensing, ageing base said plainly")
 PY
 python3 ../scripts/check_repo.py

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import business_model
 import product_strategy
+import public_backing
 
 # Remedy by issue code: what to do about that specific weakness.
 FIX = {
@@ -42,6 +43,7 @@ FIX = {
     "B72": "extend leases to cover the payback or invest only what pays back within the lease",
     "B73": "name a successor; plan for the 2027 foreign-worker scheme; secure seasonal labour early",
     "B74": "fix the profit formula first: price, cost per unit, volume, fixed cost; growth only after it closes",
+    "B86": "agree a dated exit and a kill criterion with the public owner; judge each new round on its own return, not on what was spent",
     "B81": "find the channel and the customers first (partner, distributor, acquisition) or drop the idea",
     "B82": "choose a path for each missing capability (build, buy, partner, license in) that beats the market window",
     "B83": "plan the second and third product on a shared platform before launching the first, or license the first",
@@ -92,10 +94,11 @@ def options(res: dict, case: dict) -> dict:
     t = business_model.trajectory(f)
     state = t["state"]
     issues = [i["code"] for i in res.get("issues", [])]
+    known = [i["code"] for i in res.get("issues", []) if not i.get("not_known")]
     if res.get("going_concern_failed"):
         state, t = "distressed", dict(t, why="the company has failed as a going concern (B46)")
-    elif state == "unknown" and any(c in issues for c in ("B46", "B49", "B35")):
-        state, t = "distressed", dict(t, why="going concern or liquidity in doubt (" + ", ".join(c for c in ("B46", "B49", "B35") if c in issues) + ")")
+    elif state == "unknown" and any(c in known for c in ("B46", "B49", "B35")):  # missing figures are not distress
+        state, t = "distressed", dict(t, why="going concern or liquidity in doubt (" + ", ".join(c for c in ("B46", "B49", "B35") if c in known) + ")")
     # what applies, in order: the state decides the strategic options; issues decide the fixes
     me = f.get("self") or {}
     small = f.get("venture_type") in ("sme", "sole_proprietor") or "small_business" in [case.get("scene"), *case.get("also_scenes", [])]
@@ -105,6 +108,18 @@ def options(res: dict, case: dict) -> dict:
                       "when": "the company has failed; parts of the business still serve customers"},
                      {"option": "Wind down the rest in order", "why": "Protect wages, pensions and customer deposits as far as the law allows; return what belongs to others; keep records for creditors.",
                       "when": "parts that no one will take over"}]
+    early = state == "unknown" and bool({"new_business", "startup"} & {case.get("scene"), *case.get("also_scenes", [])})
+    if early and not f.get("unit") and not res.get("going_concern_failed"):  # before a track record, shrinking or merging is not the question
+        strategic = [{"option": "Pass the next gate only on evidence", "why": "Name the evidence the next stage needs (signed customers, yield, unit cost) and the date; release money stage by stage.",
+                      "when": "a venture before revenue or before a track record"},
+                     {"option": "Bring in a partner or anchor customer", "why": "A committed customer or partner carries part of the risk and proves demand; their terms show what the market will pay.",
+                      "when": "the product works but demand is not yet committed"},
+                     {"option": "Narrow to the first market that pays", "why": "One application, one customer group, one site, until it earns; spread later.",
+                      "when": "too many markets or paths for the money and people available"},
+                     {"option": "License or sell the technology instead", "why": "If the volume business cannot be financed or won in time, the technology may still earn through licences or a sale.",
+                      "when": "the technology works but the business around it does not close"},
+                     {"option": "Stop before the large spend", "why": "Stop while what has been learnt and built can still be sold or reused; the most expensive stage is the one to avoid entering blind.",
+                      "when": "the evidence for the next gate is not there by its date"}] + [o for o in strategic if o["option"] == "Change the business model"]
     if f.get("unit"):  # a unit inside a company has exits a company does not
         strategic = [{"option": "Stop at the next gate", "why": "Close the unit when its kill criterion is missed; hand customers to a partner, move people back or out, and write down what was learnt.",
                       "when": "a kill criterion is missed, or the gap to the leader keeps widening"},
@@ -120,7 +135,7 @@ def options(res: dict, case: dict) -> dict:
     blunt_extra = []
     ps = product_strategy.judge(case)  # options follow confirmed findings only, not facts that are merely missing
     shown = {c for c, (hit, _) in ps.items() if hit is True}
-    if "marketing" in scenes:  # an existing product losing sales in a market that is still there
+    if "marketing" in scenes and not res.get("going_concern_failed"):  # a product losing sales in a market still there; a failed company's options are about what is left
         gap, renew = "B85" in shown, "B84" in shown
         line = [
             {"option": "Close the product gap first", "why": "Shorten the model cycle on a shared platform or with an ODM partner; match rivals' specification at the price, or price for the gap.",
@@ -191,10 +206,31 @@ def options(res: dict, case: dict) -> dict:
         blunt.append("Without a successor the business ends with the owner; a sale or a planned closure is better decided now than by illness.")
     if res.get("going_concern_failed"):
         blunt.append("The company has already failed as a going concern; the options are about what is left (the business, the people, the assets).")
+    if res.get("_b86"):  # public money that cannot say no: name the exits it keeps postponing
+        pub = [{"option": "Agree the exit with the public owner now", "why": "A dated kill criterion and a last round, written down with the state fund or ministry; past that date the business is sold, merged or closed.",
+                "when": "public backing with several loss years and no exit (B86)"},
+               {"option": "Separate the policy goal from the company", "why": "If the goal (a domestic supply, a technology) matters, fund the goal through contracts or grants open to any maker; let the company stand or fall on its own.",
+                "when": "the policy goal and the company's survival have become the same thing"},
+               {"option": "Sell or license the technology while it is worth something", "why": "Technology, patents and teams lose value with every year of losses; a licence or a sale to a maker with volume saves what can be saved.",
+                "when": "the technology works but the company cannot make money with it"}]
+        if res.get("going_concern_failed"):  # too late for an exit date: what is left is the technology
+            pub = pub[2:]
+        strategic = pub + [o for o in strategic if o["option"] not in {x["option"] for x in pub}]
+        blunt_extra.insert(0, "Public money that cannot say no is a soft budget: the losses no longer stop the spending, so someone has to set the date when they will.")
+    gone = public_backing.talent_outflow(f)
+    if gone:  # the capability walks out of the door: what is not sold or licensed now leaves for free
+        blunt_extra.append(f"The know-how is leaving with the engineers ({gone}); what is not sold or licensed now leaves for nothing.")
+        lic = [o for o in strategic if o["option"].startswith(("Sell or license the technology", "License or sell the technology", "License the technology"))]
+        if lic:
+            strategic = lic[:1] + [o for o in strategic if o is not lic[0]]
+        else:
+            strategic = [{"option": "Sell or license the technology while it is worth something", "why": "Technology, patents and teams lose value as the people who hold it leave; a licence or sale to a maker with volume saves what can be saved, and a team transfer can keep people together.",
+                          "when": "engineers are already leaving for other makers"}] + strategic
     blunt += blunt_extra
     return {"state": state, "trajectory": t, "strategic": strategic, "fixes": fixes, "blunt": blunt,
             "sourcing": product_strategy.recommend_paths(f),
-            "worker": WORKER if me.get("role") == "worker" else []}
+            "worker": (WORKER + ([("Others are already hiring your field", f"Engineers have moved to {gone}; your skills are priced in that market, not only by your employer.")] if gone else []))
+                      if me.get("role") == "worker" else []}
 
 
 def to_md(o: dict, case: dict) -> str:

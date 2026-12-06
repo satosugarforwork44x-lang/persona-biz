@@ -2,7 +2,7 @@
 
 [日本語](README.md) · [English](README.en.md) · **Deutsch**
 
-Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, sich widersetzen oder ihn missbrauchen: ein neues Geschäft im Unternehmen (mit Passung und Beschaffung fehlender Fähigkeiten), eine Marketingabteilung mit sinkendem Absatz des eigenen Produkts, eine Startup-Idee, eine Übernahme (M&A) ein Angebot eines OEM-Zulieferers von der Anfrage (RFQ) bis zur Vergabe und zum Serienanlauf die Einführung eines neuen Systems oder KI-Werkzeugs (selbst bauen, zukaufen, selbst betreiben) der Sanierungsplan eines großen Unternehmens (Turnaround), ein kleines Unternehmen bzw. Einzelunternehmer (Small Business), ein lokaler oder öffentlich finanzierter Betrieb (Wohlfahrt, Tempel) oder die Urproduktion. Investoren können ihn nutzen, ebenso Inhaber und Beschäftigte, die ihr eigenes Unternehmen prüfen. Die Fakten des Falls werden gegen 85 Prüfregeln (B1–B85) aus der Innovations-, Kosten-, Produktions-, Marketing-, Geschäftsmodell-, Branchen- und Sozialdilemma-Forschung geprüft und nach Persona-Gewicht gereiht. Für OEM-Angebote berechnet der Skill Spezifikationsreserve, Prozessfähigkeit und die Kosten, die Lücke zu schließen, und findet den Sweet Spot zwischen einer roten Flagge des Einkaufs und einer Vergabe ohne technische Absicherung.
+Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, sich widersetzen oder ihn missbrauchen: ein neues Geschäft im Unternehmen (mit Passung und Beschaffung fehlender Fähigkeiten), eine Marketingabteilung mit sinkendem Absatz des eigenen Produkts, eine Startup-Idee, eine Übernahme (M&A) ein Angebot eines OEM-Zulieferers von der Anfrage (RFQ) bis zur Vergabe und zum Serienanlauf die Einführung eines neuen Systems oder KI-Werkzeugs (selbst bauen, zukaufen, selbst betreiben) der Sanierungsplan eines großen Unternehmens (Turnaround), ein kleines Unternehmen bzw. Einzelunternehmer (Small Business), ein lokaler oder öffentlich finanzierter Betrieb (Wohlfahrt, Tempel) oder die Urproduktion. Investoren können ihn nutzen, ebenso Inhaber und Beschäftigte, die ihr eigenes Unternehmen prüfen. Die Fakten des Falls werden gegen 86 Prüfregeln (B1–B86) aus der Innovations-, Kosten-, Produktions-, Marketing-, Geschäftsmodell-, Branchen- und Sozialdilemma-Forschung geprüft und nach Persona-Gewicht gereiht. Für OEM-Angebote berechnet der Skill Spezifikationsreserve, Prozessfähigkeit und die Kosten, die Lücke zu schließen, und findet den Sweet Spot zwischen einer roten Flagge des Einkaufs und einer Vergabe ohne technische Absicherung.
 
 ## Aufgabenteilung der vier Skills
 
@@ -11,7 +11,7 @@ Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, s
 | persona-builder | für wen das Produkt ist | Design-Personas aus Forschung |
 | persona-validation | Endkundenprodukte | erzeugte Nutzerpopulationen |
 | persona-tech | technische Werkzeuge | Aufgaben-Personas für Ingenieure |
-| **persona-biz** (dieser) | Business Cases | 133 Geschäfts-Archetypen in 22 Gruppen |
+| **persona-biz** (dieser) | Business Cases | 135 Geschäfts-Archetypen in 22 Gruppen |
 
 ## Funktionen
 
@@ -22,7 +22,7 @@ Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, s
 | OEM-Reserve | je Anforderung: Abstand des Mittelwerts zur Grenze, $C_{pk}$, Anteil außerhalb, Kosten bis zur geforderten Fähigkeit, im Zielpreis erreichbare Fähigkeit (Sweet Spot) |
 | KI-Gesamtkosten | selbst bauen, zukaufen, selbst betreiben; aufgeteilt in Modellgebühren, Server, Wartungspersonal, Dienstleistergebühren und Ausstieg; Szenarien für Nutzung und Wartungsstunden, Modellpreisänderungen; Preise mit Quelle und Datum |
 | Indirekte Signale | Stellenanzeigen, Art der Patentanmeldungen (Familien, PCT, vorzeitige Offenlegung, Lizenzen), Finanzierung (Runden, Fördermittel, Kapital, Kredite), Anlagen, Kunden; als datierte Schlüsse erfasst, die Fragen schärfen, nie beantworten |
-| Bewertung | B1–B85; fehlende Information zählt als Treffer; Nutzen und Risiko getrennt gewichtet |
+| Bewertung | B1–B86; fehlende Information zählt als Treffer; Nutzen und Risiko getrennt gewichtet |
 | Review-Sitzung | jede Persona schreibt zuerst allein, dann führt die Gruppe zusammen, dann stimmt jede allein ab; Widerspruch wird protokolliert |
 | Prüfer wählen | Personas nach dem Profil des Geschäfts; unpassende Prüfungen entfallen; der Bericht beginnt mit Urteil und Kurzfassung (drei entscheidende Punkte, drei erste Fragen) |
 | Von außen prüfen | nur öffentliche Informationen (outside_in); nicht öffentliche Fakten werden Fragen, keine Mängel; zuerst prüfen, ob das Unternehmen noch besteht |
@@ -57,7 +57,7 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Vorgehen und Regeln |
 | `references/scenes.md` | Szenen, Phasen, Quellen je Szene |
 | `references/case_schema.md` | Felder der Falldatei |
-| `references/issues.md` | Prüfregeln B1–B85 mit Quellen und zuständigen Personas |
+| `references/issues.md` | Prüfregeln B1–B86 mit Quellen und zuständigen Personas |
 | `references/ai.md` | KI selbst bauen, zukaufen, selbst betreiben: Kostenformel, Belege, Risiken, Fragen an Dienstleister |
 | `references/evaluation.md` | Von Fragen zur Bewertung (Dimensionen, Konfidenz, indirekte vs. direkte Belege) |
 | `references/technology.md` | Technologiebewertung: Alternativen inkl. China, tatsächlicher Bedarf der Anwendung, unabhängige Vergleiche, Beweislast |
@@ -65,6 +65,7 @@ cd examples && ./selftest.sh
 | `references/alternatives.md` | Alternativen bei schwachem Zielmarkt: wo der Schlüsselparameter gebraucht wird, andere Wege |
 | `references/tech_panel.md` | Technik-Panel (Katalog in `examples/tech_concerns/`; Chemikalienrecht JP, US, EU, CN, KR sowie IMDS/JAPIA; Warnung bei fehlenden Tags): Bedenken jeder Disziplin aus Werkstoffen, Verfahren und Domänen (Kupfer, Sintern, Flüssigkühlung, SaaS), zugeordnet zu persona-tech-Archetypen |
 | `references/corporate_unit.md` | Neues Geschäft im Unternehmen (Einheit, Sparte, Joint Venture): Abbruchkriterien und Finanzierungshorizont, Sponsor-Abhängigkeit, Kannibalisierung, wie das Kerngeschäft geführt (B78–B80); Ausstiege: am Gate stoppen, ausgliedern oder verkaufen, eingliedern, fortführen |
+| `references/public_backing.md` | Ein Verlustgeschäft, das öffentliches Geld am Leben hält (Staatsfonds, Förderbank, Bürgschaften): kein datierter Ausstieg, langsame Entscheidungen, Sunk-Cost- oder Politik-Begründungen (B86; weiche Budgetrestriktion, Eskalation); Optionen: Ausstieg mit dem öffentlichen Eigentümer vereinbaren, politisches Ziel vom Unternehmen trennen, Technologie verkaufen oder lizenzieren |
 | `references/product_strategy.md` | Passung eines neuen Geschäfts zum Unternehmen (Vertriebsweg, Kundenüberschneidung, Marke, Entscheider, fehlende Fähigkeiten), Beschaffung (selbst bauen, kaufen, Partner, einlizenzieren), Eintagsfliegen (B81–B83); Marketing: neue und junge Käufer oder alternde Stammkundschaft, Rückstand gegenüber Wettbewerbern bei Spezifikation, Preis und Modellzyklus (B84, B85); Optionen: Produktlücke schließen, Marke oder Patente lizenzieren, Wettbewerber beliefern, Service für den Bestand, ehrlich abschöpfen und aussteigen |
 | `references/industry.md` | Die wenigen Kennzahlen, von denen jede Branche lebt (25 Branchen); ein unterschrittenes regulatorisches Minimum ist ein K.-o. (B77) |
 | `references/business_model.md` | Aufbau eines Geschäftsmodells (Nutzenversprechen, Gewinnformel, Ressourcen, Prozesse; Voraussetzungen je Muster) und Verlauf (schleichender Niedergang) (B74–B76) |
@@ -78,7 +79,7 @@ cd examples && ./selftest.sh
 | `references/signals.md` | Katalog indirekter Signale mit anderen Erklärungen |
 | `references/oem.md` | Zielkonflikt Kosten–Spezifikation, $C_{pk}$ und Sweet Spot, Hebel außer der Verschiebung des Mittelwerts |
 | `references/review.md` | Review-Sitzung (einzeln → Gruppe → einzeln) |
-| `references/roster.md` | 133 Archetypen (ja / en / de) |
+| `references/roster.md` | 135 Archetypen (ja / en / de) |
 | `references/bibliography.md` | Literatur (PDFs nicht enthalten; † außerhalb der Leseliste) |
 | `scripts/` | Bewertung und Reserveberechnung |
 | `examples/` | Archetypen, Branchen- und Nachfragekataloge, 15 fiktive Fälle (OEM-Angebot, Startup, Übernahme, KI-Einführung, Sanierung, Kleinunternehmen, Kita, Tempel, Tagespflege, Reisbetrieb, zwei Selbstprüfungen, eine Einheit im Unternehmen, ein neues Geschäft ohne Passung, eine Marketing-Wiederbelebung), Selbsttest |

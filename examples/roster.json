@@ -3097,6 +3097,57 @@
     "B79"
    ],
    "source": "practice"
+  },
+  {
+   "id": "R134",
+   "group": "Q",
+   "title": {
+    "ja": "官民ファンド・政策金融の出資担当",
+    "en": "State fund or policy bank investment officer",
+    "de": "Investmentmanager eines Staatsfonds oder einer Förderbank"
+   },
+   "weight": 3,
+   "scenes": [
+    "turnaround",
+    "new_business",
+    "startup",
+    "ma",
+    "marketing",
+    "small_business"
+   ],
+   "stance": "decider",
+   "criteria": "Policy goal met at what cost; is there a dated exit; can I explain the next round to the ministry and the auditors",
+   "likely_issues": [
+    "B86",
+    "B35",
+    "B76"
+   ],
+   "source": "Kornai 1986; Shleifer & Vishny 1994"
+  },
+  {
+   "id": "R135",
+   "group": "Q",
+   "title": {
+    "ja": "納税者・会計検査の視点（公的資金の使途を問う）",
+    "en": "Taxpayer and public auditor",
+    "de": "Steuerzahler und Rechnungshof"
+   },
+   "weight": 2,
+   "scenes": [
+    "turnaround",
+    "new_business",
+    "startup",
+    "ma",
+    "marketing",
+    "small_business"
+   ],
+   "stance": "persuade",
+   "criteria": "How much public money went in, what came out, who decided to continue and on what evidence",
+   "likely_issues": [
+    "B86",
+    "B46"
+   ],
+   "source": "Staw 1976; Arkes & Blumer 1985"
   }
  ]
 }

@@ -43,6 +43,7 @@ def profile(case: dict) -> dict:
                     or any(t in (tech.get("tags") or []) for t in ("copper", "lpbf", "sinter_debind", "automotive", "battery", "sheet_metal", "machining")),
         "ai": case.get("ai") is not None, "oem": "oem" in scenes or case.get("oem") is not None,
         "public_funding": bool(f.get("funding_mix")) or preset in WELFARE,
+        "public_owner": bool(f.get("public_backing")),  # a state fund or policy bank behind the company, not public fees
         "primary": vt == "primary" or preset in PRIMARY or bool(f.get("primary")),
         "local": bool((f.get("demand") or {}).get("local") or f.get("location") or (preset and preset not in PRIMARY)),
         "family": bool(f.get("owner_comp")), "small": "small_business" in scenes or vt in ("sme", "sole_proprietor"),
@@ -78,9 +79,9 @@ def group_fit(g: str, pr: dict) -> tuple[float, str]:
         "E": (1.0 if pr["hardware"] or pr["oem"] or pr["primary"] else (0 if pr["welfare"] or pr["religious"] else 0.5), "production and supply"),
         "O": (1.5 if pr["small"] else 0, "small business"),
         "P": (1.5 if pr["local"] else (0.5 if pr["small"] else 0), "local demand"),
-        "Q": (1.5 if pr["public_funding"] or pr["family"] or pr["welfare"] or pr["religious"] else (1.0 if pr["local"] else 0), "public funding, governance, location"),
+        "Q": (1.5 if pr["public_funding"] or pr["public_owner"] or pr["family"] or pr["welfare"] or pr["religious"] else (1.0 if pr["local"] else 0), "public funding, governance, location"),
         "F": (0.5 if pr["welfare"] or pr["religious"] else (1.5 if "marketing" in sc else 1.0), "market and brand"),
-        "I": (1.5 if pr["welfare"] or pr["public_funding"] else 1.0, "critics and regulators"),
+        "I": (1.5 if pr["welfare"] or pr["public_funding"] or pr["public_owner"] else 1.0, "critics and regulators"),
         "A": (0.5 if pr["welfare"] or pr["religious"] or pr["venture_type"] == "sole_proprietor" else 1.0, "approvers and investors"),
     }
     return rules.get(g, (1.0, "general"))
