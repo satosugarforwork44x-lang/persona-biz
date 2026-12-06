@@ -79,6 +79,7 @@ TITLES = {
     "B64": "Governance and reputation unproven (incidents, sanctions, turnover, evaluation, published accounts)",
     "B65": "Owner and family pay not benchmarked against the role, the profit and comparable firms",
     "B66": "Location and access do not support the volume (trade area, parking, entry, visibility)",
+    "B67": "Margin in publicly funded welfare comes from part-time staffing, thin staffing or worker-targeted funds",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
@@ -93,7 +94,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Turnaround": ["B47", "B48", "B49", "B50", "B51", "B52"],
     "Small business": ["B53", "B55", "B56", "B57", "B59", "B60"],
     "Demand and local market": ["B61", "B62", "B66"],
-    "Governance and reputation": ["B64", "B65"],
+    "Governance and reputation": ["B64", "B65", "B67"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -122,6 +123,7 @@ APPLIES = {  # issue -> scenes where it is checked
     "B61": ("small_business", "new_business", "startup", "ma", "turnaround"), "B62": ("small_business", "new_business", "ma", "turnaround"),
     "B63": ("small_business", "new_business", "startup", "ma", "turnaround"), "B64": ("small_business", "new_business", "ma", "turnaround"),
     "B65": ("small_business", "ma"), "B66": ("small_business", "new_business", "startup"),
+    "B67": ("small_business", "new_business", "ma", "turnaround"),
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -149,7 +151,7 @@ NEEDS = {
     "B53": ["facts.small.key_person"], "B54": ["facts.customers.top1_share"], "B55": ["facts.small.succession"], "B56": ["facts.small.pass_through"],
     "B57": ["facts.small.workforce"], "B58": ["facts.channels"], "B59": ["facts.owner"], "B60": ["facts.working_capital"],
     "B61": ["facts.demand"], "B62": ["facts.demand"],
-    "B63": ["facts.funding_mix"], "B64": ["facts.governance"], "B65": ["facts.owner_comp"], "B66": ["facts.location"],  # the statistics are public: an absent model is the reviewer's question  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
+    "B63": ["facts.funding_mix"], "B64": ["facts.governance"], "B65": ["facts.owner_comp"], "B66": ["facts.location"], "B67": ["facts.labour"],  # the statistics are public: an absent model is the reviewer's question  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).

@@ -6,6 +6,8 @@ B64 governance and reputation: incidents, sanctions, turnover, third-party evalu
     For welfare, care and education, reputation travels by word of mouth and incidents, not by buzz.
 B65 owner and family pay: is it in line with the role, the profit and comparable firms (a family business
     can set pay freely; the review needs a yardstick).
+B67 where the margin comes from in publicly funded welfare: part-time staffing, staffing ratios, wage add-ons
+    meant for workers (totals and officer pay have firm rules; allocation among staff is flexible).
 B66 location and access: trade-area demand by the Huff model (Huff 1964) against break-even volume, and
     the access faults that close shops (no parking where people drive, entry only across oncoming traffic,
     no frontage or visibility).
@@ -18,6 +20,10 @@ PUBLIC_SHARE = 0.5  # more than half of revenue from public prices, insurance or
 TURNOVER = 0.25  # annual staff turnover above 25 % (assumption)
 PAY_BAND = (0.5, 2.0)  # owner pay against the market wage for the role (assumption)
 PAY_OF_PROFIT = 0.8  # owner pay above 80 % of profit before owner pay leaves nothing to reinvest (assumption)
+PART_TIME = 0.6  # more than 60 % of staff part-time (assumption)
+MANAGER_SKEW = 0.5  # more than half of a wage add-on to managers (assumption; rules forbid markedly skewed allocation)
+OFFICER_TO_STAFF = 4.0  # officer pay above 4x the average staff wage (assumption)
+MARGIN_MULTIPLE = 2.0  # planned margin above twice the sector average needs an explanation (assumption)
 HUFF_LAMBDA = 2.0  # distance-decay exponent; calibrate locally (Huff 1964)
 
 
@@ -84,6 +90,37 @@ def owner_pay(f: dict) -> tuple[bool, str]:
     return bool(why), "; ".join(why) or "owner and family pay in line with roles and profit"
 
 
+def labour(f: dict) -> tuple[bool, str]:
+    """B67: in publicly funded welfare, margin comes from somewhere: part-time staffing, staffing ratios,
+    or wage add-ons meant for workers. Totals and officer pay have firm rules; allocation among staff is flexible."""
+    lb = f.get("labour") or {}
+    if not lb:
+        return True, "staffing and wage add-ons not described"
+    why = []
+    pt = lb.get("part_time_share")
+    if pt is not None and pt > PART_TIME:
+        why.append(f"{pt:.0%} of staff part-time (continuity, training, staffing ratio)")
+    req, act = lb.get("staffing_ratio_required"), lb.get("staffing_ratio_actual")
+    if req and act is not None and act < req:
+        why.append(f"staffing {act} below the required {req}")
+    wa = lb.get("wage_addon") or {}
+    if wa.get("amount"):
+        if wa.get("spent_on_staff") is not None and wa["spent_on_staff"] < wa["amount"]:
+            why.append(f"wage add-on {wa['amount']:,} but only {wa['spent_on_staff']:,} spent on staff wages (must exceed the add-on: refund risk)")
+        if wa.get("to_officers"):
+            why.append(f"{wa['to_officers']:,} of the add-on to officer pay (not allowed in childcare; officers excluded in disability services unless they work as staff)")
+        if wa.get("to_managers_share") is not None and wa["to_managers_share"] > MANAGER_SKEW:
+            why.append(f"{wa['to_managers_share']:.0%} of the add-on to managers (markedly skewed allocation is not allowed)")
+    op, sw = lb.get("officer_pay"), lb.get("avg_staff_wage")
+    if op and sw and op / sw > OFFICER_TO_STAFF:
+        why.append(f"officer pay {op / sw:.1f}x the average staff wage")
+    mg = f.get("margin") or {}
+    if mg.get("plan") is not None and mg.get("sector_average"):
+        if mg["plan"] > MARGIN_MULTIPLE * mg["sector_average"] and not mg.get("explained_by"):
+            why.append(f"planned margin {mg['plan']:.0%} against a sector average of {mg['sector_average']:.0%}: where does it come from?")
+    return bool(why), "; ".join(why) or "staffing, add-on use and margin consistent with the sector"
+
+
 def huff(zones: list[dict], ours: float, rivals: list[float], lam: float = HUFF_LAMBDA) -> list[dict]:
     """Probability each zone's demand goes to us: (A/T^lam) / sum over all outlets (Huff 1964)."""
     out = []
@@ -125,7 +162,7 @@ def location(f: dict) -> tuple[bool, str, list[dict]]:
 def judge(case: dict) -> dict[str, tuple[bool, str]]:
     f = case.get("facts") or {}
     loc = location(f)
-    return {"B63": funding(f), "B64": governance(f), "B65": owner_pay(f), "B66": (loc[0], loc[1])}
+    return {"B63": funding(f), "B64": governance(f), "B65": owner_pay(f), "B66": (loc[0], loc[1]), "B67": labour(f)}
 
 
 def location_md(case: dict) -> str:

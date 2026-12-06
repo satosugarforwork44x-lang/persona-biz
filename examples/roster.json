@@ -1900,7 +1900,8 @@
     "B62",
     "B63",
     "B65",
-    "B66"
+    "B66",
+    "B67"
    ],
    "source": "assumption"
   },
@@ -2265,6 +2266,53 @@
     "B64"
    ],
    "source": "assumption"
+  },
+  {
+   "id": "R102",
+   "group": "Q",
+   "title": {
+    "ja": "現場の職員（保育士・介護職・支援員）",
+    "en": "Frontline staff (childcare, care, after-school)",
+    "de": "Fachkräfte vor Ort (Betreuung, Pflege, Hort)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Whether the wage add-on reaches me, whether I am kept part-time, whether staffing is safe",
+   "likely_issues": [
+    "B67",
+    "B64"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R103",
+   "group": "Q",
+   "title": {
+    "ja": "労働基準監督署・補助金の監査担当",
+    "en": "Labour inspector and subsidy auditor",
+    "de": "Arbeitsaufsicht und Zuschussprüfer"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Wage ledgers against the add-on, allocation, officer pay, staffing ratios; refunds and sanctions",
+   "likely_issues": [
+    "B67",
+    "B63",
+    "B65"
+   ],
+   "source": "MHLW and municipal audit guidance (2024-2026)"
   }
  ]
 }

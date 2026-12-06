@@ -65,6 +65,7 @@ RULE = {
     "B64": "incidents or sanctions; turnover > 25 %; no third-party evaluation, published accounts or complaints process (assumption)",
     "B65": "owner pay outside 0.5-2x market wage, > 80 % of pre-pay profit, family paid without a role, related party > 20 % above market (assumptions)",
     "B66": "Huff capture below break-even; parking, entry across traffic, no frontage and low visibility, far from transit",
+    "B67": "part-time > 60 %; staffing below ratio; add-on not fully spent on staff; add-on to officers; > 50 % to managers; officer pay > 4x staff average; margin > 2x sector average unexplained (assumptions)",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
 SRC = {
@@ -98,6 +99,7 @@ SRC = {
     "B61": "MHLW vital statistics; IPSS regional projections; MHLW public-health administration report (grave relocations)", "B62": "MEXT School Basic Survey; Agency for Cultural Affairs (inactive religious corporations)",
     "B63": "MHLW care fee revisions (2024, 2026 interim, FY2027); TSR care-business bankruptcies 2025", "B64": "assumption (inspection and referral practice)",
     "B65": "Corporation Tax Act art. 34 and Order art. 70 (duties, profit, staff pay, comparable firms)", "B66": "Huff 1964 †; Applebaum 1966 †",
+    "B67": "MHLW wage add-on rules (2024 unification; flexible allocation, no markedly skewed allocation); childcare add-on: no officer pay; municipal audit guidance",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 

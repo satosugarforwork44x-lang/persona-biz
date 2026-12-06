@@ -128,6 +128,9 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Children and Families Agency (2026). After-school clubs: 1,602,037 registered children (May 2026, preliminary). (presets)
 - † Corporation Tax Act art. 34(2) and Order art. 70: unreasonably high officer pay. (B65)
 
+- † MHLW. Unified care-worker wage add-on (2024): wage improvement above the add-on; flexible allocation within the facility, no markedly skewed allocation. (B67)
+- † Municipal guidance on childcare wage add-ons (e.g. Kawasaki City): officers who also work as staff are covered, but the add-on may not fund officer pay. (B67)
+
 ## Technology and competition
 
 - † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).

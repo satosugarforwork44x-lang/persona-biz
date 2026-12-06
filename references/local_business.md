@@ -7,11 +7,20 @@ Childcare, after-school clubs, play facilities, day services, home care, rehabil
 | B63 | Who sets the price? | More than 50 % of revenue from public prices, insurance fees or subsidies without a scenario for the next revision; a subsidy that ends with no replacement |
 | B64 | Is the operator trusted? | Incidents or administrative sanctions; staff turnover above 25 %; no third-party evaluation; accounts not published; no complaints process |
 | B65 | Is owner and family pay reasonable? | Owner pay outside 0.5–2x the market wage for the role; above 80 % of profit before owner pay; family members paid without a role; related-party rent or deals 20 % above market; pay drawn from offerings or cash without records |
+| B67 | Where does the margin come from? | More than 60 % of staff part-time; staffing below the required ratio; wage add-on not fully spent on staff wages; any of it to officer pay; more than half to managers; officer pay above 4x the average staff wage; planned margin above twice the sector average without an explanation |
 | B66 | Does the site deliver the volume? | Huff trade-area capture below break-even; too little parking where people drive; entry only across oncoming traffic; no frontage and low visibility; far from transit where people do not drive |
 
 ## Public prices (B63)
 
 Care fees are revised about every three years, and the revision sets the business: the 2024 revision was +1.59 %, an unusual interim revision in FY2026 added +2.03 %, and the regular FY2027 revision is under discussion. Raising fees raises users' co-payments and premiums, so increases are contested. Childcare and kindergartens run on a public price; after-school clubs on subsidy plus a capped fee. With no price lever, cost increases (wages, energy) can only be met by volume, staffing ratios or the next revision. Care-business bankruptcies reached a record 176 in 2025, 91 of them in home care (Tokyo Shoko Research).
+
+## Welfare does not make money; check where margin comes from (B67)
+
+Childcare, after-school clubs, day services and home care run on public prices, and their average margins are thin (the care-fee management surveys publish them by service; a privately run after-school club earns very little). When an operator shows more, ask where it comes from:
+
+- **Staffing mix.** Mostly part-time staff lowers cost and continuity; staffing must still meet the required ratio.
+- **Wage add-ons meant for workers.** The care, disability and childcare add-ons must be spent on staff wages in an amount above the add-on; allocation among staff is flexible, but markedly skewed allocation is not allowed. Officer pay is not an eligible use in childcare, and in disability services representatives and managers are excluded unless they also work as staff. Skewing toward managers who also work as staff is the grey zone; paying officers from the add-on is a breach with refunds. Municipal audits check wage ledgers against the add-on, and cases of subsidies not spent on wages are published.
+- **Scale and bundling.** Concentrating visits in one building lifts home-care margins, and the fee schedule cuts fees for it.
 
 ## Governance and reputation, not buzz (B64)
 

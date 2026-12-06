@@ -12,7 +12,8 @@
    "sources": [
     "MHLW vital statistics",
     "MEXT School Basic Survey"
-   ]
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
   },
   "nursery": {
    "driver": "births in the catchment x dual-income rate",
@@ -25,7 +26,8 @@
    "sources": [
     "MHLW vital statistics",
     "CFA childcare statistics"
-   ]
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
   },
   "after_school_club": {
    "driver": "children aged 6-11 x dual-income rate",
@@ -34,10 +36,11 @@
    "price": "subsidy_fee",
    "reputation": "high",
    "buzz": "irrelevant",
-   "notes": "Registrations still rising nationally while children fall: the dual-income rate drives it; the national plan targets a peak around 2030.",
+   "notes": "Registrations still rising nationally while children fall: the dual-income rate drives it; the national plan targets a peak around 2030. Privately run clubs earn very little: subsidy plus capped fees barely cover staff; most margin, if any, comes from staffing mix.",
    "sources": [
     "Children and Families Agency after-school club survey (2026)"
-   ]
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
   },
   "kids_play_facility": {
    "driver": "children aged 0-12 within drive time",
@@ -62,7 +65,8 @@
    "sources": [
     "MHLW care fee revisions",
     "TSR care-business bankruptcies"
-   ]
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
   },
   "home_care": {
    "driver": "population 75+ living at home x certification rate",
@@ -71,10 +75,11 @@
    "price": "insurance",
    "reputation": "high",
    "buzz": "irrelevant",
-   "notes": "Helper shortage is the binding constraint; bankruptcies at record highs for three years.",
+   "notes": "Helper shortage is the binding constraint; bankruptcies at record highs for three years. Bundling visits in one building (housing for the elderly) lifts margins; fees are cut for it (same-building reduction).",
    "sources": [
     "TSR (2025: 91 home-care bankruptcies)"
-   ]
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
   },
   "rehabilitation_outpatient": {
    "driver": "population 65+ x post-acute and chronic conditions",
@@ -86,7 +91,8 @@
    "notes": "Medical and care fee schedules; referral from hospitals and care managers.",
    "sources": [
     "assumption"
-   ]
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
   },
   "nursing_home": {
    "driver": "population 85+ x care level 3+",
@@ -98,7 +104,8 @@
    "notes": "Occupancy and staffing ratios decide margin; incidents travel fast locally.",
    "sources": [
     "assumption"
-   ]
+   ],
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
   },
   "member_temple": {
    "driver": "member households (danka) x faith x local population",

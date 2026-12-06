@@ -111,6 +111,24 @@
     "visibility": "high"
    }
   },
-  "signals": []
+  "signals": [],
+  "labour": {
+   "part_time_share": 0.72,
+   "staffing_ratio_required": 5,
+   "staffing_ratio_actual": 5,
+   "officer_pay": 14000000,
+   "avg_staff_wage": 2900000,
+   "wage_addon": {
+    "amount": 3600000,
+    "spent_on_staff": 3100000,
+    "to_managers_share": 0.55,
+    "to_officers": 400000
+   }
+  },
+  "margin": {
+   "plan": 0.15,
+   "sector_average": 0.06,
+   "source": "MHLW management survey by service (check the current table)"
+  }
  }
 }

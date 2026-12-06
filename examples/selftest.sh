@@ -247,6 +247,8 @@ r = score(dsc, {"personas": roster}); a = demand_model.analyse(dsc)
 assert a.get("price_regulated") and any(d["dimension"] == "Governance and reputation" for d in r["evaluation"]["dimensions"])
 bz2 = copy.deepcopy(kg); bz2["facts"]["demand"]["plan_basis"] = ["TV feature expected"]
 assert "buzz" in demand_model.judge(bz2)["B61"][1], "media is marketing, not demand"
+e67 = local_business.judge(dsc)["B67"][1]
+assert "72% of staff part-time" in e67 and "only 3,100,000 spent" in e67 and "officer pay (not allowed" in e67 and "55% of the add-on to managers" in e67 and "4.8x" in e67 and "15%" in e67, e67
 print("local business ok: 90% public fees without a revision scenario, incidents and turnover, owner pay 2.3x and family without a role, Huff capture below break-even, parking and entry faults")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
