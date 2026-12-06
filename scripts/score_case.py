@@ -847,7 +847,7 @@ def evaluate(res: dict) -> dict:
         w = sum(weight[c] for c in cs)
         score = sum(value[state[c][0]] * weight[c] for c in cs) / w
         known = sum(weight[c] for c in cs if not state[c][0].startswith("open")) / w
-        label = "unknown" if known < 0.34 else ("strong" if score >= 0.5 else "adequate" if score >= 0.1 else "weak" if score > -0.5 else "critical")
+        label = "unknown" if known < 0.34 else ("strong" if score >= 0.5 else "adequate" if score >= 0.1 else "weak" if score >= -0.5 else "critical")
         burdened = any(state[c][0] == "open (burden)" for c in cs)
         if burdened and known < 0.34:
             label = "weak" if score > -0.5 else "critical"  # unproven claims do not hide behind "unknown"
