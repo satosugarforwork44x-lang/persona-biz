@@ -52,9 +52,6 @@
   ],
   "hydrogen": [
    "reducing_atmosphere"
-  ],
-  "welding": [
-   "melt_process"
   ]
  },
  "keywords": {
@@ -225,6 +222,58 @@
   "market_cn": [
    "china",
    "中国"
+  ],
+  "ecommerce": [
+   "marketplace",
+   "amazon",
+   "楽天",
+   "rakuten",
+   "ec物販",
+   "ネットショップ",
+   "online shop"
+  ],
+  "subcontracting": [
+   "下請",
+   "受託加工",
+   "subcontract",
+   "contract manufacturing"
+  ],
+  "sole_proprietor": [
+   "個人事業",
+   "freelance",
+   "フリーランス",
+   "sole proprietor"
+  ],
+  "market_jp": [
+   "japan",
+   "日本",
+   "国内"
+  ],
+  "sheet_metal": [
+   "sheet metal",
+   "板金"
+  ],
+  "press_stamping": [
+   "stamping",
+   "press forming",
+   "プレス加工",
+   "金型"
+  ],
+  "welding": [
+   "welding",
+   "溶接"
+  ],
+  "machining": [
+   "machining",
+   "cnc",
+   "機械加工",
+   "切削"
+  ],
+  "job_shop": [
+   "prototype",
+   "試作",
+   "多品種少量",
+   "job shop"
   ]
  },
  "panel": [

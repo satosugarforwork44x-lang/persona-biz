@@ -13,7 +13,8 @@
   "K": "Intellectual property",
   "L": "Technology and competition",
   "M": "Market fit, feasibility and alternatives",
-  "N": "Turnaround and restructuring"
+  "N": "Turnaround and restructuring",
+  "O": "Small business and sole proprietors"
  },
  "personas": [
   {
@@ -41,7 +42,8 @@
     "B34",
     "B35",
     "B37",
-    "B41"
+    "B41",
+    "B54"
    ],
    "source": "MacMillan et al. 1985"
   },
@@ -138,7 +140,8 @@
     "B3",
     "B4",
     "B5",
-    "B35"
+    "B35",
+    "B54"
    ],
    "source": "Cooper & Kaplan 1988; Gilchrist & Himmelberg"
   },
@@ -289,7 +292,8 @@
     "B12",
     "B14",
     "B4",
-    "B2"
+    "B2",
+    "B54"
    ],
    "source": "Cooper & Slagmulder 1997 (target costing)"
   },
@@ -1870,6 +1874,179 @@
     "B46"
    ],
    "source": "Hambrick & D'Aveni 1988 †"
+  },
+  {
+   "id": "R085",
+   "group": "O",
+   "title": {
+    "ja": "経営者・店主（オーナー）",
+    "en": "Owner-manager (or sole proprietor)",
+    "de": "Inhaber (oder Einzelunternehmer)"
+   },
+   "weight": 3,
+   "scenes": [
+    "small_business"
+   ],
+   "stance": "decider",
+   "criteria": "Can I live on it, can I step away for a week, who takes over",
+   "likely_issues": [
+    "B59",
+    "B53",
+    "B55",
+    "B60"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R086",
+   "group": "O",
+   "title": {
+    "ja": "メインバンク・信用金庫の融資担当",
+    "en": "Main bank or credit union loan officer",
+    "de": "Kreditsachbearbeiter der Hausbank"
+   },
+   "weight": 3,
+   "scenes": [
+    "small_business"
+   ],
+   "stance": "decider",
+   "criteria": "Cash cycle, repayment capacity, personal guarantees, succession",
+   "likely_issues": [
+    "B60",
+    "B55",
+    "B46",
+    "B5"
+   ],
+   "source": "assumption (lending practice)"
+  },
+  {
+   "id": "R087",
+   "group": "O",
+   "title": {
+    "ja": "後継者（アトツギ）候補",
+    "en": "Successor candidate",
+    "de": "Nachfolgekandidat"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business"
+   ],
+   "stance": "target",
+   "criteria": "What I inherit (debt, guarantees, customers, people), and whether I can change it",
+   "likely_issues": [
+    "B55",
+    "B53",
+    "B57"
+   ],
+   "source": "SME Agency succession policy (2025)"
+  },
+  {
+   "id": "R088",
+   "group": "O",
+   "title": {
+    "ja": "主要取引先の購買担当",
+    "en": "Purchasing at the main customer",
+    "de": "Einkauf des Hauptkunden"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business"
+   ],
+   "stance": "target",
+   "criteria": "Price, delivery, continuity; how much of the supplier's sales we are",
+   "likely_issues": [
+    "B54",
+    "B56",
+    "B19"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R089",
+   "group": "O",
+   "title": {
+    "ja": "ベテラン職人・技能者",
+    "en": "Senior craftsman",
+    "de": "Erfahrener Facharbeiter"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business"
+   ],
+   "stance": "persuade",
+   "criteria": "Who learns what I know before I retire; are dissenting views heard",
+   "likely_issues": [
+    "B57",
+    "B53",
+    "B20",
+    "B44"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R090",
+   "group": "O",
+   "title": {
+    "ja": "税理士・会計担当",
+    "en": "Tax accountant",
+    "de": "Steuerberater"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Numbers sourced, owner's real pay, cash cycle, tax and invoice rules",
+   "likely_issues": [
+    "B59",
+    "B60",
+    "B3",
+    "B5"
+   ],
+   "source": "assumption (practice)"
+  },
+  {
+   "id": "R091",
+   "group": "O",
+   "title": {
+    "ja": "販売プラットフォーム（モール・アプリストア）",
+    "en": "Sales platform (marketplace, app store)",
+    "de": "Verkaufsplattform (Marktplatz, App-Store)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "startup",
+    "new_business"
+   ],
+   "stance": "guard",
+   "criteria": "Fees, ranking and account rules it can change alone",
+   "likely_issues": [
+    "B58"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R092",
+   "group": "O",
+   "title": {
+    "ja": "公的な中小企業支援（よろず支援拠点など）",
+    "en": "Public SME support (advisory centres)",
+    "de": "Öffentliche KMU-Beratung"
+   },
+   "weight": 1,
+   "scenes": [
+    "small_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Price negotiation under the Act on Fair Subcontracting, succession support, subsidies",
+   "likely_issues": [
+    "B56",
+    "B55",
+    "B57",
+    "B54"
+   ],
+   "source": "SME Agency; JFTC (2026)"
   }
  ]
 }

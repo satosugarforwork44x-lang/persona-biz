@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"
 python3 ../scripts/margin.py case.oem_rfq.example.json -o "$OUT/MARGIN.md"
 python3 ../scripts/ai_tco.py case.system.example.json -o "$OUT/TCO.md"
-for c in oem_rfq startup ma system turnaround; do
+for c in oem_rfq startup ma system turnaround small_business; do
   python3 ../scripts/score_case.py "case.$c.example.json" -o "$OUT/REVIEW.$c.md" --json "$OUT/review.$c.json"
 done
 python3 - <<'EOF'
@@ -203,6 +203,22 @@ ev52 = {i["code"]: i["evidence"] for i in score(pf, {"personas": roster})["issue
 assert "11 models cut" in ev52 and "variant cost not shown" in ev52, ev52
 assert any(u["code"] == "B52" for u in score(tc, {"personas": roster})["unknown"]), "outside-in: transfer estimate is a question"
 print("turnaround ok: one-offs, cost pace and deferral, liquidity cover, volume cut, paused development, rating grade")
+# small business and sole proprietors
+sb = json.load(open("case.small_business.example.json"))
+r = score(sb, {"personas": roster}); iss = {i["code"]: i["evidence"] for i in r["issues"]}
+assert {"B53", "B56", "B58", "B59", "B60"} <= set(iss) and not {"B54", "B55", "B57"} & set(iss), sorted(iss)
+assert "owner earns 931 per hour" in iss["B59"] and "89 days" not in iss["B60"] and "cash conversion cycle 89" not in iss["B60"]
+assert "longer than the 60 days" in iss["B60"], iss["B60"]
+ids = {c["id"] for c in r["tech_panel"]["concerns"]}
+assert {"JP-INVOICE", "JP-EC-LAW"} <= ids, ids
+sme = copy.deepcopy(sb); sme["facts"]["small"]["succession"] = {"owner_age": 68, "successor": None, "personal_guarantee": True}
+sme["facts"]["customers"] = {"top1_share": 0.45, "top3_share": 0.7}
+iss = {i["code"]: i["evidence"] for i in score(sme, {"personas": roster})["issues"]}
+assert "owner age 68" in iss["B55"] and "personal guarantee" in iss["B55"] and "largest customer 45%" in iss["B54"]
+nn = copy.deepcopy(sb); nn["facts"]["customers"] = {"top1_share": None, "top3_share": None, "note": "1,500 customers"}
+assert "customer shares not given (1,500 customers)" in {i["code"]: i["evidence"] for i in score(nn, {"personas": roster})["issues"]}["B54"], "null shares do not crash"
+assert not {"B20", "B57"} & {i["code"] for i in score(sb, {"personas": roster})["issues"]}, "no team checks for a sole proprietor"
+print("small business ok: key person, concentration, succession and guarantees, pass-through, platform, owner's hourly pay, cash cycle; JP invoice and EC rules")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

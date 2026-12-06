@@ -1,0 +1,71 @@
+{
+ "name": "Example: sole proprietor selling on a marketplace (fictional)",
+ "scene": "small_business",
+ "stage": "year 4",
+ "perspective": "inside",
+ "markets": [
+  "JP"
+ ],
+ "sources": {
+  "F1": {
+   "type": "document",
+   "text": "Fictional bookkeeping and marketplace reports"
+  }
+ },
+ "facts": {
+  "venture_type": "sole_proprietor",
+  "status": {
+   "checked": true,
+   "sources": [
+    "F1"
+   ],
+   "revenue": 1800,
+   "net_loss": 0
+  },
+  "technology": {
+   "tags": [
+    "ecommerce",
+    "sole_proprietor"
+   ]
+  },
+  "small": {
+   "key_person": {
+    "who": "owner",
+    "deputy": false,
+    "documented": false
+   },
+   "succession": {
+    "owner_age": 45,
+    "successor": null
+   },
+   "pass_through": {
+    "passed_share": 0.4
+   },
+   "workforce": {
+    "age_60_plus_share": 0.0,
+    "transfer_plan": null
+   }
+  },
+  "customers": {
+   "top1_share": 0.02,
+   "top3_share": 0.05
+  },
+  "channels": {
+   "top_channel": "one marketplace",
+   "top_channel_share": 0.85,
+   "unilateral_terms": true
+  },
+  "owner": {
+   "profit_annual": 3000000,
+   "hours_per_week": 62,
+   "target_hourly": 2000
+  },
+  "working_capital": {
+   "inventory_days": 75,
+   "receivable_days": 14,
+   "payable_days": 0,
+   "cash_days": 60
+  },
+  "signals": []
+ }
+}

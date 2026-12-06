@@ -48,3 +48,7 @@ Set `facts.venture_type`; the report names the typical traps to look at first. A
 ## turnaround
 
 A large company's recovery or restructuring plan (cost cuts, plant closures, portfolio pruning, partnerships). Checks B47–B51 (`turnaround.md`) plus B46 going concern (a speculative-grade rating puts it in doubt), B19 spec cuts, B20 dissent, B3/B5 sourced numbers, B44 technical concerns. Archetypes in group N: rating analyst, transformation office, Tier-1 supplier, union, product planner, dealers, plant towns, board.
+
+## small_business
+
+A small or medium firm (`venture_type: "sme"`) or a one-person business (`"sole_proprietor"`). Checks B53–B60 (`small_business.md`): key person, customer concentration, succession and personal guarantees, price pass-through, workforce age, platform dependence, owner's hourly pay, working capital. Team checks are skipped for sole proprietors. Archetypes in group O: owner, main bank, successor, main customer, senior craftsman, tax accountant, platform (guard), public SME support.
