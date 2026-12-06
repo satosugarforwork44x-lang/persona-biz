@@ -790,5 +790,80 @@
    },
    "notes": "Growth is cheap to buy and expensive to keep."
   }
+ },
+ "renewal": {
+  "note": "Thresholds for B83-B85 by product category (facts.product_category, else facts.industry.type). market_cycle_months is used when the case gives none. null switches a check off where it does not apply (age and youth awareness for B2B buyers).",
+  "default": {
+   "label": "Any product",
+   "cycle_ratio": 1.5,
+   "new_buyers_min": 0.2,
+   "age_gap": 10,
+   "youth_awareness": 0.5,
+   "market_cycle_months": null,
+   "source": "assumption: a review trigger, not an industry norm; replace with the category's own figures"
+  },
+  "consumer_electronics": {
+   "label": "Consumer electronics, cameras, smart-home devices",
+   "cycle_ratio": 1.5,
+   "new_buyers_min": 0.2,
+   "age_gap": 10,
+   "youth_awareness": 0.5,
+   "market_cycle_months": 12,
+   "source": "assumption: a review trigger, not an industry norm; replace with the category's own figures; leading brands launch yearly"
+  },
+  "home_appliances": {
+   "label": "Large and small home appliances",
+   "cycle_ratio": 1.5,
+   "new_buyers_min": 0.15,
+   "age_gap": 10,
+   "youth_awareness": 0.5,
+   "market_cycle_months": 24,
+   "source": "assumption: a review trigger, not an industry norm; replace with the category's own figures; long replacement cycles lower the share of first-time buyers"
+  },
+  "cosmetics": {
+   "label": "Cosmetics and personal care",
+   "cycle_ratio": 1.5,
+   "new_buyers_min": 0.25,
+   "age_gap": 8,
+   "youth_awareness": 0.5,
+   "market_cycle_months": 12,
+   "source": "assumption: a review trigger, not an industry norm; replace with the category's own figures"
+  },
+  "food_beverage": {
+   "label": "Packaged food and beverages",
+   "cycle_ratio": 1.5,
+   "new_buyers_min": 0.2,
+   "age_gap": 10,
+   "youth_awareness": 0.5,
+   "market_cycle_months": 6,
+   "source": "assumption: a review trigger, not an industry norm; replace with the category's own figures"
+  },
+  "software_app": {
+   "label": "Consumer software and apps",
+   "cycle_ratio": 2.0,
+   "new_buyers_min": 0.3,
+   "age_gap": 8,
+   "youth_awareness": 0.5,
+   "market_cycle_months": 3,
+   "source": "assumption: a review trigger, not an industry norm; replace with the category's own figures"
+  },
+  "automotive_vehicle": {
+   "label": "Passenger cars",
+   "cycle_ratio": 1.5,
+   "new_buyers_min": 0.15,
+   "age_gap": 10,
+   "youth_awareness": 0.5,
+   "market_cycle_months": 48,
+   "source": "assumption: a review trigger, not an industry norm; replace with the category's own figures; full model changes run about 5-7 years at established makers and markedly shorter at fast-cycle entrants"
+  },
+  "b2b_components": {
+   "label": "Industrial and B2B components",
+   "cycle_ratio": 1.5,
+   "new_buyers_min": 0.05,
+   "age_gap": null,
+   "youth_awareness": null,
+   "market_cycle_months": 36,
+   "source": "assumption: a review trigger, not an industry norm; replace with the category's own figures; buyers are accounts, so age and awareness by age do not apply"
+  }
  }
 }

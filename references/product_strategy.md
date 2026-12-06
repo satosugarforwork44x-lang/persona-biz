@@ -46,9 +46,32 @@ When both B84 and B85 hit, the product gap comes first: marketing cannot sell a 
 
 A product line inside a going company is not checked for the company's going concern (B46) unless `facts.status` is given.
 
+## Thresholds by product category
+
+Set `facts.product_category` (or `facts.industry.type`); the row in `examples/industries.json` → `renewal` replaces the defaults, and `facts.renewal_thresholds` overrides both for one case. `market_cycle_months` fills in when the case gives no market cycle (the report says so). `null` switches a check off where it does not apply.
+
+| Category | Cycle ratio | New buyers below | Age gap | Youth awareness below | Usual market cycle |
+|---|---|---|---|---|---|
+| default | 1.5 | 20 % | 10 years | half | — |
+| consumer_electronics | 1.5 | 20 % | 10 | half | 12 months |
+| home_appliances | 1.5 | 15 % | 10 | half | 24 |
+| cosmetics | 1.5 | 25 % | 8 | half | 12 |
+| food_beverage | 1.5 | 20 % | 10 | half | 6 |
+| software_app | 2.0 | 30 % | 8 | half | 3 |
+| automotive_vehicle | 1.5 | 15 % | 10 | half | 48 |
+| b2b_components | 1.5 | 5 % | off | off | 36 |
+
+All are assumptions (review triggers), not industry norms.
+
+## Outside-in
+
+Reviewing another company from public information: sourcing paths are rarely public, so B82 becomes a question unless a path is given. A company with few buyers in common but a channel plan of its own (Fujifilm's skincare entry by mail order) is not flagged on overlap; the plan is named for the reviewer to check. Missing capabilities are listed under B81 for context and judged under B82. A company that has already failed (B46) gets the options for what is left, not a marketing plan.
+
+Real cases run in testing (public information, not committed): an action-camera maker behind rivals on specification at the price (B85, declining: product gap first, then licensing and supplying rivals); a robot-vacuum maker with a two-year cycle against rivals' yearly launches that went into a pre-packaged Chapter 11 (B46 knock-out, options for what is left); an appliance maker's car project without a dealer channel that was cancelled after no buyer was found (B81, B82); a film maker's skincare entry by mail order on its own collagen and nano technology (fit strong, no issue).
+
 ## Limits
 
-- Thresholds (30 % overlap, 1.5 × cycle, 20 % new buyers, 10 years, half the awareness) are review triggers, not industry norms. Replace them with the category's own figures where known.
+- Thresholds are review triggers, not industry norms. Replace them with the category's own figures where known.
 - Brand licensing needs quality control in the contract; without it the brand erodes (Keller 1993).
 - Specification and price indices are your own teardown and price research; state the source.
 

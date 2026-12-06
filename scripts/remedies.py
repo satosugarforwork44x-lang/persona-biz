@@ -120,7 +120,7 @@ def options(res: dict, case: dict) -> dict:
     blunt_extra = []
     ps = product_strategy.judge(case)  # options follow confirmed findings only, not facts that are merely missing
     shown = {c for c, (hit, _) in ps.items() if hit is True}
-    if "marketing" in scenes:  # an existing product losing sales in a market that is still there
+    if "marketing" in scenes and not res.get("going_concern_failed"):  # a product losing sales in a market still there; a failed company's options are about what is left
         gap, renew = "B85" in shown, "B84" in shown
         line = [
             {"option": "Close the product gap first", "why": "Shorten the model cycle on a shared platform or with an ODM partner; match rivals' specification at the price, or price for the gap.",

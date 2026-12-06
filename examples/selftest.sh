@@ -409,6 +409,20 @@ assert any(p["group"] == "W" for p in r["selection"]["cast"])
 y = copy.deepcopy(mk); y["facts"]["rivals"] = [{"cycle_months": 30, "spec_index": 1.0, "price_index": 1.0}]
 oy = [o["option"] for o in score_case.score(y, roster)["remedies"]["strategic"]]
 assert oy[0] == "Reach new buyers where they look", oy
+# thresholds by product category: B2B buyers are accounts (no age checks); the category gives the market cycle
+b2b = {"product_category": "b2b_components", "customer_base": {"new_customer_share": 0.08, "buyer_median_age": 58, "market_median_age": 40}}
+assert product_strategy.customer_renewal(b2b)[0] is False, product_strategy.customer_renewal(b2b)
+assert product_strategy.customer_renewal(dict(b2b, product_category="consumer_electronics"))[0] is True
+car = {"product_category": "automotive_vehicle", "product_cycle": {"own_cycle_months": 84, "pipeline_count": 2}}
+h = product_strategy.product_cycle(car)
+assert h[0] and "usual for automotive_vehicle" in h[1], h
+assert product_strategy.product_cycle(dict(car, renewal_thresholds={"cycle_ratio": 2.0}))[0] is False
+# outside-in: sourcing paths are not public, so B82 is a question; low overlap with a channel plan is not a misfit
+oi = {"fit": {"channel_to_target": False, "channel_plan": "own mail order", "customer_overlap": 0.05, "capabilities": {"missing": [{"name": "marketing team", "kind": "team"}]}}}
+assert product_strategy.sourcing(oi, outside_in=True)[0] is None and product_strategy.company_fit(oi)[0] is False
+# a failed company gets no marketing plan, only what is left
+fl = copy.deepcopy(mk); fl["facts"]["status"] = {"checked": True, "default": True}
+assert "Close the product gap first" not in [o["option"] for o in score_case.score(fl, roster)["remedies"]["strategic"]]
 print("scenes ok: fit (channel, overlap, brand), sourcing (license in, buy, partner, build), one-hit product; marketing: product gap first, IP licensing, ageing base said plainly")
 PY
 python3 ../scripts/check_repo.py

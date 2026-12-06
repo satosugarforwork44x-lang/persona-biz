@@ -16,6 +16,8 @@ references/product_strategy.md.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from statistics import median
 
 OVERLAP = 0.3  # less than 30 % of target buyers already buy from the company (assumption)
@@ -24,6 +26,24 @@ NEW_BUYERS = 0.2  # less than 20 % of sales from first-time buyers (assumption)
 AGE_GAP = 10  # buyers' median age 10 or more years above the market's (assumption)
 YOUTH_AWARENESS = 0.5  # awareness in the youngest cohort below half that in the oldest (assumption)
 PATHS = ("build", "buy", "partner", "license_in", "hire")
+CATALOGUE = Path(__file__).resolve().parent.parent / "examples" / "industries.json"
+
+
+def thresholds(f: dict) -> dict:
+    """Thresholds for B83-B85: built-in defaults, then the product category's row in the catalogue
+    (facts.product_category, else facts.industry.type), then facts.renewal_thresholds."""
+    t = {"cycle_ratio": CYCLE, "new_buyers_min": NEW_BUYERS, "age_gap": AGE_GAP, "youth_awareness": YOUTH_AWARENESS,
+         "market_cycle_months": None, "category": "default"}
+    try:
+        cat = json.loads(CATALOGUE.read_text(encoding="utf-8")).get("renewal", {})
+    except (OSError, ValueError):
+        cat = {}
+    key = f.get("product_category") or (f.get("industry") or {}).get("type")
+    row = cat.get(key) if key in cat and key != "note" else None
+    if row:
+        t.update({k: v for k, v in row.items() if k in t}, category=key)
+    t.update({k: v for k, v in (f.get("renewal_thresholds") or {}).items() if k in t})
+    return t
 
 
 def company_fit(f: dict) -> tuple[bool | None, str]:
@@ -35,20 +55,23 @@ def company_fit(f: dict) -> tuple[bool | None, str]:
     why = []
     if fit.get("channel_to_target") is False and not fit.get("channel_plan"):
         why.append("no sales channel (commercial route) to the target buyers and no plan to get one")
-    ov = fit.get("customer_overlap")
+    ov, note = fit.get("customer_overlap"), []
     if ov is not None and ov < OVERLAP and fit.get("channel_to_target") is not True:
-        why.append(f"only {ov:.0%} of target buyers already buy from us: we start like a newcomer, without a newcomer's speed")
+        if fit.get("channel_plan"):  # few buyers in common is a newcomer's start, workable with a channel of its own
+            note.append(f"only {ov:.0%} of target buyers already buy from us; the channel plan ({fit['channel_plan']}) has to carry it")
+        else:
+            why.append(f"only {ov:.0%} of target buyers already buy from us: we start like a newcomer, without a newcomer's speed")
     if fit.get("brand_fit") is False:
         why.append("the brand does not carry over (or would be harmed)")
     if fit.get("decision_maker_reachable") is False:
         why.append("we do not reach the person who decides the purchase")
     miss = (fit.get("capabilities") or {}).get("missing") or []
-    if miss:
-        why.append(f"capabilities missing: {', '.join(c if isinstance(c, str) else c.get('name', '?') for c in miss)}")
-    return bool(why), "; ".join(why) or "channel, customers, brand and capabilities fit the company"
+    if miss:  # missing capabilities are B82's question (how to source them); listed here for context only
+        note.append(f"capabilities to source (B82): {', '.join(c if isinstance(c, str) else c.get('name', '?') for c in miss)}")
+    return bool(why), "; ".join(why + note) or "channel, customers, brand and capabilities fit the company"
 
 
-def sourcing(f: dict) -> tuple[bool | None, str]:
+def sourcing(f: dict, outside_in: bool = False) -> tuple[bool | None, str]:
     """B82: every missing capability has a path (build, buy, partner, license in, hire) with time and cost,
     and the path is quicker than the market window."""
     fit = f.get("fit") or {}
@@ -59,6 +82,8 @@ def sourcing(f: dict) -> tuple[bool | None, str]:
         return False, "no missing capability listed"
     why = []
     window = fit.get("window_months")
+    if outside_in and not any(isinstance(c, dict) and c.get("path") for c in miss):
+        return None, "sourcing paths are not public: ask how each missing capability will be obtained, and by when"
     for c in miss:
         c = {"name": c} if isinstance(c, str) else c
         path = c.get("path")
@@ -100,10 +125,13 @@ def product_cycle(f: dict) -> tuple[bool | None, str]:
     pc = f.get("product_cycle") or {}
     if not pc:
         return None, "product cycle not described (own and market cycle, follow-on products, platform reuse)"
-    why = []
+    why, t = [], thresholds(f)
     own, mkt = pc.get("own_cycle_months"), pc.get("market_cycle_months")
-    if own and mkt and own > CYCLE * mkt:
-        why.append(f"own cycle {own} months against the market's {mkt}: each model arrives older than the rivals'")
+    note = ""
+    if mkt is None and t["market_cycle_months"]:
+        mkt, note = t["market_cycle_months"], f" (usual for {t['category']}; give the market's own figure)"
+    if own and mkt and own > t["cycle_ratio"] * mkt:
+        why.append(f"own cycle {own} months against the market's {mkt}{note}: each model arrives older than the rivals'")
     if pc.get("pipeline_count") == 0:
         why.append("no follow-on product in the pipeline: one hit, then nothing to sell")
     if pc.get("platform_reuse") is False:
@@ -116,18 +144,18 @@ def customer_renewal(f: dict) -> tuple[bool | None, str]:
     cb = f.get("customer_base") or {}
     if not cb:
         return None, "buyer base not described (share of first-time buyers, buyers' and market's median age, awareness by age)"
-    why = []
+    why, t = [], thresholds(f)
     nb = cb.get("new_customer_share")
-    if nb is not None and nb < NEW_BUYERS:
+    if nb is not None and t["new_buyers_min"] is not None and nb < t["new_buyers_min"]:
         why.append(f"first-time buyers {nb:.0%} of sales: growth comes from new and light buyers, not from loyalty")
     ba, ma = cb.get("buyer_median_age"), cb.get("market_median_age")
-    if ba and ma and ba - ma >= AGE_GAP:
+    if ba and ma and t["age_gap"] is not None and ba - ma >= t["age_gap"]:
         why.append(f"buyers' median age {ba} against the market's {ma}: the base ages out")
     aw = cb.get("awareness_by_age") or {}
-    if len(aw) >= 2:
+    if len(aw) >= 2 and t["youth_awareness"] is not None:
         ks = sorted(aw, key=lambda k: int(str(k).split("-")[0].rstrip("+")))
         young, old = aw[ks[0]], aw[ks[-1]]
-        if old and young < YOUTH_AWARENESS * old:
+        if old and young < t["youth_awareness"] * old:
             why.append(f"awareness {young:.0%} among {ks[0]} against {old:.0%} among {ks[-1]}: young buyers do not think of the brand")
     return bool(why), "; ".join(why) or "new buyers coming in at the market's age"
 
@@ -138,9 +166,9 @@ def cadence(f: dict) -> tuple[bool | None, str]:
     own = f.get("own_product") or {}
     if not rv or not own:
         return None, "rivals' model-change cycle, price and specification not compared"
-    why = []
+    why, t = [], thresholds(f)
     cyc = [r["cycle_months"] for r in rv if r.get("cycle_months")]
-    if cyc and own.get("cycle_months") and own["cycle_months"] > CYCLE * median(cyc):
+    if cyc and own.get("cycle_months") and own["cycle_months"] > t["cycle_ratio"] * median(cyc):
         why.append(f"model change every {own['cycle_months']} months against rivals' {median(cyc):g}")
     spec = [r["spec_index"] for r in rv if r.get("spec_index") is not None]
     price = [r["price_index"] for r in rv if r.get("price_index") is not None]
@@ -153,4 +181,4 @@ def cadence(f: dict) -> tuple[bool | None, str]:
 
 def judge(case: dict) -> dict[str, tuple[bool | None, str]]:
     f = case.get("facts") or {}
-    return {"B81": company_fit(f), "B82": sourcing(f), "B83": product_cycle(f), "B84": customer_renewal(f), "B85": cadence(f)}
+    return {"B81": company_fit(f), "B82": sourcing(f, case.get("perspective") == "outside_in"), "B83": product_cycle(f), "B84": customer_renewal(f), "B85": cadence(f)}

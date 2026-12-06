@@ -3,16 +3,40 @@
  "scene": "new_business",
  "stage": "gate 1 (idea screening)",
  "perspective": "inside",
- "markets": ["JP", "US"],
+ "markets": [
+  "JP",
+  "US"
+ ],
  "sources": {
-  "F1": {"type": "document", "text": "Fictional internal screening memo"},
-  "F2": {"type": "interview", "text": "Interviews with consumer electronics buyers (fictional)", "n": 8},
-  "A1": {"type": "assumption", "text": "Market window before large platforms enter"}
+  "F1": {
+   "type": "document",
+   "text": "Fictional internal screening memo"
+  },
+  "F2": {
+   "type": "interview",
+   "text": "Interviews with consumer electronics buyers (fictional)",
+   "n": 8
+  },
+  "A1": {
+   "type": "assumption",
+   "text": "Market window before large platforms enter"
+  }
  },
  "facts": {
-  "customer_evidence": ["F2: 5 of 8 buyers asked for an app with sleep scores before hardware specifications"],
-  "unit_economics": {"price": 24000, "price_source": "A1", "unit_cost": 15500, "volume": 30000},
-  "unit": {"sponsor": "head of the new-business office", "kill_criteria": null, "uses_parent_assets": true},
+  "customer_evidence": [
+   "F2: 5 of 8 buyers asked for an app with sleep scores before hardware specifications"
+  ],
+  "unit_economics": {
+   "price": 24000,
+   "price_source": "A1",
+   "unit_cost": 15500,
+   "volume": 30000
+  },
+  "unit": {
+   "sponsor": "head of the new-business office",
+   "kill_criteria": null,
+   "uses_parent_assets": true
+  },
   "fit": {
    "channel_to_target": false,
    "channel_plan": null,
@@ -20,14 +44,40 @@
    "brand_fit": false,
    "decision_maker_reachable": false,
    "window_months": 18,
-   "capabilities": {"missing": [
-    {"name": "consumer app and sleep algorithm", "kind": "technology", "build_months": 30},
-    {"name": "retail and e-commerce channel", "kind": "channel"},
-    {"name": "optical heart-rate patent family held by a third party", "kind": "patent", "blocking_ip": true},
-    {"name": "low-power sensor module", "kind": "technology", "core": true, "build_months": 9}
-   ]}
+   "capabilities": {
+    "missing": [
+     {
+      "name": "consumer app and sleep algorithm",
+      "kind": "technology",
+      "build_months": 30
+     },
+     {
+      "name": "retail and e-commerce channel",
+      "kind": "channel"
+     },
+     {
+      "name": "optical heart-rate patent family held by a third party",
+      "kind": "patent",
+      "blocking_ip": true
+     },
+     {
+      "name": "low-power sensor module",
+      "kind": "technology",
+      "core": true,
+      "build_months": 9
+     }
+    ]
+   }
   },
-  "product_cycle": {"own_cycle_months": 36, "market_cycle_months": 12, "pipeline_count": 0, "platform_reuse": false},
-  "review": {"dissent_recorded": false}
+  "product_cycle": {
+   "own_cycle_months": 36,
+   "market_cycle_months": 12,
+   "pipeline_count": 0,
+   "platform_reuse": false
+  },
+  "review": {
+   "dissent_recorded": false
+  },
+  "product_category": "consumer_electronics"
  }
 }
