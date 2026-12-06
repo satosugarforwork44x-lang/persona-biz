@@ -52,3 +52,7 @@ A signal marked `"confirmed": true` records something that already happened (a d
 ## Burden of proof for technology claims
 
 For `deep_tech` (B37–B41) and `hardware` (B37, B39–B42), an open technology or feasibility question counts as −0.5 instead of 0, and the dimension is rated `weak` or `critical` instead of `unknown`. The company claims the edge; until an independent benchmark against the strongest production alternative exists and the application's need for the key parameter is shown, the edge is unproven. Benchmarks the company ran itself are proxies: `benchmark` signals clear B37 or B38 only when independent (`technology.md`).
+
+## Report order
+
+The report opens with the overall verdict and **In short** (the three issues that decide it, a failed going concern first; the three questions to ask first; the strongest dimension), then the cast (`cast.md`), the evaluation, issues and questions. Everything else (assumptions, signals, alternatives, demand and trade-area tables, technical panel, passes, OEM margin, worksheet) goes to the appendix.

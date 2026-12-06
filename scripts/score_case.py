@@ -25,6 +25,7 @@ from margin import analyse as margin_analyse  # noqa: E402
 import tech_panel  # noqa: E402
 import demand_model  # noqa: E402
 import local_business  # noqa: E402
+import cast as cast_mod  # noqa: E402
 
 SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
 TITLES = {
@@ -98,6 +99,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
+    "sme": ["B55", "B53", "B54", "B56", "B60"], "sole_proprietor": ["B59", "B58", "B60", "B53"],
     "software": ["B46", "B36", "B45", "B30", "B8", "B16"], "service": ["B46", "B36", "B3", "B20"],
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
@@ -175,6 +177,53 @@ OLD_WORKFORCE = 0.3  # share of staff aged 60+ (assumption)
 TOP_CHANNEL = 0.5  # share of sales through one platform (assumption)
 MAX_HOURS = 60  # owner's weekly hours (assumption)
 CCC_LIMIT = 90  # cash conversion cycle in days (assumption)
+# Checks that only make sense for some businesses: applied when the profile fits or the facts are given.
+# Words that suggest a gated-out check may matter after all: the case text mentions it but the facts that open the gate are missing.
+GATE_HINTS = {
+    "B61": r"birth|population|catchment|enrol|出生|人口|学区|園児|檀家|利用者数",
+    "B62": r"closures? of (?:local|nearby)|local providers|閉園|廃寺|統廃合|事業所数",
+    "B66": r"\bstores?\b|shop front|footfall|walk-in|店舗|立地|駅前|商圏|幹線道路|駐車場",
+    "B63": r"insurance fee|public price|fee schedule|reimburse|公定価格|介護報酬|障害福祉報酬|給付費|委託料|運営費補助|施設型給付",
+    "B67": r"part-time|staffing|wage add-on|carer|nursery teacher|パート|非常勤|処遇改善|配置基準|保育士|介護職",
+    "B64": r"incident|complaint|sanction|rumou?r|事故|苦情|行政処分|指導監査|評判|うわさ",
+    "B65": r"family|heir|hereditary|owner pay|offering|同族|世襲|家族|役員報酬|お布施|賽銭",
+    "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
+}
+
+
+def gate_hints(case: dict, gated: set) -> list[dict]:
+    """Gated-out checks whose subject the case text mentions: the profile may be incomplete."""
+    def strings(x):  # values only: key names and links are not evidence
+        if isinstance(x, dict):
+            for v in x.values():
+                yield from strings(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from strings(v)
+        elif isinstance(x, str) and not x.startswith(("http://", "https://")):
+            yield x
+    text = "\n".join(strings({k: v for k, v in case.items() if k not in ("cast", "exclude_roster")}))
+    out = []
+    for code in sorted(gated):
+        pat = GATE_HINTS.get(code)
+        m = re.search(pat, text, re.I) if pat else None
+        if m:
+            out.append({"code": code, "title": TITLES[code], "word": m.group(0)})
+    return out
+
+
+GATES = {
+    "B61": lambda pr, c: pr["local"] or g(c, "facts.demand") is not None or (pr["small"] and pr["venture_type"] != "sole_proprietor"),
+    "B62": lambda pr, c: pr["local"] or g(c, "facts.demand.market") is not None,
+    "B66": lambda pr, c: pr["local"] or g(c, "facts.location") is not None,
+    "B63": lambda pr, c: pr["public_funding"] or g(c, "facts.funding_mix") is not None,
+    "B67": lambda pr, c: pr["public_funding"] or g(c, "facts.labour") is not None,
+    "B64": lambda pr, c: pr["welfare"] or pr["religious"] or pr["public_funding"] or g(c, "facts.governance") is not None,
+    "B65": lambda pr, c: pr["family"] or pr["religious"] or g(c, "facts.owner_comp") is not None,
+    **{k: (lambda pr, c: pr["tech"]) for k in ("B37", "B38", "B39", "B40", "B41", "B42", "B43", "B45")},
+    "B15": lambda pr, c: pr["hardware"] or pr["oem"] or g(c, "facts.supply") is not None or bool(g(c, "facts.single_source")),
+    "B44": lambda pr, c: pr["tech"] or bool(g(c, "facts.technology.tags")) or bool(c.get("markets") or g(c, "facts.markets")),
+}
 SOLO_SKIP = {"B6", "B19", "B20", "B23", "B57", "B65"}  # team, dissent and workforce checks do not apply to a one-person business
 LOSS_TO_REVENUE = 10.0  # net loss above 10x revenue puts going concern in doubt (assumption)
 OVERSHOOT = 3.0  # ours better than the need by more than this factor = overshoot (assumption, after Bower & Christensen 1995)
@@ -602,15 +651,19 @@ def score(case: dict, roster: dict) -> dict:
     m = margin_analyse(case) if "oem" in scenes and g(case, "oem.requirements") else None
     exclude = set(case.get("exclude_roster", []))
     has_ai = case.get("ai") is not None
-    cast = [p for p in roster["personas"] if p["id"] not in exclude and
-            (any(sc in p["scenes"] for sc in scenes) or (has_ai and p.get("ai_only")))
-            and (not p.get("ai_only") or has_ai or "system" in scenes)]
+    solo = g(case, "facts.venture_type") == "sole_proprietor"
+    prof = cast_mod.profile(case)
+    gated = {c for c, gate in GATES.items() if not gate(prof, case)}
+    applicable = {c for c in TITLES if (any(sc in APPLIES[c] for sc in scenes) or (c in AI_CODES and has_ai))
+                  and not (solo and c in SOLO_SKIP) and c not in gated}
+    selection = cast_mod.choose(case, [p for p in roster["personas"] if p["id"] not in exclude], applicable)
+    cast = list(selection["cast"])
     panel = tech_panel.derive(case)
     cast += [p for p in panel["panel"] if p["id"] not in exclude]  # technical panel joins every scene its concerns touch
     res = rules(case, m)
     issues, passed = [], []
     for code, (hit, evid) in res.items():
-        if g(case, "facts.venture_type") == "sole_proprietor" and code in SOLO_SKIP:
+        if (g(case, "facts.venture_type") == "sole_proprietor" and code in SOLO_SKIP) or code in gated:
             continue
         if not any(sc in APPLIES[code] for sc in scenes) and not (code in AI_CODES and case.get("ai") is not None):
             continue
@@ -654,7 +707,8 @@ def score(case: dict, roster: dict) -> dict:
     out = {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
             "unknown": unknown, "perspective": case.get("perspective", "inside"),
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type"),
-            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
+            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
+            "groups": roster.get("groups", {}), "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
     st = g(case, "facts.status") or {}
     out["evaluation"]["overall"] = overall(out["evaluation"], failed, st.get("business_transferred_to"),
@@ -733,6 +787,29 @@ def evaluate(res: dict) -> dict:
     return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
 
 
+def summary(res: dict) -> list[str]:
+    """Three things that decide it, three questions to ask first, the strongest point: read before the tables."""
+    ev = res.get("evaluation") or {}
+    top = sorted(res["issues"], key=lambda i: (i["code"] != "B46", -i["score"]))[:3]
+    unknown = {u["code"]: u for u in res["unknown"]}
+    asks = [unknown[c] for c in ev.get("swing", []) if c in unknown][:3] or res["unknown"][:3]
+    out = ["## In short", ""]
+    if top:
+        out.append("**What decides it**")
+        out += [f"{n}. {i['title']} ({i['code']}): {i['evidence'][:180]}{'…' if len(i['evidence']) > 180 else ''}" for n, i in enumerate(top, 1)]
+    else:
+        out.append("**What decides it**: no issue confirmed from the information given; the questions below decide it.")
+    if asks:
+        out += ["", "**Ask first**"] + [f"{n}. {u['title']} ({u['code']})" for n, u in enumerate(asks, 1)]
+    if res.get("gate_hints"):
+        out += ["", "**Left out, but the text mentions it**: " + "; ".join(f"{h['title']} ({h['code']}, \"{h['word']}\")" for h in res["gate_hints"])
+                + ". These checks were not applied because the facts that open them are missing; add them (references/cast.md) or confirm they do not matter."]
+    if ev.get("strongest"):
+        out += ["", f"**Strongest**: {ev['strongest']['dimension']} ({ev['strongest']['rating']})."]
+    out += ["", f"{len(res['issues'])} issues, {len(res['unknown'])} questions and {len(res['passed'])} passes in total; details in the appendix.", ""]
+    return out
+
+
 CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation")
 
 
@@ -768,16 +845,23 @@ def to_md(res: dict, case: dict, lang: str) -> str:
            *([f"Venture type `{res['venture_type']}`: typical traps to look at first: {', '.join(TYPE_TRAPS.get(res['venture_type'], []))} (references/scenes.md).", ""] if res.get("venture_type") else []),
            *(["## Overall", "", f"**{res['evaluation']['overall']['verdict']}** — {res['evaluation']['overall']['text']} Reason: {res['evaluation']['overall']['reason']}", ""]
              if res.get("evaluation", {}).get("overall") else []),
-           "## Assumptions", "", "| Assumption | Value | Status |", "|---|---|---|",
+           *summary(res),
+           *([cast_mod.to_md(res["selection"], res.get("groups", {}), lang)] if res.get("selection") else [])]
+    assumptions = ["## Assumptions", "", "| Assumption | Value | Status |", "|---|---|---|",
            "| weights | decider/target 3, reviewer 2, peripheral 1 (roster) | assumption (persona-weighted priority, after Pruitt & Grudin 2003) |",
            "| use / risk | guard personas count as risk | assumption |",
            "| missing information | counts as a hit for gate issues | rule (references/issues.md) |",
            "| B16 threshold | promotion share ≥ 30 % | assumption |"]
     if res["margin"]:
-        out.append(f"| capability required | Cpk ≥ {res['margin']['cpk_required']} | from the case (customer requirement) or assumption |")
+        assumptions.append(f"| capability required | Cpk ≥ {res['margin']['cpk_required']} | from the case (customer requirement) or assumption |")
+    if res.get("local_thresholds"):
+        th, origin = res["local_thresholds"]
+        for k, v in th.items():
+            if k in origin:
+                assumptions.append(f"| {k} (local business) | {v} | set by {origin[k]} (default {local_business.DEFAULTS[k]}) |")
     for sid, s in case.get("sources", {}).items():
         if isinstance(s, dict) and s.get("type") == "assumption":
-            out.append(f"| {sid} | {s.get('text', '')} | assumption |")
+            assumptions.append(f"| {sid} | {s.get('text', '')} | assumption |")
     ev = res.get("evaluation") or {}
     if ev.get("dimensions"):
         out += ["", "## Evaluation", "",
@@ -802,6 +886,7 @@ def to_md(res: dict, case: dict, lang: str) -> str:
         out += [f"| {u['code']} | {u['title']} | {u['score']} | {len(u['personas'])} | "
                 + ("; ".join(f"{sg.get('reading', '')} ({sg.get('source', '')})" for sg in by_code.get(u["code"], [])) or "-") + " |"
                 for u in res["unknown"]]
+    out += ["", "---", "", "# Appendix: details behind the summary", ""] + assumptions
     if res["signals"]:
         out += ["", f"## Signals ({len(res['signals'])}; inferences, not facts)", "",
                 "| Kind | Observation | Date | Source | Reading | Lean | Strength | Codes |", "|---|---|---|---|---|---|---|---|"]
