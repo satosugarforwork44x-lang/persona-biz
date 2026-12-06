@@ -19,6 +19,12 @@ LEAD = 12  # a major decision (closure, sale, capital) taking more than 12 month
 SUNK = ("already invested", "already spent", "sunk", "national", "policy", "strategic industry", "これまでの投資", "国策", "日の丸", "撤退できない")
 
 
+def talent_outflow(f: dict) -> str:
+    """Where the engineers went (facts.talent_outflow: [{to, field, count, source}]), as one phrase; '' if not given."""
+    rows = [r for r in (f.get("talent_outflow") or []) if isinstance(r, dict) and r.get("to")]
+    return ", ".join(f"{r['to']}" + (f" ({r['field']})" if r.get("field") else "") + (f" ×{r['count']}" if r.get("count") else "") for r in rows)
+
+
 def judge(case: dict) -> dict[str, tuple[bool | None, str]]:
     pb = (case.get("facts") or {}).get("public_backing")
     if pb is None:
@@ -38,6 +44,10 @@ def judge(case: dict) -> dict[str, tuple[bool | None, str]]:
     j = " ".join(pb.get("justification") or []) if isinstance(pb.get("justification"), list) else (pb.get("justification") or "")
     if any(w in j.lower() for w in SUNK):
         why.append(f"continuation justified by money already spent or by policy ('{j[:80]}'), not by the next investment's return")
+    out = talent_outflow((case.get("facts") or {}))
+    if why and out:  # paid for with public money, captured elsewhere: a spillover for the country, a loss for the company
+        why.append(f"know-how trained with public money is leaving with the engineers ({out}): it may live on in the country, "
+                   "but the company that was funded to hold it no longer does")
     if why:
         return {"B86": (True, "; ".join(why))}
     if losing and no_exit is False:

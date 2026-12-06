@@ -444,6 +444,10 @@ assert any(p["id"] in ("R134", "R135") for p in rp["selection"]["cast"])
 assert "B63" not in {i["code"] for i in rp["issues"] + rp["unknown"]}, "a state owner is not public fee revenue"
 ok = copy.deepcopy(pbc); ok["facts"]["public_backing"].update(exit_date="2027-03", decision_lead_months=6, justification="return on the next round")
 assert public_backing.judge(ok)["B86"][0] is False
+to = copy.deepcopy(pbc); to["facts"]["talent_outflow"] = [{"to": "carmaker A", "field": "in-car displays"}, {"to": "chemical maker B", "field": "printed solar cells"}]
+rt = score_case.score(to, roster)
+assert "carmaker A" in public_backing.judge(to)["B86"][1] and any("leaves for nothing" in b for b in rt["remedies"]["blunt"])
+assert rt["remedies"]["strategic"][0]["option"].startswith("Sell or license the technology"), rt["remedies"]["strategic"][:1]
 print("scenes ok: fit (channel, overlap, brand), sourcing (license in, buy, partner, build), one-hit product; marketing: product gap first, IP licensing, ageing base said plainly")
 PY
 python3 ../scripts/check_repo.py

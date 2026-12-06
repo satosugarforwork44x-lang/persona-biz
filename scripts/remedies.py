@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import business_model
 import product_strategy
+import public_backing
 
 # Remedy by issue code: what to do about that specific weakness.
 FIX = {
@@ -216,10 +217,20 @@ def options(res: dict, case: dict) -> dict:
             pub = pub[2:]
         strategic = pub + [o for o in strategic if o["option"] not in {x["option"] for x in pub}]
         blunt_extra.insert(0, "Public money that cannot say no is a soft budget: the losses no longer stop the spending, so someone has to set the date when they will.")
+    gone = public_backing.talent_outflow(f)
+    if gone:  # the capability walks out of the door: what is not sold or licensed now leaves for free
+        blunt_extra.append(f"The know-how is leaving with the engineers ({gone}); what is not sold or licensed now leaves for nothing.")
+        lic = [o for o in strategic if o["option"].startswith(("Sell or license the technology", "License or sell the technology", "License the technology"))]
+        if lic:
+            strategic = lic[:1] + [o for o in strategic if o is not lic[0]]
+        else:
+            strategic = [{"option": "Sell or license the technology while it is worth something", "why": "Technology, patents and teams lose value as the people who hold it leave; a licence or sale to a maker with volume saves what can be saved, and a team transfer can keep people together.",
+                          "when": "engineers are already leaving for other makers"}] + strategic
     blunt += blunt_extra
     return {"state": state, "trajectory": t, "strategic": strategic, "fixes": fixes, "blunt": blunt,
             "sourcing": product_strategy.recommend_paths(f),
-            "worker": WORKER if me.get("role") == "worker" else []}
+            "worker": (WORKER + ([("Others are already hiring your field", f"Engineers have moved to {gone}; your skills are priced in that market, not only by your employer.")] if gone else []))
+                      if me.get("role") == "worker" else []}
 
 
 def to_md(o: dict, case: dict) -> str:
