@@ -1,5 +1,5 @@
 {
- "note": "Business types whose demand follows public statistics. price: public (set by the state), insurance (care or medical fee schedule), subsidy_fee (subsidy plus capped fee), market, donation. reputation: how word of mouth, incidents and the operator's conduct move demand. buzz: whether media attention matters (core only for tourism). Values marked assumption or practitioner estimate need local checking.",
+ "note": "Business types whose demand follows public statistics. price: public (set by the state), insurance (care or medical fee schedule), subsidy_fee (subsidy plus capped fee), market, donation. reputation: how word of mouth, incidents and the operator's conduct move demand. buzz: whether media attention matters (core only for tourism). Values marked assumption or practitioner estimate need local checking. thresholds: optional overrides of the local_business defaults for this business type (keys as in local_business.DEFAULTS). sector_margin: the sector's average margin for B67, with sector_margin_source; left empty until taken from the latest official survey.",
  "types": {
   "kindergarten_or_kodomoen": {
    "driver": "births in the catchment",
@@ -13,7 +13,8 @@
     "MHLW vital statistics",
     "MEXT School Basic Survey"
    ],
-   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)",
+   "sector_margin_source": "CFA survey of kindergarten and childcare business conditions (latest)"
   },
   "nursery": {
    "driver": "births in the catchment x dual-income rate",
@@ -27,7 +28,8 @@
     "MHLW vital statistics",
     "CFA childcare statistics"
    ],
-   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)",
+   "sector_margin_source": "CFA survey of kindergarten and childcare business conditions (latest)"
   },
   "after_school_club": {
    "driver": "children aged 6-11 x dual-income rate",
@@ -40,7 +42,8 @@
    "sources": [
     "Children and Families Agency after-school club survey (2026)"
    ],
-   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)",
+   "sector_margin_source": "CFA after-school club survey; few operators publish accounts"
   },
   "kids_play_facility": {
    "driver": "children aged 0-12 within drive time",
@@ -66,7 +69,8 @@
     "MHLW care fee revisions",
     "TSR care-business bankruptcies"
    ],
-   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)",
+   "sector_margin_source": "MHLW survey of long-term care business conditions, by service (latest)"
   },
   "home_care": {
    "driver": "population 75+ living at home x certification rate",
@@ -79,7 +83,8 @@
    "sources": [
     "TSR (2025: 91 home-care bankruptcies)"
    ],
-   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)",
+   "sector_margin_source": "MHLW survey of long-term care business conditions, by service (latest)"
   },
   "rehabilitation_outpatient": {
    "driver": "population 65+ x post-acute and chronic conditions",
@@ -92,7 +97,8 @@
    "sources": [
     "assumption"
    ],
-   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)",
+   "sector_margin_source": "MHLW survey of long-term care business conditions (outpatient rehabilitation), or the medical economics survey for clinics (latest)"
   },
   "nursing_home": {
    "driver": "population 85+ x care level 3+",
@@ -105,7 +111,8 @@
    "sources": [
     "assumption"
    ],
-   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)"
+   "profit": "thin: public price; averages are low single digits; check where any higher margin comes from (B67)",
+   "sector_margin_source": "MHLW survey of long-term care business conditions, by service (latest)"
   },
   "member_temple": {
    "driver": "member households (danka) x faith x local population",

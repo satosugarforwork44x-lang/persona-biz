@@ -178,6 +178,40 @@ TOP_CHANNEL = 0.5  # share of sales through one platform (assumption)
 MAX_HOURS = 60  # owner's weekly hours (assumption)
 CCC_LIMIT = 90  # cash conversion cycle in days (assumption)
 # Checks that only make sense for some businesses: applied when the profile fits or the facts are given.
+# Words that suggest a gated-out check may matter after all: the case text mentions it but the facts that open the gate are missing.
+GATE_HINTS = {
+    "B61": r"birth|population|catchment|enrol|出生|人口|学区|園児|檀家|利用者数",
+    "B62": r"closures? of (?:local|nearby)|local providers|閉園|廃寺|統廃合|事業所数",
+    "B66": r"\bstores?\b|shop front|footfall|walk-in|店舗|立地|駅前|商圏|幹線道路|駐車場",
+    "B63": r"insurance fee|public price|fee schedule|reimburse|公定価格|介護報酬|障害福祉報酬|給付費|委託料|運営費補助|施設型給付",
+    "B67": r"part-time|staffing|wage add-on|carer|nursery teacher|パート|非常勤|処遇改善|配置基準|保育士|介護職",
+    "B64": r"incident|complaint|sanction|rumou?r|事故|苦情|行政処分|指導監査|評判|うわさ",
+    "B65": r"family|heir|hereditary|owner pay|offering|同族|世襲|家族|役員報酬|お布施|賽銭",
+    "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
+}
+
+
+def gate_hints(case: dict, gated: set) -> list[dict]:
+    """Gated-out checks whose subject the case text mentions: the profile may be incomplete."""
+    def strings(x):  # values only: key names and links are not evidence
+        if isinstance(x, dict):
+            for v in x.values():
+                yield from strings(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from strings(v)
+        elif isinstance(x, str) and not x.startswith(("http://", "https://")):
+            yield x
+    text = "\n".join(strings({k: v for k, v in case.items() if k not in ("cast", "exclude_roster")}))
+    out = []
+    for code in sorted(gated):
+        pat = GATE_HINTS.get(code)
+        m = re.search(pat, text, re.I) if pat else None
+        if m:
+            out.append({"code": code, "title": TITLES[code], "word": m.group(0)})
+    return out
+
+
 GATES = {
     "B61": lambda pr, c: pr["local"] or g(c, "facts.demand") is not None or (pr["small"] and pr["venture_type"] != "sole_proprietor"),
     "B62": lambda pr, c: pr["local"] or g(c, "facts.demand.market") is not None,
@@ -673,7 +707,7 @@ def score(case: dict, roster: dict) -> dict:
     out = {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
             "unknown": unknown, "perspective": case.get("perspective", "inside"),
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type"),
-            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection,
+            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
             "groups": roster.get("groups", {}), "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
     st = g(case, "facts.status") or {}
@@ -767,6 +801,9 @@ def summary(res: dict) -> list[str]:
         out.append("**What decides it**: no issue confirmed from the information given; the questions below decide it.")
     if asks:
         out += ["", "**Ask first**"] + [f"{n}. {u['title']} ({u['code']})" for n, u in enumerate(asks, 1)]
+    if res.get("gate_hints"):
+        out += ["", "**Left out, but the text mentions it**: " + "; ".join(f"{h['title']} ({h['code']}, \"{h['word']}\")" for h in res["gate_hints"])
+                + ". These checks were not applied because the facts that open them are missing; add them (references/cast.md) or confirm they do not matter."]
     if ev.get("strongest"):
         out += ["", f"**Strongest**: {ev['strongest']['dimension']} ({ev['strongest']['rating']})."]
     out += ["", f"{len(res['issues'])} issues, {len(res['unknown'])} questions and {len(res['passed'])} passes in total; details in the appendix.", ""]
@@ -817,6 +854,11 @@ def to_md(res: dict, case: dict, lang: str) -> str:
            "| B16 threshold | promotion share ≥ 30 % | assumption |"]
     if res["margin"]:
         assumptions.append(f"| capability required | Cpk ≥ {res['margin']['cpk_required']} | from the case (customer requirement) or assumption |")
+    if res.get("local_thresholds"):
+        th, origin = res["local_thresholds"]
+        for k, v in th.items():
+            if k in origin:
+                assumptions.append(f"| {k} (local business) | {v} | set by {origin[k]} (default {local_business.DEFAULTS[k]}) |")
     for sid, s in case.get("sources", {}).items():
         if isinstance(s, dict) and s.get("type") == "assumption":
             assumptions.append(f"| {sid} | {s.get('text', '')} | assumption |")

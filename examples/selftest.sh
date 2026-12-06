@@ -267,4 +267,24 @@ print("cast ok: chosen per case (no OEM or tech personas at a temple; no small-b
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF
+# thresholds by preset and case; gated checks the text hints at; repository consistency
+python3 - <<'PY'
+import json, sys, copy
+sys.path.insert(0, "../scripts")
+import local_business, score_case
+case = json.load(open("case.local_dayservice.example.json"))
+base = local_business.judge(case)["B67"]
+c2 = copy.deepcopy(case); c2["facts"]["thresholds"] = {"part_time": 0.99}
+th, origin = local_business.thresholds(c2)
+assert th["part_time"] == 0.99 and origin["part_time"] == "case", origin
+assert "part-time" in base[1] and "part-time" not in local_business.judge(c2)["B67"][1], (base, local_business.judge(c2)["B67"])
+c3 = copy.deepcopy(case); c3["facts"].pop("demand", None); c3["facts"].pop("funding_mix", None); c3["facts"].pop("labour", None)
+c3["facts"].pop("location", None); c3["facts"].pop("governance", None); c3["facts"].pop("owner_comp", None)
+c3["name"] = "Day service; revenue from 介護報酬 and wage add-ons (処遇改善)"
+roster = json.load(open("roster.json"))
+hints = {h["code"] for h in score_case.score(c3, roster).get("gate_hints", [])}
+assert {"B63", "B67"} <= hints, hints
+print("thresholds ok: case overrides preset overrides default; gate hints ok")
+PY
+python3 ../scripts/check_repo.py
 echo "reports in $OUT"

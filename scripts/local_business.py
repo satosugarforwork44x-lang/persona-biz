@@ -16,6 +16,8 @@ Used by score_case.py; facts are described in references/local_business.md.
 """
 from __future__ import annotations
 
+import demand_model
+
 PUBLIC_SHARE = 0.5  # more than half of revenue from public prices, insurance or subsidy (assumption)
 TURNOVER = 0.25  # annual staff turnover above 25 % (assumption)
 PAY_BAND = (0.5, 2.0)  # owner pay against the market wage for the role (assumption)
@@ -25,13 +27,31 @@ MANAGER_SKEW = 0.5  # more than half of a wage add-on to managers (assumption; r
 OFFICER_TO_STAFF = 4.0  # officer pay above 4x the average staff wage (assumption)
 MARGIN_MULTIPLE = 2.0  # planned margin above twice the sector average needs an explanation (assumption)
 HUFF_LAMBDA = 2.0  # distance-decay exponent; calibrate locally (Huff 1964)
+DEFAULTS = {"public_share": PUBLIC_SHARE, "turnover": TURNOVER, "pay_band": PAY_BAND, "pay_of_profit": PAY_OF_PROFIT,
+            "part_time": PART_TIME, "manager_skew": MANAGER_SKEW, "officer_to_staff": OFFICER_TO_STAFF,
+            "margin_multiple": MARGIN_MULTIPLE}
 
 
-def funding(f: dict) -> tuple[bool, str]:
+def thresholds(case: dict) -> tuple[dict, dict]:
+    """Defaults, overridden by the business-type preset, overridden by the case (facts.thresholds).
+    Returns the thresholds and, for each one that differs from the default, where it came from."""
+    th, origin = dict(DEFAULTS), {}
+    f = case.get("facts") or {}
+    pr = demand_model.preset((f.get("demand") or {}))
+    for src, block in ((f"preset {(f.get('demand') or {}).get('preset')}", pr.get("thresholds") or {}), ("case", f.get("thresholds") or {})):
+        for k, v in block.items():
+            if k in th:
+                th[k] = tuple(v) if isinstance(v, list) else v
+                origin[k] = src
+    return th, origin
+
+
+def funding(f: dict, th: dict | None = None) -> tuple[bool, str]:
+    th = th or DEFAULTS
     fm = f.get("funding_mix") or {}
     share = fm.get("public_share")
     why = []
-    if share is not None and share > PUBLIC_SHARE:
+    if share is not None and share > th["public_share"]:
         why.append(f"{share:.0%} of revenue from public prices, insurance or subsidy: no price lever")
         if not fm.get("sensitivity_tested"):
             why.append("no scenario for the next fee revision or subsidy change")
@@ -42,17 +62,18 @@ def funding(f: dict) -> tuple[bool, str]:
             why.append(f"{s.get('name')}: next revision {s['next_revision']}")
     if share is None:
         why.append("funding mix not given")
-    hit = (share is None) or (share > PUBLIC_SHARE and not fm.get("sensitivity_tested")) or any(s.get("ends") and not s.get("replacement") for s in fm.get("sources") or [])
+    hit = (share is None) or (share > th["public_share"] and not fm.get("sensitivity_tested")) or any(s.get("ends") and not s.get("replacement") for s in fm.get("sources") or [])
     return hit, "; ".join(why) or f"public share {share:.0%}"
 
 
-def governance(f: dict) -> tuple[bool, str]:
+def governance(f: dict, th: dict | None = None) -> tuple[bool, str]:
+    th = th or DEFAULTS
     gv = f.get("governance") or {}
     why = []
     for k, label in (("incidents", "incidents"), ("sanctions", "administrative sanctions"), ("owner_conduct_concerns", "concerns about the owner's conduct")):
         if gv.get(k):
             why.append(f"{label}: {'; '.join(gv[k]) if isinstance(gv[k], list) else gv[k]}")
-    if gv.get("staff_turnover") is not None and gv["staff_turnover"] > TURNOVER:
+    if gv.get("staff_turnover") is not None and gv["staff_turnover"] > th["turnover"]:
         why.append(f"staff turnover {gv['staff_turnover']:.0%}")
     if gv and not gv.get("third_party_evaluation"):
         why.append("no third-party evaluation")
@@ -65,7 +86,8 @@ def governance(f: dict) -> tuple[bool, str]:
     return bool(why), "; ".join(why) or "evaluation, published accounts and complaints process in place; no incidents"
 
 
-def owner_pay(f: dict) -> tuple[bool, str]:
+def owner_pay(f: dict, th: dict | None = None) -> tuple[bool, str]:
+    th = th or DEFAULTS
     oc = f.get("owner_comp") or {}
     why = []
     amt, mkt, pre = oc.get("amount"), oc.get("market_wage_for_role"), oc.get("profit_before_comp")
@@ -73,11 +95,11 @@ def owner_pay(f: dict) -> tuple[bool, str]:
         return True, "owner pay not given"
     if mkt:
         ratio = amt / mkt
-        if not PAY_BAND[0] <= ratio <= PAY_BAND[1]:
+        if not th["pay_band"][0] <= ratio <= th["pay_band"][1]:
             why.append(f"owner pay {ratio:.1f}x the market wage for the role ({amt:,} against {mkt:,})")
     else:
         why.append("no market wage for the role to compare (duties, profit, staff pay, comparable firms)")
-    if pre and amt / pre > PAY_OF_PROFIT:
+    if pre and amt / pre > th["pay_of_profit"]:
         why.append(f"owner pay takes {amt / pre:.0%} of profit before owner pay")
     for fm in oc.get("family_paid") or []:
         if not fm.get("works"):
@@ -90,7 +112,8 @@ def owner_pay(f: dict) -> tuple[bool, str]:
     return bool(why), "; ".join(why) or "owner and family pay in line with roles and profit"
 
 
-def labour(f: dict) -> tuple[bool, str]:
+def labour(f: dict, th: dict | None = None) -> tuple[bool, str]:
+    th = th or DEFAULTS
     """B67: in publicly funded welfare, margin comes from somewhere: part-time staffing, staffing ratios,
     or wage add-ons meant for workers. Totals and officer pay have firm rules; allocation among staff is flexible."""
     lb = f.get("labour") or {}
@@ -98,7 +121,7 @@ def labour(f: dict) -> tuple[bool, str]:
         return True, "staffing and wage add-ons not described"
     why = []
     pt = lb.get("part_time_share")
-    if pt is not None and pt > PART_TIME:
+    if pt is not None and pt > th["part_time"]:
         why.append(f"{pt:.0%} of staff part-time (continuity, training, staffing ratio)")
     req, act = lb.get("staffing_ratio_required"), lb.get("staffing_ratio_actual")
     if req and act is not None and act < req:
@@ -109,18 +132,18 @@ def labour(f: dict) -> tuple[bool, str]:
             why.append(f"wage add-on {wa['amount']:,} but only {wa['spent_on_staff']:,} spent on staff wages (must exceed the add-on: refund risk)")
         if wa.get("to_officers"):
             why.append(f"{wa['to_officers']:,} of the add-on to officer pay (not allowed in childcare; officers excluded in disability services unless they work as staff)")
-        if wa.get("to_managers_share") is not None and wa["to_managers_share"] > MANAGER_SKEW:
+        if wa.get("to_managers_share") is not None and wa["to_managers_share"] > th["manager_skew"]:
             why.append(f"{wa['to_managers_share']:.0%} of the add-on to managers (markedly skewed allocation is not allowed)")
     if wa.get("recipients_without_recorded_hours"):
         why.append(f"{wa['recipients_without_recorded_hours']} add-on recipient(s) with no recorded working hours (eligibility rests on actual work, not on holding a qualification)")
     if lb.get("unpaid_homework_hours_week"):
         why.append(f"about {lb['unpaid_homework_hours_week']} h/week of unrecorded take-home work (unpaid overtime; a turnover signal)")
     op, sw = lb.get("officer_pay"), lb.get("avg_staff_wage")
-    if op and sw and op / sw > OFFICER_TO_STAFF:
+    if op and sw and op / sw > th["officer_to_staff"]:
         why.append(f"officer pay {op / sw:.1f}x the average staff wage")
     mg = f.get("margin") or {}
     if mg.get("plan") is not None and mg.get("sector_average"):
-        if mg["plan"] > MARGIN_MULTIPLE * mg["sector_average"] and not mg.get("explained_by"):
+        if mg["plan"] > th["margin_multiple"] * mg["sector_average"] and not mg.get("explained_by"):
             why.append(f"planned margin {mg['plan']:.0%} against a sector average of {mg['sector_average']:.0%}: where does it come from?")
     return bool(why), "; ".join(why) or "staffing, add-on use and margin consistent with the sector"
 
@@ -165,8 +188,13 @@ def location(f: dict) -> tuple[bool, str, list[dict]]:
 
 def judge(case: dict) -> dict[str, tuple[bool, str]]:
     f = case.get("facts") or {}
+    th, _ = thresholds(case)
+    pr = demand_model.preset((f.get("demand") or {}))
+    mg = f.get("margin") or {}
+    if pr.get("sector_margin") is not None and mg.get("plan") is not None and not mg.get("sector_average"):
+        f = {**f, "margin": {**mg, "sector_average": pr["sector_margin"]}}  # sector average from the preset
     loc = location(f)
-    return {"B63": funding(f), "B64": governance(f), "B65": owner_pay(f), "B66": (loc[0], loc[1]), "B67": labour(f)}
+    return {"B63": funding(f, th), "B64": governance(f, th), "B65": owner_pay(f, th), "B66": (loc[0], loc[1]), "B67": labour(f, th)}
 
 
 def location_md(case: dict) -> str:

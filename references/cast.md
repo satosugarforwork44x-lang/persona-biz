@@ -19,3 +19,11 @@ The report shows the profile, each chosen persona with the reason (which checks 
 3. Cast.
 4. Evaluation by dimension, issues, questions.
 5. Appendix: assumptions, signals, alternatives, demand and trade-area tables, technical panel, passes, OEM margin, review-meeting worksheet.
+
+## Checks left out that the text mentions
+
+A gate closes when the facts that open it are missing, so an incomplete case can hide a check that matters (a day service described in prose but without `demand.preset` or `funding_mix`). The report therefore scans the text values of the case (not key names or links) for words tied to each gated check (care fees, public prices, wage add-ons, part-time staff, incidents, family pay, shop fronts, single sources) and lists them under "Left out, but the text mentions it" in the summary. Add the facts, or confirm the check does not matter.
+
+## Keeping the repository consistent
+
+`scripts/check_repo.py` checks that every check has scenes, a rule text, an entry in `issues.md` and a persona who raises it; that gates, hints and traps name known checks; that roster groups, presets, thresholds and catalogue implications exist; and that every reference and script is listed in the READMEs and SKILL.md. The self-test runs it.

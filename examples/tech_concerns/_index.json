@@ -7,8 +7,7 @@
   ],
   "brazing": [
    "reducing_atmosphere",
-   "heat_treated",
-   "wetted_joint"
+   "heat_treated"
   ],
   "lpbf": [
    "melt_process"
@@ -33,9 +32,6 @@
   ],
   "battery": [
    "electronics"
-  ],
-  "magnet_ndfeb": [
-   "metal"
   ],
   "die_casting": [
    "melt_process"
