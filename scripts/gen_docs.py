@@ -65,6 +65,24 @@ RULE = {
     "B64": "incidents or sanctions; turnover > 25 %; no third-party evaluation, published accounts or complaints process (assumption)",
     "B65": "owner pay outside 0.5-2x market wage, > 80 % of pre-pay profit, family paid without a role, related party > 20 % above market (assumptions)",
     "B66": "Huff capture below break-even; parking, entry across traffic, no frontage and low visibility, far from transit",
+    "B68": "planned yield above the 75th percentile of the history; worst year > 20 % below the mean without revenue or yield insurance; history missing (assumptions)",
+    "B69": "planned price ≥ 95 % of the historic peak or above the 75th percentile; price variation > 15 % with < 30 % at agreed prices and no revenue insurance (assumptions)",
+    "B70": "purchased inputs > 40 % of cost, not passed on or hedged; indoor: energy per unit above the field-grown price (assumptions)",
+    "B71": "animal stock on one site, without biosecurity plan, or without mutual aid, insurance or a check of public compensation; outbreaks nearby",
+    "B72": "lease ends before payback; company not eligible to own farmland; no water rights; fishing right or quota not stated; forest boundaries not fixed",
+    "B73": "owner ≥ 65 without successor; > 30 % on foreign-worker schemes without a plan for the 2027 scheme change; > 50 % seasonal without a secured source (assumptions)",
+    "B74": "price or variable cost per unit missing; margin per unit ≤ 0; volume below break-even (fixed cost / margin per unit)",
+    "B75": "pattern not named or prerequisites unmet: monthly churn > 3 %, lifetime margin < 3x acquisition cost, payback > 18 months; device at a loss with < 80 % subscribing; take rate > 20 % on mostly repeat pairs; conversion < 2 %; compatible consumables; franchisee payback > 5 years; commitments > 2x customer contract length; > 20 % projects overrun; cost quartile 3-4 (assumptions)",
+    "B76": "three or more years of history (two years count only for an operating loss on falling revenue): operating loss in 2 of the last 3 years, or revenue falling with a falling margin (declining); losses in all 3 or cash for under 1.5 years (distressed); and the plan does not say what changes the trend",
+    "B78": "no kill criteria; funding not committed to a date; one sponsor without deputy; progress reported in vanity metrics (registrations, page views)",
+    "B79": "cannibalisation share not estimated; > 30 % of the unit's revenue from the core without an agreement; the core's channel can veto (assumption)",
+    "B80": "parent overhead > 15 % of the unit's cost; judged on the core's targets; > 3 approval layers; > 50 % staff on loan; no parent asset used (assumptions)",
+    "B81": "no channel to the target buyer and no plan; customer overlap < 30 %; brand does not fit; decision maker unreachable; missing capabilities",
+    "B82": "a missing capability with no path (build, buy, partner, license in), or a path slower than the market window",
+    "B83": "own model cycle > 1.5 x the market's; one product and no pipeline; no shared platform",
+    "B84": "first-time buyers < 20 % of sales; buyers > 10 years older than the market; young-cohort awareness < 50 % of the brand's average",
+    "B85": "rivals' median cycle faster, or rivals give more specification at the same or lower price",
+    "B77": "an industry indicator outside its usual range in `examples/industries.json` (25 industries); regulatory minima (bank capital and liquidity, insurer solvency) are critical and knock out the overall verdict; missing indicators are questions",
     "B67": "part-time > 60 %; staffing below ratio; add-on not fully spent on staff; add-on to officers; > 50 % to managers; officer pay > 4x staff average; margin > 2x sector average unexplained (assumptions)",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
@@ -100,11 +118,41 @@ SRC = {
     "B63": "MHLW care fee revisions (2024, 2026 interim, FY2027); TSR care-business bankruptcies 2025", "B64": "assumption (inspection and referral practice)",
     "B65": "Corporation Tax Act art. 34 and Order art. 70 (duties, profit, staff pay, comparable firms)", "B66": "Huff 1964 †; Applebaum 1966 †",
     "B67": "MHLW wage add-on rules (2024 unification; flexible allocation, no markedly skewed allocation); childcare add-on: no officer pay; municipal audit guidance",
+    "B68": "MAFF crop statistics (yield by prefecture); revenue insurance (since 2019) and agricultural mutual aid", "B69": "MAFF price statistics; wholesale market data",
+    "B70": "MAFF agricultural price index (inputs); feed price stabilisation scheme", "B71": "Act on Domestic Animal Infectious Diseases Control (culling, compensation); MAFF outbreak records",
+    "B72": "Agricultural Land Act (eligible farmland-owning corporations); Fishery Act (2018 reform: quotas); Forest Act", "B73": "MAFF agricultural structure statistics (farmer age); Act of 2024 on the employment-for-skill-development system (in force April 2027)",
+    "B74": "Johnson, Christensen & Kagermann 2008 (profit formula); Osterwalder & Pigneur 2010", "B75": "Gassmann, Frankenberger & Csik 2014 (patterns); practitioner SaaS benchmarks (assumption)",
+    "B76": "Slatter 1984; Robbins & Pearce 1992 (retrenchment); Altman 1968 (distress)",
+    "B78": "Cooper 1990 (stage-gate); McGrath & MacMillan 1995 (discovery-driven planning)", "B79": "Christensen 1997; O'Reilly & Tushman 2004",
+    "B80": "Govindarajan & Trimble 2010 (The Other Side of Innovation); Burgelman 1983",
+    "B81": "Teece 1986 (complementary assets); Capron & Mitchell 2012 (Build, Borrow, or Buy)",
+    "B82": "Capron & Mitchell 2012; Chesbrough 2006 (Open Business Models)",
+    "B83": "Fine 1998 (Clockspeed); Wheelwright & Clark 1992 (product platforms)",
+    "B84": "Sharp 2010 (How Brands Grow); Romaniuk & Sharp 2016; Keller 1993",
+    "B85": "Christensen 1997 (The Innovator's Dilemma); Fine 1998",
+    "B77": "per indicator in `industries.json` (Basel III, Solvency II, Japanese supervisory lines, practitioner rules)",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 
 
+def industry_md() -> str:
+    """references/industry.md from examples/industries.json, so the table never drifts from the catalogue."""
+    cat = json.loads((ROOT / "examples" / "industries.json").read_text(encoding="utf-8"))["industries"]
+    L = ["# Industry fundamentals (B77)", "",
+         "Every industry lives by a handful of numbers. A bank by capital, liquidity and how much of its deposits can leave in a day; a contractor by overruns, receivables and fixed-price exposure; an airline by load factor and cost per seat; a hospital by occupancy and the rent left after sale-leasebacks; a drug maker by the patent cliff. Set `facts.industry.type` and the values in `facts.industry.kpis` (fractions: 0.08 = 8 %). `scripts/industry.py` compares them with the usual range in `examples/industries.json`; missing ones become questions. Ranges marked assumption are practitioner rules of thumb: check them against the industry's own statistics. **Critical** indicators are regulatory minima: a breach knocks out the overall verdict, because the supervisor can restrict or close the business whatever else looks fine.", "",
+         "Naming the industry also seats group U (sector analyst, supervisor, credit analyst) and suggests the business model pattern to check (`business_model.md`). This file is generated by `scripts/gen_docs.py`.", "",
+         "| Industry (`type`) | Pattern | Indicators (usual range) | Typical traps | Why |", "|---|---|---|---|---|"]
+    for k, v in cat.items():
+        ks = []
+        for n, d in v["kpis"].items():
+            rng = (f"≥ {d['min']}" if "min" in d else "") + (" " if "min" in d and "max" in d else "") + (f"≤ {d['max']}" if "max" in d else "")
+            ks.append(f"{d['label']} `{n}` {rng}" + (" **critical**" if d.get("critical") else ""))
+        L.append(f"| {v['label']} (`{k}`) | {v['pattern']} | " + "; ".join(ks) + f" | {', '.join(v['traps'])} | {v['notes']} |")
+    return "\n".join(L) + "\n"
+
+
 def main() -> None:
+    (ROOT / "references" / "industry.md").write_text(industry_md(), encoding="utf-8")
     roster = json.loads((ROOT / "examples" / "roster.json").read_text(encoding="utf-8"))
     owners = {c: [p["id"] for p in roster["personas"] if c in p["likely_issues"]] for c in TITLES}
     L = ["# Issue codes", "",

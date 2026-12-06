@@ -48,3 +48,12 @@ Temples and shrines differ from welfare. Member-household temples live on faith 
 ## Thresholds by business type
 
 The limits above are defaults (`local_business.DEFAULTS`: `public_share`, `turnover`, `pay_band`, `pay_of_profit`, `part_time`, `manager_skew`, `officer_to_staff`, `margin_multiple`). A business type can override them in `examples/demand_presets.json` (`thresholds`), and a case can override both (`facts.thresholds`). The report lists every limit that differs from the default and where it came from. For the sector margin in B67, a preset names the official survey to take it from (`sector_margin_source`); once a value is entered as `sector_margin`, cases of that type that give a planned margin but no sector average are compared against it. No figures are filled in yet: take them from the latest survey for the service, with the year.
+
+## Outside-in on a real operator
+
+Tested on two listed operators (a nursery group and a home-care group) from their filings:
+
+- A governance item that is simply not stated is **not known**, not "no": outside-in it becomes a question; only an explicit `false`, an incident, a sanction or high turnover is an issue.
+- A margin with no sector average is a question that names the survey to compare with (`sector_margin_source`); with public prices, a margin well above the sector needs an explanation (scale, rent, staffing mix, add-on use).
+- Officer pay against the average staff wage is judged for small operators only; for a large group it is noted for comparison with listed peers.
+- Mostly public revenue with an equity ratio below 20 % (`equity_buffer`, assumption) is flagged in B63: little room for a fee cut.

@@ -52,3 +52,7 @@ Public records show distress before the press does. Search them first, in this o
 | Company news | "New management", "new company", "business succession" | Often the polite announcement of a transfer after failure |
 
 Self-reported valuations and press saying "unicorn status retained" are proxies (kind `valuation`): they cannot clear B35 or B46. After a business transfer, the old entity's investors and creditors carry the loss; the new owner bought the business, usually for a fraction of the capital invested.
+
+## Format
+
+Each signal is `{kind, observation, date, source, reading, lean (risk | ok | neutral), strength, implies: [codes], confirmed}`. A signal without `implies` or with another `lean` would be ignored silently; the report lists such signals under "Case warnings" at the top. A confirmed risk event (a filing, a court record) on an open question is shown among the things that decide the case.

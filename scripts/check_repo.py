@@ -82,11 +82,36 @@ def problems() -> list[str]:
         out += [f"catalogue: {t} implies {u}, which no concern uses and implies nothing" for u in imp
                 if u not in used and u not in idx.get("implies", {})]
 
+    # 5b. industry catalogue: traps are known checks, patterns are known patterns
+    import business_model
+    inds = json.loads((ROOT / "examples/industries.json").read_text(encoding="utf-8"))["industries"]
+    for k, v in inds.items():
+        out += [f"industry {k}: unknown trap {c}" for c in v["traps"] if c not in codes]
+        if v["pattern"] not in business_model.PATTERNS:
+            out.append(f"industry {k}: unknown pattern {v['pattern']}")
+        out += [f"industry {k}.{n}: no min or max" for n, d in v["kpis"].items() if "min" not in d and "max" not in d]
+
     # 6. documentation: every reference and script is listed
     for md in sorted((ROOT / "references").glob("*.md")):
         for readme in ("README.md", "README.en.md", "README.de.md"):
             if md.name not in (ROOT / readme).read_text(encoding="utf-8"):
                 out.append(f"{readme}: does not list references/{md.name}")
+    nb, np_, ng = len(codes), len(roster["personas"]), len(groups)
+    for readme in ("README.md", "README.en.md", "README.de.md", "SKILL.md"):
+        t = (ROOT / readme).read_text(encoding="utf-8")
+        for m in re.findall(r"B1[–〜-]B(\d+)", t):
+            if int(m) != nb:
+                out.append(f"{readme}: says B1–B{m}, the rules have B1–B{nb}")
+        for m in re.findall(r"(\d+) (?:business )?(?:archetypes|Archetypen|Geschäfts-Archetypen)|(\d+)種類の", t):
+            n = int(next(x for x in m if x))
+            if n != np_:
+                out.append(f"{readme}: says {n} archetypes, the roster has {np_}")
+    ncase = len(list((ROOT / "examples").glob("case.*.json")))
+    for readme in ("README.md", "README.en.md", "README.de.md"):
+        for m in re.findall(r"(\d+) fictional cases|(\d+) fiktive Fälle|案件(\d+)件", (ROOT / readme).read_text(encoding="utf-8")):
+            n = int(next(x for x in m if x))
+            if n != ncase:
+                out.append(f"{readme}: says {n} example cases, examples/ has {ncase}")
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     out += [f"SKILL.md: does not list scripts/{py.name}" for py in sorted((ROOT / "scripts").glob("*.py")) if py.name not in skill]
     for src in [ROOT / "SKILL.md", *(ROOT / "references").glob("*.md"), *(ROOT / "scripts").glob("*.py")]:

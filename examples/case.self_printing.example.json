@@ -1,0 +1,29 @@
+{
+ "name": "Example: owner reviews their own commercial printing company (fictional)",
+ "scene": "small_business",
+ "stage": "year 38",
+ "perspective": "self",
+ "markets": ["JP"],
+ "sources": {"F1": {"type": "document", "text": "Fictional accounts 2021-2025 and segment figures"}},
+ "facts": {
+  "venture_type": "sme",
+  "self": {"role": "owner", "personal_guarantee": true, "owner_age": 67, "successor": false},
+  "status": {"checked": true},
+  "customers": {"top1_share": 0.35, "top3_share": 0.62},
+  "small": {"key_person": {"owner_only": ["estimating", "main customer relations"]}, "succession": {"successor": false, "owner_age": 67, "personal_guarantee": true}},
+  "model": {"pattern": "project_contract", "unit": {"price": 1000, "variable_cost": 720, "volume": 1650, "backlog_months": 1.5, "overrun_share": 0.1}, "fixed_cost": 520000},
+  "history": {
+   "2021": {"revenue": 2100000, "operating_profit": 42000, "cash": 310000},
+   "2022": {"revenue": 1980000, "operating_profit": 15000, "cash": 290000},
+   "2023": {"revenue": 1850000, "operating_profit": -18000, "cash": 255000},
+   "2024": {"revenue": 1760000, "operating_profit": -31000, "cash": 214000},
+   "2025": {"revenue": 1650000, "operating_profit": -44000, "cash": 168000}
+  },
+  "segments": [
+   {"name": "offset printing of flyers and catalogues", "revenue": 1100000, "operating_profit": -62000},
+   {"name": "packaging and labels", "revenue": 420000, "operating_profit": 21000},
+   {"name": "design and web services", "revenue": 130000, "operating_profit": -3000}
+  ],
+  "plan": {"what_changes": ""}
+ }
+}

@@ -2,7 +2,7 @@
 
 [日本語](README.md) · **English** · [Deutsch](README.de.md)
 
-Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, a new system or AI tool (build, buy or host), a large company's recovery plan (turnaround), or a small firm or sole proprietor (small business). The case facts are checked against 67 issue rules (B1–B67) drawn from innovation, cost, production, marketing and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
+Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company (including company fit and how to source what is missing), a marketing department whose product is losing sales, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, a new system or AI tool (build, buy or host), a large company's recovery plan (turnaround), a small firm or sole proprietor (small business), a local or publicly funded operator (welfare, temples), or primary production. Investors can use it, and so can owners and employees reviewing their own company. The case facts are checked against 85 issue rules (B1–B85) drawn from innovation, cost, production, marketing, business-model, industry and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
 
 ## How the four skills split the work
 
@@ -11,19 +11,25 @@ Review a business case with the personas who decide, buy, check, resist or misus
 | persona-builder | who the product is for | design personas from research |
 | persona-validation | consumer products | sampled user populations |
 | persona-tech | technical tools | engineering task personas |
-| **persona-biz** (this) | business cases | 103 business archetypes in seventeen groups |
+| **persona-biz** (this) | business cases | 133 business archetypes in 22 groups |
 
 ## What it does
 
 | Step | Content |
 |---|---|
-| Scene | new business, startup, M&A, OEM (RFQ → quote → award → development → PPAP/PPF → SOP) |
+| Scene | new business, marketing, startup, M&A, OEM (RFQ → quote → award → development → PPAP/PPF → SOP) |
 | Case as facts | sources with type and n, customer evidence, pricing method, unit economics, cost allocation, gate homework, value capture, supply and ramp-up, single sources, spec decisions, recorded dissent |
 | OEM margin | per requirement: distance of the mean to the limit, $C_{pk}$, share out of limit, cost to the required capability, the capability reachable within the target price (sweet spot) |
 | AI total cost | build, buy or host, split into model fees, servers, maintenance people, vendor fees and exit; usage and maintenance-hour scenarios, model price changes; prices need source and date |
 | Indirect signals | job postings, how patents are filed (families, PCT, early publication, licences), funding (rounds, grants, capital, loans), facilities, customers; recorded as dated inferences that sharpen questions, never answer them |
-| Score | B1–B67; missing information counts as a hit; use and risk weighted separately |
+| Score | B1–B85; missing information counts as a hit; use and risk weighted separately |
 | Review meeting | each persona writes alone first, then the group integrates, then each votes alone; dissent is minuted |
+| Choose the reviewers | personas chosen from the business profile; checks that do not fit are left out; the report opens with the verdict and a summary (three issues that decide it, three questions to ask first) |
+| Review from outside | public information only (outside_in); facts that are not public become questions, not faults; first check that the company still exists |
+| Business model and trajectory | does the profit formula close, the pattern's prerequisite (subscription, marketplace, long leases, bank), slow squeeze from three or more years (B74–B76) |
+| Industry fundamentals | key indicators of 25 industries against their usual range; a regulatory minimum breached (bank capital, liquidity) knocks out the verdict (B77) |
+| Local, public, family-run, primary | demand from statistics, trade area, public prices, governance, family pay, where welfare margins come from; farm yield, price, disease, land, successors (B61–B73) |
+| Review your own company | owners and employees (self); when it looks bad, shrinking, selling, merging and closing in good order are ranked by the state, not by preference; options for employees too |
 
 ## What happens in OEM quotes (example)
 
@@ -51,13 +57,19 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Procedure and rules |
 | `references/scenes.md` | Scenes, stages, sources per scene |
 | `references/case_schema.md` | Case file fields |
-| `references/issues.md` | Issues B1–B67 with rules, sources and owners |
+| `references/issues.md` | Issues B1–B85 with rules, sources and owners |
 | `references/ai.md` | AI build, buy or host: cost formula, evidence, risks, questions for vendors |
 | `references/evaluation.md` | From questions to an evaluation (dimensions, confidence, proxies vs direct evidence) |
 | `references/technology.md` | Technology review: alternatives incl. China, what the application needs, independent benchmarks, burden of proof |
 | `references/reliability.md` | Reliability over life: galvanic corrosion, migration, thermal fatigue, clogging; finer means less margin |
 | `references/alternatives.md` | Alternatives when the target market is weak: where the key parameter is needed, other paths |
 | `references/tech_panel.md` | Technical panel (catalogue in `examples/tech_concerns/`; chemical regulation for JP, US, EU, CN, KR and IMDS/JAPIA; untagged-term warnings): concerns each discipline raises from materials, processes and domains (copper, sintering, liquid cooling, SaaS), mapped to persona-tech archetypes |
+| `references/corporate_unit.md` | A new business inside a company (unit, division, joint venture): kill criteria and funding horizon, sponsor dependence, cannibalisation, run like the core (B78–B80); exits: stop at the gate, spin off or sell, fold in, continue |
+| `references/product_strategy.md` | Company fit of a new business (channel, customer overlap, brand, decision maker, missing capabilities), sourcing them (build, buy, partner, license in), one-hit products (B81–B83); marketing: new and young buyers or an ageing base, product dating against rivals on specification, price and cycle (B84, B85); options: close the product gap, license the brand or patents, supply rivals, services on the installed base, harvest honestly and exit |
+| `references/industry.md` | The few indicators each industry lives by (25 industries: bank capital and liquidity, contractor overruns, airline load factor, hospital rent, drug patent cliff, ...); a regulatory minimum breached knocks out the verdict (B77) |
+| `references/business_model.md` | How a business model is built (value proposition, profit formula, resources, processes; pattern prerequisites) and the trajectory (slow squeeze) (B74–B76) |
+| `references/remedies.md` | Options when the result is bad: turn around, shrink, sell, merge, change the model, buy time, close in good order; and for employees. Ranked by the state, not by preference |
+| `references/primary.md` | Primary industry (farming, livestock, indoor farming, fishing, aquaculture, forestry): good-year yield and peak-year price, input pass-through, disease, land, water and quota, who does the work (B68–B73) |
 | `references/cast.md` | Choosing the personas for the case first (groups that fit the profile, every applicable check covered); report opens with a summary |
 | `references/local_business.md` | Local, publicly funded and family-run businesses: public prices and revisions, governance and reputation, owner and family pay, trade area (Huff) and access |
 | `references/demand.md` | Demand from the statistics that drive it (births, households, deaths, grave relocations), plan gap, how many local providers can survive (`scripts/demand_model.py`) |
@@ -66,10 +78,10 @@ cd examples && ./selftest.sh
 | `references/signals.md` | Catalogue of indirect signals with other explanations |
 | `references/oem.md` | The cost–spec squeeze, $C_{pk}$ and sweet spot, levers besides moving the mean |
 | `references/review.md` | Review meeting (individual → group → individual) |
-| `references/roster.md` | 103 archetypes (ja / en / de) |
+| `references/roster.md` | 133 archetypes (ja / en / de) |
 | `references/bibliography.md` | Bibliography (PDFs not included; † outside the reading list) |
 | `scripts/` | Review and margin calculation |
-| `examples/` | Roster, four fictional cases (OEM quote, startup, acquisition, AI adoption), self-test |
+| `examples/` | Roster, industry and demand catalogues, 15 fictional cases (OEM quote, startup, acquisition, AI adoption, turnaround, small business, kodomo-en, temple, day service, rice farm, two self-reviews, a unit inside a company, a new business that may not fit, a marketing revival), self-test |
 
 ## Limits
 
@@ -77,6 +89,9 @@ cd examples && ./selftest.sh
 - Capability targets, thresholds and the cost of moving a mean are assumptions unless the customer or your own data give them.
 - "Design determines 70–80 % of cost" has a disputed origin; argue from the case's own numbers.
 - Team and organisation personas (group H) describe situations; never map them to real people.
+- Industry ranges and pattern limits (churn 3 %, ...) are mostly rules of thumb; check them against the industry's, country's and size class's statistics.
+- Most tests on real companies were run in hindsight; whether the review would have caught a failure beforehand needs separate checks on pre-failure information.
+- The options (shrink, sell, close) show what the figures support; they are not advice. Acting on them needs lawyers, tax advisers and lenders.
 - AI cost comparisons depend strongly on prices and maintenance hours; check prices with source and date each time.
 
 ## Licence

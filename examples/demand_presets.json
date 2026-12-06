@@ -1,5 +1,5 @@
 {
- "note": "Business types whose demand follows public statistics. price: public (set by the state), insurance (care or medical fee schedule), subsidy_fee (subsidy plus capped fee), market, donation. reputation: how word of mouth, incidents and the operator's conduct move demand. buzz: whether media attention matters (core only for tourism). Values marked assumption or practitioner estimate need local checking. thresholds: optional overrides of the local_business defaults for this business type (keys as in local_business.DEFAULTS). sector_margin: the sector's average margin for B67, with sector_margin_source; left empty until taken from the latest official survey.",
+ "note": "Business types whose demand follows public statistics. price: public (set by the state), insurance (care or medical fee schedule), subsidy_fee (subsidy plus capped fee), market, donation. reputation: how word of mouth, incidents and the operator's conduct move demand. buzz: whether media attention matters (core only for tourism). Values marked assumption or practitioner estimate need local checking. thresholds: optional overrides of the local_business defaults for this business type (keys as in local_business.DEFAULTS). sector_margin: the sector's average margin for B67, with sector_margin_source; left empty until taken from the latest official survey. primary: the kind of primary production (crop, livestock, poultry, indoor, fishery, aquaculture, forestry); demand for these is national or global, not a local catchment.",
  "types": {
   "kindergarten_or_kodomoen": {
    "driver": "births in the catchment",
@@ -204,6 +204,155 @@
    "sources": [
     "assumption"
    ]
+  },
+  "rice_farm": {
+   "driver": "rice consumption per head x population",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Price set by the market since the end of production adjustment (2018); swings with the harvest and stocks, e.g. the 2024-2025 price surge. A plan should not take a peak year's price.",
+   "sources": [
+    "MAFF rice price statistics",
+    "MAFF food balance sheet"
+   ],
+   "primary": "crop"
+  },
+  "vegetable_farm": {
+   "driver": "household and food-service demand",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Wholesale prices swing with weather; contract farming and processing contracts stabilise price at a lower level.",
+   "sources": [
+    "MAFF wholesale market statistics"
+   ],
+   "primary": "crop"
+  },
+  "fruit_orchard": {
+   "driver": "household demand, gifts, exports",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Trees take years to bear; frost and typhoon losses; labour peaks at harvest.",
+   "sources": [
+    "MAFF fruit statistics"
+   ],
+   "primary": "crop"
+  },
+  "dairy_farm": {
+   "driver": "milk and dairy consumption",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "negotiated",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Milk price negotiated between designated groups and processors; feed mostly imported.",
+   "sources": [
+    "MAFF livestock statistics",
+    "ALIC"
+   ],
+   "primary": "livestock"
+  },
+  "beef_cattle": {
+   "driver": "beef consumption, exports",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Calf prices and imported feed set the margin; fattening takes about 20 months; stabilisation payments.",
+   "sources": [
+    "ALIC beef price statistics"
+   ],
+   "primary": "livestock"
+  },
+  "pig_farm": {
+   "driver": "pork consumption",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Classical swine fever since 2018: vaccination and culling; feed mostly imported.",
+   "sources": [
+    "MAFF CSF records",
+    "ALIC"
+   ],
+   "primary": "livestock"
+  },
+  "poultry_eggs": {
+   "driver": "egg and chicken consumption",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Avian influenza seasons force whole-farm culling; egg prices jumped after the 2022-2023 culls.",
+   "sources": [
+    "MAFF HPAI records",
+    "JA Zen-Noh egg prices"
+   ],
+   "primary": "poultry"
+  },
+  "plant_factory": {
+   "driver": "premium leafy greens and berries",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Electricity and capital per kg against field-grown prices; several large vertical farms failed 2023-2025.",
+   "sources": [
+    "company filings",
+    "press"
+   ],
+   "primary": "indoor"
+  },
+  "coastal_fishery": {
+   "driver": "fish consumption, exports",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Catch set by stocks, water temperature and quotas; fishing rights through the cooperative.",
+   "sources": [
+    "MAFF fishery statistics",
+    "Fisheries Agency stock assessments"
+   ],
+   "primary": "fishery"
+  },
+  "aquaculture": {
+   "driver": "fish consumption, exports",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Feed (fishmeal) imported; red tide and disease; licence through the cooperative.",
+   "sources": [
+    "Fisheries Agency"
+   ],
+   "primary": "aquaculture"
+  },
+  "forestry": {
+   "driver": "housing starts, timber imports",
+   "segment": "national",
+   "lag_years": 0,
+   "price": "market",
+   "reputation": "low",
+   "buzz": "marketing",
+   "notes": "Cycles of decades; prices and subsidies decide whether thinning pays; boundaries often unclear.",
+   "sources": [
+    "Forestry Agency timber statistics"
+   ],
+   "primary": "forestry"
   }
  }
 }

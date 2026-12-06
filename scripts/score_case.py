@@ -25,9 +25,15 @@ from margin import analyse as margin_analyse  # noqa: E402
 import tech_panel  # noqa: E402
 import demand_model  # noqa: E402
 import local_business  # noqa: E402
+import primary  # noqa: E402
+import business_model  # noqa: E402
+import remedies  # noqa: E402
+import industry  # noqa: E402
+import corporate_unit  # noqa: E402
+import product_strategy  # noqa: E402
 import cast as cast_mod  # noqa: E402
 
-SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
+SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business", "marketing")
 TITLES = {
     "B1": "No evidence that customers have the problem", "B2": "Price built from cost, not from customer value",
     "B3": "Unit economics missing or unsourced", "B4": "Cost allocation distorts low-volume variants",
@@ -81,6 +87,24 @@ TITLES = {
     "B65": "Owner and family pay not benchmarked against the role, the profit and comparable firms",
     "B66": "Location and access do not support the volume (trade area, parking, entry, visibility)",
     "B67": "Margin in publicly funded welfare comes from part-time staffing, thin staffing or worker-targeted funds",
+    "B68": "Plan takes a good year's yield; weather and pest downside not covered",
+    "B69": "Plan takes a peak-year price; market price exposure not covered",
+    "B70": "Purchased inputs (feed, fertiliser, fuel, energy) not passed on or hedged",
+    "B71": "One outbreak can stop production (disease, culling, single site, no cover)",
+    "B72": "Right to produce shorter than the payback (land lease, farmland eligibility, water, quota)",
+    "B73": "Who does the work: owner without successor, foreign-worker schemes, seasonal labour",
+    "B74": "Profit formula does not close (margin per unit, break-even volume)",
+    "B75": "Business model pattern lacks its prerequisite (retention, lock-in, take rate, contract length)",
+    "B76": "Slow squeeze or worse, and the plan does not say what changes the trend",
+    "B81": "Poor fit with the company (no channel to the buyers, few customers in common, brand does not carry, capabilities missing)",
+    "B82": "Missing capabilities have no sourcing path (build, buy, partner, license in) within the market window",
+    "B83": "One-hit product: no follow-on products, slower cycle than the market, no shared platform",
+    "B84": "Buyer base not renewing (few first-time buyers, ageing base, low awareness among the young)",
+    "B85": "Product dating against rivals (slower model changes, weaker specification at the same price)",
+    "B78": "Unit has no kill criteria, no funding to a date, or hangs on one sponsor",
+    "B79": "Cannibalisation of the core business not estimated or not settled",
+    "B80": "Unit run like the core (targets, approvals, overhead, borrowed staff) though it must work differently",
+    "B77": "Industry fundamentals outside their usual range (capital, overruns, load factor, rent, patent cliff, ...)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
@@ -88,7 +112,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Feasibility, cost and supply": ["B40", "B41", "B42", "B44"],
     "Value capture and IP": ["B8", "B34"],
     "Scale-up and quality": ["B10", "B11", "B13", "B14", "B15", "B24"],
-    "Finance": ["B46", "B3", "B4", "B12", "B35", "B63"],
+    "Finance": ["B46", "B3", "B4", "B12", "B35", "B63", "B76"],
     "Team and organisation": ["B6", "B19", "B20", "B21", "B23"],
     "AI and systems": ["B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33"],
     "M&A": ["B17", "B18"],
@@ -96,29 +120,37 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Small business": ["B53", "B55", "B56", "B57", "B59", "B60"],
     "Demand and local market": ["B61", "B62", "B66"],
     "Governance and reputation": ["B64", "B65", "B67"],
+    "Primary production": ["B68", "B69", "B70", "B71", "B72", "B73"],
+    "Business model and trajectory": ["B74", "B75", "B76"],
+    "Industry fundamentals": ["B77"],
+    "Unit inside the company": ["B78", "B79", "B80"],
+    "Fit, sourcing and product cycle": ["B81", "B82", "B83"],
+    "Buyers and rivals": ["B84", "B85"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
     "sme": ["B55", "B53", "B54", "B56", "B60"], "sole_proprietor": ["B59", "B58", "B60", "B53"],
     "software": ["B46", "B36", "B45", "B30", "B8", "B16"], "service": ["B46", "B36", "B3", "B20"],
+    "primary": ["B46", "B69", "B68", "B70", "B71", "B72", "B73"],
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
-    "B1": ("new_business", "startup"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem", "turnaround"),
+    "B1": ("new_business", "startup", "marketing"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem", "turnaround"),
     "B5": SCENES, "B6": ("startup", "new_business"), "B7": ("new_business", "startup", "oem"),
-    "B8": ("new_business", "startup", "ma"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business", "startup"),
+    "B8": ("new_business", "startup", "ma", "marketing"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business", "startup"),
     "B11": ("oem",), "B12": ("oem",), "B13": ("oem",), "B14": ("oem",), "B15": ("oem", "new_business", "startup"),
-    "B16": ("new_business", "startup"), "B17": ("ma",), "B18": ("ma",), "B19": SCENES, "B20": SCENES,
-    "B21": ("new_business", "ma", "system", "startup"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
+    "B16": ("new_business", "startup", "marketing"), "B17": ("ma",), "B18": ("ma",), "B19": SCENES, "B20": SCENES,
+    "B21": ("new_business", "ma", "system", "startup", "marketing"), "B22": ("new_business", "startup", "oem"), "B23": ("startup", "new_business"),
     "B24": ("new_business", "oem", "startup"),
     **{c: ("system",) for c in ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")},
-    "B34": ("startup", "new_business", "ma", "oem"), "B35": ("startup", "new_business"),
-    "B36": ("startup", "new_business", "system"),
+    "B34": ("startup", "new_business", "ma", "oem", "marketing"), "B35": ("startup", "new_business"),
+    "B36": ("startup", "new_business", "system", "marketing"),
     **{c: ("startup", "new_business", "ma", "oem") for c in ("B37", "B38", "B39", "B40", "B41", "B42")},
-    "B43": ("startup", "new_business", "ma"),
+    "B39": ("startup", "new_business", "ma", "oem", "marketing"),
+    "B43": ("startup", "new_business", "ma", "marketing"),
     "B44": SCENES,
-    "B45": ("startup", "new_business", "ma", "oem"),
-    "B46": ("startup", "ma", "oem", "system", "turnaround", "small_business"),  # the company, the target, the supplier, the vendor must still exist
+    "B45": ("startup", "new_business", "ma", "oem", "marketing"),
+    "B46": ("startup", "ma", "oem", "system", "turnaround", "small_business", "marketing"),  # the company, the target, the supplier, the vendor must still exist
     **{c: ("turnaround",) for c in ("B47", "B48", "B49", "B50", "B51", "B52")},
     **{c: ("small_business",) for c in ("B53", "B55", "B56", "B57", "B59", "B60")},
     "B54": ("small_business", "startup", "new_business", "oem"), "B58": ("small_business", "startup", "new_business"),
@@ -126,6 +158,13 @@ APPLIES = {  # issue -> scenes where it is checked
     "B63": ("small_business", "new_business", "startup", "ma", "turnaround"), "B64": ("small_business", "new_business", "ma", "turnaround"),
     "B65": ("small_business", "ma"), "B66": ("small_business", "new_business", "startup"),
     "B67": ("small_business", "new_business", "ma", "turnaround"),
+    "B74": ("new_business", "startup", "ma", "small_business", "turnaround", "marketing"), "B75": ("new_business", "startup", "ma", "small_business", "turnaround", "marketing"),
+    "B76": ("ma", "small_business", "turnaround", "new_business", "marketing"),
+    "B77": SCENES,
+    **{c: ("new_business", "ma", "turnaround") for c in ("B78", "B79", "B80")},
+    "B81": ("new_business", "ma"), "B82": ("new_business", "startup", "ma"), "B83": ("new_business", "startup", "marketing", "ma"),
+    "B84": ("marketing", "turnaround", "ma", "small_business"), "B85": ("marketing", "turnaround", "ma"),
+    **{c: ("small_business", "new_business", "startup", "ma", "turnaround") for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -154,6 +193,8 @@ NEEDS = {
     "B57": ["facts.small.workforce"], "B58": ["facts.channels"], "B59": ["facts.owner"], "B60": ["facts.working_capital"],
     "B61": ["facts.demand"], "B62": ["facts.demand"],
     "B63": ["facts.funding_mix"], "B64": ["facts.governance"], "B65": ["facts.owner_comp"], "B66": ["facts.location"], "B67": ["facts.labour"],  # the statistics are public: an absent model is the reviewer's question  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
+    "B68": ["facts.primary.yield"], "B69": ["facts.primary.price"], "B70": ["facts.primary.inputs"], "B71": ["facts.primary.kind"],
+    "B72": ["facts.primary.land"], "B73": ["facts.primary.workforce"],
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -180,6 +221,7 @@ CCC_LIMIT = 90  # cash conversion cycle in days (assumption)
 # Checks that only make sense for some businesses: applied when the profile fits or the facts are given.
 # Words that suggest a gated-out check may matter after all: the case text mentions it but the facts that open the gate are missing.
 GATE_HINTS = {
+    "B46": r"insolven|bankrupt|default|restructur|liquidat|倒産|破産|民事再生|会社更生|債務超過|経営危機",
     "B61": r"birth|population|catchment|enrol|出生|人口|学区|園児|檀家|利用者数",
     "B62": r"closures? of (?:local|nearby)|local providers|閉園|廃寺|統廃合|事業所数",
     "B66": r"\bstores?\b|shop front|footfall|walk-in|店舗|立地|駅前|商圏|幹線道路|駐車場",
@@ -187,8 +229,34 @@ GATE_HINTS = {
     "B67": r"part-time|staffing|wage add-on|carer|nursery teacher|パート|非常勤|処遇改善|配置基準|保育士|介護職",
     "B64": r"incident|complaint|sanction|rumou?r|事故|苦情|行政処分|指導監査|評判|うわさ",
     "B65": r"family|heir|hereditary|owner pay|offering|同族|世襲|家族|役員報酬|お布施|賽銭",
+    **{c: r"farm|harvest|crop|livestock|cattle|poultry|fishery|fishing|aquaculture|forestry|農業|農家|農園|牧場|畜産|養鶏|酪農|漁業|漁協|養殖|林業|収穫|作付" for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
+    **{c: r"division|business unit|joint venture|corporate venture|new business inside|事業部|新規事業|社内ベンチャー|合弁|子会社" for c in ("B78", "B79", "B80")},
+    "B77": r"bank|insurer|insurance company|construction|contractor|airline|hospital|pharma|utility|telecom|retailer|restaurant|hotel|developer|logistics|trucking|shipping|staffing|publisher|university|銀行|保険会社|建設|ゼネコン|航空|病院|製薬|電力|ガス|通信|小売|外食|ホテル|不動産|物流|運送|海運|人材派遣|出版|新聞|大学|学校",
+    "B83": r"one-hit|follow-on product|product cycle|一発屋|後継製品|製品サイクル|モデルチェンジ",
+    "B84": r"ageing customers|older buyers|young (?:people|buyers)|first-time buyers|若年層|若い世代|固定客|高齢化|新規顧客|認知度",
+    "B85": r"model change|rivals? (?:release|launch)|commoditi|obsolete|陳腐化|モデルチェンジ|中国(?:勢|メーカー)|中華系|新興メーカー",
+    "B81": r"sales channel|commercial route|customer base|商流|販路|既存顧客|適社性",
+    "B82": r"capabilit|in-licen|acqui|M&A|ライセンス|買収|提携|不足するリソース",
+    "B35": r"runway|cash burn|burn rate|資金繰り|手元資金|資金調達",
     "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
 }
+
+
+SIGNAL_KEYS = {"kind", "observation", "date", "source", "reading", "lean", "strength", "implies", "confirmed"}
+
+
+def case_warnings(case: dict) -> list[str]:
+    """Malformed input the rules would silently ignore (references/case_schema.md)."""
+    out = []
+    for n, sg in enumerate(g(case, "facts.signals") or [], 1):
+        if not sg.get("implies"):
+            out.append(f"signal {n} has no `implies` (codes it bears on): it is ignored")
+        if sg.get("lean") not in ("risk", "ok", "neutral"):
+            out.append(f"signal {n}: `lean` must be risk, ok or neutral (got {sg.get('lean')!r}): it does not count")
+        extra = set(sg) - SIGNAL_KEYS
+        if extra:
+            out.append(f"signal {n}: unknown keys {', '.join(sorted(extra))}")
+    return out
 
 
 def gate_hints(case: dict, gated: set) -> list[dict]:
@@ -206,6 +274,8 @@ def gate_hints(case: dict, gated: set) -> list[dict]:
     out = []
     for code in sorted(gated):
         pat = GATE_HINTS.get(code)
+        if pat:  # English words match whole words only ("heir" must not match "their")
+            pat = "|".join(alt if not re.fullmatch(r"[A-Za-z ?\-]+", alt) else rf"\b{alt}" for alt in pat.split("|"))
         m = re.search(pat, text, re.I) if pat else None
         if m:
             out.append({"code": code, "title": TITLES[code], "word": m.group(0)})
@@ -213,16 +283,33 @@ def gate_hints(case: dict, gated: set) -> list[dict]:
 
 
 GATES = {
-    "B61": lambda pr, c: pr["local"] or g(c, "facts.demand") is not None or (pr["small"] and pr["venture_type"] != "sole_proprietor"),
+    # a product line inside a going company: the company's survival is not the question unless its status is given
+    "B46": lambda pr, c: not (pr["unit"] and set(pr["scenes"]) <= {"marketing", "new_business"}) or g(c, "facts.status") is not None,
+    "B84": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.customer_base") is not None,
+    "B85": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.rivals") is not None,
+    "B81": lambda pr, c: pr["unit"] or g(c, "facts.fit") is not None,
+    "B83": lambda pr, c: bool({"new_business", "startup", "marketing"} & set(pr["scenes"])) or g(c, "facts.product_cycle") is not None,
+    "B82": lambda pr, c: pr["unit"] or "startup" in pr["scenes"] or g(c, "facts.fit") is not None,
+    # a unit funded by its parent has a funding horizon (B78), not a startup's cash runway
+    "B35": lambda pr, c: not (pr["unit"] and "startup" not in pr["scenes"] and g(c, "facts.funding") is None),
+    **{c: (lambda pr, c: pr["unit"]) for c in ("B78", "B79", "B80")},
+    "B77": lambda pr, c: pr["industry"],
+    **{c: (lambda pr, c: pr["primary"]) for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
+    # a farm or fishery sells into a national or world market: price (B69), not a local driver, is the demand risk,
+    # unless the case models a driver or states a volume plan
+    "B61": lambda pr, c: (g(c, "facts.demand.driver") is not None or g(c, "facts.demand.plan") is not None) if pr["primary"] else
+                         (pr["local"] or g(c, "facts.demand") is not None or (pr["small"] and pr["venture_type"] != "sole_proprietor")),
     "B62": lambda pr, c: pr["local"] or g(c, "facts.demand.market") is not None,
     "B66": lambda pr, c: pr["local"] or g(c, "facts.location") is not None,
     "B63": lambda pr, c: pr["public_funding"] or g(c, "facts.funding_mix") is not None,
     "B67": lambda pr, c: pr["public_funding"] or g(c, "facts.labour") is not None,
     "B64": lambda pr, c: pr["welfare"] or pr["religious"] or pr["public_funding"] or g(c, "facts.governance") is not None,
     "B65": lambda pr, c: pr["family"] or pr["religious"] or g(c, "facts.owner_comp") is not None,
-    **{k: (lambda pr, c: pr["tech"]) for k in ("B37", "B38", "B39", "B40", "B41", "B42", "B43", "B45")},
+    **{k: (lambda pr, c: pr["tech"]) for k in ("B37", "B38", "B40", "B41", "B42")},
+    **{k: (lambda pr, c: pr["tech"] or pr["digital"] or "marketing" in pr["scenes"]) for k in ("B39", "B43", "B45")},  # landscape, other markets, free substitutes matter for software too
     "B15": lambda pr, c: pr["hardware"] or pr["oem"] or g(c, "facts.supply") is not None or bool(g(c, "facts.single_source")),
-    "B44": lambda pr, c: pr["tech"] or bool(g(c, "facts.technology.tags")) or bool(c.get("markets") or g(c, "facts.markets")),
+    # markets alone raise product and chemical rules only for things that are made and shipped
+    "B44": lambda pr, c: pr["tech"] or bool(g(c, "facts.technology.tags")) or ((pr["hardware"] or pr["oem"]) and bool(c.get("markets") or g(c, "facts.markets"))),
 }
 SOLO_SKIP = {"B6", "B19", "B20", "B23", "B57", "B65"}  # team, dissent and workforce checks do not apply to a one-person business
 LOSS_TO_REVENUE = 10.0  # net loss above 10x revenue puts going concern in doubt (assumption)
@@ -339,6 +426,8 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r["B45"] = (bool(strong) and not tech.get("position_vs_substitutes"),
                 f"{len(names)} production substitutes or free bundles ({', '.join(names[:4])}); position: {tech.get('position_vs_substitutes') or 'none stated'}"
                 if strong else "no production substitute or free bundle found")
+    if not subs and not alts:  # nothing researched is not the same as no substitute
+        r["B45"] = (None, "substitutes and free bundles not researched (technology.alternatives)")
     regions = set(tech.get("regions_checked") or [])
     needed_regions = tech.get("regions_relevant") or REGIONS  # a domestic service may narrow this, with a reason
     kinds = {a.get("kind") for a in alts}
@@ -357,6 +446,11 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(small_business(f))
     r.update(demand_model.judge(case))
     r.update(local_business.judge(case))
+    r.update(primary.judge(case))
+    r.update(business_model.judge(case))
+    r.update(industry.judge(case))
+    r.update(corporate_unit.judge(case))
+    r.update(product_strategy.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -671,14 +765,26 @@ def score(case: dict, roster: dict) -> dict:
         use = sum(p["weight"] for p in who if p["stance"] != "guard")
         risk = sum(p["weight"] for p in who if p["stance"] == "guard")
         row = {"code": code, "title": TITLES[code], "evidence": evid, "personas": [p["id"] for p in who], "use": use, "risk": risk, "score": use + risk}
-        (issues if hit else passed).append(row)
-    if case.get("perspective") == "outside_in":
+        if (code in ("B39", "B43") and case.get("perspective") == "outside_in"
+                and not (g(case, "facts.technology.alternatives") if code == "B39" else g(case, "facts.options"))):
+            hit, evid = None, ("reviewer's homework: research the competitors, other processes and substitutes in all regions" if code == "B39"
+                               else "proposer's homework: list markets or paths where the offer is actually needed")
+        if hit is None:  # the rule could only say "not known": a question outside-in, a finding inside
+            row["not_known"] = True
+        (issues if hit or hit is None else passed).append(row)
+    # a worker reviewing their own employer sees no more internal figures than an outsider: missing facts are questions
+    asking = case.get("perspective") == "outside_in" or (case.get("perspective") == "self" and g(case, "facts.self.role") == "worker")
+    if asking:
         absent = lambda code: any(g(case, path) is None for path in NEEDS.get(code, []))  # noqa: E731
-        unknown = [i for i in issues + passed if NEEDS.get(i["code"]) and absent(i["code"])]
+        unknown = [i for i in issues + passed if (NEEDS.get(i["code"]) and absent(i["code"])) or i.get("not_known")]
         issues = [i for i in issues if i not in unknown]
         passed = [i for i in passed if i not in unknown]
     else:
         unknown = []
+    gfit = {p["id"]: (cast_mod.group_fit(p["group"], prof)[0], p["group"] in cast_mod.BUSINESS_GROUPS) for p in cast if p.get("group")}
+    for u in unknown:  # how central the people who ask it are to this business (cast.md)
+        u["fit"] = max((gfit.get(pid, (1.0, False))[0] for pid in u["personas"]), default=0.0)
+        u["business"] = any(gfit.get(pid, (0, False))[1] and gfit[pid][0] >= 1.5 for pid in u["personas"])
     unknown.sort(key=lambda x: -x["score"])
     issues.sort(key=lambda x: -x["score"])
     orphans = [i["code"] for i in issues if not i["personas"]]
@@ -707,13 +813,18 @@ def score(case: dict, roster: dict) -> dict:
     out = {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
             "unknown": unknown, "perspective": case.get("perspective", "inside"),
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type"),
-            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
+            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "industry_critical": industry.critical(case) if "B77" not in gated else [], "case_warnings": case_warnings(case), "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
             "groups": roster.get("groups", {}), "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
+    out["remedies"] = remedies.options(out, case)  # what can be done; ranked by the state, not by preference
     st = g(case, "facts.status") or {}
     out["evaluation"]["overall"] = overall(out["evaluation"], failed, st.get("business_transferred_to"),
                                            next((i["evidence"] for i in issues if i["code"] == "B46"), None))
-    if any(sc in APPLIES["B46"] for sc in scenes) and not st.get("checked"):
+    crit = industry.critical(case) if "B77" not in gated else []
+    if crit and not failed:  # a regulatory minimum breached can end the business whatever else looks fine
+        out["evaluation"]["overall"] = {"verdict": "knock-out (regulatory minimum breached)", "reason": ", ".join(crit),
+                                        "text": "Below a regulatory minimum the supervisor can restrict or close the business; nothing else in the review offsets that."}
+    if any(sc in APPLIES["B46"] for sc in scenes) and "B46" not in gated and not st.get("checked"):
         out["evaluation"]["overall"]["verdict"] += " (provisional: going concern not checked)"
         out["evaluation"]["overall"]["text"] = ("Check credit research, gazette notices and filed accounts before using this verdict (B46). "
                                                 + out["evaluation"]["overall"]["text"])
@@ -759,6 +870,9 @@ def evaluate(res: dict) -> dict:
     value = {"issue": -1.0, "likely issue": -0.5, "open": 0.0, "likely fine": 0.5, "pass": 1.0}
     if state.get("B46", ("",))[0] == "issue" and not res.get("going_concern_failed"):
         state["B46"] = ("likely issue", state["B46"][1])  # in doubt (e.g. speculative rating) weighs half of a failure
+    res["events"] = sorted(c for c, (st, _) in state.items() if st == "issue" and c not in {i["code"] for i in res["issues"]})
+    if state.get("B77", ("",))[0] == "issue" and not res.get("industry_critical"):
+        state["B77"] = ("likely issue", state["B77"][1])  # an indicator off its usual range weighs half; a regulatory minimum is a knock-out (overall)
     burden = BURDEN.get(res.get("venture_type"), set())
     for c in burden:
         if state.get(c, ("",))[0] == "open":
@@ -772,7 +886,7 @@ def evaluate(res: dict) -> dict:
         w = sum(weight[c] for c in cs)
         score = sum(value[state[c][0]] * weight[c] for c in cs) / w
         known = sum(weight[c] for c in cs if not state[c][0].startswith("open")) / w
-        label = "unknown" if known < 0.34 else ("strong" if score >= 0.5 else "adequate" if score >= 0.1 else "weak" if score > -0.5 else "critical")
+        label = "unknown" if known < 0.34 else ("strong" if score >= 0.5 else "adequate" if score >= 0.1 else "weak" if score >= -0.5 else "critical")
         burdened = any(state[c][0] == "open (burden)" for c in cs)
         if burdened and known < 0.34:
             label = "weak" if score > -0.5 else "critical"  # unproven claims do not hide behind "unknown"
@@ -781,26 +895,37 @@ def evaluate(res: dict) -> dict:
                      "codes": {c: state[c][0] for c in cs}})
     rated = [d for d in dims if d["rating"] != "unknown"]
     weakest = min(rated, key=lambda d: d["score"]) if rated else None
-    strongest = max(rated, key=lambda d: d["score"]) if rated else None
+    good = [d for d in rated if d["rating"] in ("strong", "adequate")]
+    strongest = max(good, key=lambda d: d["score"]) if good else None  # a weak dimension is never called the strongest
     swing = sorted((u for u in res["unknown"] if state[u["code"]][0].startswith(("open", "likely"))),
                    key=lambda u: -u["score"])[:3]
-    return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
+    return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing], "events": res.get("events", [])}
 
 
 def summary(res: dict) -> list[str]:
     """Three things that decide it, three questions to ask first, the strongest point: read before the tables."""
     ev = res.get("evaluation") or {}
-    top = sorted(res["issues"], key=lambda i: (i["code"] != "B46", -i["score"]))[:3]
+    # a question whose answer a confirmed event already gives (a filing, a court record) decides it like an issue
+    state = {c: st for d in ev.get("dimensions", []) for c, st in d["codes"].items()}
+    events = [dict(u, evidence="confirmed event: " + "; ".join(sg.get("observation") or sg.get("reading", "") for sg in res.get("signals", [])
+                                                             if sg.get("confirmed") and u["code"] in (sg.get("implies") or [])))
+              for u in res["unknown"] if u["code"] in ev.get("events", [])]
+    top = sorted(res["issues"] + events, key=lambda i: (i["code"] != "B46", -i["score"]))[:3]
     unknown = {u["code"]: u for u in res["unknown"]}
-    asks = [unknown[c] for c in ev.get("swing", []) if c in unknown][:3] or res["unknown"][:3]
+    # questions raised by the groups central to this business first, then by how much they would move the evaluation
+    swing = {c: n for n, c in enumerate(ev.get("swing", []))}
+    asks = sorted([u for u in res["unknown"] if u["code"] not in ev.get("events", [])], key=lambda u: (not u.get("business"), -u.get("fit", 1.0), swing.get(u["code"], 99), -u["score"]))[:3]
     out = ["## In short", ""]
+    if res.get("case_warnings"):
+        out += ["**Case warnings**: " + "; ".join(res["case_warnings"]) + ".", ""]
     if top:
         out.append("**What decides it**")
         out += [f"{n}. {i['title']} ({i['code']}): {i['evidence'][:180]}{'…' if len(i['evidence']) > 180 else ''}" for n, i in enumerate(top, 1)]
     else:
         out.append("**What decides it**: no issue confirmed from the information given; the questions below decide it.")
     if asks:
-        out += ["", "**Ask first**"] + [f"{n}. {u['title']} ({u['code']})" for n, u in enumerate(asks, 1)]
+        out += ["", "**Ask first**"] + [f"{n}. {u['title']} ({u['code']})" + (f": {u['evidence'][:200]}{'…' if len(u['evidence']) > 200 else ''}" if u.get("not_known") else "")
+                                        for n, u in enumerate(asks, 1)]
     if res.get("gate_hints"):
         out += ["", "**Left out, but the text mentions it**: " + "; ".join(f"{h['title']} ({h['code']}, \"{h['word']}\")" for h in res["gate_hints"])
                 + ". These checks were not applied because the facts that open them are missing; add them (references/cast.md) or confirm they do not matter."]
@@ -810,7 +935,7 @@ def summary(res: dict) -> list[str]:
     return out
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals", "Unit inside the company", "Fit, sourcing and product cycle", "Buyers and rivals")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:
@@ -836,7 +961,10 @@ def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> d
         v = "unproven"
     else:
         v = "no knock-out found"
-    return {"verdict": v, "reason": ", ".join(crit + weak) or "-", "text": "Weakest core dimensions decide; strengths elsewhere do not offset them."}
+    if v == "no knock-out found":
+        return {"verdict": v, "reason": f"no core dimension rated weak or critical; {len(unknown)} of {len(core)} unknown",
+                "text": "Not the same as no problem: the open questions below can still decide it."}
+    return {"verdict": v, "reason": ", ".join(crit + weak), "text": "Weakest core dimensions decide; strengths elsewhere do not offset them."}
 
 
 def to_md(res: dict, case: dict, lang: str) -> str:
@@ -846,6 +974,7 @@ def to_md(res: dict, case: dict, lang: str) -> str:
            *(["## Overall", "", f"**{res['evaluation']['overall']['verdict']}** — {res['evaluation']['overall']['text']} Reason: {res['evaluation']['overall']['reason']}", ""]
              if res.get("evaluation", {}).get("overall") else []),
            *summary(res),
+           *([remedies.to_md(res["remedies"], case)] if res.get("remedies") and (res["perspective"] == "self" or res["remedies"]["state"] in ("declining", "distressed", "recovering") or res["scene"] in ("marketing",) or bool(res["remedies"].get("sourcing"))) else []),
            *([cast_mod.to_md(res["selection"], res.get("groups", {}), lang)] if res.get("selection") else [])]
     assumptions = ["## Assumptions", "", "| Assumption | Value | Status |", "|---|---|---|",
            "| weights | decider/target 3, reviewer 2, peripheral 1 (roster) | assumption (persona-weighted priority, after Pruitt & Grudin 2003) |",
@@ -883,10 +1012,12 @@ def to_md(res: dict, case: dict, lang: str) -> str:
         out += ["", f"## Not public: questions to ask ({len(res['unknown'])})", "",
                 "Outside-in review: these facts are not public. They are not issues of the case; ask them, in this order (persona weight). Signals are inferences from indirect evidence, not answers.", "",
                 "| Code | Question behind it | Score | Personas | Signals (inferred) |", "|---|---|---|---|---|"]
-        out += [f"| {u['code']} | {u['title']} | {u['score']} | {len(u['personas'])} | "
+        out += [f"| {u['code']} | {u['title']}" + (f" — {u['evidence']}" if u.get("not_known") else "") + f" | {u['score']} | {len(u['personas'])} | "
                 + ("; ".join(f"{sg.get('reading', '')} ({sg.get('source', '')})" for sg in by_code.get(u["code"], [])) or "-") + " |"
                 for u in res["unknown"]]
     out += ["", "---", "", "# Appendix: details behind the summary", ""] + assumptions
+    if res.get("remedies") and not (res["perspective"] == "self" or res["remedies"]["state"] in ("declining", "distressed", "recovering") or res["scene"] in ("marketing",) or bool(res["remedies"].get("sourcing"))):
+        out += ["", remedies.to_md(res["remedies"], case)]
     if res["signals"]:
         out += ["", f"## Signals ({len(res['signals'])}; inferences, not facts)", "",
                 "| Kind | Observation | Date | Source | Reading | Lean | Strength | Codes |", "|---|---|---|---|---|---|---|---|"]

@@ -2,7 +2,7 @@
 # Self-test: margin check, persona review of all example cases, and roster coverage of every issue in every scene.
 set -euo pipefail
 cd "$(dirname "$0")"
-OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"
+OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"; export OUT
 python3 ../scripts/margin.py case.oem_rfq.example.json -o "$OUT/MARGIN.md"
 python3 ../scripts/ai_tco.py case.system.example.json -o "$OUT/TCO.md"
 for c in oem_rfq startup ma system turnaround small_business; do
@@ -285,6 +285,131 @@ roster = json.load(open("roster.json"))
 hints = {h["code"] for h in score_case.score(c3, roster).get("gate_hints", [])}
 assert {"B63", "B67"} <= hints, hints
 print("thresholds ok: case overrides preset overrides default; gate hints ok")
+PY
+# outside-in on a large welfare operator: unknown governance is a question, not an issue; officer pay of a large group is not judged against one operator's staff
+python3 - <<'PY'
+import json, sys
+sys.path.insert(0, "../scripts")
+import score_case
+case = {"name": "large nursery group (test)", "scene": "ma", "perspective": "outside_in", "markets": ["JP"],
+        "facts": {"venture_type": "service", "status": {"checked": True, "equity_ratio": 0.6}, "demand": {"preset": "nursery"},
+                  "funding_mix": {"public_share": 0.85}, "governance": {"accounts_published": True},
+                  "labour": {"part_time_share": 0.4, "avg_staff_wage": 4400000, "officer_pay": 32000000}, "margin": {"plan": 0.15}}}
+res = score_case.score(case, json.load(open("roster.json")))
+issues = {i["code"] for i in res["issues"]}; unknown = {u["code"]: u for u in res["unknown"]}
+assert "B64" not in issues and "B64" in unknown, (issues, list(unknown))
+assert "B67" in unknown and "sector average" in unknown["B67"]["evidence"] and "listed peers" in unknown["B67"]["evidence"], unknown.get("B67")
+assert "B44" not in issues and "B44" not in unknown, "markets alone should not open the technical panel for a nursery"
+assert not res["evaluation"]["overall"]["verdict"].startswith("critical"), res["evaluation"]["overall"]
+print("welfare outside-in ok: governance and sector margin are questions; large-group officer pay noted, not judged")
+PY
+# primary industry: good-year yield, peak-year price, inputs, lease, seasonal labour; gates closed elsewhere
+python3 ../scripts/score_case.py case.primary_rice.example.json -o "$OUT/REVIEW.primary_rice.md" --json "$OUT/review.primary_rice.json"
+python3 - <<'PY'
+import json, os
+r = json.load(open(os.environ.get("OUT", "/tmp/pbz-selftest") + "/review.primary_rice.json"))
+hit = {i["code"] for i in r["issues"]}
+assert {"B68", "B69", "B70", "B72", "B73"} <= hit, hit
+assert "B71" in {p["code"] for p in r["passed"]}, "a rice farm has no animal stock"
+assert any(p["group"] == "R" for p in r["selection"]["cast"]), "primary-industry personas seated"
+assert "B66" not in hit | {u["code"] for u in r["unknown"]}, "no local trade area for a commodity farm"
+for f in ("oem_rfq", "system", "local_dayservice"):
+    rv = json.load(open(os.environ.get("OUT", "/tmp/pbz-selftest") + f"/review.{f}.json")) if os.path.exists(os.environ.get("OUT", "/tmp/pbz-selftest") + f"/review.{f}.json") else None
+    if rv:
+        assert not any(c in {i["code"] for i in rv["issues"]} for c in ("B68", "B69", "B70", "B71", "B72", "B73")), f
+print("primary ok: B68-B73 on a rice farm, closed elsewhere; group R seated")
+PY
+# self-review: a declining firm gets shrink / sell / close first and a plain statement; a worker gets personal options; a healthy one does not lead with a sale
+python3 - <<'PY'
+import json, sys, copy
+sys.path.insert(0, "../scripts")
+import score_case, remedies
+roster = json.load(open("roster.json"))
+case = json.load(open("case.self_printing.example.json"))
+res = score_case.score(case, roster)
+o = res["remedies"]
+assert o["state"] in ("declining", "distressed"), o["state"]
+top = [x["option"] for x in o["strategic"]][:4]
+assert top[:2] == ["Shrink to what pays", "Sell the business or a division while it has value"] and "Close in good order" in top, top
+assert "Fix or strengthen the core" not in top, "a distressed firm is not led to 'fix the core'"
+assert any("not one of the options" in b for b in o["blunt"]) and any("personally" in b for b in o["blunt"])
+assert "offset printing of flyers and catalogues" in o["strategic"][0].get("targets", [])
+assert "B76" in {i["code"] for i in res["issues"]} and "B74" in {p["code"] for p in res["passed"]} | {i["code"] for i in res["issues"]}
+md = score_case.to_md(res, case, "en")
+assert md.index("## What can be done") < md.index("## Cast"), "options come before the cast for a self-review"
+w = copy.deepcopy(case); w["facts"]["self"] = {"role": "worker"}
+assert remedies.options(score_case.score(w, roster), w)["worker"], "worker options"
+h = copy.deepcopy(case)
+h["facts"]["history"] = {str(y): {"revenue": 1000 * 1.06 ** i, "operating_profit": 80 * 1.08 ** i, "cash": 300 + 20 * i} for i, y in enumerate(range(2021, 2026))}
+oh = remedies.options(score_case.score(h, roster), h)
+assert oh["state"] == "healthy" and oh["strategic"][0]["option"] == "Fix or strengthen the core" and not oh["blunt"][:1] or "not one of the options" not in " ".join(oh["blunt"]), oh
+big = copy.deepcopy(case); big["facts"]["venture_type"] = "hardware"; big["scene"] = "turnaround"; big["facts"].pop("self")
+assert "Close in good order" not in [x["option"] for x in remedies.options(score_case.score(big, roster), big)["strategic"]], "a large group closes units, not itself"
+rec = copy.deepcopy(case); rec["facts"]["history"]["2025"].update(operating_profit=60000)
+orc = remedies.options(score_case.score(rec, roster), rec)
+assert orc["state"] == "recovering" and any("Fragile" in b for b in orc["blunt"]), orc["state"]
+wk = copy.deepcopy(case); wk["facts"]["self"] = {"role": "worker"}; wk["facts"].pop("customers")
+assert "B54" in {u["code"] for u in score_case.score(wk, roster)["unknown"]}, "a worker's missing internal facts are questions"
+uni = json.load(open("case.self_university.example.json")); ru = score_case.score(uni, roster)
+assert ru["remedies"]["worker"] and "Merge with a peer or join a group" in [x["option"] for x in ru["remedies"]["strategic"]]
+assert not any("Guidelines for Personal Guarantees" in x["why"] for x in ru["remedies"]["strategic"]), "guarantee advice is for owners"
+assert (ru["evaluation"].get("strongest") or {}).get("dimension") != "Finance", "three loss years are not a strong finance"
+print("remedies ok: declining self-review leads with shrink, sell, close and says so plainly; worker options; healthy case not pushed to sell")
+PY
+# a unit inside a company: its own checks and exits; a startup's cash runway does not apply; outside-in, unknown unit facts are questions
+python3 - <<'PY'
+import json, sys, copy
+sys.path.insert(0, "../scripts")
+import score_case
+roster = json.load(open("roster.json"))
+case = json.load(open("case.corporate_unit.example.json"))
+res = score_case.score(case, roster)
+hit = {i["code"] for i in res["issues"]}
+assert {"B78", "B79", "B80"} <= hit, hit
+assert "B35" not in hit | {p["code"] for p in res["passed"]}, "a parent-funded unit has no startup runway check"
+assert res["remedies"]["strategic"][0]["option"] == "Stop at the next gate", res["remedies"]["strategic"][0]
+assert any(p["group"] == "V" for p in res["selection"]["cast"])
+o = copy.deepcopy(case); o["perspective"] = "outside_in"; o["facts"]["unit"] = {"uses_parent_assets": True}
+ro = score_case.score(o, roster)
+assert "B78" in {u["code"] for u in ro["unknown"]} and "B78" not in {i["code"] for i in ro["issues"]}, "kill criteria are not public: a question"
+print("unit ok: kill criteria, cannibalisation and organisation checked; exits of a unit; outside-in questions")
+PY
+# scene 1: a new business that may not fit the company; scene 2: a product losing sales in a market that is still there
+python3 - <<'PY'
+import json, sys, copy
+sys.path.insert(0, "../scripts")
+import score_case, product_strategy
+roster = json.load(open("roster.json"))
+nb = json.load(open("case.new_business_fit.example.json"))
+r = score_case.score(nb, roster)
+hit = {i["code"] for i in r["issues"]}
+assert {"B81", "B82", "B83"} <= hit, hit
+src = {x["capability"]: x["suggest"] for x in r["remedies"]["sourcing"]}
+assert any("license in" in v for v in src.values()) and any(v.startswith("buy") for v in src.values()), src
+assert any(v.startswith("partner") for v in src.values()) and "build" in src.values(), src
+opts = [o["option"] for o in r["remedies"]["strategic"]]
+assert opts[0].startswith("License the technology") and "Do not enter: it is not our business" in opts, opts
+assert any("launch, not a business" in b for b in r["remedies"]["blunt"])
+assert any(p["group"] == "W" for p in r["selection"]["cast"])
+ok = copy.deepcopy(nb); ok["facts"]["fit"] = {"channel_to_target": True, "customer_overlap": 0.6, "capabilities": {"missing": []}}
+ok["facts"]["product_cycle"] = {"own_cycle_months": 12, "market_cycle_months": 12, "pipeline_count": 3, "platform_reuse": True}
+j = product_strategy.judge(ok)
+assert j["B81"][0] is False and j["B82"][0] is False and j["B83"][0] is False, j
+mk = json.load(open("case.marketing_revival.example.json"))
+r = score_case.score(mk, roster)
+hit = {i["code"] for i in r["issues"]}
+assert {"B84", "B85"} <= hit, hit
+assert "B46" not in hit and "provisional" not in r["evaluation"]["overall"]["verdict"], "a product line inside a going company"
+opts = [o["option"] for o in r["remedies"]["strategic"]]
+assert opts[0] == "Close the product gap first" and "Change the model: license the brand or patents" in opts[:3], opts
+assert "Harvest honestly, then sell or close the line" in opts and "Reach new buyers where they look" in opts
+assert any("slow decline, not a market" in b for b in r["remedies"]["blunt"])
+assert not any(p["id"] in ("R001", "R002") for p in r["selection"]["cast"]), "no venture investors on a product-line review"
+assert any(p["group"] == "W" for p in r["selection"]["cast"])
+y = copy.deepcopy(mk); y["facts"]["rivals"] = [{"cycle_months": 30, "spec_index": 1.0, "price_index": 1.0}]
+oy = [o["option"] for o in score_case.score(y, roster)["remedies"]["strategic"]]
+assert oy[0] == "Reach new buyers where they look", oy
+print("scenes ok: fit (channel, overlap, brand), sourcing (license in, buy, partner, build), one-hit product; marketing: product gap first, IP licensing, ageing base said plainly")
 PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"
