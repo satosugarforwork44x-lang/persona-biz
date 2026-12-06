@@ -111,6 +111,10 @@ def labour(f: dict) -> tuple[bool, str]:
             why.append(f"{wa['to_officers']:,} of the add-on to officer pay (not allowed in childcare; officers excluded in disability services unless they work as staff)")
         if wa.get("to_managers_share") is not None and wa["to_managers_share"] > MANAGER_SKEW:
             why.append(f"{wa['to_managers_share']:.0%} of the add-on to managers (markedly skewed allocation is not allowed)")
+    if wa.get("recipients_without_recorded_hours"):
+        why.append(f"{wa['recipients_without_recorded_hours']} add-on recipient(s) with no recorded working hours (eligibility rests on actual work, not on holding a qualification)")
+    if lb.get("unpaid_homework_hours_week"):
+        why.append(f"about {lb['unpaid_homework_hours_week']} h/week of unrecorded take-home work (unpaid overtime; a turnover signal)")
     op, sw = lb.get("officer_pay"), lb.get("avg_staff_wage")
     if op and sw and op / sw > OFFICER_TO_STAFF:
         why.append(f"officer pay {op / sw:.1f}x the average staff wage")

@@ -122,8 +122,10 @@
     "amount": 3600000,
     "spent_on_staff": 3100000,
     "to_managers_share": 0.55,
-    "to_officers": 400000
-   }
+    "to_officers": 400000,
+    "recipients_without_recorded_hours": 1
+   },
+   "unpaid_homework_hours_week": 4
   },
   "margin": {
    "plan": 0.15,
