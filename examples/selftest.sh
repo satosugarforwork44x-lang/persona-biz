@@ -286,5 +286,22 @@ hints = {h["code"] for h in score_case.score(c3, roster).get("gate_hints", [])}
 assert {"B63", "B67"} <= hints, hints
 print("thresholds ok: case overrides preset overrides default; gate hints ok")
 PY
+# outside-in on a large welfare operator: unknown governance is a question, not an issue; officer pay of a large group is not judged against one operator's staff
+python3 - <<'PY'
+import json, sys
+sys.path.insert(0, "../scripts")
+import score_case
+case = {"name": "large nursery group (test)", "scene": "ma", "perspective": "outside_in", "markets": ["JP"],
+        "facts": {"venture_type": "service", "status": {"checked": True, "equity_ratio": 0.6}, "demand": {"preset": "nursery"},
+                  "funding_mix": {"public_share": 0.85}, "governance": {"accounts_published": True},
+                  "labour": {"part_time_share": 0.4, "avg_staff_wage": 4400000, "officer_pay": 32000000}, "margin": {"plan": 0.15}}}
+res = score_case.score(case, json.load(open("roster.json")))
+issues = {i["code"] for i in res["issues"]}; unknown = {u["code"]: u for u in res["unknown"]}
+assert "B64" not in issues and "B64" in unknown, (issues, list(unknown))
+assert "B67" in unknown and "sector average" in unknown["B67"]["evidence"] and "listed peers" in unknown["B67"]["evidence"], unknown.get("B67")
+assert "B44" not in issues and "B44" not in unknown, "markets alone should not open the technical panel for a nursery"
+assert not res["evaluation"]["overall"]["verdict"].startswith("critical"), res["evaluation"]["overall"]
+print("welfare outside-in ok: governance and sector margin are questions; large-group officer pay noted, not judged")
+PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"

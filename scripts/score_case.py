@@ -222,7 +222,8 @@ GATES = {
     "B65": lambda pr, c: pr["family"] or pr["religious"] or g(c, "facts.owner_comp") is not None,
     **{k: (lambda pr, c: pr["tech"]) for k in ("B37", "B38", "B39", "B40", "B41", "B42", "B43", "B45")},
     "B15": lambda pr, c: pr["hardware"] or pr["oem"] or g(c, "facts.supply") is not None or bool(g(c, "facts.single_source")),
-    "B44": lambda pr, c: pr["tech"] or bool(g(c, "facts.technology.tags")) or bool(c.get("markets") or g(c, "facts.markets")),
+    # markets alone raise product and chemical rules only for things that are made and shipped
+    "B44": lambda pr, c: pr["tech"] or bool(g(c, "facts.technology.tags")) or ((pr["hardware"] or pr["oem"]) and bool(c.get("markets") or g(c, "facts.markets"))),
 }
 SOLO_SKIP = {"B6", "B19", "B20", "B23", "B57", "B65"}  # team, dissent and workforce checks do not apply to a one-person business
 LOSS_TO_REVENUE = 10.0  # net loss above 10x revenue puts going concern in doubt (assumption)
@@ -671,14 +672,20 @@ def score(case: dict, roster: dict) -> dict:
         use = sum(p["weight"] for p in who if p["stance"] != "guard")
         risk = sum(p["weight"] for p in who if p["stance"] == "guard")
         row = {"code": code, "title": TITLES[code], "evidence": evid, "personas": [p["id"] for p in who], "use": use, "risk": risk, "score": use + risk}
-        (issues if hit else passed).append(row)
+        if hit is None:  # the rule could only say "not known": a question outside-in, a finding inside
+            row["not_known"] = True
+        (issues if hit or hit is None else passed).append(row)
     if case.get("perspective") == "outside_in":
         absent = lambda code: any(g(case, path) is None for path in NEEDS.get(code, []))  # noqa: E731
-        unknown = [i for i in issues + passed if NEEDS.get(i["code"]) and absent(i["code"])]
+        unknown = [i for i in issues + passed if (NEEDS.get(i["code"]) and absent(i["code"])) or i.get("not_known")]
         issues = [i for i in issues if i not in unknown]
         passed = [i for i in passed if i not in unknown]
     else:
         unknown = []
+    gfit = {p["id"]: (cast_mod.group_fit(p["group"], prof)[0], p["group"] in cast_mod.BUSINESS_GROUPS) for p in cast if p.get("group")}
+    for u in unknown:  # how central the people who ask it are to this business (cast.md)
+        u["fit"] = max((gfit.get(pid, (1.0, False))[0] for pid in u["personas"]), default=0.0)
+        u["business"] = any(gfit.get(pid, (0, False))[1] and gfit[pid][0] >= 1.5 for pid in u["personas"])
     unknown.sort(key=lambda x: -x["score"])
     issues.sort(key=lambda x: -x["score"])
     orphans = [i["code"] for i in issues if not i["personas"]]
@@ -792,7 +799,9 @@ def summary(res: dict) -> list[str]:
     ev = res.get("evaluation") or {}
     top = sorted(res["issues"], key=lambda i: (i["code"] != "B46", -i["score"]))[:3]
     unknown = {u["code"]: u for u in res["unknown"]}
-    asks = [unknown[c] for c in ev.get("swing", []) if c in unknown][:3] or res["unknown"][:3]
+    # questions raised by the groups central to this business first, then by how much they would move the evaluation
+    swing = {c: n for n, c in enumerate(ev.get("swing", []))}
+    asks = sorted(res["unknown"], key=lambda u: (not u.get("business"), -u.get("fit", 1.0), swing.get(u["code"], 99), -u["score"]))[:3]
     out = ["## In short", ""]
     if top:
         out.append("**What decides it**")
@@ -800,7 +809,8 @@ def summary(res: dict) -> list[str]:
     else:
         out.append("**What decides it**: no issue confirmed from the information given; the questions below decide it.")
     if asks:
-        out += ["", "**Ask first**"] + [f"{n}. {u['title']} ({u['code']})" for n, u in enumerate(asks, 1)]
+        out += ["", "**Ask first**"] + [f"{n}. {u['title']} ({u['code']})" + (f": {u['evidence'][:200]}{'…' if len(u['evidence']) > 200 else ''}" if u.get("not_known") else "")
+                                        for n, u in enumerate(asks, 1)]
     if res.get("gate_hints"):
         out += ["", "**Left out, but the text mentions it**: " + "; ".join(f"{h['title']} ({h['code']}, \"{h['word']}\")" for h in res["gate_hints"])
                 + ". These checks were not applied because the facts that open them are missing; add them (references/cast.md) or confirm they do not matter."]
@@ -836,7 +846,10 @@ def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> d
         v = "unproven"
     else:
         v = "no knock-out found"
-    return {"verdict": v, "reason": ", ".join(crit + weak) or "-", "text": "Weakest core dimensions decide; strengths elsewhere do not offset them."}
+    if v == "no knock-out found":
+        return {"verdict": v, "reason": f"no core dimension rated weak or critical; {len(unknown)} of {len(core)} unknown",
+                "text": "Not the same as no problem: the open questions below can still decide it."}
+    return {"verdict": v, "reason": ", ".join(crit + weak), "text": "Weakest core dimensions decide; strengths elsewhere do not offset them."}
 
 
 def to_md(res: dict, case: dict, lang: str) -> str:
@@ -883,7 +896,7 @@ def to_md(res: dict, case: dict, lang: str) -> str:
         out += ["", f"## Not public: questions to ask ({len(res['unknown'])})", "",
                 "Outside-in review: these facts are not public. They are not issues of the case; ask them, in this order (persona weight). Signals are inferences from indirect evidence, not answers.", "",
                 "| Code | Question behind it | Score | Personas | Signals (inferred) |", "|---|---|---|---|---|"]
-        out += [f"| {u['code']} | {u['title']} | {u['score']} | {len(u['personas'])} | "
+        out += [f"| {u['code']} | {u['title']}" + (f" — {u['evidence']}" if u.get("not_known") else "") + f" | {u['score']} | {len(u['personas'])} | "
                 + ("; ".join(f"{sg.get('reading', '')} ({sg.get('source', '')})" for sg in by_code.get(u["code"], [])) or "-") + " |"
                 for u in res["unknown"]]
     out += ["", "---", "", "# Appendix: details behind the summary", ""] + assumptions

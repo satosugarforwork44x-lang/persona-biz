@@ -45,6 +45,11 @@ def profile(case: dict) -> dict:
     }
 
 
+# Groups set by what the business is (its sector, market, technology), not by why it is reviewed (M&A, approval,
+# turnaround): their questions come first in "Ask first", because they are about the business itself.
+BUSINESS_GROUPS = {"C", "D", "E", "I", "K", "L", "M", "O", "P", "Q"}
+
+
 def group_fit(g: str, pr: dict) -> tuple[float, str]:
     """How central a roster group is to this case, with the reason shown in the report."""
     sc = pr["scenes"]
