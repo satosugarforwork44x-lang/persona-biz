@@ -16,7 +16,8 @@
   "N": "Turnaround and restructuring",
   "O": "Small business and sole proprietors",
   "P": "Demand drivers and local markets",
-  "Q": "Public funding, governance and location"
+  "Q": "Public funding, governance and location",
+  "R": "Primary industry (farming, livestock, fishing, forestry)"
  },
  "personas": [
   {
@@ -2313,6 +2314,225 @@
     "B65"
    ],
    "source": "MHLW and municipal audit guidance (2024-2026)"
+  },
+  {
+   "id": "R104",
+   "group": "R",
+   "title": {
+    "ja": "農協（JA）の営農指導員",
+    "en": "Farm adviser of the agricultural cooperative",
+    "de": "Berater der landwirtschaftlichen Genossenschaft"
+   },
+   "weight": 3,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Yield by plot and year, varieties, inputs, which year the plan's yield and price come from",
+   "likely_issues": [
+    "B68",
+    "B70"
+   ],
+   "source": "MAFF crop statistics; cooperative extension practice"
+  },
+  {
+   "id": "R105",
+   "group": "R",
+   "title": {
+    "ja": "卸売市場の仲卸・量販店のバイヤー",
+    "en": "Wholesale market broker or retail buyer",
+    "de": "Großmarkthändler oder Einkäufer des Handels"
+   },
+   "weight": 3,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "decider",
+   "criteria": "Price over the last ten years, grades, contract versus spot, what a glut year does to price",
+   "likely_issues": [
+    "B69",
+    "B68"
+   ],
+   "source": "MAFF wholesale market statistics"
+  },
+  {
+   "id": "R106",
+   "group": "R",
+   "title": {
+    "ja": "農業共済・収入保険の担当",
+    "en": "Agricultural mutual aid and revenue insurance officer",
+    "de": "Sachbearbeiter landwirtschaftliche Versicherung"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Which losses are covered, at what share, what is excluded; worst year in the history",
+   "likely_issues": [
+    "B68",
+    "B69",
+    "B71"
+   ],
+   "source": "Agricultural Insurance Act; revenue insurance (since 2019)"
+  },
+  {
+   "id": "R107",
+   "group": "R",
+   "title": {
+    "ja": "家畜保健衛生所の獣医師",
+    "en": "Veterinarian of the prefectural livestock hygiene office",
+    "de": "Amtstierarzt"
+   },
+   "weight": 3,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Sites, hygiene zones, wildlife barriers, outbreaks nearby, culling and what compensation does not pay",
+   "likely_issues": [
+    "B71",
+    "B73"
+   ],
+   "source": "Act on Domestic Animal Infectious Diseases Control"
+  },
+  {
+   "id": "R108",
+   "group": "R",
+   "title": {
+    "ja": "農業委員会・土地改良区の担当",
+    "en": "Farmland committee and land improvement district officer",
+    "de": "Landwirtschaftsausschuss und Wasserverband"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Lease terms, eligibility to own farmland, water rights and fees, abandonment around the plots",
+   "likely_issues": [
+    "B72",
+    "B73"
+   ],
+   "source": "Agricultural Land Act; Land Improvement Act"
+  },
+  {
+   "id": "R109",
+   "group": "R",
+   "title": {
+    "ja": "漁協・資源管理の担当",
+    "en": "Fishery cooperative and stock management officer",
+    "de": "Fischereigenossenschaft und Bestandsmanagement"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Fishing rights, quotas (TAC/IQ), stock trends, water temperature and red tide",
+   "likely_issues": [
+    "B72",
+    "B68",
+    "B71"
+   ],
+   "source": "Fishery Act (2018 reform)"
+  },
+  {
+   "id": "R110",
+   "group": "R",
+   "title": {
+    "ja": "飼料・肥料・燃料の商社",
+    "en": "Feed, fertiliser and fuel supplier",
+    "de": "Futter-, Dünger- und Treibstofflieferant"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Import share, exchange rate, price formulas, stabilisation funds, energy per unit for indoor farms",
+   "likely_issues": [
+    "B70",
+    "B69"
+   ],
+   "source": "MAFF agricultural input price index"
+  },
+  {
+   "id": "R111",
+   "group": "R",
+   "title": {
+    "ja": "地域の若手農家（後継者・担い手）",
+    "en": "Young farmer of the area (successor)",
+    "de": "Junglandwirt der Region"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Who will do the work in ten years; foreign trainees and seasonal hands; what a newcomer actually earns",
+   "likely_issues": [
+    "B73",
+    "B72"
+   ],
+   "source": "MAFF farmer age statistics; MIC 2019 review of new entrants"
+  },
+  {
+   "id": "R112",
+   "group": "R",
+   "title": {
+    "ja": "露地栽培の代替を示す人",
+    "en": "Proposer of field-grown and other alternatives",
+    "de": "Vorschlagender für Freiland und andere Wege"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "proposer",
+   "criteria": "For indoor or premium plans: the same product grown in the field, contract farming, processing or direct sales; which one pays",
+   "likely_issues": [
+    "B70",
+    "B69",
+    "B68"
+   ],
+   "source": "assumption (proposer role)"
   }
  ]
 }

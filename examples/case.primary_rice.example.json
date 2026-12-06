@@ -1,0 +1,25 @@
+{
+ "name": "Example: new-entrant rice farmer expanding on leased paddies (fictional)",
+ "scene": "small_business",
+ "stage": "year 3, expansion plan",
+ "perspective": "inside",
+ "markets": ["JP"],
+ "sources": {
+  "F1": {"type": "document", "text": "Fictional farm records 2016-2025 (yield and price shaped like a volatile commodity, not official statistics)"},
+  "F2": {"type": "assumption", "text": "Plan price = the 2025 price"}
+ },
+ "facts": {
+  "venture_type": "sole_proprietor",
+  "status": {"checked": true},
+  "demand": {"preset": "rice_farm"},
+  "primary": {
+   "kind": "crop",
+   "yield": {"unit": "kg/10a", "history": {"2016": 530, "2017": 515, "2018": 520, "2019": 495, "2020": 530, "2021": 525, "2022": 520, "2023": 470, "2024": 510, "2025": 540}, "plan": 545},
+   "price": {"unit": "yen/60kg", "history": {"2016": 14300, "2017": 15600, "2018": 15700, "2019": 15700, "2020": 14500, "2021": 12800, "2022": 13800, "2023": 15300, "2024": 23000, "2025": 33000}, "plan": 33000, "contracted_share": 0.1},
+   "insurance": {"revenue": false, "yield": true},
+   "inputs": {"share_of_cost": 0.45, "items": [{"name": "fertiliser", "imported": true}, {"name": "fuel", "imported": true}], "pass_through": false},
+   "land": {"lease_years_left": 5, "payback_years": 9, "water_rights": true},
+   "workforce": {"owner_age": 41, "successor": false, "seasonal_share": 0.6}
+  }
+ }
+}

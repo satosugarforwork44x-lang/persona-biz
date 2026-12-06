@@ -20,6 +20,8 @@ from __future__ import annotations
 WELFARE = {"kindergarten_or_kodomoen", "nursery", "after_school_club", "day_service_elderly", "home_care",
            "rehabilitation_outpatient", "nursing_home"}
 RELIGIOUS = {"member_temple", "local_shrine"}
+PRIMARY = {"rice_farm", "vegetable_farm", "fruit_orchard", "dairy_farm", "beef_cattle", "pig_farm", "poultry_eggs",
+           "plant_factory", "coastal_fishery", "aquaculture", "forestry"}
 TOURISM = {"prayer_temple_or_tourist_shrine"}
 CAST_SIZE = 16  # roster personas per review before the technical panel (assumption: a meeting people can hold)
 
@@ -39,7 +41,8 @@ def profile(case: dict) -> dict:
                     or any(t in (tech.get("tags") or []) for t in ("copper", "lpbf", "sinter_debind", "automotive", "battery", "sheet_metal", "machining")),
         "ai": case.get("ai") is not None, "oem": "oem" in scenes or case.get("oem") is not None,
         "public_funding": bool(f.get("funding_mix")) or preset in WELFARE,
-        "local": bool((f.get("demand") or {}).get("local") or f.get("location") or preset),
+        "primary": vt == "primary" or preset in PRIMARY or bool(f.get("primary")),
+        "local": bool((f.get("demand") or {}).get("local") or f.get("location") or (preset and preset not in PRIMARY)),
         "family": bool(f.get("owner_comp")), "small": "small_business" in scenes or vt in ("sme", "sole_proprietor"),
         "outside_in": case.get("perspective") == "outside_in",
     }
@@ -47,7 +50,7 @@ def profile(case: dict) -> dict:
 
 # Groups set by what the business is (its sector, market, technology), not by why it is reviewed (M&A, approval,
 # turnaround): their questions come first in "Ask first", because they are about the business itself.
-BUSINESS_GROUPS = {"C", "D", "E", "I", "K", "L", "M", "O", "P", "Q"}
+BUSINESS_GROUPS = {"C", "D", "E", "I", "K", "L", "M", "O", "P", "Q", "R"}
 
 
 def group_fit(g: str, pr: dict) -> tuple[float, str]:
@@ -60,9 +63,10 @@ def group_fit(g: str, pr: dict) -> tuple[float, str]:
         "N": (1.5 if "turnaround" in sc else 0, "recovery plan"),
         "J": (1.5 if pr["ai"] or "system" in sc else 0, "AI and systems"),
         "L": (1.5 if pr["tech"] else 0, "technology venture"),
-        "M": (1.0 if pr["tech"] else (0.5 if pr["small"] else 0), "feasibility and alternatives"),
+        "M": (1.0 if pr["tech"] or pr["primary"] else (0.5 if pr["small"] else 0), "feasibility and alternatives"),
         "K": (1.0 if pr["tech"] or "startup" in sc else (0 if pr["welfare"] or pr["religious"] else 0.5), "intellectual property"),
-        "E": (1.0 if pr["hardware"] or pr["oem"] else (0 if pr["welfare"] or pr["religious"] else 0.5), "production and supply"),
+        "R": (1.5 if pr["primary"] else 0, "primary industry"),
+        "E": (1.0 if pr["hardware"] or pr["oem"] or pr["primary"] else (0 if pr["welfare"] or pr["religious"] else 0.5), "production and supply"),
         "O": (1.5 if pr["small"] else 0, "small business"),
         "P": (1.5 if pr["local"] else 0, "local demand"),
         "Q": (1.5 if pr["public_funding"] or pr["family"] or pr["welfare"] or pr["religious"] else (1.0 if pr["local"] else 0), "public funding, governance, location"),

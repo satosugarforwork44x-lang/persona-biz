@@ -60,6 +60,7 @@ cd examples && ./selftest.sh
 | `references/reliability.md` | 信頼性（異種金属のガルバニック腐食・電気化学マイグレーション・熱膨張差による疲労・目詰まり。細かいほど余裕が減る） |
 | `references/alternatives.md` | 展開市場が弱いときの代替案（技術が本当に必要とされる市場・転用の道筋） |
 | `references/tech_panel.md` | 技術パネル（カタログは `examples/tech_concerns/`。化学物質規制は日米欧中韓と IMDS・JAPIA、タグ漏れ警告つき）：材料・工程・領域（例：Cu、焼結、液冷、SaaS）から各分野の技術者が指摘する懸念を引き出し、担当者を招集。persona-tech の原型と対応 |
+| `references/primary.md` | 一次産業（農業・畜産・植物工場・漁業・養殖・林業）：豊作年の収量・ピーク年の価格を前提にしていないか、資材の転嫁、家畜伝染病、農地・水利・漁業権、担い手（B68〜B73） |
 | `references/cast.md` | 審査の最初に、事業の特徴から当てるペルソナを選ぶ（関係ないグループを外し、適用される判定をすべて誰かが担当するように選ぶ）。報告書は要約が先頭 |
 | `references/local_business.md` | 地域・公費・家族経営の事業（公定価格と報酬改定、ガバナンスと評判、経営者・親族の給与の妥当性、商圏（ハフモデル）と接道・駐車場・進入） |
 | `references/demand.md` | 需要を決める統計（出生・世帯・死亡・改葬など）からの需要推計、計画との差、地域で残れる事業者数（`scripts/demand_model.py`） |

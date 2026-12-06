@@ -2,7 +2,7 @@
 # Self-test: margin check, persona review of all example cases, and roster coverage of every issue in every scene.
 set -euo pipefail
 cd "$(dirname "$0")"
-OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"
+OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"; export OUT
 python3 ../scripts/margin.py case.oem_rfq.example.json -o "$OUT/MARGIN.md"
 python3 ../scripts/ai_tco.py case.system.example.json -o "$OUT/TCO.md"
 for c in oem_rfq startup ma system turnaround small_business; do
@@ -302,6 +302,22 @@ assert "B67" in unknown and "sector average" in unknown["B67"]["evidence"] and "
 assert "B44" not in issues and "B44" not in unknown, "markets alone should not open the technical panel for a nursery"
 assert not res["evaluation"]["overall"]["verdict"].startswith("critical"), res["evaluation"]["overall"]
 print("welfare outside-in ok: governance and sector margin are questions; large-group officer pay noted, not judged")
+PY
+# primary industry: good-year yield, peak-year price, inputs, lease, seasonal labour; gates closed elsewhere
+python3 ../scripts/score_case.py case.primary_rice.example.json -o "$OUT/REVIEW.primary_rice.md" --json "$OUT/review.primary_rice.json"
+python3 - <<'PY'
+import json, os
+r = json.load(open(os.environ.get("OUT", "/tmp/pbz-selftest") + "/review.primary_rice.json"))
+hit = {i["code"] for i in r["issues"]}
+assert {"B68", "B69", "B70", "B72", "B73"} <= hit, hit
+assert "B71" in {p["code"] for p in r["passed"]}, "a rice farm has no animal stock"
+assert any(p["group"] == "R" for p in r["selection"]["cast"]), "primary-industry personas seated"
+assert "B66" not in hit | {u["code"] for u in r["unknown"]}, "no local trade area for a commodity farm"
+for f in ("oem_rfq", "system", "local_dayservice"):
+    rv = json.load(open(os.environ.get("OUT", "/tmp/pbz-selftest") + f"/review.{f}.json")) if os.path.exists(os.environ.get("OUT", "/tmp/pbz-selftest") + f"/review.{f}.json") else None
+    if rv:
+        assert not any(c in {i["code"] for i in rv["issues"]} for c in ("B68", "B69", "B70", "B71", "B72", "B73")), f
+print("primary ok: B68-B73 on a rice farm, closed elsewhere; group R seated")
 PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"

@@ -25,6 +25,7 @@ from margin import analyse as margin_analyse  # noqa: E402
 import tech_panel  # noqa: E402
 import demand_model  # noqa: E402
 import local_business  # noqa: E402
+import primary  # noqa: E402
 import cast as cast_mod  # noqa: E402
 
 SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
@@ -81,6 +82,12 @@ TITLES = {
     "B65": "Owner and family pay not benchmarked against the role, the profit and comparable firms",
     "B66": "Location and access do not support the volume (trade area, parking, entry, visibility)",
     "B67": "Margin in publicly funded welfare comes from part-time staffing, thin staffing or worker-targeted funds",
+    "B68": "Plan takes a good year's yield; weather and pest downside not covered",
+    "B69": "Plan takes a peak-year price; market price exposure not covered",
+    "B70": "Purchased inputs (feed, fertiliser, fuel, energy) not passed on or hedged",
+    "B71": "One outbreak can stop production (disease, culling, single site, no cover)",
+    "B72": "Right to produce shorter than the payback (land lease, farmland eligibility, water, quota)",
+    "B73": "Who does the work: owner without successor, foreign-worker schemes, seasonal labour",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
@@ -96,11 +103,13 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Small business": ["B53", "B55", "B56", "B57", "B59", "B60"],
     "Demand and local market": ["B61", "B62", "B66"],
     "Governance and reputation": ["B64", "B65", "B67"],
+    "Primary production": ["B68", "B69", "B70", "B71", "B72", "B73"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
     "sme": ["B55", "B53", "B54", "B56", "B60"], "sole_proprietor": ["B59", "B58", "B60", "B53"],
     "software": ["B46", "B36", "B45", "B30", "B8", "B16"], "service": ["B46", "B36", "B3", "B20"],
+    "primary": ["B46", "B69", "B68", "B70", "B71", "B72", "B73"],
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
@@ -126,6 +135,7 @@ APPLIES = {  # issue -> scenes where it is checked
     "B63": ("small_business", "new_business", "startup", "ma", "turnaround"), "B64": ("small_business", "new_business", "ma", "turnaround"),
     "B65": ("small_business", "ma"), "B66": ("small_business", "new_business", "startup"),
     "B67": ("small_business", "new_business", "ma", "turnaround"),
+    **{c: ("small_business", "new_business", "startup", "ma", "turnaround") for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -154,6 +164,8 @@ NEEDS = {
     "B57": ["facts.small.workforce"], "B58": ["facts.channels"], "B59": ["facts.owner"], "B60": ["facts.working_capital"],
     "B61": ["facts.demand"], "B62": ["facts.demand"],
     "B63": ["facts.funding_mix"], "B64": ["facts.governance"], "B65": ["facts.owner_comp"], "B66": ["facts.location"], "B67": ["facts.labour"],  # the statistics are public: an absent model is the reviewer's question  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
+    "B68": ["facts.primary.yield"], "B69": ["facts.primary.price"], "B70": ["facts.primary.inputs"], "B71": ["facts.primary.kind"],
+    "B72": ["facts.primary.land"], "B73": ["facts.primary.workforce"],
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -187,8 +199,26 @@ GATE_HINTS = {
     "B67": r"part-time|staffing|wage add-on|carer|nursery teacher|パート|非常勤|処遇改善|配置基準|保育士|介護職",
     "B64": r"incident|complaint|sanction|rumou?r|事故|苦情|行政処分|指導監査|評判|うわさ",
     "B65": r"family|heir|hereditary|owner pay|offering|同族|世襲|家族|役員報酬|お布施|賽銭",
+    **{c: r"farm|harvest|crop|livestock|cattle|poultry|fishery|fishing|aquaculture|forestry|農業|農家|農園|牧場|畜産|養鶏|酪農|漁業|漁協|養殖|林業|収穫|作付" for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
     "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
 }
+
+
+SIGNAL_KEYS = {"kind", "observation", "date", "source", "reading", "lean", "strength", "implies", "confirmed"}
+
+
+def case_warnings(case: dict) -> list[str]:
+    """Malformed input the rules would silently ignore (references/case_schema.md)."""
+    out = []
+    for n, sg in enumerate(g(case, "facts.signals") or [], 1):
+        if not sg.get("implies"):
+            out.append(f"signal {n} has no `implies` (codes it bears on): it is ignored")
+        if sg.get("lean") not in ("risk", "ok", "neutral"):
+            out.append(f"signal {n}: `lean` must be risk, ok or neutral (got {sg.get('lean')!r}): it does not count")
+        extra = set(sg) - SIGNAL_KEYS
+        if extra:
+            out.append(f"signal {n}: unknown keys {', '.join(sorted(extra))}")
+    return out
 
 
 def gate_hints(case: dict, gated: set) -> list[dict]:
@@ -213,7 +243,11 @@ def gate_hints(case: dict, gated: set) -> list[dict]:
 
 
 GATES = {
-    "B61": lambda pr, c: pr["local"] or g(c, "facts.demand") is not None or (pr["small"] and pr["venture_type"] != "sole_proprietor"),
+    **{c: (lambda pr, c: pr["primary"]) for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
+    # a farm or fishery sells into a national or world market: price (B69), not a local driver, is the demand risk,
+    # unless the case models a driver or states a volume plan
+    "B61": lambda pr, c: (g(c, "facts.demand.driver") is not None or g(c, "facts.demand.plan") is not None) if pr["primary"] else
+                         (pr["local"] or g(c, "facts.demand") is not None or (pr["small"] and pr["venture_type"] != "sole_proprietor")),
     "B62": lambda pr, c: pr["local"] or g(c, "facts.demand.market") is not None,
     "B66": lambda pr, c: pr["local"] or g(c, "facts.location") is not None,
     "B63": lambda pr, c: pr["public_funding"] or g(c, "facts.funding_mix") is not None,
@@ -358,6 +392,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(small_business(f))
     r.update(demand_model.judge(case))
     r.update(local_business.judge(case))
+    r.update(primary.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -714,7 +749,7 @@ def score(case: dict, roster: dict) -> dict:
     out = {"scene": "+".join(scenes), "stage": case.get("stage"), "name": case.get("name"), "cast": len(cast), "issues": issues, "passed": passed, "verdicts": verdicts, "margin": m, "orphans": orphans,
             "unknown": unknown, "perspective": case.get("perspective", "inside"),
             "signals": g(case, "facts.signals") or [], "venture_type": g(case, "facts.venture_type"),
-            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
+            "options": rank_options(case), "tech_panel": panel, "going_concern_failed": failed, "selection": selection, "case_warnings": case_warnings(case), "local_thresholds": local_business.thresholds(case), "gate_hints": gate_hints(case, gated & {c for c in TITLES if any(sc in APPLIES[c] for sc in scenes)}),
             "groups": roster.get("groups", {}), "mechanisms": required_mechanisms(g(case, "facts.reliability") or {}, g(case, "facts.technology.key_parameter") or {})}
     out["evaluation"] = evaluate(out)
     st = g(case, "facts.status") or {}
@@ -788,7 +823,8 @@ def evaluate(res: dict) -> dict:
                      "codes": {c: state[c][0] for c in cs}})
     rated = [d for d in dims if d["rating"] != "unknown"]
     weakest = min(rated, key=lambda d: d["score"]) if rated else None
-    strongest = max(rated, key=lambda d: d["score"]) if rated else None
+    good = [d for d in rated if d["rating"] in ("strong", "adequate")]
+    strongest = max(good, key=lambda d: d["score"]) if good else None  # a weak dimension is never called the strongest
     swing = sorted((u for u in res["unknown"] if state[u["code"]][0].startswith(("open", "likely"))),
                    key=lambda u: -u["score"])[:3]
     return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
@@ -797,12 +833,19 @@ def evaluate(res: dict) -> dict:
 def summary(res: dict) -> list[str]:
     """Three things that decide it, three questions to ask first, the strongest point: read before the tables."""
     ev = res.get("evaluation") or {}
-    top = sorted(res["issues"], key=lambda i: (i["code"] != "B46", -i["score"]))[:3]
+    # a question whose answer a confirmed event already gives (a filing, a court record) decides it like an issue
+    state = {c: st for d in ev.get("dimensions", []) for c, st in d["codes"].items()}
+    events = [dict(u, evidence="confirmed event: " + "; ".join(sg.get("observation") or sg.get("reading", "") for sg in res.get("signals", [])
+                                                             if sg.get("confirmed") and u["code"] in (sg.get("implies") or [])))
+              for u in res["unknown"] if state.get(u["code"]) == "issue"]
+    top = sorted(res["issues"] + events, key=lambda i: (i["code"] != "B46", -i["score"]))[:3]
     unknown = {u["code"]: u for u in res["unknown"]}
     # questions raised by the groups central to this business first, then by how much they would move the evaluation
     swing = {c: n for n, c in enumerate(ev.get("swing", []))}
-    asks = sorted(res["unknown"], key=lambda u: (not u.get("business"), -u.get("fit", 1.0), swing.get(u["code"], 99), -u["score"]))[:3]
+    asks = sorted([u for u in res["unknown"] if state.get(u["code"]) != "issue"], key=lambda u: (not u.get("business"), -u.get("fit", 1.0), swing.get(u["code"], 99), -u["score"]))[:3]
     out = ["## In short", ""]
+    if res.get("case_warnings"):
+        out += ["**Case warnings**: " + "; ".join(res["case_warnings"]) + ".", ""]
     if top:
         out.append("**What decides it**")
         out += [f"{n}. {i['title']} ({i['code']}): {i['evidence'][:180]}{'…' if len(i['evidence']) > 180 else ''}" for n, i in enumerate(top, 1)]
@@ -820,7 +863,7 @@ def summary(res: dict) -> list[str]:
     return out
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:

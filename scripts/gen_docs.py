@@ -65,6 +65,12 @@ RULE = {
     "B64": "incidents or sanctions; turnover > 25 %; no third-party evaluation, published accounts or complaints process (assumption)",
     "B65": "owner pay outside 0.5-2x market wage, > 80 % of pre-pay profit, family paid without a role, related party > 20 % above market (assumptions)",
     "B66": "Huff capture below break-even; parking, entry across traffic, no frontage and low visibility, far from transit",
+    "B68": "planned yield above the 75th percentile of the history; worst year > 20 % below the mean without revenue or yield insurance; history missing (assumptions)",
+    "B69": "planned price ≥ 95 % of the historic peak or above the 75th percentile; price variation > 15 % with < 30 % at agreed prices and no revenue insurance (assumptions)",
+    "B70": "purchased inputs > 40 % of cost, not passed on or hedged; indoor: energy per unit above the field-grown price (assumptions)",
+    "B71": "animal stock on one site, without biosecurity plan, or without mutual aid, insurance or a check of public compensation; outbreaks nearby",
+    "B72": "lease ends before payback; company not eligible to own farmland; no water rights; fishing right or quota not stated; forest boundaries not fixed",
+    "B73": "owner ≥ 65 without successor; > 30 % on foreign-worker schemes without a plan for the 2027 scheme change; > 50 % seasonal without a secured source (assumptions)",
     "B67": "part-time > 60 %; staffing below ratio; add-on not fully spent on staff; add-on to officers; > 50 % to managers; officer pay > 4x staff average; margin > 2x sector average unexplained (assumptions)",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
 }
@@ -100,6 +106,9 @@ SRC = {
     "B63": "MHLW care fee revisions (2024, 2026 interim, FY2027); TSR care-business bankruptcies 2025", "B64": "assumption (inspection and referral practice)",
     "B65": "Corporation Tax Act art. 34 and Order art. 70 (duties, profit, staff pay, comparable firms)", "B66": "Huff 1964 †; Applebaum 1966 †",
     "B67": "MHLW wage add-on rules (2024 unification; flexible allocation, no markedly skewed allocation); childcare add-on: no officer pay; municipal audit guidance",
+    "B68": "MAFF crop statistics (yield by prefecture); revenue insurance (since 2019) and agricultural mutual aid", "B69": "MAFF price statistics; wholesale market data",
+    "B70": "MAFF agricultural price index (inputs); feed price stabilisation scheme", "B71": "Act on Domestic Animal Infectious Diseases Control (culling, compensation); MAFF outbreak records",
+    "B72": "Agricultural Land Act (eligible farmland-owning corporations); Fishery Act (2018 reform: quotas); Forest Act", "B73": "MAFF agricultural structure statistics (farmer age); Act of 2024 on the employment-for-skill-development system (in force April 2027)",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
 }
 

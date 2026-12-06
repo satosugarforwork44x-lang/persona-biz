@@ -50,6 +50,8 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `turnaround.{plan, cost, profit, liquidity, volume, pipeline, portfolio}` | B47–B52 (scene `turnaround`) | see `turnaround.md`; `status.rating` adds a speculative-grade check to B46 |
 | `small.{key_person, succession, pass_through, workforce}`, `customers`, `channels`, `owner`, `working_capital` | B53–B60 (scene `small_business`) | see `small_business.md`; `venture_type` `sme` or `sole_proprietor` |
 | `turnaround.profit.one_offs_unquantified[]` | B47 | one-offs named but without amounts fail B47 |
+| `primary.{kind, yield, price, insurance, inputs, energy, biosecurity, land, workforce}` | B68–B73 | see `primary.md`; histories as `{year: value}` |
+| `thresholds` | B63–B67 limits | overrides `local_business.DEFAULTS` for this case (`local_business.md`) |
 | `demand.{driver, stock, market, plan, plan_reason, price, local}` | B61, B62 | see `demand.md`; `market.demand_from_year` + `share` take local demand from the projection |
 | `demand.preset`, `demand.plan_basis` | B61 | business type from `examples/demand_presets.json`; buzz or media in the plan basis fails B61 unless the type is tourism |
 | `funding_mix`, `governance`, `owner_comp`, `location` | B63–B66 | see `local_business.md` |
