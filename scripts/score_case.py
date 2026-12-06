@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from margin import analyse as margin_analyse  # noqa: E402
 import tech_panel  # noqa: E402
+import demand_model  # noqa: E402
 
 SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business")
 TITLES = {
@@ -71,6 +72,8 @@ TITLES = {
     "B58": "Dependence on one sales platform or channel",
     "B59": "Owner's own pay below a fair hourly rate, or hours unsustainable",
     "B60": "Working capital ties up more cash than the business holds",
+    "B61": "Revenue plan not tied to its demand drivers (population, births, deaths, households) or above what they support",
+    "B62": "More local providers than the shrinking demand can keep (consolidation ahead)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
@@ -84,6 +87,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "M&A": ["B17", "B18"],
     "Turnaround": ["B47", "B48", "B49", "B50", "B51", "B52"],
     "Small business": ["B53", "B55", "B56", "B57", "B59", "B60"],
+    "Demand and local market": ["B61", "B62"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -109,6 +113,7 @@ APPLIES = {  # issue -> scenes where it is checked
     **{c: ("turnaround",) for c in ("B47", "B48", "B49", "B50", "B51", "B52")},
     **{c: ("small_business",) for c in ("B53", "B55", "B56", "B57", "B59", "B60")},
     "B54": ("small_business", "startup", "new_business", "oem"), "B58": ("small_business", "startup", "new_business"),
+    "B61": ("small_business", "new_business", "startup", "ma", "turnaround"), "B62": ("small_business", "new_business", "ma", "turnaround"),
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -134,7 +139,8 @@ NEEDS = {
     "B50": ["facts.turnaround.volume"], "B51": ["facts.turnaround.pipeline"],
     "B52": ["facts.turnaround.portfolio.volume_transfer"],
     "B53": ["facts.small.key_person"], "B54": ["facts.customers.top1_share"], "B55": ["facts.small.succession"], "B56": ["facts.small.pass_through"],
-    "B57": ["facts.small.workforce"], "B58": ["facts.channels"], "B59": ["facts.owner"], "B60": ["facts.working_capital"],  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
+    "B57": ["facts.small.workforce"], "B58": ["facts.channels"], "B59": ["facts.owner"], "B60": ["facts.working_capital"],
+    "B61": ["facts.demand"], "B62": ["facts.demand"],  # the statistics are public: an absent model is the reviewer's question  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -289,6 +295,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r["B46"] = going_concern(f.get("status"))
     r.update(turnaround(f.get("turnaround") or {}))
     r.update(small_business(f))
+    r.update(demand_model.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -714,7 +721,7 @@ def evaluate(res: dict) -> dict:
     return {"dimensions": dims, "weakest": weakest, "strongest": strongest, "swing": [u["code"] for u in swing]}
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:
@@ -798,6 +805,8 @@ def to_md(res: dict, case: dict, lang: str) -> str:
             out += [f"| {o.get('market')} | {o.get('need', '-')} {o.get('unit', '')} | {o['fit']} | {o.get('competition', '-')} | {o.get('why_ours', '-')} | {o.get('source', '-')} |" for o in res["options"]]
         else:
             out.append("No alternatives assessed although the technology is rated weak: list at least two markets where the key parameter is needed, and paths that reuse the know-how without the weak claim (license, component, process service).")
+    if g(case, "facts.demand"):
+        out += ["", demand_model.to_md(demand_model.analyse(case)).rstrip()]
     if res["tech_panel"]["concerns"]:
         out += ["", tech_panel.to_md(res["tech_panel"], lang).rstrip()]
     if res["mechanisms"]:

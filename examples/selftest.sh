@@ -219,6 +219,20 @@ nn = copy.deepcopy(sb); nn["facts"]["customers"] = {"top1_share": None, "top3_sh
 assert "customer shares not given (1,500 customers)" in {i["code"]: i["evidence"] for i in score(nn, {"personas": roster})["issues"]}["B54"], "null shares do not crash"
 assert not {"B20", "B57"} & {i["code"] for i in score(sb, {"personas": roster})["issues"]}, "no team checks for a sole proprietor"
 print("small business ok: key person, concentration, succession and guarantees, pass-through, platform, owner's hourly pay, cash cycle; JP invoice and EC rules")
+# demand from its drivers: births -> enrolment (regulated price), shrinking member base, local consolidation
+import demand_model
+kg = json.load(open("case.demand_kodomoen.example.json"))
+a = demand_model.analyse(kg); j = demand_model.judge(kg)
+assert a["driver"]["fit"]["r"] > 0.95 and abs(a["driver"]["fit"]["ratio"] - 2.83) < 0.05, a["driver"]["fit"]
+assert j["B61"][0] and "+37%" in j["B61"][1] and "regulated" in j["B61"][1], j["B61"]
+assert j["B62"][0] and "3 exit or merge" in j["B62"][1] and "2 × ~140 and 3 × ~35" in j["B62"][1], j["B62"]
+kg2 = copy.deepcopy(kg); kg2["facts"]["demand"]["plan_reason"] = "absorbs a closing neighbour's catchment"
+assert "B61" not in {i["code"] for i in score(kg2, {"personas": roster})["issues"]}, "a stated reason clears the plan gap"
+tp = json.load(open("case.demand_temple.example.json")); jt = demand_model.judge(tp)
+assert jt["B61"][0] and "below fixed cost" in jt["B61"][1] and "falls 34%" in jt["B61"][1], jt["B61"]
+nd = copy.deepcopy(kg); nd["perspective"] = "outside_in"; nd["facts"].pop("demand")
+assert any(u["code"] == "B61" for u in score(nd, {"personas": roster})["unknown"]), "no model outside-in: a question, not a penalty"
+print("demand ok: births drive enrolment (r>0.95), plan gap, regulated price, 3 exits and 2 large + 3 small, member base below fixed cost")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
 EOF

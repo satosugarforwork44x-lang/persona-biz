@@ -14,7 +14,8 @@
   "L": "Technology and competition",
   "M": "Market fit, feasibility and alternatives",
   "N": "Turnaround and restructuring",
-  "O": "Small business and sole proprietors"
+  "O": "Small business and sole proprietors",
+  "P": "Demand drivers and local markets"
  },
  "personas": [
   {
@@ -1893,7 +1894,9 @@
     "B59",
     "B53",
     "B55",
-    "B60"
+    "B60",
+    "B61",
+    "B62"
    ],
    "source": "assumption"
   },
@@ -2047,6 +2050,100 @@
     "B54"
    ],
    "source": "SME Agency; JFTC (2026)"
+  },
+  {
+   "id": "R093",
+   "group": "P",
+   "title": {
+    "ja": "地域人口・統計の分析者（デモグラファー）",
+    "en": "Regional demographer and statistician",
+    "de": "Regionaldemograf und Statistiker"
+   },
+   "weight": 3,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Which statistic drives this revenue, with what lag; what the official projection says; whether the plan fits it",
+   "likely_issues": [
+    "B61",
+    "B62"
+   ],
+   "source": "IPSS regional projections; MHLW vital statistics"
+  },
+  {
+   "id": "R094",
+   "group": "P",
+   "title": {
+    "ja": "自治体の計画担当（子ども・子育て、都市計画）",
+    "en": "Local government planner (childcare, land use)",
+    "de": "Kommunaler Planer (Kinderbetreuung, Stadtplanung)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Planned capacity against projected need; which facilities the plan keeps",
+   "likely_issues": [
+    "B62",
+    "B61"
+   ],
+   "source": "Municipal childcare plans (practice)"
+  },
+  {
+   "id": "R095",
+   "group": "P",
+   "title": {
+    "ja": "同じ商圏の競合事業者",
+    "en": "Competing provider in the same catchment",
+    "de": "Wettbewerber im selben Einzugsgebiet"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "guard",
+   "criteria": "Takes the shrinking demand first: price is fixed, so it competes on service and location",
+   "likely_issues": [
+    "B62"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R096",
+   "group": "P",
+   "title": {
+    "ja": "顧客基盤の代表（保護者会・檀家総代・会員）",
+    "en": "Representative of the customer base (parents, member households)",
+    "de": "Vertreter der Kundenbasis (Eltern, Mitgliedshaushalte)"
+   },
+   "weight": 2,
+   "scenes": [
+    "small_business",
+    "new_business",
+    "startup",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "What we pay, what we get, and whether our children or heirs will stay",
+   "likely_issues": [
+    "B61"
+   ],
+   "source": "assumption"
   }
  ]
 }

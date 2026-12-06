@@ -111,6 +111,14 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † Japan Fair Trade Commission and SME Agency (2026). Act on Fair Subcontracting (in force 2026-01-01). (B56)
 - † National Tax Agency. Qualified invoice system, transitional measures after the 2026 tax reform. (panel: JP-INVOICE)
 
+## Demand drivers
+
+- † Ministry of Health, Labour and Welfare. *Vital Statistics* (births 671,270 in 2025). (B61)
+- † Ministry of Health, Labour and Welfare. *Report on Public Health Administration* (grave relocations: 176,105 in FY2024). (B61)
+- † MEXT. *School Basic Survey*; MEXT (2026) study on the decline of public kindergartens (about 5,500 to about 2,400 in roughly 20 years). (B62)
+- † Agency for Cultural Affairs (2026). Survey of inactive religious corporations (5,286 at end-2025). (B62)
+- † National Institute of Population and Social Security Research. Regional population projections. (B61)
+
 ## Technology and competition
 
 - † Bower, J. L., & Christensen, C. M. (1995). Disruptive technologies: Catching the wave. *Harvard Business Review*, 73(1), 43–53. — performance beyond what mainstream customers use (B37, B38).

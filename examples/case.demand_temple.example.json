@@ -1,0 +1,56 @@
+{
+ "name": "Example: member-household temple in a rural town (fictional)",
+ "scene": "small_business",
+ "stage": "established",
+ "perspective": "outside_in",
+ "markets": [
+  "JP"
+ ],
+ "sources": {
+  "S1": {
+   "type": "document",
+   "text": "Grave relocations (kaiso): 72,040 (FY2002) to 176,105 (FY2024), about +4.1 %/yr (MHLW Report on Public Health Administration)"
+  },
+  "S2": {
+   "type": "assumption",
+   "text": "Household numbers, service frequency, fees and fixed cost are fictional"
+  }
+ },
+ "facts": {
+  "venture_type": "sme",
+  "customers": {
+   "top1_share": 0.01,
+   "top3_share": 0.03
+  },
+  "demand": {
+   "local": true,
+   "stock": {
+    "stock": 300,
+    "unit": "member households",
+    "start_year": 2026,
+    "years": 20,
+    "entry_rate": 0.002,
+    "exit_rate": 0.015,
+    "exit_rate_growth": 0.041,
+    "lines": [
+     {
+      "name": "memorial services",
+      "per_unit": 24000
+     },
+     {
+      "name": "grave management fee",
+      "per_unit": 12000
+     },
+     {
+      "name": "donations",
+      "per_unit": 10000
+     }
+    ],
+    "one_off_per_exit": 150000,
+    "fixed_cost": 12000000,
+    "source": "S1 (exit growth), S2"
+   }
+  },
+  "signals": []
+ }
+}

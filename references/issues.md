@@ -64,6 +64,8 @@
 | B58 | Dependence on one sales platform or channel | small_business, startup, new_business | one platform or channel above 50 % of sales (assumption) | assumption (platform practice) | R091 |
 | B59 | Owner's own pay below a fair hourly rate, or hours unsustainable | small_business | owner's profit per hour worked below target, or more than 60 hours a week (assumption) | assumption | R085, R090 |
 | B60 | Working capital ties up more cash than the business holds | small_business | cash conversion cycle above 90 days or longer than the cash covers (assumption) | assumption (working-capital practice) | R085, R086, R090 |
+| B61 | Revenue plan not tied to its demand drivers (population, births, deaths, households) or above what they support | small_business, new_business, startup, ma, turnaround | no driver modelled; link on fewer than 3 years or r below 0.5; plan more than 10 % above projection without a reason; recurring revenue down more than 30 % or below fixed cost (assumptions) | MHLW vital statistics; IPSS regional projections; MHLW public-health administration report (grave relocations) | R085, R093, R094, R096 |
+| B62 | More local providers than the shrinking demand can keep (consolidation ahead) | small_business, new_business, ma, turnaround | more providers than demand / minimum viable size | MEXT School Basic Survey; Agency for Cultural Affairs (inactive religious corporations) | R085, R093, R094, R095 |
 
 Every applicable issue has at least one owner in every scene; `examples/selftest.sh` checks this. If a report shows **Roster gap**, add an archetype before trusting the ranking.
 
