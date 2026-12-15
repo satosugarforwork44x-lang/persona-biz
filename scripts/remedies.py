@@ -61,6 +61,16 @@ FIX = {
     "B91": "agree customer re-approval and bridge stock before the first production line moves; give each running programme an owner on both sites",
     "B92": "name the key people, write the know-how down and transfer it before the move, with retention pay to the hand-over date",
     "B93": "check each contract's place-of-work scope, consult the union, file what the law requires and tell the local community before the press does",
+    "B94": "name a deputy for the sponsor, the office lead and the lead mentor, and write the runbook before the next cycle",
+    "B95": "give every stopped or rejected proposer the reasons in writing, against the published criteria",
+    "B96": "report gate passes, launches, re-application rate and first-time share; keep applicant counts as context only",
+    "B97": "fix who funds and who owns a project after the last gate before the cycle opens",
+    "B98": "give participants work time, make a stopped project neutral in appraisals, and take the veto away from line managers",
+    "B99": "write the criteria, share them with proposers, log each decision with its reason, calibrate judges before each gate",
+    "B100": "commit funding for at least the time a project needs through the gates, with a dated review instead of yearly renewal",
+    "B101": "settle ownership, inventor reward and (for startups) IP and equity terms before the call opens",
+    "B102": "measure re-applications and first-time proposers each year; ask those who stopped applying why",
+    "B103": "train the client team and hand over the runbook during the contract, with a date when they run it alone",
 }
 
 # Strategic options. fits: states where the option belongs; why and conditions are shown to the reader.
@@ -189,6 +199,26 @@ def options(res: dict, case: dict) -> dict:
         strategic = idea + strategic
         if "B83" in shown:
             blunt_extra.append("One product with nothing behind it is a launch, not a business.")
+    if "program" in scenes and not res.get("going_concern_failed"):  # a programme, not a company: options are about how it keeps running
+        hit = set(known)
+        prog = [
+            ("B94", "Spread the load before the next cycle", "Deputies for the sponsor, office lead and lead mentor; a written runbook; no role that only one person can do.",
+             "the programme hangs on one person (B94)"),
+            ("B97", "Fix where winners land", "Budget and owner after the last gate agreed with the receiving units before the call opens; otherwise shrink the call.",
+             "winners have nowhere to land (B97)"),
+            ("B95", "Make stopping fair and visible", "Published criteria, reasons in writing to every stopped or rejected proposer, and an invitation to try again.",
+             "projects stopped or rejected without reasons (B95)"),
+            ("B98", "Take the cost off the participants", "Work time, a neutral appraisal when a project stops, no veto for line managers.",
+             "participants carry the cost (B98)"),
+            ("B103", "Hand the programme over", "Train the client team during the contract; set the date from which they run it alone.",
+             "it runs only with outside help (B103)"),
+            ("B102", "Pause and redesign the call", "If applicants keep falling and nobody re-applies, run one cycle smaller and ask those who stopped why before opening the next.",
+             "the pipeline is not renewing (B102)"),
+        ]
+        strategic = [{"option": n, "why": w, "when": c} for code, n, w, c in prog if code in hit] + [
+            {"option": "Run the next cycle as planned", "why": "Only when roles have deputies, winners have a landing, stops are explained and outcomes are measured.", "when": "B94–B103 pass"}]
+        if {"B94", "B98"} <= hit:
+            blunt_extra.insert(0, "The programme runs on the goodwill of a few people while the cost of taking part falls on them: that is how a social dilemma ends, with the carriers leaving.")
     if not small and not res.get("going_concern_failed"):  # a large group closes units, not itself: that is "shrink" or "sell"
         strategic = [o for o in strategic if o["option"] != "Close in good order"]
     owner_view = me.get("role") != "worker"

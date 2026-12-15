@@ -22,7 +22,8 @@
   "U": "Industry analysts and supervisors",
   "V": "Corporate parent of a new unit",
   "W": "Product renewal, new buyers and monetising IP",
-  "X": "Site consolidation and relocation"
+  "X": "Site consolidation and relocation",
+  "Y": "New-business creation programme"
  },
  "personas": [
   {
@@ -117,14 +118,16 @@
     "new_business",
     "oem",
     "system",
-    "marketing"
+    "marketing",
+    "program"
    ],
    "stance": "decider",
    "criteria": "Front-end homework done, go/kill criteria met",
    "likely_issues": [
     "B7",
     "B1",
-    "B5"
+    "B5",
+    "B99"
    ],
    "source": "Cooper & Kleinschmidt 1986; Cooper 2017"
   },
@@ -172,7 +175,8 @@
     "ma",
     "startup",
     "system",
-    "marketing"
+    "marketing",
+    "program"
    ],
    "stance": "persuade",
    "criteria": "What happens if the main assumption is wrong",
@@ -853,12 +857,14 @@
     "ma",
     "oem",
     "system",
-    "marketing"
+    "marketing",
+    "program"
    ],
    "stance": "guard",
    "criteria": "Contribution invisible; benefits anyway",
    "likely_issues": [
-    "B20"
+    "B20",
+    "B94"
    ],
    "source": "Kerr 1983"
   },
@@ -877,12 +883,15 @@
     "ma",
     "oem",
     "system",
-    "marketing"
+    "marketing",
+    "program"
    ],
    "stance": "persuade",
    "criteria": "Sees others free ride, withdraws effort",
    "likely_issues": [
-    "B20"
+    "B20",
+    "B94",
+    "B98"
    ],
    "source": "Kerr 1983"
   },
@@ -901,13 +910,15 @@
     "ma",
     "oem",
     "system",
-    "marketing"
+    "marketing",
+    "program"
    ],
    "stance": "persuade",
    "criteria": "Raises the risk nobody wants to hear",
    "likely_issues": [
     "B20",
-    "B19"
+    "B19",
+    "B95"
    ],
    "source": "Jetten & Hornsey 2014"
   },
@@ -926,7 +937,8 @@
     "ma",
     "oem",
     "system",
-    "marketing"
+    "marketing",
+    "program"
    ],
    "stance": "persuade",
    "criteria": "Reports a known spec or data problem",
@@ -950,7 +962,8 @@
     "new_business",
     "system",
     "marketing",
-    "relocation"
+    "relocation",
+    "program"
    ],
    "stance": "guard",
    "criteria": "Euphemism hides the cost to the customer",
@@ -975,13 +988,15 @@
     "oem",
     "system",
     "marketing",
-    "relocation"
+    "relocation",
+    "program"
    ],
    "stance": "guard",
    "criteria": "Cooperates inside, blocks across functions",
    "likely_issues": [
     "B18",
-    "B20"
+    "B20",
+    "B97"
    ],
    "source": "Balliet et al. 2014"
   },
@@ -1352,13 +1367,15 @@
     "new_business",
     "ma",
     "oem",
-    "marketing"
+    "marketing",
+    "program"
    ],
    "stance": "decider",
    "criteria": "Patent families and countries, PCT, claims vs products, licence exclusivity and field, freedom to operate, trade secrets",
    "likely_issues": [
     "B34",
-    "B8"
+    "B8",
+    "B101"
    ],
    "source": "Teece 1986; Gans & Stern 2003; Haeussler et al. 2014"
   },
@@ -2877,14 +2894,17 @@
    "scenes": [
     "new_business",
     "ma",
-    "turnaround"
+    "turnaround",
+    "program"
    ],
    "stance": "reviewer",
    "criteria": "Learning milestones, not core KPIs; paying customers, not registrations; when to spin off, sell or fold in",
    "likely_issues": [
     "B78",
     "B80",
-    "B23"
+    "B23",
+    "B94",
+    "B100"
    ],
    "source": "Ries 2011; Burgelman 1983"
   },
@@ -3362,6 +3382,247 @@
     "B89"
    ],
    "source": "Tenbrunsel & Messick 2004 (ethical fading)"
+  },
+  {
+   "id": "R145",
+   "group": "Y",
+   "title": {
+    "ja": "推進事務局（プログラム運営の担当者）",
+    "en": "Programme office lead",
+    "de": "Leitung des Programmbüros"
+   },
+   "weight": 3,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Runbook and deputy for every role; workload across the year; what is reported upward",
+   "likely_issues": [
+    "B94",
+    "B103",
+    "B96",
+    "B102"
+   ],
+   "source": "Cooper 1990; Kohler 2016"
+  },
+  {
+   "id": "R146",
+   "group": "Y",
+   "title": {
+    "ja": "プログラムのスポンサー役員",
+    "en": "Executive sponsor of the programme",
+    "de": "Sponsor des Programms im Vorstand"
+   },
+   "weight": 3,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "decider",
+   "criteria": "Years of funding committed; outcomes, not activity; who takes over if I move",
+   "likely_issues": [
+    "B100",
+    "B96",
+    "B97",
+    "B94"
+   ],
+   "source": "Hansen & Birkinshaw 2007; Burgelman 1983"
+  },
+  {
+   "id": "R147",
+   "group": "Y",
+   "title": {
+    "ja": "通過案の受け入れ側の事業部長",
+    "en": "Head of the business unit that must take the winners",
+    "de": "Leiter des Geschäftsbereichs, der die Gewinner übernehmen soll"
+   },
+   "weight": 3,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "persuade",
+   "criteria": "Who pays for the project after the last gate; whether it fits my targets; why I should take it",
+   "likely_issues": [
+    "B97",
+    "B99"
+   ],
+   "source": "Hansen & Birkinshaw 2007; Govindarajan & Trimble 2010"
+  },
+  {
+   "id": "R148",
+   "group": "Y",
+   "title": {
+    "ja": "技術者の応募者（研究所・設計部門）",
+    "en": "Engineer who proposes an idea",
+    "de": "Ingenieur, der eine Idee einreicht"
+   },
+   "weight": 3,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "target",
+   "criteria": "Time to work on it, no career penalty if stopped, who owns the idea, reasons when stopped",
+   "likely_issues": [
+    "B98",
+    "B95",
+    "B101",
+    "B99"
+   ],
+   "source": "Burgelman 1983; Edmondson 1999"
+  },
+  {
+   "id": "R149",
+   "group": "Y",
+   "title": {
+    "ja": "応募者の上司（メンバーの時間を取られる側）",
+    "en": "Line manager who loses a team member's time",
+    "de": "Linienvorgesetzter, der Arbeitszeit eines Teammitglieds verliert"
+   },
+   "weight": 2,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "guard",
+   "criteria": "Loses capacity now, the credit goes elsewhere; can quietly block taking part",
+   "likely_issues": [
+    "B98",
+    "B97"
+   ],
+   "source": "Kerr 1975"
+  },
+  {
+   "id": "R150",
+   "group": "Y",
+   "title": {
+    "ja": "審査員（社内外）",
+    "en": "Judge (internal or external)",
+    "de": "Juror (intern oder extern)"
+   },
+   "weight": 2,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Written criteria shared with proposers; calibration with other judges; reasons recorded",
+   "likely_issues": [
+    "B99",
+    "B95",
+    "B96"
+   ],
+   "source": "Cooper 1990; Kim & Mauborgne 1997"
+  },
+  {
+   "id": "R151",
+   "group": "Y",
+   "title": {
+    "ja": "外部の支援者（プロデューサー・アクセラレーター）",
+    "en": "Outside programme partner (producer, accelerator)",
+    "de": "Externer Programmpartner (Produzent, Accelerator)"
+   },
+   "weight": 2,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "What the client team can run without us; hand-over plan; one method across judges and years",
+   "likely_issues": [
+    "B103",
+    "B94",
+    "B99"
+   ],
+   "source": "Kohler 2016; Weiblen & Chesbrough 2015"
+  },
+  {
+   "id": "R152",
+   "group": "Y",
+   "title": {
+    "ja": "不採択になり二度と応募しない人",
+    "en": "Rejected proposer who will not apply again",
+    "de": "Abgelehnter Einreicher, der sich nicht wieder bewirbt"
+   },
+   "weight": 2,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "persuade",
+   "criteria": "Was I told why; did taking part cost me; does anyone who tried get anywhere",
+   "likely_issues": [
+    "B95",
+    "B102",
+    "B98"
+   ],
+   "source": "Brockner et al. 1994; Kim & Mauborgne 1997"
+  },
+  {
+   "id": "R153",
+   "group": "Y",
+   "title": {
+    "ja": "人事（評価・処遇制度）",
+    "en": "HR (appraisal and reward)",
+    "de": "Personalabteilung (Beurteilung und Vergütung)"
+   },
+   "weight": 2,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "reviewer",
+   "criteria": "Programme time counted in appraisals; inventor reward; deputies for key roles",
+   "likely_issues": [
+    "B98",
+    "B101",
+    "B94"
+   ],
+   "source": "Kerr 1975; Japan Patent Act art. 35 †"
+  },
+  {
+   "id": "R154",
+   "group": "Y",
+   "title": {
+    "ja": "スタートアップ（オープンイノベーションの相手）",
+    "en": "Startup in an open-innovation programme",
+    "de": "Start-up in einem Open-Innovation-Programm"
+   },
+   "weight": 2,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "target",
+   "criteria": "Keeps its IP and equity; a buyer or partner at the end, not only a demo day",
+   "likely_issues": [
+    "B101",
+    "B97"
+   ],
+   "source": "Kohler 2016; Weiblen & Chesbrough 2015"
+  },
+  {
+   "id": "R155",
+   "group": "Y",
+   "title": {
+    "ja": "「応募件数」で成果を報告する人",
+    "en": "Reporter of applicant counts as success",
+    "de": "Wer Bewerbungszahlen als Erfolg meldet"
+   },
+   "weight": 2,
+   "scenes": [
+    "program",
+    "new_business"
+   ],
+   "stance": "guard",
+   "criteria": "Counts applicants, events and media mentions; nothing about gate passes or launches",
+   "likely_issues": [
+    "B96",
+    "B102"
+   ],
+   "source": "Kerr 1975; Cooper 1990"
   }
  ]
 }

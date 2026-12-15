@@ -51,6 +51,7 @@ def profile(case: dict) -> dict:
         "fit": bool(f.get("fit")),
         "industry": bool((f.get("industry") or {}).get("type")),
         "relocation": "relocation" in scenes or bool(f.get("relocation")),
+        "program": "program" in scenes or bool(f.get("program")),
         "outside_in": case.get("perspective") == "outside_in", "self": case.get("perspective") == "self",
     }
 
@@ -69,12 +70,14 @@ def group_fit(g: str, pr: dict) -> tuple[float, str]:
         "G": (1.5 if "ma" in sc else 0, "M&A"),
         "N": (1.5 if "turnaround" in sc else (1.0 if pr["relocation"] else 0), "recovery plan"),
         "X": (1.5 if pr["relocation"] else 0, "site consolidation and relocation"),
+        "Y": (1.5 if pr["program"] else 0, "new-business creation programme"),
+        "H": (1.5 if pr["program"] else 1.0, "team and organisation (social dilemmas)"),
         "J": (1.5 if pr["ai"] or "system" in sc else 0, "AI and systems"),
         "L": (1.5 if pr["tech"] else (1.0 if pr["digital"] else 0), "technology venture"),
         "M": (1.0 if pr["tech"] or pr["primary"] else (0.5 if pr["small"] or pr["digital"] else 0), "feasibility and alternatives"),
         "K": (1.0 if pr["tech"] or pr["digital"] or "startup" in sc or "marketing" in sc else (0 if pr["welfare"] or pr["religious"] else 0.5), "intellectual property"),
         "R": (1.5 if pr["primary"] else 0, "primary industry"),
-        "V": (1.5 if pr["unit"] else 0, "corporate parent of a new unit"),
+        "V": (1.5 if pr["unit"] else (1.0 if pr["program"] else 0), "corporate parent of a new unit"),
         "W": (1.5 if "marketing" in sc or pr["unit"] or bool(pr.get("fit")) else (1.0 if "startup" in sc or "ma" in sc else 0), "product renewal, new buyers, sourcing and IP"),
         "U": (1.5 if pr["industry"] else 0, "industry analysts and supervisors"),
         "S": (1.5 if pr["self"] or "turnaround" in sc or "small_business" in sc else 1.0, "business model and exit options"),
@@ -140,7 +143,7 @@ def choose(case: dict, roster: list[dict], applicable: set[str], size: int | Non
 
 def to_md(sel: dict, groups: dict, lang: str = "ja") -> str:
     pr = sel["profile"]
-    traits = [k for k in ("relocation", "tech", "hardware", "ai", "oem", "welfare", "religious", "tourism", "public_funding", "local", "family", "small", "outside_in") if pr.get(k)]
+    traits = [k for k in ("relocation", "program", "tech", "hardware", "ai", "oem", "welfare", "religious", "tourism", "public_funding", "local", "family", "small", "outside_in") if pr.get(k)]
     out = ["## Cast: who reviews this case", "",
            f"Profile: scene {', '.join(pr['scenes'])}; venture type {pr['venture_type'] or '-'}; business type {pr['preset'] or '-'}; traits {', '.join(traits) or '-'}. "
            f"{len(sel['cast'])} of {sel.get('pool', len(sel['cast']))} fitting archetypes chosen to cover every applicable check, plus deciders (references/cast.md).", "",

@@ -33,10 +33,11 @@ import corporate_unit  # noqa: E402
 import product_strategy  # noqa: E402
 import public_backing  # noqa: E402
 import relocation  # noqa: E402
+import program  # noqa: E402
 import cast as cast_mod  # noqa: E402
 
-SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business", "marketing", "relocation")
-NOT_RELOCATION = tuple(s for s in SCENES if s != "relocation")  # unit economics of a product do not describe a site move
+SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business", "marketing", "relocation", "program")
+NOT_RELOCATION = tuple(s for s in SCENES if s not in ("relocation", "program"))  # unit economics of a product describe neither a site move nor a programme that produces ventures
 TITLES = {
     "B1": "No evidence that customers have the problem", "B2": "Price built from cost, not from customer value",
     "B3": "Unit economics missing or unsourced", "B4": "Cost allocation distorts low-volume variants",
@@ -116,6 +117,16 @@ TITLES = {
     "B91": "Customer re-approval, bridge stock and running programmes not planned for the move",
     "B92": "Know-how transfer and key-people retention not planned before the move",
     "B93": "Legal process and stakeholders not addressed (contract scope, union, re-employment plan, local community)",
+    "B94": "Programme carried by one person (sponsor, office lead or lead mentor without deputy or runbook)",
+    "B95": "Projects stopped or proposers rejected without reasons",
+    "B96": "Programme success reported as activity (applicants, events) instead of outcomes",
+    "B97": "Projects that pass the last gate have no budget or owner to land with",
+    "B98": "Participants carry the cost (own time, career penalty, manager veto)",
+    "B99": "Judgement not consistent or explainable (criteria, decision log, judge calibration)",
+    "B100": "Funding committed for fewer years than projects take through the gates",
+    "B101": "Ownership of ideas and IP, inventor reward or startup terms not settled",
+    "B102": "Pipeline not renewing (applicants falling, re-applications and first-time proposers not measured)",
+    "B103": "Programme runs only with outside help (no trained client team or runbook)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
@@ -138,6 +149,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Fit, sourcing and product cycle": ["B81", "B82", "B83"],
     "Buyers and rivals": ["B84", "B85"],
     "Relocation and site consolidation": ["B87", "B88", "B89", "B90", "B91", "B92", "B93"],
+    "New-business creation programme": ["B94", "B95", "B96", "B97", "B98", "B99", "B100", "B101", "B102", "B103"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -178,6 +190,7 @@ APPLIES = {  # issue -> scenes where it is checked
     "B84": ("marketing", "turnaround", "ma", "small_business"), "B86": ("turnaround", "new_business", "startup", "ma", "marketing", "small_business"), "B85": ("marketing", "turnaround", "ma"),
     **{c: ("small_business", "new_business", "startup", "ma", "turnaround") for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
     **{c: ("relocation", "ma", "turnaround") for c in ("B87", "B88", "B89", "B90", "B91", "B92", "B93")},
+    **{c: ("program", "new_business") for c in ("B94", "B95", "B96", "B97", "B98", "B99", "B100", "B101", "B102", "B103")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -211,6 +224,9 @@ NEEDS = {
     "B87": ["facts.relocation.people.expected_acceptance"], "B88": ["facts.relocation.moves"], "B89": ["facts.relocation.employment"],
     "B90": ["facts.relocation.economics.annual_saving"], "B91": ["facts.relocation.continuity"], "B92": ["facts.relocation.knowhow"],
     "B93": ["facts.relocation.process"],
+    "B94": ["facts.program.people"], "B95": ["facts.program.decisions"], "B96": ["facts.program.metrics"],
+    "B97": ["facts.program.receiving"], "B98": ["facts.program.participants"], "B99": ["facts.program.decisions"],
+    "B100": ["facts.program.funding"], "B101": ["facts.program.ip"], "B102": ["facts.program.funnel"], "B103": ["facts.program.transfer"],
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -257,6 +273,7 @@ GATE_HINTS = {
     "B35": r"runway|cash burn|burn rate|資金繰り|手元資金|資金調達",
     "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
     **{c: r"relocat|site consolidation|plant closure|move (?:production|the plant)|拠点統合|拠点集約|移転|工場閉鎖|転勤|転居" for c in ("B87", "B88", "B89", "B90", "B91", "B92", "B93")},
+    **{c: r"idea contest|business contest|intrapreneur|accelerator program|innovation program|stage[- ]gate|社内公募|ビジネスコンテスト|ビジコン|社内起業|アクセラレーター|新規事業制度|ステージゲート" for c in ("B94", "B95", "B96", "B97", "B98", "B99", "B100", "B101", "B102", "B103")},
 }
 
 
@@ -308,6 +325,7 @@ GATES = {
     "B46": lambda pr, c: not (pr["unit"] and set(pr["scenes"]) <= {"marketing", "new_business"}) or g(c, "facts.status") is not None,
     "B86": lambda pr, c: g(c, "facts.public_backing") is not None,
     **{k: (lambda pr, c: pr["relocation"]) for k in ("B87", "B88", "B89", "B90", "B91", "B92", "B93")},
+    **{k: (lambda pr, c: pr["program"]) for k in ("B94", "B95", "B96", "B97", "B98", "B99", "B100", "B101", "B102", "B103")},
     "B84": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.customer_base") is not None,
     "B85": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.rivals") is not None,
     "B81": lambda pr, c: pr["unit"] or g(c, "facts.fit") is not None,
@@ -485,6 +503,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(product_strategy.judge(case))
     r.update(public_backing.judge(case))
     r.update(relocation.judge(case))
+    r.update(program.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -787,8 +806,8 @@ def score(case: dict, roster: dict) -> dict:
     selection = cast_mod.choose(case, [p for p in roster["personas"] if p["id"] not in exclude], applicable)
     cast = list(selection["cast"])
     panel = tech_panel.derive(case)
-    if prof["relocation"] and not (prof["tech"] or prof["hardware"] or g(case, "facts.technology.tags")):
-        panel = {**panel, "panel": [], "concerns": []}  # moving a site raises no materials questions unless the case tags them
+    if (prof["relocation"] or prof["program"]) and not (prof["tech"] or prof["hardware"] or g(case, "facts.technology.tags")):
+        panel = {**panel, "panel": [], "concerns": []}  # moving a site or running a programme raises no materials questions unless the case tags them
     cast += [p for p in panel["panel"] if p["id"] not in exclude]  # technical panel joins every scene its concerns touch
     res = rules(case, m)
     issues, passed = [], []
@@ -983,7 +1002,7 @@ def summary(res: dict) -> list[str]:
     return out
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals", "Unit inside the company", "Fit, sourcing and product cycle", "Buyers and rivals", "Relocation and site consolidation")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals", "Unit inside the company", "Fit, sourcing and product cycle", "Buyers and rivals", "Relocation and site consolidation", "New-business creation programme")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:

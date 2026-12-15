@@ -10,6 +10,7 @@ The scene decides which archetypes take part (`scenes` in `examples/roster.json`
 | `system` (new system or AI tool) | idea → PoC → build or buy → pilot → production → operation | Cost over years (model fees, servers, maintenance, vendor fees, exit); data flow; AI access; governance; evaluation on own tasks; know-how kept | A approvers, H team, I critics, J AI and information systems |
 | `marketing` (own product losing sales) | annual product plan → model change → line review | Is the product behind rivals on specification, price or cycle? Are new and young buyers coming in, or is the loyal base only getting older? What else can the brand and patents earn (licensing, supplying rivals, services)? | A approvers, B customers, F market and brand, K IP, L competition, M alternatives, S business model, W renewal and IP |
 | `relocation` (site consolidation or move) | announced → consultation → move → ramp-up at the new site | Who moves, and was there time and written terms to decide? Does the saving still close once one-off cost and the loss from people who do not move are counted, or does it rest on attrition? Are customers' re-approvals, bridge stock and running programmes covered? Is the know-how transferred before people move or leave? | A approvers, H team, N board and union, X relocation |
+| `program` (a programme that keeps producing new businesses) | design → call → screening → incubation → gates → landing → annual review | Does it run without one person? Are stops explained so people try again? Are outcomes measured, not activity? Do winners have a budget and an owner after the last gate? Who pays for taking part? Can the client run it without the outside partner? | A gate reviewers, H team (full weight), K IP, V parent, Y programme |
 | `oem` (supplier to a carmaker or other OEM) | RFQ → quote → award (nomination) → development (DV/PV) → PPAP/PPF → SOP | Spec margin and capability at the quoted price; change risk priced; yield-first ramp; single sources | A gatekeeper and CFO, C customer side, D own side, E supply, H team, I regulators |
 
 ## Sources by scene (reading list)
@@ -56,6 +57,10 @@ A large company's recovery or restructuring plan (cost cuts, plant closures, por
 ## small_business
 
 A small or medium firm (`venture_type: "sme"`) or a one-person business (`"sole_proprietor"`). Checks B53–B60 (`small_business.md`): key person, customer concentration, succession and personal guarantees, price pass-through, workforce age, platform dependence, owner's hourly pay, working capital. Team checks are skipped for sole proprietors. Archetypes in group O: owner, main bank, successor, main customer, senior craftsman, tax accountant, platform (guard), public SME support.
+
+## program
+
+An internal idea contest, intrapreneurship scheme, corporate accelerator or stage-gate process, judged on whether it keeps producing businesses when the people change. Checks B94–B103 (`program.md`) plus B5 sourced numbers, B19 euphemisms, B20 dissent. Archetypes in group Y: office lead, sponsor, receiving unit head, engineer who proposes, line manager (guard), judges, outside partner, rejected proposer, HR, startup (open innovation only), and a guard who reports applicant counts as success. Use `facts.program` inside a `new_business` case when the venture came out of such a programme.
 
 ## relocation
 

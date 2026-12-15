@@ -1,0 +1,120 @@
+{
+ "name": "Example: a materials maker's internal idea contest in its fourth year (fictional)",
+ "scene": "program",
+ "stage": "annual review",
+ "perspective": "inside",
+ "markets": [
+  "JP"
+ ],
+ "note": "Fictional. A mid-sized materials maker runs a yearly internal idea contest with an outside partner. Applicants are falling; the office lead and the sponsor carry most of it. Not an open-innovation programme, so the startup archetype is left out.",
+ "sources": {
+  "D1": {
+   "type": "document",
+   "text": "Fictional programme report for years 1-4"
+  },
+  "S1": {
+   "type": "survey",
+   "n": 40,
+   "text": "Fictional survey of past applicants"
+  },
+  "A1": {
+   "type": "assumption",
+   "text": "Share of the operation run by the outside partner"
+  }
+ },
+ "facts": {
+  "program": {
+   "kind": "internal_contest",
+   "years_running": 4,
+   "open_innovation": false,
+   "people": {
+    "key_roles": [
+     {
+      "role": "executive sponsor",
+      "backup": false,
+      "documented": false
+     },
+     {
+      "role": "office lead",
+      "backup": false,
+      "documented": true
+     },
+     {
+      "role": "lead mentor (outside partner)",
+      "backup": true,
+      "documented": true
+     }
+    ],
+    "external_share": 0.8
+   },
+   "decisions": {
+    "criteria_written": true,
+    "criteria_shared": false,
+    "decision_log": false,
+    "judge_calibration": false,
+    "kill_reasons_given": false,
+    "feedback_to_rejected": false
+   },
+   "metrics": {
+    "tracked": [
+     "applicants",
+     "events",
+     "media"
+    ]
+   },
+   "funnel": {
+    "applicants": [
+     120,
+     95,
+     70
+    ],
+    "gates": [
+     {
+      "name": "screening",
+      "passed": 18
+     },
+     {
+      "name": "pitch",
+      "passed": 5
+     },
+     {
+      "name": "business case",
+      "passed": 1
+     }
+    ],
+    "launched": 0,
+    "reapply_rate": null,
+    "first_time_share": null,
+    "budget": 30000000
+   },
+   "receiving": {
+    "budget_after_gate": false,
+    "owner_after_gate": false,
+    "landing_options": []
+   },
+   "participants": {
+    "time_allocation": 0,
+    "career_safe": null,
+    "manager_veto": true
+   },
+   "funding": {
+    "committed_years": 1
+   },
+   "ip": {
+    "ownership_rule": true,
+    "inventor_reward": false
+   },
+   "transfer": {
+    "client_team_trained": false,
+    "runbook": false,
+    "exit_plan": null
+   }
+  },
+  "review": {
+   "dissent_recorded": false
+  }
+ },
+ "exclude_roster": [
+  "R154"
+ ]
+}

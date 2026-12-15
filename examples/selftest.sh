@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"; export OUT
 python3 ../scripts/margin.py case.oem_rfq.example.json -o "$OUT/MARGIN.md"
 python3 ../scripts/ai_tco.py case.system.example.json -o "$OUT/TCO.md"
-for c in oem_rfq startup ma system turnaround small_business relocation; do
+for c in oem_rfq startup ma system turnaround small_business relocation program; do
   python3 ../scripts/score_case.py "case.$c.example.json" -o "$OUT/REVIEW.$c.md" --json "$OUT/review.$c.json"
 done
 python3 - <<'EOF'
@@ -432,7 +432,7 @@ assert "B35" not in {i["code"] for i in rd["issues"]} and "B63" not in {i["code"
 assert rd["remedies"]["state"] != "distressed" and rd["remedies"]["strategic"][0]["option"] == "Pass the next gate only on evidence", rd["remedies"]["strategic"][:1]
 assert product_strategy.recommend_paths(dt["facts"])[0]["suggest"].startswith("license_in (chosen) — slower"), product_strategy.recommend_paths(dt["facts"])
 # public backing: losses without a dated exit and a sunk-cost reason hit B86; the options start with the exit date
-import public_backing
+import public_backing, program
 pbc = copy.deepcopy(mk); pbc["scene"] = "turnaround"
 pbc["facts"]["public_backing"] = {"owner": "state fund", "owner_share": 0.4, "rescue_rounds": 2, "loss_years": 6, "kill_criteria": None, "exit_date": None,
                                   "decision_lead_months": 18, "justification": "national strategic industry"}
@@ -482,6 +482,31 @@ sg = json.load(open("case.startup.example.json")); sg["perspective"] = "outside_
 sg["facts"]["signals"] = [{"kind": "hiring", "observation": "x", "reading": "y", "implies": ["B35"], "source": "X", "lean": "risk", "strength": "medium"}]
 score_case.score(sg, roster)  # words for strength do not crash
 print("relocation ok: attrition-based saving named, short notice, re-employment plan at 30+, customer approval, guard planner; worker view asks; strength words accepted")
+# program: a programme that keeps producing ventures — one carrier, fair stops, outcomes, landing, cost to participants, renewal, hand-over
+pg = json.load(open("case.program.example.json"))
+PC = {"B94", "B95", "B96", "B97", "B98", "B99", "B100", "B101", "B102", "B103"}
+r = score_case.score(pg, roster); iss = {i["code"]: i["evidence"] for i in r["issues"]}
+assert PC <= set(iss), sorted(PC - set(iss))
+assert "-42%" in iss["B102"] and "80%" in iss["B103"] and "office lead" in iss["B94"], (iss["B102"], iss["B103"], iss["B94"])
+assert "B3" not in iss and not r["tech_panel"]["panel"], "a programme has no product unit economics or materials questions"
+assert any(p["id"] == "R146" for p in r["selection"]["cast"]) and not any(p["id"] == "R154" for p in r["selection"]["cast"])
+assert r["remedies"]["strategic"][0]["option"] == "Spread the load before the next cycle" and any("social dilemma" in b for b in r["remedies"]["blunt"])
+assert r["evaluation"]["overall"]["verdict"] == "critical gap", r["evaluation"]["overall"]
+ok = copy.deepcopy(pg); x = ok["facts"]["program"]
+x["people"] = {"key_roles": [{"role": "sponsor", "backup": True, "documented": True}, {"role": "office lead", "backup": True, "documented": True}], "external_share": 0.4}
+x["decisions"] = {k: True for k in ("criteria_written", "criteria_shared", "decision_log", "judge_calibration", "kill_reasons_given", "feedback_to_rejected")}
+x["metrics"]["tracked"] = ["applicants", "gate_pass", "launched", "reapply_rate"]
+x["funnel"].update(applicants=[80, 85, 82], reapply_rate=0.35, first_time_share=0.6, launched=2)
+x["receiving"] = {"budget_after_gate": True, "owner_after_gate": True, "landing_options": ["business unit", "spin-out"]}
+x["participants"] = {"time_allocation": 0.2, "career_safe": True, "manager_veto": False}
+x["funding"]["committed_years"] = 3; x["ip"]["inventor_reward"] = True
+x["transfer"] = {"client_team_trained": True, "runbook": True, "exit_plan": "client runs year 5 alone"}
+assert not PC & {i["code"] for i in score_case.score(ok, roster)["issues"]}, "a well-run programme passes"
+oi = copy.deepcopy(pg); oi["facts"]["program"]["open_innovation"] = True; oi["facts"]["program"]["ip"]["inventor_reward"] = True
+assert "startup_terms" in program.judge(oi)["B101"][1]
+nb = json.load(open("case.new_business_fit.example.json"))
+assert not PC & {i["code"] for i in score_case.score(nb, roster)["issues"] + score_case.score(nb, roster)["unknown"]}, "programme checks stay out of a single venture"
+print("program ok: one carrier, unexplained stops, activity metrics, no landing, own-time participation, falling pipeline, outside dependency; well-run passes; startup terms only for open innovation")
 PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"

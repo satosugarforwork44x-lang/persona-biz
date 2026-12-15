@@ -93,6 +93,16 @@ RULE = {
     "B91": "production moves without `customer_approval_plan` or `bridge_stock`; parallel run < 3 months; no `active_programs_plan`",
     "B92": "any of `key_people_identified`, `documented`, `transfer_before_move`, `retention_incentive` missing",
     "B93": "contract scope not checked, union not consulted, local stakeholders not told; JP: ≥ 30 expected leavers without `reemployment_plan`",
+    "B94": "a key role in `program.people.key_roles` without `backup` or `documented`",
+    "B95": "`kill_reasons_given` or `feedback_to_rejected` false",
+    "B96": "`program.metrics.tracked` has no outcome (gate passes, launches, revenue, re-application rate, first-time share)",
+    "B97": "`receiving.budget_after_gate` or `owner_after_gate` false",
+    "B98": "no `time_allocation`, `career_safe` false, or `manager_veto` true",
+    "B99": "any of `criteria_written`, `decision_log`, `judge_calibration` false",
+    "B100": "`funding.committed_years` below 3 (assumption)",
+    "B101": "`ownership_rule` or `inventor_reward` missing; `startup_terms` missing when `open_innovation`",
+    "B102": "applicants down 30 % or more over the years given (assumption), or neither `reapply_rate` nor `first_time_share` measured",
+    "B103": "`people.external_share` ≥ 70 % (assumption) without `transfer.client_team_trained` and `runbook`",
 }
 SRC = {
     "B1": "Kim & Mauborgne 2000; Lilien et al. 2002", "B2": "Kim & Mauborgne 2000", "B3": "Cooper & Kleinschmidt 1986",
@@ -148,6 +158,16 @@ SRC = {
     "B91": "AIAG PPAP 4th ed.; VDA Volume 2 (PPF); IATF 16949 change control",
     "B92": "Nonaka & Takeuchi 1995; Argote & Ingram 2000; Bohn & Terwiesch 1999",
     "B93": "Japan: Act on Comprehensive Promotion of Labour Policies art. 24 (re-employment assistance plan); US: WARN Act †; EU: Directive 98/59/EC †",
+    "B94": "Kerr & Bruun 1983 (free riding, sucker effect); Hansen & Birkinshaw 2007",
+    "B95": "Kim & Mauborgne 1997 (fair process); Brockner et al. 1994 (procedural justice and negative outcomes)",
+    "B96": "Kerr 1975 (rewarding A while hoping for B); Cooper 1990",
+    "B97": "Hansen & Birkinshaw 2007 (innovation value chain: conversion); Govindarajan & Trimble 2010",
+    "B98": "Burgelman 1983; Edmondson 1999 (psychological safety); Kerr 1975",
+    "B99": "Cooper 1990 (stage-gate criteria); Kim & Mauborgne 1997",
+    "B100": "McGrath & MacMillan 1995; Cooper 1990; threshold is an assumption",
+    "B101": "Japan Patent Act art. 35 (employee inventions) †; Kohler 2016; Weiblen & Chesbrough 2015",
+    "B102": "Kim & Mauborgne 1997; Brockner et al. 1994; threshold is an assumption",
+    "B103": "Kohler 2016; Nonaka & Takeuchi 1995; threshold is an assumption",
 }
 
 

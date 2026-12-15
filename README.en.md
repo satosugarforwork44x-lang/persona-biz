@@ -2,7 +2,7 @@
 
 [日本語](README.md) · **English** · [Deutsch](README.de.md)
 
-Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company (including company fit and how to source what is missing), a marketing department whose product is losing sales, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, a new system or AI tool (build, buy or host), a large company's recovery plan (turnaround), a small firm or sole proprietor (small business), a site consolidation or relocation, a local or publicly funded operator (welfare, temples), or primary production. Investors can use it, and so can owners and employees reviewing their own company. The case facts are checked against 93 issue rules (B1–B93) drawn from innovation, cost, production, marketing, business-model, industry and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
+Review a business case with the personas who decide, buy, check, resist or misuse it: a new business inside a company (including company fit and how to source what is missing), a marketing department whose product is losing sales, a startup idea, an acquisition, an OEM supplier quote from RFQ to award and launch, a new system or AI tool (build, buy or host), a large company's recovery plan (turnaround), a small firm or sole proprietor (small business), a site consolidation or relocation, a programme meant to keep producing new businesses (idea contest, accelerator, stage-gate), a local or publicly funded operator (welfare, temples), or primary production. Investors can use it, and so can owners and employees reviewing their own company. The case facts are checked against 103 issue rules (B1–B103) drawn from innovation, cost, production, marketing, business-model, industry and social-dilemma research and ranked by persona weight. For OEM quotes the skill calculates spec margin, process capability and the cost of closing the gap, and finds the sweet spot between a red flag from purchasing and an award without technical clearance.
 
 ## How the four skills split the work
 
@@ -11,7 +11,7 @@ Review a business case with the personas who decide, buy, check, resist or misus
 | persona-builder | who the product is for | design personas from research |
 | persona-validation | consumer products | sampled user populations |
 | persona-tech | technical tools | engineering task personas |
-| **persona-biz** (this) | business cases | 144 business archetypes in 23 groups |
+| **persona-biz** (this) | business cases | 155 business archetypes in 24 groups |
 
 ## What it does
 
@@ -22,7 +22,7 @@ Review a business case with the personas who decide, buy, check, resist or misus
 | OEM margin | per requirement: distance of the mean to the limit, $C_{pk}$, share out of limit, cost to the required capability, the capability reachable within the target price (sweet spot) |
 | AI total cost | build, buy or host, split into model fees, servers, maintenance people, vendor fees and exit; usage and maintenance-hour scenarios, model price changes; prices need source and date |
 | Indirect signals | job postings, how patents are filed (families, PCT, early publication, licences), funding (rounds, grants, capital, loans), facilities, customers; recorded as dated inferences that sharpen questions, never answer them |
-| Score | B1–B93; missing information counts as a hit; use and risk weighted separately |
+| Score | B1–B103; missing information counts as a hit; use and risk weighted separately |
 | Review meeting | each persona writes alone first, then the group integrates, then each votes alone; dissent is minuted |
 | Choose the reviewers | personas chosen from the business profile; checks that do not fit are left out; the report opens with the verdict and a summary (three issues that decide it, three questions to ask first) |
 | Review from outside | public information only (outside_in); facts that are not public become questions, not faults; first check that the company still exists |
@@ -57,7 +57,7 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Procedure and rules |
 | `references/scenes.md` | Scenes, stages, sources per scene |
 | `references/case_schema.md` | Case file fields |
-| `references/issues.md` | Issues B1–B93 with rules, sources and owners |
+| `references/issues.md` | Issues B1–B103 with rules, sources and owners |
 | `references/ai.md` | AI build, buy or host: cost formula, evidence, risks, questions for vendors |
 | `references/evaluation.md` | From questions to an evaluation (dimensions, confidence, proxies vs direct evidence) |
 | `references/technology.md` | Technology review: alternatives incl. China, what the application needs, independent benchmarks, burden of proof |
@@ -76,14 +76,15 @@ cd examples && ./selftest.sh
 | `references/demand.md` | Demand from the statistics that drive it (births, households, deaths, grave relocations), plan gap, how many local providers can survive (`scripts/demand_model.py`) |
 | `references/small_business.md` | SMEs and sole proprietors: key person, customer concentration, succession and guarantees, pass-through, skills, platform dependence, owner's pay, working capital |
 | `references/relocation.md` | Reviewing a site consolidation or relocation: who moves, time to decide, written employment terms, savings that rest on attrition (a headcount reduction by another name), customer re-approval and bridge stock, know-how, legal process and the local community (B87–B93); works for employees reviewing their employer's plan |
+| `references/program.md` | Reviewing a programme meant to keep producing new businesses (idea contest, accelerator, stage-gate): one carrier, explained stops, outcomes over activity, a landing for winners, cost to participants, consistent judgement, funding years, ownership of ideas, pipeline renewal, hand-over from the outside partner (B94–B103, `scripts/program.py`) |
 | `references/turnaround.md` | Reviewing a recovery plan: one-offs, cost pace and deferral, liquidity, revenue engine, future capability |
 | `references/signals.md` | Catalogue of indirect signals with other explanations |
 | `references/oem.md` | The cost–spec squeeze, $C_{pk}$ and sweet spot, levers besides moving the mean |
 | `references/review.md` | Review meeting (individual → group → individual) |
-| `references/roster.md` | 144 archetypes (ja / en / de) |
+| `references/roster.md` | 155 archetypes (ja / en / de) |
 | `references/bibliography.md` | Bibliography (PDFs not included; † outside the reading list) |
 | `scripts/` | Review and margin calculation |
-| `examples/` | Roster, industry and demand catalogues, 16 fictional cases (site consolidation, OEM quote, startup, acquisition, AI adoption, turnaround, small business, kodomo-en, temple, day service, rice farm, two self-reviews, a unit inside a company, a new business that may not fit, a marketing revival), self-test |
+| `examples/` | Roster, industry and demand catalogues, 17 fictional cases (internal idea contest, site consolidation, OEM quote, startup, acquisition, AI adoption, turnaround, small business, kodomo-en, temple, day service, rice farm, two self-reviews, a unit inside a company, a new business that may not fit, a marketing revival), self-test |
 
 ## Install as a Claude skill
 
