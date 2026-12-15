@@ -163,6 +163,12 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - Sharp, B. (2010). *How Brands Grow*. Oxford University Press; Romaniuk, J., & Sharp, B. (2016). *How Brands Grow Part 2*. — growth from new and light buyers, mental and physical availability (B84).
 - Keller, K. L. (1993). Conceptualizing, measuring, and managing customer-based brand equity. *Journal of Marketing*, 57(1). — brand equity; licensing needs quality control (B84, options).
 
+## IT strategy and portfolio (`it_strategy.md`)
+
+- Weill, P., & Ross, J. W. (2004). *IT Governance: How Top Performers Manage IT Decision Rights for Superior Results*. Harvard Business School Press. — who decides IT investment; ranking by business need (B104, B105).
+- Ross, J. W., Weill, P., & Robertson, D. C. (2006). *Enterprise Architecture as Strategy*. Harvard Business School Press. — operating model and separation of systems (B109).
+- † Japan Act on the Protection of Personal Information art. 25 (supervision of contractors). Verify current rules. (B107)
+
 ## New-business creation programmes (`program.md`)
 
 - Kerr, N. L., & Bruun, S. E. (1983). Dispensability of member effort and group motivation losses: Free-rider effects. *JPSP*, 44(1). — one carrier, everyone else lets them (B94).

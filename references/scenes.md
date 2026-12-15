@@ -11,6 +11,7 @@ The scene decides which archetypes take part (`scenes` in `examples/roster.json`
 | `marketing` (own product losing sales) | annual product plan → model change → line review | Is the product behind rivals on specification, price or cycle? Are new and young buyers coming in, or is the loyal base only getting older? What else can the brand and patents earn (licensing, supplying rivals, services)? | A approvers, B customers, F market and brand, K IP, L competition, M alternatives, S business model, W renewal and IP |
 | `relocation` (site consolidation or move) | announced → consultation → move → ramp-up at the new site | Who moves, and was there time and written terms to decide? Does the saving still close once one-off cost and the loss from people who do not move are counted, or does it rest on attrition? Are customers' re-approvals, bridge stock and running programmes covered? Is the know-how transferred before people move or leave? | A approvers, H team, N board and union, X relocation |
 | `program` (a programme that keeps producing new businesses) | design → call → screening → incubation → gates → landing → annual review | Does it run without one person? Are stops explained so people try again? Are outcomes measured, not activity? Do winners have a budget and an owner after the last gate? Who pays for taking part? Can the client run it without the outside partner? | A gate reviewers, H team (full weight), K IP, V parent, Y programme |
+| `it_strategy` (IT plan and investment portfolio of a business) | annual plan → mid-term roadmap → approval → build or buy → run → review | Is each initiative ranked by a unit's priority, with rules that fit fast and slow units? Is its benefit measured against a baseline? Does an in-house system have someone to run it? Do customer obligations reach the vendor contract? Are staff-built tools registered? Is the IT separation of a sold unit planned? | A approvers, H team, J AI and systems, Z IT strategy |
 | `oem` (supplier to a carmaker or other OEM) | RFQ → quote → award (nomination) → development (DV/PV) → PPAP/PPF → SOP | Spec margin and capability at the quoted price; change risk priced; yield-first ramp; single sources | A gatekeeper and CFO, C customer side, D own side, E supply, H team, I regulators |
 
 ## Sources by scene (reading list)
@@ -57,6 +58,10 @@ A large company's recovery or restructuring plan (cost cuts, plant closures, por
 ## small_business
 
 A small or medium firm (`venture_type: "sme"`) or a one-person business (`"sole_proprietor"`). Checks B53–B60 (`small_business.md`): key person, customer concentration, succession and personal guarantees, price pass-through, workforce age, platform dependence, owner's hourly pay, working capital. Team checks are skipped for sole proprietors. Archetypes in group O: owner, main bank, successor, main customer, senior craftsman, tax accountant, platform (guard), public SME support.
+
+## it_strategy
+
+The IT plan of a business: what to fund, who runs it, where the data goes. Checks B104–B109 (`it_strategy.md`) plus B5, B19, B20, and B25–B33 when an `ai` block is given. Archetypes in group Z: IT planner, business-unit head, approving executive, IT staff who will run in-house systems, legal for customer contracts, staff who build their own tools, IT separation lead, and guards (an advocate who builds everything in-house, a subcontractor the data reaches unseen). Group J joins. B109 also applies in `ma` when `facts.it.divestiture` is given.
 
 ## program
 

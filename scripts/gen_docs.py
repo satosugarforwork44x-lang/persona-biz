@@ -103,6 +103,12 @@ RULE = {
     "B101": "`ownership_rule` or `inventor_reward` missing; `startup_terms` missing when `open_innovation`",
     "B102": "applicants down 30 % or more over the years given (assumption), or neither `reapply_rate` nor `first_time_share` measured",
     "B103": "`people.external_share` ≥ 70 % (assumption) without `transfer.client_team_trained` and `runbook`",
+    "B104": "an initiative without `business_priority` or `unit`; units with different `clockspeed` and `rules_by_unit` false",
+    "B105": "an initiative without `benefit_kpi`, `baseline` or `review_after_months`",
+    "B106": "an `in_house` or `host` initiative without `run_owner`, `hosting` or `patching_owner`, or fewer than 2 `maintainers` (assumption)",
+    "B107": "a `vendor` initiative with `customer_data` missing any of `customer_terms`, `subprocessors`, `breach_liability`, `audit_right`, `deletion_on_exit`",
+    "B108": "`citizen_tools.count` > 0 without `registry`, `review_path` or `owner_on_leave`",
+    "B109": "`divestiture` without `tsa_months`, `data_split_plan`, `licence_transfer` or `access_cutoff_date`; transitional services > 24 months (assumption)",
 }
 SRC = {
     "B1": "Kim & Mauborgne 2000; Lilien et al. 2002", "B2": "Kim & Mauborgne 2000", "B3": "Cooper & Kleinschmidt 1986",
@@ -168,6 +174,12 @@ SRC = {
     "B101": "Japan Patent Act art. 35 (employee inventions) †; Kohler 2016; Weiblen & Chesbrough 2015",
     "B102": "Kim & Mauborgne 1997; Brockner et al. 1994; threshold is an assumption",
     "B103": "Kohler 2016; Nonaka & Takeuchi 1995; threshold is an assumption",
+    "B104": "Weill & Ross 2004 (IT governance); Fine 1998 (clockspeed)",
+    "B105": "Weill & Ross 2004; Kaplan & Anderson 2004",
+    "B106": "Pisano & Shih 2009; threshold is an assumption",
+    "B107": "Japan Act on the Protection of Personal Information art. 25 (supervision of contractors) †; TISAX †; OWASP LLM Top 10 †",
+    "B108": "MIC/METI AI Guidelines for Business †; Weill & Ross 2004",
+    "B109": "Ross, Weill & Robertson 2006; threshold is an assumption",
 }
 
 

@@ -23,7 +23,8 @@
   "V": "Corporate parent of a new unit",
   "W": "Product renewal, new buyers and monetising IP",
   "X": "Site consolidation and relocation",
-  "Y": "New-business creation programme"
+  "Y": "New-business creation programme",
+  "Z": "IT strategy, portfolio and governance"
  },
  "personas": [
   {
@@ -176,7 +177,8 @@
     "startup",
     "system",
     "marketing",
-    "program"
+    "program",
+    "it_strategy"
    ],
    "stance": "persuade",
    "criteria": "What happens if the main assumption is wrong",
@@ -911,7 +913,8 @@
     "oem",
     "system",
     "marketing",
-    "program"
+    "program",
+    "it_strategy"
    ],
    "stance": "persuade",
    "criteria": "Raises the risk nobody wants to hear",
@@ -1077,7 +1080,8 @@
    },
    "weight": 3,
    "scenes": [
-    "system"
+    "system",
+    "it_strategy"
    ],
    "stance": "decider",
    "criteria": "Who owns it, exit plan, running cost over years",
@@ -1087,7 +1091,10 @@
     "B30",
     "B26",
     "B25",
-    "B33"
+    "B33",
+    "B104",
+    "B106",
+    "B108"
    ],
    "source": "Iansiti & Lakhani 2020; MIC/METI AI Guidelines for Business",
    "ai_only": true
@@ -1103,14 +1110,17 @@
    "weight": 3,
    "scenes": [
     "system",
-    "oem"
+    "oem",
+    "it_strategy"
    ],
    "stance": "decider",
    "criteria": "Where data goes, who can reach it, injection tested",
    "likely_issues": [
     "B27",
     "B28",
-    "B29"
+    "B29",
+    "B107",
+    "B108"
    ],
    "source": "OWASP Top 10 for LLM Applications",
    "ai_only": true
@@ -1127,13 +1137,16 @@
    "scenes": [
     "system",
     "oem",
-    "ma"
+    "ma",
+    "it_strategy"
    ],
    "stance": "reviewer",
    "criteria": "Contract: training use, retention, subprocessors, IP of outputs, exit",
    "likely_issues": [
     "B27",
-    "B30"
+    "B30",
+    "B107",
+    "B109"
    ],
    "source": "MIC/METI AI Guidelines for Business (contracts)",
    "ai_only": true
@@ -1148,7 +1161,8 @@
    },
    "weight": 3,
    "scenes": [
-    "system"
+    "system",
+    "it_strategy"
    ],
    "stance": "target",
    "criteria": "Own evaluation set, version pinning, can maintain after the first release",
@@ -1156,7 +1170,8 @@
     "B31",
     "B32",
     "B33",
-    "B44"
+    "B44",
+    "B106"
    ],
    "source": "Pisano & Shih 2009; Dell'Acqua et al. 2023",
    "ai_only": true
@@ -1256,13 +1271,15 @@
    "scenes": [
     "system",
     "oem",
-    "new_business"
+    "new_business",
+    "it_strategy"
    ],
    "stance": "guard",
    "criteria": "Uses whatever is fastest when the approved tool is missing or slow",
    "likely_issues": [
     "B29",
-    "B27"
+    "B27",
+    "B108"
    ],
    "source": "Samsung case 2023 (news)",
    "ai_only": true
@@ -1297,7 +1314,8 @@
    },
    "weight": 2,
    "scenes": [
-    "system"
+    "system",
+    "it_strategy"
    ],
    "stance": "reviewer",
    "criteria": "Tokens, servers, maintenance hours; price changes",
@@ -1305,7 +1323,8 @@
     "B46",
     "B26",
     "B32",
-    "B25"
+    "B25",
+    "B105"
    ],
    "source": "Kaplan & Anderson 2004",
    "ai_only": true
@@ -1342,13 +1361,15 @@
    "weight": 3,
    "scenes": [
     "oem",
-    "system"
+    "system",
+    "it_strategy"
    ],
    "stance": "decider",
    "criteria": "Customer data never leaves approved systems",
    "likely_issues": [
     "B27",
-    "B29"
+    "B29",
+    "B107"
    ],
    "source": "TISAX / customer contract (outside the reading list)",
    "ai_only": true
@@ -3623,6 +3644,200 @@
     "B102"
    ],
    "source": "Kerr 1975; Cooper 1990"
+  },
+  {
+   "id": "R156",
+   "group": "Z",
+   "title": {
+    "ja": "IT企画（投資ポートフォリオの担当）",
+    "en": "IT planner (investment portfolio)",
+    "de": "IT-Planer (Investitionsportfolio)"
+   },
+   "weight": 3,
+   "scenes": [
+    "it_strategy",
+    "system"
+   ],
+   "stance": "reviewer",
+   "criteria": "Each initiative ranked by a unit's priority; KPI, baseline and review date; running cost over years, not only the build",
+   "likely_issues": [
+    "B104",
+    "B105",
+    "B106",
+    "B107"
+   ],
+   "source": "Weill & Ross 2004; Ross, Weill & Robertson 2006"
+  },
+  {
+   "id": "R157",
+   "group": "Z",
+   "title": {
+    "ja": "事業部長（ITに速さを求める側）",
+    "en": "Business unit head who needs IT at the unit's pace",
+    "de": "Bereichsleiter, der IT im Tempo seines Geschäfts braucht"
+   },
+   "weight": 3,
+   "scenes": [
+    "it_strategy",
+    "system"
+   ],
+   "stance": "persuade",
+   "criteria": "My market moves faster or slower than the others; one approval rule for all slows me down or lets risk through",
+   "likely_issues": [
+    "B104",
+    "B105"
+   ],
+   "source": "Fine 1998 (clockspeed); Weill & Ross 2004"
+  },
+  {
+   "id": "R158",
+   "group": "Z",
+   "title": {
+    "ja": "IT投資を承認する経営層",
+    "en": "Executive who approves IT investment",
+    "de": "Vorstand, der IT-Investitionen freigibt"
+   },
+   "weight": 3,
+   "scenes": [
+    "it_strategy",
+    "system",
+    "ma"
+   ],
+   "stance": "decider",
+   "criteria": "What the business gets for it, measured; what it costs to run for five years; what happens to systems when a unit is sold",
+   "likely_issues": [
+    "B104",
+    "B105",
+    "B109"
+   ],
+   "source": "Weill & Ross 2004"
+  },
+  {
+   "id": "R159",
+   "group": "Z",
+   "title": {
+    "ja": "内製システムの保守を引き受ける情報システム担当",
+    "en": "IT staff who will have to run what is built in-house",
+    "de": "IT-Mitarbeiter, die das Selbstgebaute betreiben müssen"
+   },
+   "weight": 2,
+   "scenes": [
+    "it_strategy",
+    "system"
+   ],
+   "stance": "persuade",
+   "criteria": "Who patches, who is on call, where it runs; two people who understand it, not one",
+   "likely_issues": [
+    "B106",
+    "B108"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R160",
+   "group": "Z",
+   "title": {
+    "ja": "顧客との契約・秘密保持の担当（法務）",
+    "en": "Legal for customer contracts and NDAs",
+    "de": "Recht: Kundenverträge und Geheimhaltung"
+   },
+   "weight": 2,
+   "scenes": [
+    "it_strategy",
+    "system",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Customer terms allow the vendor and its subcontractors to see the data; liability, audit and deletion written into the vendor contract",
+   "likely_issues": [
+    "B107",
+    "B109"
+   ],
+   "source": "Customer NDA terms; TISAX †; Japan Act on the Protection of Personal Information art. 25 (supervision of contractors) †"
+  },
+  {
+   "id": "R161",
+   "group": "Z",
+   "title": {
+    "ja": "現場でツールを作る社員（市民開発者）",
+    "en": "Employee who builds tools for their own work",
+    "de": "Mitarbeiter, der Werkzeuge für die eigene Arbeit baut"
+   },
+   "weight": 2,
+   "scenes": [
+    "it_strategy",
+    "system"
+   ],
+   "stance": "target",
+   "criteria": "A way to register and review a tool without being told to stop; someone to take it over when I move",
+   "likely_issues": [
+    "B108",
+    "B106"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R162",
+   "group": "Z",
+   "title": {
+    "ja": "事業切り離しのIT移行責任者",
+    "en": "IT separation lead for a divestiture",
+    "de": "Verantwortlicher für die IT-Trennung beim Verkauf"
+   },
+   "weight": 2,
+   "scenes": [
+    "it_strategy",
+    "system",
+    "ma"
+   ],
+   "stance": "reviewer",
+   "criteria": "Transitional services with an end date; which data goes, which stays; licences that do not transfer; the day access is cut",
+   "likely_issues": [
+    "B109",
+    "B106"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R163",
+   "group": "Z",
+   "title": {
+    "ja": "「AIで全部内製できる」と言う推進者",
+    "en": "Advocate who says AI lets us build everything in-house",
+    "de": "Befürworter, der mit KI alles selbst bauen will"
+   },
+   "weight": 1,
+   "scenes": [
+    "it_strategy",
+    "system"
+   ],
+   "stance": "guard",
+   "criteria": "Counts the build, not the running: no hosting, patching or second maintainer in the plan",
+   "likely_issues": [
+    "B106",
+    "B26"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R164",
+   "group": "Z",
+   "title": {
+    "ja": "再委託先（顧客情報が知らないうちに渡る先）",
+    "en": "Subcontractor the data reaches unseen",
+    "de": "Unterauftragnehmer, bei dem die Daten unbemerkt landen"
+   },
+   "weight": 2,
+   "scenes": [
+    "it_strategy",
+    "system"
+   ],
+   "stance": "guard",
+   "criteria": "Receives customer data through the vendor without being named in any contract",
+   "likely_issues": [
+    "B107"
+   ],
+   "source": "Japan Act on the Protection of Personal Information art. 25 †; OWASP LLM Top 10 (sensitive information disclosure) †"
   }
  ]
 }
