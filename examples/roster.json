@@ -21,7 +21,8 @@
   "S": "Business model and exit options",
   "U": "Industry analysts and supervisors",
   "V": "Corporate parent of a new unit",
-  "W": "Product renewal, new buyers and monetising IP"
+  "W": "Product renewal, new buyers and monetising IP",
+  "X": "Site consolidation and relocation"
  },
  "personas": [
   {
@@ -142,7 +143,8 @@
     "ma",
     "oem",
     "system",
-    "marketing"
+    "marketing",
+    "relocation"
    ],
    "stance": "decider",
    "criteria": "Unit economics, cash, sensitivity, cost allocation",
@@ -151,7 +153,8 @@
     "B4",
     "B5",
     "B35",
-    "B54"
+    "B54",
+    "B90"
    ],
    "source": "Cooper & Kaplan 1988; Gilchrist & Himmelberg"
   },
@@ -946,7 +949,8 @@
     "oem",
     "new_business",
     "system",
-    "marketing"
+    "marketing",
+    "relocation"
    ],
    "stance": "guard",
    "criteria": "Euphemism hides the cost to the customer",
@@ -970,7 +974,8 @@
     "ma",
     "oem",
     "system",
-    "marketing"
+    "marketing",
+    "relocation"
    ],
    "stance": "guard",
    "criteria": "Cooperates inside, blocks across functions",
@@ -1819,14 +1824,18 @@
    },
    "weight": 2,
    "scenes": [
-    "turnaround"
+    "turnaround",
+    "relocation"
    ],
    "stance": "persuade",
    "criteria": "Job cuts, plant closures, who keeps the know-how; dissent heard",
    "likely_issues": [
     "B51",
     "B48",
-    "B20"
+    "B20",
+    "B89",
+    "B88",
+    "B93"
    ],
    "source": "assumption"
   },
@@ -1903,7 +1912,8 @@
    },
    "weight": 3,
    "scenes": [
-    "turnaround"
+    "turnaround",
+    "relocation"
    ],
    "stance": "decider",
    "criteria": "Recovery that is underlying, funded and repeatable; numbers that rest on evidence",
@@ -1912,7 +1922,8 @@
     "B49",
     "B3",
     "B5",
-    "B46"
+    "B46",
+    "B90"
    ],
    "source": "Hambrick & D'Aveni 1988 †"
   },
@@ -3148,6 +3159,209 @@
     "B46"
    ],
    "source": "Staw 1976; Arkes & Blumer 1985"
+  },
+  {
+   "id": "R136",
+   "group": "X",
+   "title": {
+    "ja": "拠点統合の責任者（移転を決める経営側）",
+    "en": "Executive sponsor of the consolidation",
+    "de": "Verantwortlicher der Standortzusammenlegung"
+   },
+   "weight": 3,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "decider",
+   "criteria": "Saving against one-off cost and payback; dates kept; customers not lost",
+   "likely_issues": [
+    "B90",
+    "B88",
+    "B91",
+    "B87"
+   ],
+   "source": "Hambrick & D'Aveni 1988; assumption"
+  },
+  {
+   "id": "R137",
+   "group": "X",
+   "title": {
+    "ja": "移転対象の従業員（持ち家・共働き・子育て）",
+    "en": "Employee asked to move home (house, working partner, children)",
+    "de": "Beschäftigte(r), die/der umziehen soll (Eigenheim, Partner berufstätig, Kinder)"
+   },
+   "weight": 3,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Time to decide, terms in writing, support package, what happens if I say no",
+   "likely_issues": [
+    "B88",
+    "B89",
+    "B87",
+    "B93"
+   ],
+   "source": "Brett, Stroh & Reilly 1993 (willingness to relocate); assumption"
+  },
+  {
+   "id": "R138",
+   "group": "X",
+   "title": {
+    "ja": "転居が難しい事情のある従業員（育児・介護・通院）",
+    "en": "Employee who cannot move for family or care reasons",
+    "de": "Beschäftigte(r), die/der wegen Familie oder Pflege nicht umziehen kann"
+   },
+   "weight": 3,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Individual consultation, remote or local roles, timing adjusted, fair exit terms",
+   "likely_issues": [
+    "B89",
+    "B88",
+    "B93"
+   ],
+   "source": "Supreme Court of Japan 1986 (transfer orders: necessity, motive, hardship); assumption"
+  },
+  {
+   "id": "R139",
+   "group": "X",
+   "title": {
+    "ja": "熟練者・キーパーソン（暗黙知を持つ技術者・技能者）",
+    "en": "Key expert holding tacit know-how",
+    "de": "Schlüsselperson mit implizitem Wissen"
+   },
+   "weight": 3,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "target",
+   "criteria": "Whether the company knows who holds what, retention terms, time to hand over",
+   "likely_issues": [
+    "B92",
+    "B87"
+   ],
+   "source": "Nonaka & Takeuchi 1995; Argote & Ingram 2000 (knowledge transfer)"
+  },
+  {
+   "id": "R140",
+   "group": "X",
+   "title": {
+    "ja": "受け入れ拠点の責任者（工場長・技術部長）",
+    "en": "Head of the receiving site",
+    "de": "Leitung des aufnehmenden Standorts"
+   },
+   "weight": 2,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Capacity, space, people to train, ramp-up while running programmes continue",
+   "likely_issues": [
+    "B91",
+    "B92",
+    "B87"
+   ],
+   "source": "Bohn & Terwiesch 1999 (ramp-up)"
+  },
+  {
+   "id": "R141",
+   "group": "X",
+   "title": {
+    "ja": "顧客の品質・購買（生産拠点変更の承認）",
+    "en": "Customer quality and purchasing (approves a change of production site)",
+    "de": "Qualität und Einkauf des Kunden (gibt Standortwechsel frei)"
+   },
+   "weight": 3,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "decider",
+   "criteria": "Notification, re-approval (PPAP/PPF), bridge stock, no gap in supply",
+   "likely_issues": [
+    "B91"
+   ],
+   "source": "AIAG PPAP 4th ed.; VDA Volume 2 (PPF); IATF 16949 change control"
+  },
+  {
+   "id": "R142",
+   "group": "X",
+   "title": {
+    "ja": "人事・労務（労働条件・届出・支援策）",
+    "en": "HR and labour relations (terms, filings, support)",
+    "de": "Personal und Arbeitsbeziehungen (Bedingungen, Meldungen, Unterstützung)"
+   },
+   "weight": 2,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "reviewer",
+   "criteria": "Contract scope of workplace, consultation with the union, filings, support package and its date",
+   "likely_issues": [
+    "B89",
+    "B93",
+    "B87"
+   ],
+   "source": "Japan: Labour Standards Act ordinance art. 5 (2024); Act on Comprehensive Promotion of Labour Policies art. 24"
+  },
+  {
+   "id": "R143",
+   "group": "X",
+   "title": {
+    "ja": "地元自治体・地域経済",
+    "en": "Local municipality and regional economy",
+    "de": "Kommune und regionale Wirtschaft"
+   },
+   "weight": 2,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "persuade",
+   "criteria": "Local jobs, suppliers, tax base; told in advance or learns from the press",
+   "likely_issues": [
+    "B93"
+   ],
+   "source": "assumption"
+  },
+  {
+   "id": "R144",
+   "group": "X",
+   "title": {
+    "ja": "「自然減」で削減効果を見込む立案者",
+    "en": "Planner who books leavers as savings while saying no one is dismissed",
+    "de": "Planer, der Abgänge als Einsparung bucht und von „keinen Kündigungen“ spricht"
+   },
+   "weight": 2,
+   "scenes": [
+    "relocation",
+    "ma",
+    "turnaround"
+   ],
+   "stance": "guard",
+   "criteria": "Saving from people who will not move, without pricing what leaves with them",
+   "likely_issues": [
+    "B90",
+    "B89"
+   ],
+   "source": "Tenbrunsel & Messick 2004 (ethical fading)"
   }
  ]
 }

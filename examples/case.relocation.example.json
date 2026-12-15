@@ -1,0 +1,30 @@
+{
+ "name": "Example: a profitable maker consolidates a regional plant into two sites (fictional)",
+ "scene": "relocation",
+ "stage": "announced",
+ "perspective": "inside",
+ "markets": ["JP"],
+ "note": "Fictional. A parent company folds a regional subsidiary's plant, engineering and staff functions into two sites about 300 km away.",
+ "sources": {
+  "D1": {"type": "document", "text": "Fictional board paper on the consolidation"},
+  "S1": {"type": "statistic", "text": "Fictional hiring record: share of staff hired in the region"},
+  "A1": {"type": "assumption", "text": "Share of staff expected to move"}
+ },
+ "facts": {
+  "status": {"checked": true, "sources": ["D1"], "net_assets": 90000, "revenue": 250000, "net_loss": 0},
+  "relocation": {
+   "announced": "2026-12",
+   "moves": [{"function": "production", "start": "2027-05", "people": 220}, {"function": "engineering", "start": "2027-07", "people": 120},
+             {"function": "staff functions", "start": "2027-07", "people": 60}],
+   "people": {"affected": 400, "expected_acceptance": 0.4, "local_hire_share": 0.8, "backfill_plan": null},
+   "employment": {"written_commitment": null, "refusal_handling": null, "support_package": "to be announced", "support_date": null,
+                  "individual_consultation": null, "individual_timing": null},
+   "economics": {"annual_saving": 1200, "saving_breakdown": {"site": 350, "overlap": 200, "attrition": 650}, "one_off_cost": 2400, "attrition_loss": null},
+   "continuity": {"production_moves": true, "customer_approval_plan": null, "bridge_stock": "4 weeks", "parallel_run_months": 1, "active_programs_plan": null},
+   "knowhow": {"key_people_identified": false, "documented": null, "transfer_before_move": null, "retention_incentive": null},
+   "process": {"contract_scope_checked": null, "reemployment_plan": null, "union_consulted": true, "local_stakeholders": null, "disclosure_plan": "no public announcement"}
+  },
+  "decisions": [{"text": "Move production and engineering to two sites", "changes_spec": false}],
+  "review": {"dissent_recorded": false}
+ }
+}

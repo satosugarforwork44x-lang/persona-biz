@@ -86,6 +86,13 @@ RULE = {
     "B77": "an industry indicator outside its usual range in `examples/industries.json` (25 industries); regulatory minima (bank capital and liquidity, insurer solvency) are critical and knock out the overall verdict; missing indicators are questions",
     "B67": "part-time > 60 %; staffing below ratio; add-on not fully spent on staff; add-on to officers; > 50 % to managers; officer pay > 4x staff average; margin > 2x sector average unexplained (assumptions)",
     "B44": "a high-severity concern derived from `technology.tags` (catalogue `examples/tech_concerns/`) not in `technology.addressed`; or a deep-tech, hardware or software case with no tags",
+    "B87": "`relocation.people.expected_acceptance` missing, or below 60 % (assumption) without `backfill_plan`",
+    "B88": "a move starts fewer than 12 months (assumption) after `announced` and no `employment.individual_timing`",
+    "B89": "any of `written_commitment`, `refusal_handling`, `support_package`, `individual_consultation` missing",
+    "B90": "`annual_saving` given but `one_off_cost` or `attrition_loss` missing; attrition ≥ 50 % of the saving; payback > 5 years (assumptions)",
+    "B91": "production moves without `customer_approval_plan` or `bridge_stock`; parallel run < 3 months; no `active_programs_plan`",
+    "B92": "any of `key_people_identified`, `documented`, `transfer_before_move`, `retention_incentive` missing",
+    "B93": "contract scope not checked, union not consulted, local stakeholders not told; JP: ≥ 30 expected leavers without `reemployment_plan`",
 }
 SRC = {
     "B1": "Kim & Mauborgne 2000; Lilien et al. 2002", "B2": "Kim & Mauborgne 2000", "B3": "Cooper & Kleinschmidt 1986",
@@ -134,6 +141,13 @@ SRC = {
     "B85": "Christensen 1997 (The Innovator's Dilemma); Fine 1998",
     "B77": "per indicator in `industries.json` (Basel III, Solvency II, Japanese supervisory lines, practitioner rules)",
     "B44": "catalogue sources per concern (`tech_panel.md`); engineering practice, partly assumption",
+    "B87": "Brett, Stroh & Reilly 1993 (willingness to relocate); thresholds are assumptions",
+    "B88": "assumption; Supreme Court of Japan 1986 (transfer orders weigh the hardship to the employee)",
+    "B89": "Japan: Labour Standards Act ordinance art. 5 (place-of-work scope, since April 2024); Supreme Court of Japan 1986",
+    "B90": "Tenbrunsel & Messick 2004 (ethical fading); Argote & Ingram 2000",
+    "B91": "AIAG PPAP 4th ed.; VDA Volume 2 (PPF); IATF 16949 change control",
+    "B92": "Nonaka & Takeuchi 1995; Argote & Ingram 2000; Bohn & Terwiesch 1999",
+    "B93": "Japan: Act on Comprehensive Promotion of Labour Policies art. 24 (re-employment assistance plan); US: WARN Act †; EU: Directive 98/59/EC †",
 }
 
 

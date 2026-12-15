@@ -179,3 +179,12 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - Pruitt, J., & Grudin, J. (2003). Personas: Practice and theory. *DUX 2003*. — persona-weighted priorities.
 - Matthews, T., Judge, T. K., & Whittaker, S. (2012). How do designers and UX professionals actually perceive and use personas? *CHI 2012*.
 - Marshall, R., et al. (2015). Design and evaluation: End users, user datasets and personas. *Applied Ergonomics*. — data-rich beats assumption-based (B5 by analogy).
+
+## Relocation and site consolidation (B87–B93)
+
+- Brett, J. M., Stroh, L. K. & Reilly, A. H. (1993). Pulling up roots in the 1990s: Who's willing to relocate? Journal of Organizational Behavior, 14(1), 49–60.
+- Nonaka, I. & Takeuchi, H. (1995). The Knowledge-Creating Company. Oxford University Press.
+- Argote, L. & Ingram, P. (2000). Knowledge transfer: A basis for competitive advantage in firms. Organizational Behavior and Human Decision Processes, 82(1), 150–169.
+- Supreme Court of Japan, 14 July 1986 (transfer orders and abuse of rights).
+- Japan, Labour Standards Act Enforcement Ordinance art. 5 (as amended, in force April 2024); Act on Comprehensive Promotion of Labour Policies art. 24 (re-employment assistance plan).
+- AIAG (2006). Production Part Approval Process (PPAP), 4th ed.; VDA Volume 2, Production Process and Product Approval (PPF); IATF 16949:2016 (change control).

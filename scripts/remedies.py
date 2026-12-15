@@ -54,6 +54,13 @@ FIX = {
     "B80": "give the unit its own targets, short approvals, charges only for services used, and its own people",
     "B77": "bring the industry's key indicator back into range first (capital, liquidity, overruns, load factor, rent); it is what lenders and supervisors watch",
     "B75": "make the pattern's prerequisite true (retention, lock-in, contract length) or change the pattern",
+    "B87": "survey who can move before fixing dates; plan backfill, remote or local roles for the rest",
+    "B88": "give at least a year for a move of home, or adjust the date person by person",
+    "B89": "put the employment commitment, the handling of refusal, the support package and a consultation channel in writing, with dates",
+    "B90": "price the one-off cost and the loss from people who do not move; re-decide if the saving rests on attrition",
+    "B91": "agree customer re-approval and bridge stock before the first production line moves; give each running programme an owner on both sites",
+    "B92": "name the key people, write the know-how down and transfer it before the move, with retention pay to the hand-over date",
+    "B93": "check each contract's place-of-work scope, consult the union, file what the law requires and tell the local community before the press does",
 }
 
 # Strategic options. fits: states where the option belongs; why and conditions are shown to the reader.
@@ -86,6 +93,13 @@ WORKER = [
     ("Make your skills portable", "Document what you do, get the qualification that proves it, keep your network outside the company."),
     ("Ask the questions this review raises", "Ask management the 'Ask first' questions; how they answer tells you whether a plan exists."),
     ("Prepare an exit before you need one", "In a declining or distressed business, apply while you can choose; transfers within a buyer's group are an option if the business is sold."),
+]
+WORKER_RELOCATION = [  # for an employee asked to move home (scene relocation); not legal advice
+    ("Read your own contract first", "The place-of-work scope in your contract or terms (in Japan written out since April 2024) decides how far a transfer order reaches; keep it with what you were told at hiring."),
+    ("Put your circumstances in writing", "Childcare, care for relatives, health, a partner's job: hand them in through the consultation channel with dates, not only by word of mouth."),
+    ("Ask how leaving would be classified", "Leaving because the workplace moved out of commuting range can count as leaving for the employer's reasons for unemployment benefit; ask the employer and confirm with the public employment office."),
+    ("Compare staying, moving and leaving on paper", "Pay, allowances, housing, travel home, your partner's work, the children's school, severance: one table, three columns, before the reply date."),
+    ("Ask through the union, in writing, with a reply date", "Questions answered yes or no or with a date are harder to deflect than requests for opinions."),
 ]
 
 
@@ -226,11 +240,33 @@ def options(res: dict, case: dict) -> dict:
         else:
             strategic = [{"option": "Sell or license the technology while it is worth something", "why": "Technology, patents and teams lose value as the people who hold it leave; a licence or sale to a maker with volume saves what can be saved, and a team transfer can keep people together.",
                           "when": "engineers are already leaving for other makers"}] + strategic
+    if "relocation" in scenes and not res.get("going_concern_failed"):  # a move, not a rescue: options are about how to move
+        hit = set(known)
+        move = [
+            ("B90", "Re-decide with the attrition priced in", "Put the one-off cost and the loss from people who do not move into the case; if the saving rests on attrition, say so and decide again.",
+             "the saving comes mostly from people leaving, or the loss is not priced (B90)"),
+            ("B88", "Phase the move and set dates person by person", "Move the functions that can move first; give those who must change home a year, or a date fitted to their family.",
+             "short notice for a move of home (B88)"),
+            ("B87", "Keep remote, satellite or local roles", "Keep work that need not be on the new site (design reviews, simulation, testing, service) where people live.",
+             "few expected to move, or a mostly local workforce (B87)"),
+            ("B89", "Commit in writing", "Employment, the handling of refusal, the support package and the consultation channel, with the date each is shown.",
+             "terms not stated (B89)"),
+            ("B91", "Protect customers and running programmes first", "Re-approval, bridge stock and parallel production before the first line moves; programmes keep their owners.",
+             "production or programmes move without approvals or bridge stock (B91)"),
+            ("B92", "Transfer know-how before the people move or leave", "Name the key people, pay for the hand-over, write the process down, run the first lots together.",
+             "know-how transfer not planned (B92)"),
+        ]
+        strategic = [{"option": n, "why": w, "when": c} for code, n, w, c in move if code in hit] + [
+            {"option": "Go ahead as planned", "why": "Only when the move is priced, people had time and terms, and customers are covered.", "when": "B87–B93 pass"}]
+        if "B90" in hit and "headcount reduction" in next((i["evidence"] for i in res.get("issues", []) if i["code"] == "B90"), ""):
+            blunt_extra.insert(0, "Most of the saving comes from people who will not move: this is a headcount reduction by another name, and its cost belongs in the case.")
     blunt += blunt_extra
+    worker = (WORKER + ([("Others are already hiring your field", f"Engineers have moved to {gone}; your skills are priced in that market, not only by your employer.")] if gone else []))
+    if "relocation" in scenes:
+        worker = WORKER_RELOCATION + WORKER[1:2]
     return {"state": state, "trajectory": t, "strategic": strategic, "fixes": fixes, "blunt": blunt,
             "sourcing": product_strategy.recommend_paths(f),
-            "worker": (WORKER + ([("Others are already hiring your field", f"Engineers have moved to {gone}; your skills are priced in that market, not only by your employer.")] if gone else []))
-                      if me.get("role") == "worker" else []}
+            "worker": worker if me.get("role") == "worker" else []}
 
 
 def to_md(o: dict, case: dict) -> str:

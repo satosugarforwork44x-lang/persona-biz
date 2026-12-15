@@ -32,9 +32,11 @@ import industry  # noqa: E402
 import corporate_unit  # noqa: E402
 import product_strategy  # noqa: E402
 import public_backing  # noqa: E402
+import relocation  # noqa: E402
 import cast as cast_mod  # noqa: E402
 
-SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business", "marketing")
+SCENES = ("new_business", "startup", "ma", "oem", "system", "turnaround", "small_business", "marketing", "relocation")
+NOT_RELOCATION = tuple(s for s in SCENES if s != "relocation")  # unit economics of a product do not describe a site move
 TITLES = {
     "B1": "No evidence that customers have the problem", "B2": "Price built from cost, not from customer value",
     "B3": "Unit economics missing or unsourced", "B4": "Cost allocation distorts low-volume variants",
@@ -107,6 +109,13 @@ TITLES = {
     "B79": "Cannibalisation of the core business not estimated or not settled",
     "B80": "Unit run like the core (targets, approvals, overhead, borrowed staff) though it must work differently",
     "B77": "Industry fundamentals outside their usual range (capital, overruns, load factor, rent, patent cliff, ...)",
+    "B87": "Who moves not estimated, or too few move without a backfill plan",
+    "B88": "Too little time to decide on a move of home, and no individual timing",
+    "B89": "Employment terms not stated (written commitment, handling of refusal, support, individual consultation)",
+    "B90": "Business case omits one-off cost or the loss from people who do not move, or rests on attrition",
+    "B91": "Customer re-approval, bridge stock and running programmes not planned for the move",
+    "B92": "Know-how transfer and key-people retention not planned before the move",
+    "B93": "Legal process and stakeholders not addressed (contract scope, union, re-employment plan, local community)",
 }
 DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluation.md)
     "Market and customer": ["B1", "B2", "B9", "B16", "B36", "B43", "B54", "B58"],
@@ -128,6 +137,7 @@ DIMENSIONS = {  # issue codes rolled up into an evaluation (references/evaluatio
     "Unit inside the company": ["B78", "B79", "B80"],
     "Fit, sourcing and product cycle": ["B81", "B82", "B83"],
     "Buyers and rivals": ["B84", "B85"],
+    "Relocation and site consolidation": ["B87", "B88", "B89", "B90", "B91", "B92", "B93"],
 }
 TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a reading aid, not a score
     "deep_tech": ["B46", "B38", "B37", "B39", "B40", "B41", "B43", "B35", "B10", "B13", "B34"], "hardware": ["B46", "B39", "B40", "B41", "B42", "B10", "B15", "B35", "B13"],
@@ -137,7 +147,7 @@ TYPE_TRAPS = {  # typical traps by venture type (references/scenes.md); a readin
 }
 AI_CODES = ("B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33")
 APPLIES = {  # issue -> scenes where it is checked
-    "B1": ("new_business", "startup", "marketing"), "B2": ("new_business", "startup", "oem"), "B3": SCENES, "B4": ("new_business", "startup", "ma", "oem", "turnaround"),
+    "B1": ("new_business", "startup", "marketing"), "B2": ("new_business", "startup", "oem"), "B3": NOT_RELOCATION, "B4": ("new_business", "startup", "ma", "oem", "turnaround"),
     "B5": SCENES, "B6": ("startup", "new_business"), "B7": ("new_business", "startup", "oem"),
     "B8": ("new_business", "startup", "ma", "marketing"), "B9": ("new_business", "startup", "oem"), "B10": ("oem", "new_business", "startup"),
     "B11": ("oem",), "B12": ("oem",), "B13": ("oem",), "B14": ("oem",), "B15": ("oem", "new_business", "startup"),
@@ -150,9 +160,9 @@ APPLIES = {  # issue -> scenes where it is checked
     **{c: ("startup", "new_business", "ma", "oem") for c in ("B37", "B38", "B39", "B40", "B41", "B42")},
     "B39": ("startup", "new_business", "ma", "oem", "marketing"),
     "B43": ("startup", "new_business", "ma", "marketing"),
-    "B44": SCENES,
+    "B44": NOT_RELOCATION,
     "B45": ("startup", "new_business", "ma", "oem", "marketing"),
-    "B46": ("startup", "ma", "oem", "system", "turnaround", "small_business", "marketing"),  # the company, the target, the supplier, the vendor must still exist
+    "B46": ("startup", "ma", "oem", "system", "turnaround", "small_business", "marketing", "relocation"),  # the company, the target, the supplier, the vendor must still exist
     **{c: ("turnaround",) for c in ("B47", "B48", "B49", "B50", "B51", "B52")},
     **{c: ("small_business",) for c in ("B53", "B55", "B56", "B57", "B59", "B60")},
     "B54": ("small_business", "startup", "new_business", "oem"), "B58": ("small_business", "startup", "new_business"),
@@ -162,11 +172,12 @@ APPLIES = {  # issue -> scenes where it is checked
     "B67": ("small_business", "new_business", "ma", "turnaround"),
     "B74": ("new_business", "startup", "ma", "small_business", "turnaround", "marketing"), "B75": ("new_business", "startup", "ma", "small_business", "turnaround", "marketing"),
     "B76": ("ma", "small_business", "turnaround", "new_business", "marketing"),
-    "B77": SCENES,
+    "B77": NOT_RELOCATION,
     **{c: ("new_business", "ma", "turnaround") for c in ("B78", "B79", "B80")},
     "B81": ("new_business", "ma"), "B82": ("new_business", "startup", "ma"), "B83": ("new_business", "startup", "marketing", "ma"),
     "B84": ("marketing", "turnaround", "ma", "small_business"), "B86": ("turnaround", "new_business", "startup", "ma", "marketing", "small_business"), "B85": ("marketing", "turnaround", "ma"),
     **{c: ("small_business", "new_business", "startup", "ma", "turnaround") for c in ("B68", "B69", "B70", "B71", "B72", "B73")},
+    **{c: ("relocation", "ma", "turnaround") for c in ("B87", "B88", "B89", "B90", "B91", "B92", "B93")},
 }
 # Facts a rule needs. In an outside-in review (perspective "outside_in"), a rule whose facts are all
 # absent is reported as "unknown": not public, so a question to ask, not an issue of the case.
@@ -197,6 +208,9 @@ NEEDS = {
     "B63": ["facts.funding_mix"], "B64": ["facts.governance"], "B65": ["facts.owner_comp"], "B66": ["facts.location"], "B67": ["facts.labour"],  # the statistics are public: an absent model is the reviewer's question  # outside-in: the transfer estimate is internal, so ask  # outside-in: an unchecked going concern is the reviewer's gap, flagged in the overall verdict
     "B68": ["facts.primary.yield"], "B69": ["facts.primary.price"], "B70": ["facts.primary.inputs"], "B71": ["facts.primary.kind"],
     "B72": ["facts.primary.land"], "B73": ["facts.primary.workforce"],
+    "B87": ["facts.relocation.people.expected_acceptance"], "B88": ["facts.relocation.moves"], "B89": ["facts.relocation.employment"],
+    "B90": ["facts.relocation.economics.annual_saving"], "B91": ["facts.relocation.continuity"], "B92": ["facts.relocation.knowhow"],
+    "B93": ["facts.relocation.process"],
     # B43 has no NEEDS either: alternative markets are the proposer's own work, not a question to the company.
 }
 # Approximate linear expansion near room temperature, ppm/K (handbook values; references/reliability.md).
@@ -242,6 +256,7 @@ GATE_HINTS = {
     "B82": r"capabilit|in-licen|acqui|M&A|ライセンス|買収|提携|不足するリソース",
     "B35": r"runway|cash burn|burn rate|資金繰り|手元資金|資金調達",
     "B15": r"single source|sole supplier|one supplier|一社購買|単一調達|特注",
+    **{c: r"relocat|site consolidation|plant closure|move (?:production|the plant)|拠点統合|拠点集約|移転|工場閉鎖|転勤|転居" for c in ("B87", "B88", "B89", "B90", "B91", "B92", "B93")},
 }
 
 
@@ -256,6 +271,9 @@ def case_warnings(case: dict) -> list[str]:
             out.append(f"signal {n} has no `implies` (codes it bears on): it is ignored")
         if sg.get("lean") not in ("risk", "ok", "neutral"):
             out.append(f"signal {n}: `lean` must be risk, ok or neutral (got {sg.get('lean')!r}): it does not count")
+        st = sg.get("strength", 1)
+        if not isinstance(st, (int, float)) and str(st).strip().lower() not in STRENGTH_WORDS:
+            out.append(f"signal {n}: `strength` must be a number or low, medium, high (got {st!r}): counted as 1")
         extra = set(sg) - SIGNAL_KEYS
         if extra:
             out.append(f"signal {n}: unknown keys {', '.join(sorted(extra))}")
@@ -289,6 +307,7 @@ GATES = {
     # a product line inside a going company: the company's survival is not the question unless its status is given
     "B46": lambda pr, c: not (pr["unit"] and set(pr["scenes"]) <= {"marketing", "new_business"}) or g(c, "facts.status") is not None,
     "B86": lambda pr, c: g(c, "facts.public_backing") is not None,
+    **{k: (lambda pr, c: pr["relocation"]) for k in ("B87", "B88", "B89", "B90", "B91", "B92", "B93")},
     "B84": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.customer_base") is not None,
     "B85": lambda pr, c: "marketing" in pr["scenes"] or g(c, "facts.rivals") is not None,
     "B81": lambda pr, c: pr["unit"] or g(c, "facts.fit") is not None,
@@ -319,6 +338,15 @@ SOLO_SKIP = {"B6", "B19", "B20", "B23", "B57", "B65"}  # team, dissent and workf
 LOSS_TO_REVENUE = 10.0  # net loss above 10x revenue puts going concern in doubt (assumption)
 OVERSHOOT = 3.0  # ours better than the need by more than this factor = overshoot (assumption, after Bower & Christensen 1995)
 EUPHEMISM = re.compile(r"optimi[sz]|rationali[sz]|harmoni[sz]|spec adjustment|value engineering|最適化|仕様見直し|合理化|適正化", re.I)
+
+
+def empty(x) -> bool:
+    """None, or a block whose values are all empty: {"cash": null} says no more than a missing block."""
+    if isinstance(x, dict):
+        return all(empty(v) for v in x.values())
+    if isinstance(x, list):
+        return not x
+    return x is None
 
 
 def g(d: dict, path: str, default=None):
@@ -456,6 +484,7 @@ def rules(case: dict, m: dict | None) -> dict[str, tuple[bool, str]]:
     r.update(corporate_unit.judge(case))
     r.update(product_strategy.judge(case))
     r.update(public_backing.judge(case))
+    r.update(relocation.judge(case))
     st = f.get("status") or {}
     if st.get("_failed") and st.get("transfer_price") and st.get("capital_raised"):
         share = st["transfer_price"] / st["capital_raised"]
@@ -758,6 +787,8 @@ def score(case: dict, roster: dict) -> dict:
     selection = cast_mod.choose(case, [p for p in roster["personas"] if p["id"] not in exclude], applicable)
     cast = list(selection["cast"])
     panel = tech_panel.derive(case)
+    if prof["relocation"] and not (prof["tech"] or prof["hardware"] or g(case, "facts.technology.tags")):
+        panel = {**panel, "panel": [], "concerns": []}  # moving a site raises no materials questions unless the case tags them
     cast += [p for p in panel["panel"] if p["id"] not in exclude]  # technical panel joins every scene its concerns touch
     res = rules(case, m)
     issues, passed = [], []
@@ -770,7 +801,7 @@ def score(case: dict, roster: dict) -> dict:
         use = sum(p["weight"] for p in who if p["stance"] != "guard")
         risk = sum(p["weight"] for p in who if p["stance"] == "guard")
         row = {"code": code, "title": TITLES[code], "evidence": evid, "personas": [p["id"] for p in who], "use": use, "risk": risk, "score": use + risk}
-        if (code in ("B39", "B43") and case.get("perspective") == "outside_in"
+        if (code in ("B39", "B43") and (case.get("perspective") == "outside_in" or g(case, "facts.self.role") == "worker")
                 and not (g(case, "facts.technology.alternatives") if code == "B39" else g(case, "facts.options"))):
             hit, evid = None, ("reviewer's homework: research the competitors, other processes and substitutes in all regions" if code == "B39"
                                else "proposer's homework: list markets or paths where the offer is actually needed")
@@ -780,7 +811,7 @@ def score(case: dict, roster: dict) -> dict:
     # a worker reviewing their own employer sees no more internal figures than an outsider: missing facts are questions
     asking = case.get("perspective") == "outside_in" or (case.get("perspective") == "self" and g(case, "facts.self.role") == "worker")
     if asking:
-        absent = lambda code: any(g(case, path) is None for path in NEEDS.get(code, []))  # noqa: E731
+        absent = lambda code: any(empty(g(case, path)) for path in NEEDS.get(code, []))  # noqa: E731
         unknown = [i for i in issues + passed if (NEEDS.get(i["code"]) and absent(i["code"])) or i.get("not_known")]
         issues = [i for i in issues if i not in unknown]
         passed = [i for i in passed if i not in unknown]
@@ -847,11 +878,22 @@ DIRECT = {"B47": {"filing"}, "B49": {"credit", "filing"}, "B46": {"credit", "fil
 BURDEN = {"deep_tech": {"B37", "B38", "B39", "B40", "B41", "B44"}, "hardware": {"B37", "B39", "B40", "B41", "B42", "B44"}}
 
 
+STRENGTH_WORDS = {"low": 1, "weak": 1, "medium": 2, "moderate": 2, "high": 3, "strong": 3}
+
+
+def strength(sg: dict) -> int:
+    """A signal's weight: a number, or low / medium / high."""
+    v = sg.get("strength", 1)
+    if isinstance(v, str):
+        return STRENGTH_WORDS.get(v.strip().lower(), 1)
+    return v if isinstance(v, (int, float)) else 1
+
+
 def infer(code: str, signals: list) -> dict:
     """Lean of the signals on one open question: likely issue, likely fine, or open; confidence by independent sources."""
     mine = [sg for sg in signals if code in sg.get("implies", [])]
-    risk = sum(sg.get("strength", 1) for sg in mine if sg.get("lean") == "risk")
-    ok = sum(sg.get("strength", 1) for sg in mine if sg.get("lean") == "ok")
+    risk = sum(strength(sg) for sg in mine if sg.get("lean") == "risk")
+    ok = sum(strength(sg) for sg in mine if sg.get("lean") == "ok")
     srcs = {sg.get("source") for sg in mine if sg.get("lean") in ("risk", "ok")}
     net = risk - ok
     status = "likely issue" if net >= 2 else ("likely fine" if net <= -2 else "open")
@@ -941,7 +983,7 @@ def summary(res: dict) -> list[str]:
     return out
 
 
-CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals", "Unit inside the company", "Fit, sourcing and product cycle", "Buyers and rivals")
+CORE = ("Market and customer", "Technology and differentiation", "Feasibility, cost and supply", "Value capture and IP", "Finance", "Turnaround", "Small business", "Demand and local market", "Governance and reputation", "Primary production", "Business model and trajectory", "Industry fundamentals", "Unit inside the company", "Fit, sourcing and product cycle", "Buyers and rivals", "Relocation and site consolidation")
 
 
 def overall(ev: dict, failed: bool, successor: str | None, b46: str | None) -> dict:

@@ -2,7 +2,7 @@
 
 [日本語](README.md) · [English](README.en.md) · **Deutsch**
 
-Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, sich widersetzen oder ihn missbrauchen: ein neues Geschäft im Unternehmen (mit Passung und Beschaffung fehlender Fähigkeiten), eine Marketingabteilung mit sinkendem Absatz des eigenen Produkts, eine Startup-Idee, eine Übernahme (M&A) ein Angebot eines OEM-Zulieferers von der Anfrage (RFQ) bis zur Vergabe und zum Serienanlauf die Einführung eines neuen Systems oder KI-Werkzeugs (selbst bauen, zukaufen, selbst betreiben) der Sanierungsplan eines großen Unternehmens (Turnaround), ein kleines Unternehmen bzw. Einzelunternehmer (Small Business), ein lokaler oder öffentlich finanzierter Betrieb (Wohlfahrt, Tempel) oder die Urproduktion. Investoren können ihn nutzen, ebenso Inhaber und Beschäftigte, die ihr eigenes Unternehmen prüfen. Die Fakten des Falls werden gegen 86 Prüfregeln (B1–B86) aus der Innovations-, Kosten-, Produktions-, Marketing-, Geschäftsmodell-, Branchen- und Sozialdilemma-Forschung geprüft und nach Persona-Gewicht gereiht. Für OEM-Angebote berechnet der Skill Spezifikationsreserve, Prozessfähigkeit und die Kosten, die Lücke zu schließen, und findet den Sweet Spot zwischen einer roten Flagge des Einkaufs und einer Vergabe ohne technische Absicherung.
+Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, sich widersetzen oder ihn missbrauchen: ein neues Geschäft im Unternehmen (mit Passung und Beschaffung fehlender Fähigkeiten), eine Marketingabteilung mit sinkendem Absatz des eigenen Produkts, eine Startup-Idee, eine Übernahme (M&A) ein Angebot eines OEM-Zulieferers von der Anfrage (RFQ) bis zur Vergabe und zum Serienanlauf die Einführung eines neuen Systems oder KI-Werkzeugs (selbst bauen, zukaufen, selbst betreiben) der Sanierungsplan eines großen Unternehmens (Turnaround), ein kleines Unternehmen bzw. Einzelunternehmer (Small Business), eine Standortzusammenlegung oder Verlagerung, ein lokaler oder öffentlich finanzierter Betrieb (Wohlfahrt, Tempel) oder die Urproduktion. Investoren können ihn nutzen, ebenso Inhaber und Beschäftigte, die ihr eigenes Unternehmen prüfen. Die Fakten des Falls werden gegen 93 Prüfregeln (B1–B93) aus der Innovations-, Kosten-, Produktions-, Marketing-, Geschäftsmodell-, Branchen- und Sozialdilemma-Forschung geprüft und nach Persona-Gewicht gereiht. Für OEM-Angebote berechnet der Skill Spezifikationsreserve, Prozessfähigkeit und die Kosten, die Lücke zu schließen, und findet den Sweet Spot zwischen einer roten Flagge des Einkaufs und einer Vergabe ohne technische Absicherung.
 
 ## Aufgabenteilung der vier Skills
 
@@ -11,7 +11,7 @@ Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, s
 | persona-builder | für wen das Produkt ist | Design-Personas aus Forschung |
 | persona-validation | Endkundenprodukte | erzeugte Nutzerpopulationen |
 | persona-tech | technische Werkzeuge | Aufgaben-Personas für Ingenieure |
-| **persona-biz** (dieser) | Business Cases | 135 Geschäfts-Archetypen in 22 Gruppen |
+| **persona-biz** (dieser) | Business Cases | 144 Geschäfts-Archetypen in 23 Gruppen |
 
 ## Funktionen
 
@@ -22,7 +22,7 @@ Prüft einen Business Case mit den Personas, die entscheiden, kaufen, prüfen, s
 | OEM-Reserve | je Anforderung: Abstand des Mittelwerts zur Grenze, $C_{pk}$, Anteil außerhalb, Kosten bis zur geforderten Fähigkeit, im Zielpreis erreichbare Fähigkeit (Sweet Spot) |
 | KI-Gesamtkosten | selbst bauen, zukaufen, selbst betreiben; aufgeteilt in Modellgebühren, Server, Wartungspersonal, Dienstleistergebühren und Ausstieg; Szenarien für Nutzung und Wartungsstunden, Modellpreisänderungen; Preise mit Quelle und Datum |
 | Indirekte Signale | Stellenanzeigen, Art der Patentanmeldungen (Familien, PCT, vorzeitige Offenlegung, Lizenzen), Finanzierung (Runden, Fördermittel, Kapital, Kredite), Anlagen, Kunden; als datierte Schlüsse erfasst, die Fragen schärfen, nie beantworten |
-| Bewertung | B1–B86; fehlende Information zählt als Treffer; Nutzen und Risiko getrennt gewichtet |
+| Bewertung | B1–B93; fehlende Information zählt als Treffer; Nutzen und Risiko getrennt gewichtet |
 | Review-Sitzung | jede Persona schreibt zuerst allein, dann führt die Gruppe zusammen, dann stimmt jede allein ab; Widerspruch wird protokolliert |
 | Prüfer wählen | Personas nach dem Profil des Geschäfts; unpassende Prüfungen entfallen; der Bericht beginnt mit Urteil und Kurzfassung (drei entscheidende Punkte, drei erste Fragen) |
 | Von außen prüfen | nur öffentliche Informationen (outside_in); nicht öffentliche Fakten werden Fragen, keine Mängel; zuerst prüfen, ob das Unternehmen noch besteht |
@@ -57,7 +57,7 @@ cd examples && ./selftest.sh
 | `SKILL.md` | Vorgehen und Regeln |
 | `references/scenes.md` | Szenen, Phasen, Quellen je Szene |
 | `references/case_schema.md` | Felder der Falldatei |
-| `references/issues.md` | Prüfregeln B1–B86 mit Quellen und zuständigen Personas |
+| `references/issues.md` | Prüfregeln B1–B93 mit Quellen und zuständigen Personas |
 | `references/ai.md` | KI selbst bauen, zukaufen, selbst betreiben: Kostenformel, Belege, Risiken, Fragen an Dienstleister |
 | `references/evaluation.md` | Von Fragen zur Bewertung (Dimensionen, Konfidenz, indirekte vs. direkte Belege) |
 | `references/technology.md` | Technologiebewertung: Alternativen inkl. China, tatsächlicher Bedarf der Anwendung, unabhängige Vergleiche, Beweislast |
@@ -75,14 +75,26 @@ cd examples && ./selftest.sh
 | `references/local_business.md` | Lokale, öffentlich finanzierte und Familienbetriebe: amtliche Preise und Revisionen, Governance und Ruf, Inhaber- und Familienvergütung, Einzugsgebiet (Huff) und Zugang |
 | `references/demand.md` | Nachfrage aus den treibenden Statistiken (Geburten, Haushalte, Sterbefälle, Umbettungen), Planabweichung, wie viele lokale Anbieter überleben (`scripts/demand_model.py`) |
 | `references/small_business.md` | KMU und Einzelunternehmer: Schlüsselperson, Kundenkonzentration, Nachfolge und Bürgschaften, Preisweitergabe, Qualifikation, Plattformabhängigkeit, Inhaberlohn, Working Capital |
+| `references/relocation.md` | Prüfung einer Standortzusammenlegung oder Verlagerung: wer umzieht, Zeit zur Entscheidung, schriftliche Beschäftigungszusagen, Einsparungen aus Abgängen (ein Personalabbau unter anderem Namen), Neufreigabe durch Kunden und Sicherheitsbestand, Know-how, rechtliches Verfahren und Kommune (B87–B93); auch für Beschäftigte, die den Plan ihres Arbeitgebers prüfen |
 | `references/turnaround.md` | Prüfung eines Sanierungsplans: Einmaleffekte, Kostentempo und Aufschub, Liquidität, Umsatzmotor, künftige Entwicklungsfähigkeit |
 | `references/signals.md` | Katalog indirekter Signale mit anderen Erklärungen |
 | `references/oem.md` | Zielkonflikt Kosten–Spezifikation, $C_{pk}$ und Sweet Spot, Hebel außer der Verschiebung des Mittelwerts |
 | `references/review.md` | Review-Sitzung (einzeln → Gruppe → einzeln) |
-| `references/roster.md` | 135 Archetypen (ja / en / de) |
+| `references/roster.md` | 144 Archetypen (ja / en / de) |
 | `references/bibliography.md` | Literatur (PDFs nicht enthalten; † außerhalb der Leseliste) |
 | `scripts/` | Bewertung und Reserveberechnung |
-| `examples/` | Archetypen, Branchen- und Nachfragekataloge, 15 fiktive Fälle (OEM-Angebot, Startup, Übernahme, KI-Einführung, Sanierung, Kleinunternehmen, Kita, Tempel, Tagespflege, Reisbetrieb, zwei Selbstprüfungen, eine Einheit im Unternehmen, ein neues Geschäft ohne Passung, eine Marketing-Wiederbelebung), Selbsttest |
+| `examples/` | Archetypen, Branchen- und Nachfragekataloge, 16 fiktive Fälle (Standortzusammenlegung, OEM-Angebot, Startup, Übernahme, KI-Einführung, Sanierung, Kleinunternehmen, Kita, Tempel, Tagespflege, Reisbetrieb, zwei Selbstprüfungen, eine Einheit im Unternehmen, ein neues Geschäft ohne Passung, eine Marketing-Wiederbelebung), Selbsttest |
+
+## Als Claude-Skill installieren
+
+```bash
+python3 scripts/build_skill.py          # prüft SKILL.md und schreibt dist/persona-biz.skill
+python3 scripts/build_skill.py --check  # nur prüfen
+```
+
+- **Claude (App)**: `dist/persona-biz.skill` als Skill hinzufügen, sofern Ihre Organisation Uploads erlaubt. Ein Skill gleichen Namens wird vollständig ersetzt.
+- **Claude Code**: entpacken und den Ordner `persona-biz/` nach `~/.claude/skills/` (persönlich) oder in `.claude/skills/` eines Projekts legen.
+- Geprüft wird: `name` aus Kleinbuchstaben, Ziffern und Bindestrichen, höchstens 64 Zeichen; `description` höchstens 1.024 Zeichen, ohne spitze Klammern. `.git`, `dist` und Caches werden nicht gepackt.
 
 ## Grenzen
 

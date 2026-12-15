@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 OUT=${OUT:-/tmp/pbz-selftest}; mkdir -p "$OUT"; export OUT
 python3 ../scripts/margin.py case.oem_rfq.example.json -o "$OUT/MARGIN.md"
 python3 ../scripts/ai_tco.py case.system.example.json -o "$OUT/TCO.md"
-for c in oem_rfq startup ma system turnaround small_business; do
+for c in oem_rfq startup ma system turnaround small_business relocation; do
   python3 ../scripts/score_case.py "case.$c.example.json" -o "$OUT/REVIEW.$c.md" --json "$OUT/review.$c.json"
 done
 python3 - <<'EOF'
@@ -449,6 +449,39 @@ rt = score_case.score(to, roster)
 assert "carmaker A" in public_backing.judge(to)["B86"][1] and any("leaves for nothing" in b for b in rt["remedies"]["blunt"])
 assert rt["remedies"]["strategic"][0]["option"].startswith("Sell or license the technology"), rt["remedies"]["strategic"][:1]
 print("scenes ok: fit (channel, overlap, brand), sourcing (license in, buy, partner, build), one-hit product; marketing: product gap first, IP licensing, ageing base said plainly")
+# relocation: who moves, time to decide, terms, attrition in the savings, customers, know-how, legal process
+rl = json.load(open("case.relocation.example.json"))
+r = score_case.score(rl, roster); iss = {i["code"]: i["evidence"] for i in r["issues"]}
+assert {"B87", "B88", "B89", "B90", "B91", "B92", "B93"} <= set(iss), sorted(iss)
+assert "54% of the saving comes from people leaving" in iss["B90"] and "production 5 months" in iss["B88"], (iss["B90"], iss["B88"])
+assert "≈240 expected leavers" in iss["B93"], iss["B93"]
+assert any(p["id"] == "R141" for p in r["selection"]["cast"]) and any(v["id"] == "R144" and v["verdict"] == "exploits" for v in r["verdicts"])
+assert r["remedies"]["strategic"][0]["option"] == "Re-decide with the attrition priced in" and any("another name" in b for b in r["remedies"]["blunt"])
+assert not r["tech_panel"]["panel"], "a site move raises no materials questions"
+assert r["evaluation"]["overall"]["verdict"] != "no knock-out found", r["evaluation"]["overall"]
+ok = copy.deepcopy(rl); x = ok["facts"]["relocation"]
+x["people"].update(expected_acceptance=0.75); x["employment"].update(written_commitment="no dismissals, in writing", refusal_handling="remote or local role",
+    individual_consultation="HR desk, from 2027-01", individual_timing="by person")
+x["economics"].update(saving_breakdown={"site": 700, "overlap": 400, "attrition": 100}, attrition_loss=300)
+x["continuity"].update(customer_approval_plan="PPAP per part", parallel_run_months=4, active_programs_plan="owners on both sites")
+x["knowhow"] = {"key_people_identified": True, "documented": True, "transfer_before_move": True, "retention_incentive": True}
+x["process"].update(contract_scope_checked=True, local_stakeholders="city told 2026-11", reemployment_plan="filed with the employment office")
+assert not {"B87", "B88", "B89", "B90", "B91", "B92", "B93"} & {i["code"] for i in score_case.score(ok, roster)["issues"]}, "a well-prepared move passes"
+# worker view: hidden economics are questions; an all-null block is as absent as a missing one; no false distress
+wk = copy.deepcopy(rl); wk["perspective"] = "self"; wk["facts"]["self"] = {"role": "worker"}
+wk["facts"]["relocation"]["economics"] = {"annual_saving": None}
+wk["facts"]["relocation"]["knowhow"] = {"key_people_identified": None, "documented": None}
+r = score_case.score(wk, roster); uc = {u["code"] for u in r["unknown"]}
+assert {"B90", "B92"} <= uc and not ({"B90", "B92"} & {i["code"] for i in r["issues"]}), (uc, [i["code"] for i in r["issues"]])
+assert r["remedies"]["worker"][0][0] == "Read your own contract first"
+tw = json.load(open("case.turnaround.example.json")); tw["perspective"] = "self"; tw["facts"]["self"] = {"role": "worker"}
+tw["facts"]["turnaround"]["liquidity"] = {"cash": None, "undrawn_lines": None}
+r = score_case.score(tw, roster)
+assert "B49" in {u["code"] for u in r["unknown"]} and "B49" not in {i["code"] for i in r["issues"]}, "missing cash is a question, not distress"
+sg = json.load(open("case.startup.example.json")); sg["perspective"] = "outside_in"
+sg["facts"]["signals"] = [{"kind": "hiring", "observation": "x", "reading": "y", "implies": ["B35"], "source": "X", "lean": "risk", "strength": "medium"}]
+score_case.score(sg, roster)  # words for strength do not crash
+print("relocation ok: attrition-based saving named, short notice, re-employment plan at 30+, customer approval, guard planner; worker view asks; strength words accepted")
 PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"

@@ -50,6 +50,7 @@ def profile(case: dict) -> dict:
         "unit": bool(f.get("unit")) or "new_business" in scenes,
         "fit": bool(f.get("fit")),
         "industry": bool((f.get("industry") or {}).get("type")),
+        "relocation": "relocation" in scenes or bool(f.get("relocation")),
         "outside_in": case.get("perspective") == "outside_in", "self": case.get("perspective") == "self",
     }
 
@@ -66,7 +67,8 @@ def group_fit(g: str, pr: dict) -> tuple[float, str]:
         "C": (1.5 if pr["oem"] else 0, "OEM customer side"),
         "D": (1.5 if pr["oem"] else 0, "own side in an OEM business"),
         "G": (1.5 if "ma" in sc else 0, "M&A"),
-        "N": (1.5 if "turnaround" in sc else 0, "recovery plan"),
+        "N": (1.5 if "turnaround" in sc else (1.0 if pr["relocation"] else 0), "recovery plan"),
+        "X": (1.5 if pr["relocation"] else 0, "site consolidation and relocation"),
         "J": (1.5 if pr["ai"] or "system" in sc else 0, "AI and systems"),
         "L": (1.5 if pr["tech"] else (1.0 if pr["digital"] else 0), "technology venture"),
         "M": (1.0 if pr["tech"] or pr["primary"] else (0.5 if pr["small"] or pr["digital"] else 0), "feasibility and alternatives"),
@@ -138,7 +140,7 @@ def choose(case: dict, roster: list[dict], applicable: set[str], size: int | Non
 
 def to_md(sel: dict, groups: dict, lang: str = "ja") -> str:
     pr = sel["profile"]
-    traits = [k for k in ("tech", "hardware", "ai", "oem", "welfare", "religious", "tourism", "public_funding", "local", "family", "small", "outside_in") if pr.get(k)]
+    traits = [k for k in ("relocation", "tech", "hardware", "ai", "oem", "welfare", "religious", "tourism", "public_funding", "local", "family", "small", "outside_in") if pr.get(k)]
     out = ["## Cast: who reviews this case", "",
            f"Profile: scene {', '.join(pr['scenes'])}; venture type {pr['venture_type'] or '-'}; business type {pr['preset'] or '-'}; traits {', '.join(traits) or '-'}. "
            f"{len(sel['cast'])} of {sel.get('pool', len(sel['cast']))} fitting archetypes chosen to cover every applicable check, plus deciders (references/cast.md).", "",

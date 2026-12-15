@@ -7,7 +7,7 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | Field | Meaning |
 |---|---|
 | `name`, `note` | Short name; what the case is |
-| `scene` | `new_business`, `startup`, `ma`, `oem`, `system` |
+| `scene` | `new_business`, `startup`, `ma`, `oem`, `system`, `marketing`, `turnaround`, `small_business`, `relocation` |
 | `also_scenes` | Further scenes reviewed at the same time, e.g. a startup that sells components to OEMs: `["oem"]` brings the customer's purchasing, engineering and quality personas and B11–B14 |
 | `perspective` | `inside` (default: you have the facts; missing facts count as hits) or `outside_in` (public information only: rules whose facts are absent are listed as questions to ask, not as issues; verdicts become "ask first") |
 | `stage` | See `scenes.md` |
@@ -47,6 +47,7 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `reliability.{materials, loop_materials, mates_with, wetted, bias_voltage, thermal_cycling, additive, feature_um, wall_um, corrosion_um_per_year, life_years, mechanisms[]}` | B40 | `mechanisms[]`: `{name, test, result}`; required names come from `reliability.md` |
 | `manufacturing.{cost_per_unit, throughput_per_month, yield, mrl, alternative_costs{}, premium_justified}` | B41 | same currency and volume as the alternatives |
 | `supply.{sites[{location, status}], second_site_plan, critical_inputs[{name, sources, countries, mitigation}]}` | B42 | status `operating` or `planned` |
+| `relocation.{announced, moves, people, employment, economics, continuity, knowhow, process}` | B87–B93 (scene `relocation`; also `ma`, `turnaround` when given) | see `relocation.md`; a block whose values are all null counts as missing |
 | `turnaround.{plan, cost, profit, liquidity, volume, pipeline, portfolio}` | B47–B52 (scene `turnaround`) | see `turnaround.md`; `status.rating` adds a speculative-grade check to B46 |
 | `small.{key_person, succession, pass_through, workforce}`, `customers`, `channels`, `owner`, `working_capital` | B53–B60 (scene `small_business`) | see `small_business.md`; `venture_type` `sme` or `sole_proprietor` |
 | `turnaround.profit.one_offs_unquantified[]` | B47 | one-offs named but without amounts fail B47 |
@@ -67,7 +68,7 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `own_product.{cycle_months, spec_index, price_index}`, `rivals[]` | B85 | `rivals[]`: `{name, cycle_months, spec_index, price_index}`; indices relative to your own product (1.0) |
 | `history` | B76, trajectory | `{year: {revenue, operating_profit}}` or a list of `{year, revenue, operating_profit}` |
 | `options[]` | B43, alternatives table | `{market, need, unit, competition (low/medium/high), why_ours, source}`; the proposer's own research |
-| `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, lean, strength, implies: [codes], confirmed}`; `confirmed: true` for events that already happened; inferences, see `signals.md` |
+| `signals[]` | report (outside-in) | `{kind, observation, date, source, reading, lean, strength (number or low / medium / high), implies: [codes], confirmed}`; `confirmed: true` for events that already happened; inferences, see `signals.md` |
 
 ## oem
 
