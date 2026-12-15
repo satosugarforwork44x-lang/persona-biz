@@ -7,7 +7,7 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | Field | Meaning |
 |---|---|
 | `name`, `note` | Short name; what the case is |
-| `scene` | `new_business`, `startup`, `ma`, `oem`, `system`, `marketing`, `turnaround`, `small_business`, `relocation` |
+| `scene` | `new_business`, `startup`, `ma`, `oem`, `system`, `marketing`, `turnaround`, `small_business`, `relocation`, `program`, `it_strategy` |
 | `also_scenes` | Further scenes reviewed at the same time, e.g. a startup that sells components to OEMs: `["oem"]` brings the customer's purchasing, engineering and quality personas and B11–B14 |
 | `perspective` | `inside` (default: you have the facts; missing facts count as hits) or `outside_in` (public information only: rules whose facts are absent are listed as questions to ask, not as issues; verdicts become "ask first") |
 | `stage` | See `scenes.md` |
@@ -48,6 +48,8 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `manufacturing.{cost_per_unit, throughput_per_month, yield, mrl, alternative_costs{}, premium_justified}` | B41 | same currency and volume as the alternatives |
 | `supply.{sites[{location, status}], second_site_plan, critical_inputs[{name, sources, countries, mitigation}]}` | B42 | status `operating` or `planned` |
 | `relocation.{announced, moves, people, employment, economics, continuity, knowhow, process}` | B87–B93 (scene `relocation`; also `ma`, `turnaround` when given) | see `relocation.md`; a block whose values are all null counts as missing |
+| `program.{kind, years_running, open_innovation, people, decisions, metrics, funnel, receiving, participants, funding, ip, transfer}` | B94–B103 (scene `program`; also `new_business` when given) | see `program.md`; a block whose values are all null counts as missing |
+| `it.{units, rules_by_unit, initiatives, citizen_tools, divestiture}` | B104–B109 (scene `it_strategy`; also `system` when given; B109 also `ma`) | see `it_strategy.md`; add an `ai` block for AI initiatives |
 | `turnaround.{plan, cost, profit, liquidity, volume, pipeline, portfolio}` | B47–B52 (scene `turnaround`) | see `turnaround.md`; `status.rating` adds a speculative-grade check to B46 |
 | `small.{key_person, succession, pass_through, workforce}`, `customers`, `channels`, `owner`, `working_capital` | B53–B60 (scene `small_business`) | see `small_business.md`; `venture_type` `sme` or `sole_proprietor` |
 | `turnaround.profit.one_offs_unquantified[]` | B47 | one-offs named but without amounts fail B47 |

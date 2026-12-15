@@ -1,0 +1,210 @@
+{
+ "name": "Example: IT investment plan of an electronic-components maker with a fast and a slow business (fictional)",
+ "scene": "it_strategy",
+ "stage": "annual IT plan",
+ "perspective": "inside",
+ "markets": [
+  "JP"
+ ],
+ "note": "Fictional. A components maker sells to consumer-electronics makers (fast cycles) and to car-equipment makers (long supply, change approval). It plans to move a vendor-run AI document assistant in-house, runs a vendor quality-data platform with customer data, and is selling a small module unit.",
+ "sources": {
+  "D1": {
+   "type": "document",
+   "text": "Fictional IT plan and initiative list"
+  },
+  "P01": {
+   "type": "document",
+   "text": "Fictional model price list, dated 2026-12-01"
+  },
+  "A1": {
+   "type": "assumption",
+   "text": "Maintenance hours of the in-house assistant"
+  }
+ },
+ "facts": {
+  "it": {
+   "units": [
+    {
+     "name": "consumer",
+     "clockspeed": "fast"
+    },
+    {
+     "name": "automotive",
+     "clockspeed": "slow"
+    }
+   ],
+   "rules_by_unit": false,
+   "initiatives": [
+    {
+     "name": "AI document assistant (move in-house)",
+     "unit": "automotive",
+     "business_priority": 1,
+     "sourcing": "in_house",
+     "cost_once": 7000000,
+     "cost_run_year": 6000000,
+     "benefit_kpi": "hours to answer a customer requirement",
+     "baseline": null,
+     "review_after_months": 12,
+     "customer_data": true,
+     "run_owner": "design office",
+     "maintainers": 1,
+     "hosting": null,
+     "patching_owner": null
+    },
+    {
+     "name": "Quality-data platform (vendor)",
+     "unit": "automotive",
+     "business_priority": 1,
+     "sourcing": "vendor",
+     "cost_once": 15000000,
+     "cost_run_year": 9000000,
+     "benefit_kpi": "days to show a quality record to a customer audit",
+     "baseline": 5,
+     "review_after_months": 12,
+     "customer_data": true,
+     "vendor_contract": {
+      "customer_terms": false,
+      "subprocessors": false,
+      "breach_liability": true,
+      "audit_right": false,
+      "deletion_on_exit": false
+     }
+    },
+    {
+     "name": "Production planning upgrade",
+     "unit": null,
+     "business_priority": null,
+     "sourcing": "vendor",
+     "cost_once": 40000000,
+     "cost_run_year": 8000000,
+     "benefit_kpi": null,
+     "baseline": null,
+     "review_after_months": null,
+     "customer_data": false
+    }
+   ],
+   "citizen_tools": {
+    "count": 40,
+    "registry": false,
+    "review_path": false,
+    "owner_on_leave": false
+   },
+   "divestiture": {
+    "unit": "camera module unit",
+    "tsa_months": 30,
+    "data_split_plan": null,
+    "licence_transfer": null,
+    "access_cutoff_date": null
+   }
+  },
+  "review": {
+   "dissent_recorded": false
+  }
+ },
+ "ai": {
+  "prices": {
+   "source": "P01",
+   "date": "2026-12-01"
+  },
+  "vendor": {
+   "role": "vendor",
+   "model_origin": "third_party_api",
+   "added_value": [],
+   "exit_plan": null,
+   "data_export": false
+  },
+  "data_flow": {
+   "leaves_company": true,
+   "processing_region": "unknown",
+   "retention_days": null,
+   "training_opt_out": true,
+   "subprocessors_listed": false
+  },
+  "access": {
+   "least_privilege": false,
+   "human_approval_for_actions": true,
+   "untrusted_input": true,
+   "injection_tested": false
+  },
+  "governance": {
+   "owner": "IT",
+   "policy": true,
+   "logs": false,
+   "incident_plan": false,
+   "approved_tools": true
+  },
+  "evaluation": {
+   "own_task_eval": true,
+   "n_cases": 12,
+   "baseline": "keyword search"
+  },
+  "model_change_plan": null,
+  "skills_retained": null,
+  "tco": {
+   "currency": "JPY",
+   "horizon_months": 36,
+   "usage": {
+    "requests_per_month": 20000,
+    "tokens_in": 3000,
+    "tokens_out": 500
+   },
+   "options": [
+    {
+     "id": "inhouse_api",
+     "name": "In-house, public model API",
+     "once": {
+      "build": 6000000,
+      "security_review": 1000000
+     },
+     "monthly": {
+      "hosting": 50000,
+      "maintenance_hours": 40,
+      "hour_rate": 8000,
+      "evaluation": 30000
+     },
+     "model": {
+      "price_in_per_mtok": 400,
+      "price_out_per_mtok": 1600
+     },
+     "exit_cost": 500000
+    },
+    {
+     "id": "vendor_wrapper",
+     "name": "Vendor service (wraps a public model)",
+     "once": {
+      "setup": 3000000
+     },
+     "monthly": {
+      "licence": 400000,
+      "maintenance_contract": 150000
+     },
+     "model": {
+      "price_in_per_mtok": 400,
+      "price_out_per_mtok": 1600,
+      "markup": 0.5
+     },
+     "exit_cost": 2000000
+    },
+    {
+     "id": "selfhosted_open",
+     "name": "Self-hosted open model on a rented GPU server",
+     "once": {
+      "build": 8000000,
+      "security_review": 1000000
+     },
+     "monthly": {
+      "hosting": 300000,
+      "maintenance_hours": 60,
+      "hour_rate": 8000,
+      "evaluation": 30000
+     },
+     "model": {
+      "price_in_per_mtok": 0,
+      "price_out_per_mtok": 0
+     },
+     "exit_cost": 1000000
+    }
+   ]
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # AI in a business case: build, buy, or host
 
-Use with scene `system` (a new internal system or AI tool), or add an `ai` block to any other case (an AI feature in a new business, an AI quoting assistant in an OEM case, the target's AI in an acquisition). Issues B25–B33 and the archetypes of group J then join the review.
+Use with scene `system` (a new internal system or AI tool), or add an `ai` block to any other case (an AI feature in a new business, an AI quoting assistant in an OEM case, the target's AI in an acquisition). Issues B25–B33 and the archetypes of group J then join the review. For a whole IT plan or portfolio (several initiatives, build or buy across them, customer data at vendors, staff-built tools, the IT side of selling a unit) use scene `it_strategy` (`it_strategy.md`).
 
 ## What is usually being bought
 

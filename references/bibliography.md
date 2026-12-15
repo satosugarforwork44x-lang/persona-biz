@@ -163,6 +163,24 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - Sharp, B. (2010). *How Brands Grow*. Oxford University Press; Romaniuk, J., & Sharp, B. (2016). *How Brands Grow Part 2*. — growth from new and light buyers, mental and physical availability (B84).
 - Keller, K. L. (1993). Conceptualizing, measuring, and managing customer-based brand equity. *Journal of Marketing*, 57(1). — brand equity; licensing needs quality control (B84, options).
 
+## IT strategy and portfolio (`it_strategy.md`)
+
+- Weill, P., & Ross, J. W. (2004). *IT Governance: How Top Performers Manage IT Decision Rights for Superior Results*. Harvard Business School Press. — who decides IT investment; ranking by business need (B104, B105).
+- Ross, J. W., Weill, P., & Robertson, D. C. (2006). *Enterprise Architecture as Strategy*. Harvard Business School Press. — operating model and separation of systems (B109).
+- † Japan Act on the Protection of Personal Information art. 25 (supervision of contractors). Verify current rules. (B107)
+
+## New-business creation programmes (`program.md`)
+
+- Kerr, N. L., & Bruun, S. E. (1983). Dispensability of member effort and group motivation losses: Free-rider effects. *JPSP*, 44(1). — one carrier, everyone else lets them (B94).
+- Kim, W. C., & Mauborgne, R. (1997). Fair process: Managing in the knowledge economy. *Harvard Business Review*, 75(4). — engagement, explanation, clear expectations (B95, B99).
+- Brockner, J., Konovsky, M., Cooper-Schneider, R., Folger, R., Martin, C., & Bies, R. J. (1994). Interactive effects of procedural justice and outcome negativity on victims and survivors of job loss. *Academy of Management Journal*, 37(2), 397–409. — a fair process softens a negative outcome (B95, B102).
+- Kerr, S. (1975). On the folly of rewarding A, while hoping for B. *Academy of Management Journal*, 18(4). — activity counts as success (B96, B98).
+- Hansen, M. T., & Birkinshaw, J. (2007). The innovation value chain. *Harvard Business Review*, 85(6). — conversion, not ideas, is often the weak link (B97).
+- Edmondson, A. (1999). Psychological safety and learning behavior in work teams. *Administrative Science Quarterly*, 44(2). — a stop must not count against the proposer (B98).
+- Kohler, T. (2016). Corporate accelerators: Building bridges between corporations and startups. *Business Horizons*, 59(3), 347–357. — design by proposition, process, people and place (B101, B103).
+- Weiblen, T., & Chesbrough, H. W. (2015). Engaging with startups to enhance corporate innovation. *California Management Review*, 57(2). (B101)
+- † Japan Patent Act art. 35 (employee inventions; amended 2015). Verify current rules. (B101)
+
 ## Public backing (`public_backing.md`)
 
 - Kornai, J. (1986). The soft budget constraint. *Kyklos*, 39(1). — losses do not stop the money (B86).
