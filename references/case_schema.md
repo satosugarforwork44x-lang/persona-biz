@@ -2,6 +2,8 @@
 
 One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.startup.example.json`, `case.ma.example.json`.
 
+`score_case.py` stops when a field name looks misspelt or `perspective` is unknown, and lists other unknown fields under "Case warnings".
+
 ## Top level
 
 | Field | Meaning |
@@ -9,7 +11,7 @@ One JSON file per case. Examples: `examples/case.oem_rfq.example.json`, `case.st
 | `name`, `note` | Short name; what the case is |
 | `scene` | `new_business`, `startup`, `ma`, `oem`, `system`, `marketing`, `turnaround`, `small_business`, `relocation`, `program`, `it_strategy` |
 | `also_scenes` | Further scenes reviewed at the same time, e.g. a startup that sells components to OEMs: `["oem"]` brings the customer's purchasing, engineering and quality personas and B11–B14 |
-| `perspective` | `inside` (default: you have the facts; missing facts count as hits) or `outside_in` (public information only: rules whose facts are absent are listed as questions to ask, not as issues; verdicts become "ask first") |
+| `perspective` | `inside` (default: you have the facts; missing facts count as hits) `outside_in` (public information only: rules whose facts are absent are listed as questions to ask, not as issues; verdicts become "ask first") or `self` (an owner or employee reviewing their own company) |
 | `stage` | See `scenes.md` |
 | `sources` | `{id: {type, text, n}}`; type `interview`, `survey`, `measurement`, `document`, `customer`, `estimate`, `statistic`, `paper`, `assumption` |
 | `exclude_roster` | Roster ids that do not apply, with the reason in `note` |

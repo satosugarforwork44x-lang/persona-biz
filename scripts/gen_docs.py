@@ -120,7 +120,7 @@ SRC = {
     "B18": "Milgrom & Roberts 1995; Balliet et al. 2014; Chattopadhyay et al. 2004", "B19": "Tenbrunsel & Messick 2004",
     "B20": "Jetten & Hornsey 2014; Turner et al. 1992", "B21": "Cooper & Edgett; Wheelwright & Clark 1992",
     "B22": "Ronnen 1991; Bocken et al. 2016", "B23": "Ries 2011; Blank 2013; Davenport & Ronanki 2018", "B24": "Spence 1976",
-    "B25": "Brandenburger & Stuart 1996; Gans & Stern 2003", "B26": "Kaplan & Anderson 2004", "B27": "Samsung 2023 †; MIC/METI AI Guidelines †",
+    "B25": "Brandenburger & Stuart 1996; Gans & Stern 2003", "B26": "Kaplan & Anderson 2004", "B27": "Source-code leak into a public chatbot, 2023 (news) †; MIC/METI AI Guidelines †",
     "B28": "OWASP Top 10 for LLM Applications †", "B29": "MIC/METI AI Guidelines †; NIST AI RMF †", "B30": "Teece 2010 (complementary assets)",
     "B31": "Dell'Acqua et al. 2023", "B32": "assumption (provider terms change)", "B33": "Pisano & Shih 2009; Prahalad & Hamel 1990",
     "B34": "Teece 1986 †; Gans & Stern 2003; Haeussler, Harhoff & Mueller 2014 †", "B35": "Auerswald & Branscomb 2003 †; Bohn & Terwiesch 1999",

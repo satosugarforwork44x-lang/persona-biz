@@ -82,7 +82,7 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 - † OWASP Foundation. *Top 10 for LLM Applications* (2025 edition; 2026 update). — prompt injection, sensitive information disclosure, excessive agency (B28).
 - † 総務省・経済産業省『AI事業者ガイドライン』第1.2版（2026年3月）. — governance, contracts between developers, providers and users (B27, B29).
 - † NIST (2023). *AI Risk Management Framework (AI RMF 1.0)*. — govern, map, measure, manage (B29).
-- † Samsung ban on generative AI after source code was uploaded to ChatGPT (Bloomberg and others, May 2023). — data leaving the company (B27).
+- † An electronics maker's ban on generative AI after source code was uploaded to a public chatbot (press reports, May 2023). — data leaving the company (B27).
 - † MIT NANDA, *The GenAI Divide* (2025), as reported in the press: purchased AI tools reported to succeed about twice as often as in-house builds; selection effects noted by critics. — a counterweight in `ai.md`.
 
 ## Intellectual property, funding, retention (outside the reading list)
@@ -147,7 +147,7 @@ Many sources above are HBR articles already in the reading list: Kim & Mauborgne
 
 - † Sandia National Laboratories. *Technical Reference for Hydrogen Compatibility of Materials: Copper*. — oxygen-bearing copper embrittles in hydrogen; oxide-free copper largely unaffected (technical panel, CU-H2).
 - † Wimmer, A., et al. (2023). Hot cracking susceptibility during the powder bed fusion of AA 7075 using a laser beam. *Progress in Additive Manufacturing*. — high-strength aluminium hot-cracks in PBF-LB (AL-HOT).
-- † Formlabs. SLA 3D printing: how pixel size impacts accuracy (DLP resolution falls as build volume grows). — VP-FIELD.
+- † 3D-printer maker's application note: how pixel size impacts accuracy (DLP resolution falls as build volume grows). — VP-FIELD.
 
 - † ASHRAE TC 9.9 liquid-cooling guidance and OCP cold-plate / PG25 documents (wetted materials, inhibited fluids; OCP PG25 Guidelines v1.0.0, 2026). — mixed-metal loops and galvanic corrosion (B40).
 - † Lando, D. J., Mitchell, J. P., & Welsher, T. L. (1979). Conductive anodic filaments in reinforced polymeric dielectrics: Formation and prevention. *IRPS 1979*. — first naming of CAF (B40).

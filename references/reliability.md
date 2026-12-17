@@ -24,4 +24,4 @@ so at the same rate a 10 µm feature lasts one tenth as long as a 100 µm featur
 
 ## Sources
 
-ASHRAE TC 9.9 and OCP guidance on wetted materials and inhibited fluids; IBM water-cooling requirements (copper ions attack aluminium); Lando, Mitchell & Welsher 1979 and IPC-TM-650 2.6.25 for CAF. See `bibliography.md`.
+ASHRAE TC 9.9 and OCP guidance on wetted materials and inhibited fluids; server makers' water-cooling requirements (copper ions attack aluminium); Lando, Mitchell & Welsher 1979 and IPC-TM-650 2.6.25 for CAF. See `bibliography.md`.

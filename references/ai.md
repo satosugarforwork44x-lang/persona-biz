@@ -39,7 +39,7 @@ with requests per month $N_{\text{req}}$, tokens per request $t$, prices per mil
 
 | Risk | Example | Issue | Reference |
 |---|---|---|---|
-| Data leaves the company | engineers pasted confidential source code and meeting notes into a public chatbot; the company banned such tools and built internal ones | B27, B29 | Samsung, 2023 (news) † |
+| Data leaves the company | engineers pasted confidential source code and meeting notes into a public chatbot; the company banned such tools and built internal ones | B27, B29 | an electronics maker, 2023 (news) † |
 | The AI pulls out data it should not | instructions hidden in a document make the assistant reveal other documents or call tools | B28 | OWASP Top 10 for LLM Applications (prompt injection, sensitive information disclosure, excessive agency) † |
 | Governance | no owner, no logs, no incident plan, staff use unapproved tools ("shadow AI") | B29 | MIC/METI AI Guidelines for Business (version 1.2, 2026) †; NIST AI RMF 1.0 † |
 | Lock-in | prompts, embeddings and integrations only exist at the vendor | B30 | — |

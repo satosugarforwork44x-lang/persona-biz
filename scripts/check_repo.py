@@ -102,6 +102,10 @@ def problems() -> list[str]:
         for m in re.findall(r"B1[–〜-]B(\d+)", t):
             if int(m) != nb:
                 out.append(f"{readme}: says B1–B{m}, the rules have B1–B{nb}")
+        for m in re.findall(r"(\d+)の判定|(\d+) issue rules|(\d+) Prüfregeln", t):
+            n = int(next(x for x in m if x))
+            if n != nb:
+                out.append(f"{readme}: says {n} rules, there are {nb}")
         for m in re.findall(r"(\d+) (?:business )?(?:archetypes|Archetypen|Geschäfts-Archetypen)|(\d+)種類の", t):
             n = int(next(x for x in m if x))
             if n != np_:

@@ -15,6 +15,7 @@ Standard library only.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import sys
@@ -294,9 +295,50 @@ GATE_HINTS = {
 SIGNAL_KEYS = {"kind", "observation", "date", "source", "reading", "lean", "strength", "implies", "confirmed"}
 
 
+CASE_KEYS = set("name note scene also_scenes perspective stage sources exclude_roster facts oem ai markets cast cast_size".split())
+FACT_KEYS = set("""channels complementary_assets costing customer_base customer_evidence customers decisions demand experiments fit
+    front_end funding funding_mix governance history industry ip it labour location ma manufacturing margin markets model options own_product
+    owner owner_comp plan portfolio pricing primary product_category product_cycle product_type program public_backing ramp regulations
+    reliability relocation renewal_thresholds retention review rivals segments self signals single_source small status supply supply_chain
+    talent_outflow team technology thresholds turnaround unit unit_economics value_capture venture_type working_capital""".split())
+PERSPECTIVES = ("inside", "outside_in", "self")
+
+
+def case_errors(case: dict) -> list[str]:
+    """Input that would change the result without anyone noticing: a misspelt field or an unknown perspective.
+    An unknown field that resembles no known one is only a warning (case_warnings)."""
+    out = []
+    if case.get("perspective") not in (None, *PERSPECTIVES):
+        out.append(f"perspective {case['perspective']!r}: use one of {', '.join(PERSPECTIVES)}")
+    if not isinstance(case.get("facts", {}), dict):
+        return out + ["facts: must be an object"]
+    for where, keys, known in (("", case, CASE_KEYS), ("facts.", case.get("facts", {}), FACT_KEYS)):
+        for k in keys:
+            near = [] if k in known or k.startswith("_") else difflib.get_close_matches(k, sorted(known), 1, 0.8)
+            if near:
+                out.append(f"{where}{k}: misspelt? did you mean {near[0]}")
+    return out
+
+
+def plain(text):
+    """Evidence as a reader expects it: 'a, b' instead of ['a', 'b'], yes/no instead of True/False."""
+    if not isinstance(text, str):
+        return text
+    item = r"""(?:'[^'\[\]]*'|"[^"\[\]]*"|-?\d+(?:\.\d+)?)"""
+
+    def unlist(m):
+        parts = re.findall(item, m.group(0))
+        words = [p[1:-1] if p[0] in "'\"" else p for p in parts]
+        return ", ".join(w.replace("_", " ") if re.fullmatch(r"[a-z0-9_]+", w) else w for w in words) or "none"
+    text = re.sub(rf"\[(?:{item}(?:, {item})*)?\]", unlist, text)
+    return re.sub(r"\b(True|False|None)\b", lambda m: {"True": "yes", "False": "no", "None": "not given"}[m.group(1)], text)
+
+
 def case_warnings(case: dict) -> list[str]:
     """Malformed input the rules would silently ignore (references/case_schema.md)."""
     out = []
+    for where, keys, known in (("", case, CASE_KEYS), ("facts.", case.get("facts") or {}, FACT_KEYS)):
+        out += [f"{where}{k}: unknown field, not used" for k in keys if k not in known and not k.startswith("_")]
     for n, sg in enumerate(g(case, "facts.signals") or [], 1):
         if not sg.get("implies"):
             out.append(f"signal {n} has no `implies` (codes it bears on): it is ignored")
@@ -836,7 +878,7 @@ def score(case: dict, roster: dict) -> dict:
         who = [p for p in cast if code in p["likely_issues"]]
         use = sum(p["weight"] for p in who if p["stance"] != "guard")
         risk = sum(p["weight"] for p in who if p["stance"] == "guard")
-        row = {"code": code, "title": TITLES[code], "evidence": evid, "personas": [p["id"] for p in who], "use": use, "risk": risk, "score": use + risk}
+        row = {"code": code, "title": TITLES[code], "evidence": plain(evid), "personas": [p["id"] for p in who], "use": use, "risk": risk, "score": use + risk}
         if (code in ("B39", "B43") and (case.get("perspective") == "outside_in" or g(case, "facts.self.role") == "worker")
                 and not (g(case, "facts.technology.alternatives") if code == "B39" else g(case, "facts.options"))):
             hit, evid = None, ("reviewer's homework: research the competitors, other processes and substitutes in all regions" if code == "B39"
@@ -1150,6 +1192,9 @@ def main() -> None:
     ap.add_argument("--lang", default="ja", choices=["ja", "en", "de"])
     a = ap.parse_args()
     case = json.loads(a.case.read_text(encoding="utf-8"))
+    wrong = case_errors(case)
+    if wrong:
+        raise SystemExit(f"{a.case}: {len(wrong)} input error(s); fix them and run again\n" + "\n".join(f"- {w}" for w in wrong))
     res = score(case, json.loads(a.roster.read_text(encoding="utf-8")))
     if a.json:
         a.json.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

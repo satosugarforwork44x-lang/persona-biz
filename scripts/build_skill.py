@@ -22,7 +22,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".github", "dist", "__pycache__", ".pytest_cache", ".mypy_cache", "tmp", "node_modules", ".venv", "venv"}
+SKIP_DIRS = {"private", ".git", ".github", "dist", "__pycache__", ".pytest_cache", ".mypy_cache", "tmp", "node_modules", ".venv", "venv"}
 SKIP_SUFFIX = {".pyc", ".pyo", ".skill", ".zip"}
 SKIP_NAMES = {".DS_Store", "Thumbs.db"}
 
@@ -37,7 +37,10 @@ def front_matter(text: str) -> dict[str, str]:
     for line in text[3:end].splitlines():
         m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
         if m:
-            out[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+            raw = m.group(2).strip()
+            if raw[:1] not in ('"', "'") and re.search(r":(\s|$)|\s#", raw):
+                raise SystemExit(f"SKILL.md: {m.group(1)} is not valid YAML (contains ': ' or ' #'); reword or quote it")
+            out[m.group(1)] = raw.strip('"').strip("'")
     return out
 
 
@@ -67,6 +70,8 @@ def files() -> list[Path]:
         rel = p.relative_to(ROOT)
         if any(part in SKIP_DIRS for part in rel.parts) or p.name in SKIP_NAMES or p.suffix in SKIP_SUFFIX:
             continue
+        if ".private." in p.name:
+            continue  # a real case must never be packed
         if p.is_symlink():
             raise SystemExit(f"{rel}: symbolic links cannot go into a skill package")
         if p.is_file():

@@ -28,7 +28,7 @@ The Business Model Canvas (Osterwalder & Pigneur 2010) spreads the same thing ov
 | freemium | enough free users convert | conversion < 2 % |
 | razor_blade | the consumable is bought from you | compatible consumables available |
 | franchise | the franchisee earns back the investment | franchisee payback > 5 years |
-| asset_heavy_lease | your commitments are no longer than your customers' | commitment > 2x customer contract length (the WeWork mismatch) |
+| asset_heavy_lease | your commitments are no longer than your customers' | commitment > 2x customer contract length |
 | project_contract | projects priced with their risks | > 20 % overrun |
 | direct_sales_product | margin per unit covers selling cost | see B74 |
 | commodity | low cost position | cost quartile 3–4 |
