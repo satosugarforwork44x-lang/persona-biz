@@ -314,7 +314,7 @@ def case_errors(case: dict) -> list[str]:
         return out + ["facts: must be an object"]
     for where, keys, known in (("", case, CASE_KEYS), ("facts.", case.get("facts", {}), FACT_KEYS)):
         for k in keys:
-            near = [] if k in known or k.startswith("_") else difflib.get_close_matches(k, sorted(known), 1, 0.8)
+            near = [] if k in known or k.startswith("_") else difflib.get_close_matches(k, sorted(known), 1, 0.75)
             if near:
                 out.append(f"{where}{k}: misspelt? did you mean {near[0]}")
     return out
