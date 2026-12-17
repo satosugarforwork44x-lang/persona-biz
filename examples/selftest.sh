@@ -533,5 +533,28 @@ ma = json.load(open("case.ma.example.json")); ma["facts"]["it"] = {"divestiture"
 assert "B109" in {i["code"] for i in score_case.score(ma, roster)["issues"]}, "B109 joins an acquisition with a divestiture"
 print("it_strategy ok: one rule for fast and slow units, unmeasured benefits, in-house without a run plan, customer data at vendors, staff-built tools, IT separation; covered plan passes; B109 in ma")
 PY
+OUT="$OUT" python3 - <<'PY'
+import copy, glob, json, os, re, sys
+sys.path.insert(0, "../scripts")
+import build_skill, score_case
+base = json.load(open("case.small_business.example.json"))
+def errs(change):
+    c = copy.deepcopy(base); change(c); return " ".join(score_case.case_errors(c))
+assert not errs(lambda c: None)
+assert "customers" in errs(lambda c: c["facts"].update(costumers=c["facts"].pop("customers")))
+assert "perspective" in errs(lambda c: c.update(perspective="outside"))
+for f in glob.glob("case.*.example.json"):
+    c = json.load(open(f)); w = score_case.case_warnings(c)
+    assert not score_case.case_errors(c) and not [x for x in w if "unknown field" in x], (f, w)
+assert score_case.plain("missing ['audit_right', 'x y']; ok: True; n [1, 2]; none []") == "missing audit right, x y; ok: yes; n 1, 2; none none"
+for f in glob.glob(os.environ["OUT"] + "/REVIEW*.md"):
+    assert not re.search(r"\['|\[\]|: True|: False|\bNone\b", open(f).read()), f"{f}: internal notation in the report"
+assert build_skill.check()[1] == []
+try:
+    build_skill.front_matter("---\nname: x\ndescription: misuse it: y\n---\n"); raise AssertionError("broken YAML accepted")
+except SystemExit:
+    pass
+print("input checks ok: misspelt fields and unknown perspective stop the run; plain wording; SKILL.md is valid YAML")
+PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"

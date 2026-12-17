@@ -43,7 +43,7 @@
      "critical": true
     }
    },
-   "notes": "Rate rises turn long fixed-rate securities into losses; uninsured deposits leave in days (SVB 2023)."
+   "notes": "Rate rises turn long fixed-rate securities into losses; uninsured deposits leave in days (US regional-bank run, 2023)."
   },
   "insurer": {
    "label": "Insurer",
@@ -118,7 +118,7 @@
      "max": 0.7
     }
    },
-   "notes": "Thin margins on fixed-price contracts; contract assets booked ahead of cash (Carillion 2018)."
+   "notes": "Thin margins on fixed-price contracts; contract assets booked ahead of cash (a large UK contractor failed this way in 2018)."
   },
   "trucking_logistics": {
    "label": "Trucking and logistics",
@@ -409,7 +409,7 @@
      "max": 0.1
     }
    },
-   "notes": "Fast openings on a fad cannibalise and then close (Ikinari Steak 2019-2020)."
+   "notes": "Fast openings on a fad cannibalise and then close."
   },
   "hotel": {
    "label": "Hotel",

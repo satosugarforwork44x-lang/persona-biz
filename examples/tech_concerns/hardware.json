@@ -21,7 +21,7 @@
    "severity": "high",
    "text": "Dissolved copper ions attack aluminium in a shared loop even without contact; any second wetted metal (filler, fittings) forms a galvanic couple",
    "check": "List every wetted metal; inhibited fluid; mixed-metal loop test with ion monitoring",
-   "source": "IBM water-cooling requirements; ASHRAE/OCP wetted-material guidance"
+   "source": "Server makers' published water-cooling requirements; ASHRAE/OCP wetted-material guidance"
   },
   {
    "id": "CU-EROS",
@@ -33,7 +33,7 @@
    "severity": "medium",
    "text": "Flow velocity is capped by erosion of copper and tubing (~1.5-2 m/s); thin walls lose margin first",
    "check": "Wall loss at maximum velocity over time",
-   "source": "Fabric8Labs, Hot Chips 2025 (citing Ortega et al. 2022)"
+   "source": "Hot Chips 2025, talk on additive copper cold plates (citing Ortega et al. 2022)"
   },
   {
    "id": "CU-COOLANT",
@@ -294,7 +294,7 @@
    "severity": "high",
    "text": "Resolution trades against build area: field ≈ pixel count × pixel pitch (4K at 10 µm ≈ 38 × 22 mm); larger parts need stitching or coarser pixels",
    "check": "Field size at the claimed resolution; stitching error; parts per build",
-   "source": "Formlabs (DLP resolution falls as build volume grows); multi-scale PµSL patents"
+   "source": "3D-printer maker's application note (DLP resolution falls as build volume grows); multi-scale PµSL patents"
   },
   {
    "id": "VP-RESIN",
@@ -349,7 +349,7 @@
    "severity": "high",
    "text": "Cost per kg is set by titer, yield, productivity and fermenter utilisation at scale; lab titers rarely survive scale-up",
    "check": "Titer (g/L), yield, cycle time and cost per kg at the largest run, against the target price of the incumbent material",
-   "source": "Sacra (Microsilk cost chain); Vegconomist 2026 (Spiber titer 50 g/L at commercial scale)"
+   "source": "Analyst note on the cost chain of fermented silk; trade press 2026 (titer 50 g/L stated at commercial scale)"
   },
   {
    "id": "FER-DSP",
@@ -360,7 +360,7 @@
    "severity": "high",
    "text": "Downstream recovery and purification often dominate cost; solvents must be recovered",
    "check": "Downstream share of cost; recovery yield; solvent recovery rate",
-   "source": "Sacra (gene design, fermentation, isolation, purification, spinning)"
+   "source": "Analyst note on fermented silk (gene design, fermentation, isolation, purification, spinning)"
   },
   {
    "id": "FER-CONTAM",
@@ -393,7 +393,7 @@
    "severity": "high",
    "text": "Expressing the protein is easier than spinning it into a strong, uniform fiber at textile speed",
    "check": "Spinning speed, tenacity and its scatter, denier uniformity per lot",
-   "source": "Axial on Bolt Threads (assembling proteins into fiber is the hard part)"
+   "source": "Investor analysis of a protein-fiber start-up (assembling proteins into fiber is the hard part)"
   },
   {
    "id": "PF-WET",
@@ -437,7 +437,7 @@
    "severity": "high",
    "text": "Conductive polymer coatings lose conductivity with washing, abrasion, sweat, humidity and age",
    "check": "Resistance after N washes and abrasion cycles; drift at humidity; benchmark against a competitor's stated wash count",
-   "source": "Toray/NTT hitoe (PEDOT:PSS on nanofiber; 100 washes stated)"
+   "source": "Maker's data on a PEDOT:PSS-coated nanofiber electrode textile (100 washes stated)"
   },
   {
    "id": "CP-SUPPLY",
@@ -637,7 +637,7 @@
    "severity": "high",
    "text": "Judge thermal resistance at equal pumping power, not resolution or fin count",
    "check": "Thermal resistance versus flow and pressure drop, against a production cold plate",
-   "source": "Fabric8Labs, Hot Chips 2025"
+   "source": "Hot Chips 2025, talk on additive copper cold plates"
   },
   {
    "id": "LC-FILTER",

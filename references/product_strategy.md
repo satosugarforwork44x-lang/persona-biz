@@ -65,7 +65,7 @@ All are assumptions (review triggers), not industry norms.
 
 ## Outside-in
 
-Reviewing another company from public information: sourcing paths are rarely public, so B82 becomes a question unless a path is given. A company with few buyers in common but a channel plan of its own (Fujifilm's skincare entry by mail order) is not flagged on overlap; the plan is named for the reviewer to check. Missing capabilities are listed under B81 for context and judged under B82. A company that has already failed (B46) gets the options for what is left, not a marketing plan.
+Reviewing another company from public information: sourcing paths are rarely public, so B82 becomes a question unless a path is given. A company with few buyers in common but a channel plan of its own (a film maker entering skincare by mail order) is not flagged on overlap; the plan is named for the reviewer to check. Missing capabilities are listed under B81 for context and judged under B82. A company that has already failed (B46) gets the options for what is left, not a marketing plan.
 
 Real cases run in testing (public information, not committed): an action-camera maker behind rivals on specification at the price (B85, declining: product gap first, then licensing and supplying rivals); a robot-vacuum maker with a two-year cycle against rivals' yearly launches that went into a pre-packaged Chapter 11 (B46 knock-out, options for what is left); an appliance maker's car project without a dealer channel that was cancelled after no buyer was found (B81, B82); a film maker's skincare entry by mail order on its own collagen and nano technology (fit strong, no issue).
 
