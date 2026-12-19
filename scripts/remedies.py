@@ -128,8 +128,14 @@ def options(res: dict, case: dict) -> dict:
     known = [i["code"] for i in res.get("issues", []) if not i.get("not_known")]
     if res.get("going_concern_failed"):
         state, t = "distressed", dict(t, why=L("the company has failed as a going concern (B46)", "会社はすでに事業を続けられなくなっている（B46）"))
-    elif state == "unknown" and any(c in known for c in ("B46", "B49", "B35")):  # missing figures are not distress
-        state, t = "distressed", dict(t, why=L("going concern or liquidity in doubt (", "事業の存続か資金繰りに懸念（") + ", ".join(c for c in ("B46", "B49", "B35") if c in known) + ")")
+    elif state == "unknown":  # B46 and B49 also hit when nobody has looked; not checked is not distress
+        unchecked = {c for c, seen in (("B46", (f.get("status") or {}).get("checked")),
+                                       ("B49", ((f.get("turnaround") or {}).get("liquidity") or {}).get("cash") is not None)) if not seen}
+        doubt = [c for c in ("B46", "B49", "B35") if c in known and c not in unchecked]
+        if doubt:
+            state, t = "distressed", dict(t, why=L("going concern or liquidity in doubt (", "事業の存続か資金繰りに懸念（") + ", ".join(doubt) + ")")
+        elif "B46" in issues and "B46" in unchecked:
+            t = dict(t, why=(t["why"] + "; " if t.get("why") else "") + L("going concern not checked (B46)", "経営不安の有無を調べていない（B46）"))
     # what applies, in order: the state decides the strategic options; issues decide the fixes
     me = f.get("self") or {}
     small = f.get("venture_type") in ("sme", "sole_proprietor") or "small_business" in [case.get("scene"), *case.get("also_scenes", [])]
@@ -331,7 +337,7 @@ def to_md(o: dict, case: dict) -> str:
     me = (case.get("facts") or {}).get("self") or {}
     who = {"owner": "for the owner", "worker": "for the company and for you as an employee"}.get(me.get("role"), "for management")
     out = [L(f"## What can be done ({who})", f"## できること（{V(who)}）"), "",
-         L(f"State of the business: **{o['state']}**", f"事業の状態：**{V(o['state'])}**") + (f" — {o['trajectory']['why']}" if o["trajectory"].get("why") else "") + ".", ""]
+         L(f"State of the business: **{o['state']}**", f"事業の状態：**{'未確認' if o['state'] == 'unknown' else V(o['state'])}**") + (f" — {o['trajectory']['why']}" if o["trajectory"].get("why") else "") + ".", ""]
     if o["blunt"]:
         out += [L("**What the figures say, plainly**", "**数字が示していること（率直に）**"), ""] + [f"- {T(b)}" for b in o["blunt"]] + [""]
     if o["strategic"]:

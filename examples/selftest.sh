@@ -592,6 +592,10 @@ for f in sorted(glob.glob("case.*.example.json")):
     assert found(res) == found(res_en), f"{f}: the language changed a result"
     if not re.search("[ぁ-ん]", own):
         assert not re.search("[ぁ-ん]", en), f"{f}: Japanese in the English report"
+for f, checked, want in (("case.oem_rfq.example.json", None, "unknown"), ("case.oem_rfq.example.json", {"checked": True, "net_assets": -5, "sources": ["S1"]}, "distressed"),
+                         ("case.oem_rfq.example.json", {"checked": True, "net_assets": 5, "sources": ["S1"]}, "unknown")):
+    case = json.load(open(f)); case["facts"]["status"] = checked  # not checked is not distress; a checked finding is
+    assert score_case.score(case, roster)["remedies"]["state"] == want, (f, checked, want)
 assert not i18n.japanese()
 with i18n.using("ja"):
     assert (i18n.V(True), i18n.V(None), i18n.V(["audit_right", "x y"]), i18n.V([])) == ("あり", "不明", "監査の権利、x y", "なし")

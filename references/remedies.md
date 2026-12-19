@@ -4,6 +4,8 @@ The skill is used by investors, but also by owners and workers who review their 
 
 A business back in profit after two loss years is **recovering**: fragile, so the report asks for the point at which to switch to shrinking or selling, and says so when the profit came from cost cuts while revenue keeps falling. A large group is never told to close itself; for it, closure means closing units ("shrink") or selling them. A worker reviewing their employer sees no more internal figures than an outsider, so missing internal facts become questions, not findings.
 
+Not checked is not distress: when nobody has looked for signs of failure (`facts.status.checked`, B46) or the cash is not given (B49), the state stays **unknown** and the report says what was not checked. Only a checked finding makes it distressed.
+
 The section appears right after the summary for `perspective: "self"` and for any declining or distressed business; otherwise it is in the appendix as "what management could do".
 
 ## Strategic options
