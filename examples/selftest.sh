@@ -262,7 +262,7 @@ for fn in sorted(glob.glob("case.*.example.json")):
     if "oem_rfq" in fn:
         assert {"C", "D"} <= groups and not {"O", "P", "N"} & groups, (fn, sorted(groups))
 md = to_md(score(json.load(open("case.local_dayservice.example.json")), {"personas": roster}), json.load(open("case.local_dayservice.example.json")), "ja")
-assert md.index("## In short") < md.index("## Cast") < md.index("## Evaluation") < md.index("# Appendix"), "summary first, details last"
+assert md.index("## 要点") < md.index("## 審査する人物像") < md.index("## 評価") < md.index("# 付録"), "summary first, details last"
 print("cast ok: chosen per case (no OEM or tech personas at a temple; no small-business personas in an RFQ), every applicable check covered; summary first")
 print("squeeze endings ok: B12 red flag, B11 spec miss, B13 no clearance, B14 priced")
 print("coverage ok in", ", ".join(SCENES), "; margin checks ok")
@@ -555,6 +555,47 @@ try:
 except SystemExit:
     pass
 print("input checks ok: misspelt fields and unknown perspective stop the run; plain wording; SKILL.md is valid YAML")
+PY
+OUT="$OUT" python3 - <<'PY'
+import ast, glob, json, os, re, sys
+sys.path.insert(0, "../scripts")
+import business_model, i18n, remedies, score_case
+cat = i18n.catalogue()
+need = {*score_case.TITLES.values(), *score_case.DIMENSIONS, *remedies.FIX.values()}
+for node in ast.walk(ast.parse(open("../scripts/remedies.py").read())):  # options, why, when: every fixed text of an option
+    if isinstance(node, ast.Dict):
+        need |= {v.value for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value in ("option", "why", "when")
+                 and isinstance(v, ast.Constant) and isinstance(v.value, str)}
+roster = json.load(open("roster.json"))
+need |= {p["criteria"] for p in roster["personas"]} | set(roster["groups"].values())
+for f in glob.glob("tech_concerns/[!_]*.json"):
+    need |= {c[k] for c in json.load(open(f))["concerns"] for k in ("text", "check")}
+for v in json.load(open("industries.json"))["industries"].values():
+    need |= {v["label"], v["notes"], *(k["label"] for k in v["kpis"].values())}
+for v in json.load(open("demand_presets.json"))["types"].values():
+    need |= {v["driver"], v["notes"]}
+missing = sorted(t for t in need if t not in cat)
+assert not missing, f"no Japanese for: {missing[:5]}"
+known = [k for k in cat if len(k) > 15 and " " in k]
+n = 0
+for f in sorted(glob.glob("case.*.example.json")):
+    case = json.load(open(f)); own = json.dumps(case, ensure_ascii=False)
+    with i18n.using("ja"):
+        res = score_case.score(case, roster)
+    ja = score_case.to_md(res, case, "ja"); n += 1
+    left = [k for k in known if k in ja and k not in own]
+    assert not left, f"{f}: English left in the Japanese report: {left[:3]}"
+    res_en = score_case.score(json.load(open(f)), roster)
+    en = score_case.to_md(res_en, case, "en")
+    found = lambda r: ([[(i["code"], i["score"]) for i in r[k]] for k in ("issues", "unknown", "passed")], [(v["id"], v["verdict"]) for v in r["verdicts"]],
+                       r["evaluation"]["dimensions"], r["evaluation"]["overall"]["verdict"], [o["option"] for o in r["remedies"]["strategic"]])
+    assert found(res) == found(res_en), f"{f}: the language changed a result"
+    if not re.search("[ぁ-ん]", own):
+        assert not re.search("[ぁ-ん]", en), f"{f}: Japanese in the English report"
+assert not i18n.japanese()
+with i18n.using("ja"):
+    assert (i18n.V(True), i18n.V(None), i18n.V(["audit_right", "x y"]), i18n.V([])) == ("あり", "不明", "監査の権利、x y", "なし")
+print(f"language ok: {len(need)} fixed texts in Japanese, {n} reports with the same results in both languages")
 PY
 python3 ../scripts/check_repo.py
 echo "reports in $OUT"

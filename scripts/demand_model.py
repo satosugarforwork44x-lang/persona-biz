@@ -22,6 +22,8 @@ import argparse
 import json
 import math
 from pathlib import Path
+import i18n
+from i18n import L, T, V
 
 PRESETS = Path(__file__).resolve().parent.parent / "examples" / "demand_presets.json"
 PLAN_TOLERANCE = 0.10  # plan above the driver-based projection by more than 10 % needs a stated reason (assumption)
@@ -148,84 +150,86 @@ def judge(case: dict) -> dict[str, tuple[bool, str]]:
     why = []
     if not (a.get("driver") or a.get("stock")):
         pr = a.get("preset")
-        why.append(f"no demand driver modelled: for {pr['name']} add the series for {pr['driver']}" if pr
-                   else "no demand driver modelled (population, births, deaths, households: whichever the revenue follows)")
+        why.append(L(f"no demand driver modelled: for {pr['name']} add the series for {pr['driver']}", f"需要の要因を計算していない：{V(pr['name'])} では {V(pr['driver'])} の統計を加える") if pr
+                   else L("no demand driver modelled (population, births, deaths, households: whichever the revenue follows)", "需要の要因を計算していない（人口・出生・死亡・世帯など、売上が連動するもの）"))
     if a.get("driver"):
         f = a["driver"]["fit"]
         if f.get("n", 0) < 3:
-            why.append(f"only {f.get('n', 0)} paired years: the link to the driver is assumed, not shown")
+            why.append(L(f"only {f.get('n', 0)} paired years: the link to the driver is assumed, not shown", f"対応する年が {V(f.get('n', 0))} 年分だけ：要因との関係は仮定で、証明されていない"))
         elif abs(f.get("r", 0)) < 0.5:
-            why.append(f"weak link to {a['driver']['driver']} (r = {f.get('r', 0):.2f}): find the real driver")
+            why.append(L(f"weak link to {a['driver']['driver']} (r = {f.get('r', 0):.2f}): find the real driver", f"{V(a['driver']['driver'])} との関係が弱い（r = {f.get('r', 0):.2f}）：本当の要因を探す"))
     for y, gap in sorted((a.get("plan_gap") or {}).items()):
         if gap > PLAN_TOLERANCE and not a.get("plan_reason"):
-            why.append(f"plan {y} is {gap:+.0%} above what {a['driver']['driver']} supports, with no stated reason (share gain, new catchment)")
+            why.append(L(f"plan {y} is {gap:+.0%} above what {a['driver']['driver']} supports, with no stated reason (share gain, new catchment)", f"{V(y)} 年の計画は、{V(a['driver']['driver'])} が支える水準より {gap:+.0%} 高く、理由がない（シェアの増加、新しい商圏など）"))
     basis = " ".join(d.get("plan_basis") or []) if isinstance(d.get("plan_basis"), list) else str(d.get("plan_basis") or "")
     if any(w in basis.lower() for w in ("buzz", "media", "tv", "sns", "viral", "バズ", "報道")) and (a.get("preset") or {}).get("buzz") != "core":
-        why.append("plan counts on media attention or buzz: that is marketing, not a demand base")
+        why.append(L("plan counts on media attention or buzz: that is marketing, not a demand base", "計画が話題性や報道に頼っている：それは宣伝で、需要の土台ではない"))
     tiers = (a.get("preset") or {}).get("tiers")
     if tiers and a.get("stock"):
         base = a["stock"]["rows"][-1]["stock"]
         if base < tiers["near_closure"]:
-            why.append(f"base ends at {base:g}, below {tiers['near_closure']} (near-closure tier, practitioner estimate)")
+            why.append(L(f"base ends at {base:g}, below {tiers['near_closure']} (near-closure tier, practitioner estimate)", f"顧客の土台は最後に {base:g}、{V(tiers['near_closure'])} を下回る（閉鎖寸前の水準、実務家の目安）"))
         elif base < tiers["part_time"]:
-            why.append(f"base ends at {base:g}: supports a part-time operator only (practitioner estimate)")
+            why.append(L(f"base ends at {base:g}: supports a part-time operator only (practitioner estimate)", f"顧客の土台は最後に {base:g}：兼業でしか成り立たない（実務家の目安）"))
     if a.get("stock"):
         rows = a["stock"]["rows"]
         first, last = rows[0], rows[-1]
         fc = a["stock"].get("fixed_cost")
         drop = 1 - last["recurring"] / first["recurring"] if first["recurring"] else 0
         if drop > 0.3:
-            why.append(f"recurring revenue falls {drop:.0%} by {last['year']} as the base shrinks from {first['stock']:g} to {last['stock']:g} {a['stock']['unit']}")
+            why.append(L(f"recurring revenue falls {drop:.0%} by {last['year']} as the base shrinks from {first['stock']:g} to {last['stock']:g} {a['stock']['unit']}", f"{V(last['year'])} 年までに継続収入が {drop:.0%} 減る。土台が {first['stock']:g} から {last['stock']:g} {V(a['stock']['unit'])} に縮むため"))
         if fc and last["revenue"] < fc:
             yr = next(rw["year"] for rw in rows if rw["revenue"] < fc)
-            why.append(f"revenue below fixed cost {fc:,} from {yr}")
+            why.append(L(f"revenue below fixed cost {fc:,} from {yr}", f"{V(yr)} 年から売上が固定費 {fc:,} を下回る"))
     hit = bool(why)
     if hit and a.get("price_regulated"):
-        why.append("price is regulated or subsidy-based: the volume decline is the revenue decline")
-    r["B61"] = (hit, "; ".join(why) if why else "plan consistent with its demand drivers")
+        why.append(L("price is regulated or subsidy-based: the volume decline is the revenue decline", "価格は公定か補助金なので、数量の減少がそのまま売上の減少になる"))
+    r["B61"] = (hit, "; ".join(why) if why else L("plan consistent with its demand drivers", "計画は需要の要因と合っている"))
     if a.get("market"):
         m = a["market"]
         s = m["structure"]
-        txt = (f"demand {m['demand']:g} keeps {m['sustainable']} providers at {m['min_viable']:g} each; {m['providers']} today"
-               f" → about {m['exits_expected']} exit or merge; likely structure {s['large']} × ~{s['large_size']:g} and {s['small']} × ~{s['small_size']:g}")
+        txt = (L(f"demand {m['demand']:g} keeps {m['sustainable']} providers at {m['min_viable']:g} each; {m['providers']} today"
+               f" → about {m['exits_expected']} exit or merge; likely structure {s['large']} × ~{s['large_size']:g} and {s['small']} × ~{s['small_size']:g}", f"需要 {m['demand']:g} で成り立つのは、1社 {m['min_viable']:g} として {V(m['sustainable'])} 社。現在は {V(m['providers'])} 社 → 約 {V(m['exits_expected'])} 社が撤退か合併。見込みは大手 {V(s['large'])}（各約 {s['large_size']:g}）と小規模 {V(s['small'])}（各約 {s['small_size']:g}）"))
         r["B62"] = (m["exits_expected"] > 0, txt)
     else:
-        r["B62"] = (bool(d.get("local")), "local market: providers and minimum viable size not compared" if d.get("local") else "not a local market")
+        r["B62"] = (bool(d.get("local")), L("local market: providers and minimum viable size not compared", "地域の市場：事業者の数と、成り立つ最小の規模を比べていない") if d.get("local") else L("not a local market", "地域の市場ではない"))
     return r
 
 
 def to_md(a: dict) -> str:
-    out = ["## Demand from its drivers", ""]
+    out = [L("## Demand from its drivers", "## 需要の要因から見た見通し"), ""]
     if a.get("driver"):
         dv, f = a["driver"], a["driver"]["fit"]
-        out.append(f"{dv['outcome']} from {dv['driver']} (lag {dv['lag']} years, {dv['model']} model, n = {f.get('n')}"
-                   + (f", r = {f['r']:.2f}" if "r" in f else "") + f", ratio {f.get('ratio', 0):.3f}).")
-        out += ["", "| Year | Projected " + str(dv["outcome"]) + " |", "|---|---|"] + [f"| {y} | {v:,.0f} |" for y, v in sorted(dv["projection"].items())]
+        out.append(L(f"{dv['outcome']} from {dv['driver']} (lag {dv['lag']} years, {dv['model']} model, n = {f.get('n')}", f"{V(dv['driver'])} から見た {V(dv['outcome'])}（遅れ {V(dv['lag'])} 年、{V(dv['model'])} モデル、n = {V(f.get('n'))}")
+                   + (f", r = {f['r']:.2f}" if "r" in f else "") + L(f", ratio {f.get('ratio', 0):.3f}).", f"、比率 {f.get('ratio', 0):.3f}）。"))
+        out += ["", L("| Year | Projected ", "| 年 | 見通し ") + str(dv["outcome"]) + " |", "|---|---|"] + [f"| {y} | {v:,.0f} |" for y, v in sorted(dv["projection"].items())]
         if a.get("plan_gap"):
-            out += ["", "Plan against projection: " + ", ".join(f"{y} {g:+.0%}" for y, g in sorted(a["plan_gap"].items()))]
+            out += ["", L("Plan against projection: ", "計画と見通しの差：") + ", ".join(f"{y} {g:+.0%}" for y, g in sorted(a["plan_gap"].items()))]
     if a.get("stock"):
         rows = a["stock"]["rows"]
-        out += ["", f"Customer base ({a['stock']['unit']}) with entries and accelerating exits:", "",
-                "| Year | Base | Exits | Recurring | One-off on exit | Revenue |", "|---|---|---|---|---|---|"]
+        out += ["", L(f"Customer base ({a['stock']['unit']}) with entries and accelerating exits:", f"顧客の土台（{V(a['stock']['unit'])}）。加入と、増えていく離脱を計算："), "",
+                L("| Year | Base | Exits | Recurring | One-off on exit | Revenue |", "| 年 | 土台 | 離脱 | 継続収入 | 離脱時の一時収入 | 売上 |"), "|---|---|---|---|---|---|"]
         out += [f"| {r['year']} | {r['stock']:g} | {r['exits']:g} | {r['recurring']:,} | {r['one_off']:,} | {r['revenue']:,} |" for r in rows[::max(1, len(rows) // 6)]]
     if a.get("market"):
         m, s = a["market"], a["market"]["structure"]
-        out += ["", f"Local market: demand {m['demand']:g} against {m['providers']} providers; {m['sustainable']} can reach {m['min_viable']:g}. "
-                f"Likely structure: {s['large']} large (~{s['large_size']:g}) and {s['small']} small (~{s['small_size']:g}); unserved {s['unserved']:g}."]
+        out += ["", L(f"Local market: demand {m['demand']:g} against {m['providers']} providers; {m['sustainable']} can reach {m['min_viable']:g}. "
+                f"Likely structure: {s['large']} large (~{s['large_size']:g}) and {s['small']} small (~{s['small_size']:g}); unserved {s['unserved']:g}.", f"地域の市場：需要 {m['demand']:g} に対し事業者 {V(m['providers'])}。{m['min_viable']:g} を確保できるのは {V(m['sustainable'])}。見込みは大手 {V(s['large'])}（各約 {s['large_size']:g}）と小規模 {V(s['small'])}（各約 {s['small_size']:g}）。満たされない需要 {s['unserved']:g}。")]
     if a.get("price_regulated"):
-        out += ["", "Price is regulated or subsidy-based: there is no price lever, so the volume decline is the revenue decline."]
+        out += ["", L("Price is regulated or subsidy-based: there is no price lever, so the volume decline is the revenue decline.", "価格は公定か補助金なので値上げの手段がなく、数量の減少がそのまま売上の減少になる。")]
     if a.get("preset"):
         pr = a["preset"]
-        out += ["", f"Business type `{pr['name']}`: driver {pr['driver']}; price {pr['price']}; reputation {pr['reputation']}; buzz {pr['buzz']}. {pr['notes']}"]
+        out += ["", L(f"Business type `{pr['name']}`: driver {pr['driver']}; price {pr['price']}; reputation {pr['reputation']}; buzz {pr['buzz']}. {pr['notes']}", f"事業タイプ `{V(pr['name'])}`：要因 {V(pr['driver'])}、価格 {V(pr['price'])}、評判 {V(pr['reputation'])}、話題性 {V(pr['buzz'])}。{V(pr['notes'])}")]
     return "\n".join(out) + "\n"
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("case", type=Path)
+    ap.add_argument("--lang", default="ja", choices=["ja", "en"])
     a = ap.parse_args()
     case = json.loads(a.case.read_text(encoding="utf-8"))
-    print(to_md(analyse(case)))
+    with i18n.using(a.lang):
+        print(to_md(analyse(case)))
     for k, (hit, ev) in judge(case).items():
         print(f"{k}: {'ISSUE' if hit else 'ok'} — {ev}")
 

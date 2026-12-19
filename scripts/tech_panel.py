@@ -16,6 +16,8 @@ import argparse
 import json
 import re
 from pathlib import Path
+import i18n
+from i18n import L, T, V
 
 CATALOGUE = Path(__file__).resolve().parent.parent / "examples" / "tech_concerns"  # _index.json + one file per area
 SEV = {"high": 0, "medium": 1, "low": 2}
@@ -85,18 +87,18 @@ def missing_tags(case: dict, cat: dict, tags: set[str]) -> list[str]:
 
 
 def to_md(res: dict, lang: str = "ja") -> str:
-    out = ["## Technical panel (derived from materials, processes and domains)", "",
-           f"Tags: {', '.join(res['tags']) or '-'}. Concerns are what an experienced reviewer of each discipline would raise; "
-           "they are questions until the case answers them (`facts.technology.addressed`). Catalogue: examples/tech_concerns/, references/tech_panel.md.", "",
-           "| Panel member | persona-tech | Open (high) | Concerns |", "|---|---|---|---|"]
+    out = [L("## Technical panel (derived from materials, processes and domains)", "## 技術の専門家（材料・工程・分野から選定）"), "",
+           L(f"Tags: {', '.join(res['tags']) or '-'}. Concerns are what an experienced reviewer of each discipline would raise; "
+           "they are questions until the case answers them (`facts.technology.addressed`). Catalogue: examples/tech_concerns/, references/tech_panel.md.", f"タグ：{V(', '.join(res['tags']) or '-')}。懸念は、各分野の経験者が聞くと考えられること。案件が答えるまでは質問として扱う（`facts.technology.addressed`）。一覧は examples/tech_concerns/ と references/tech_panel.md。"), "",
+           L("| Panel member | persona-tech | Open (high) | Concerns |", "| 専門家 | persona-tech | 未対応（重大） | 懸念 |"), "|---|---|---|---|"]
     for p in res["panel"]:
         out.append(f"| {p['id']} {p['title'].get(lang) or p['title']['en']} | {', '.join(p['from_tech']) or '-'} | {', '.join(p['open_high']) or '-'} | {', '.join(p['concerns'])} |")
     if res.get("missing_tags"):
-        out += ["", f"**Possibly untagged:** the case mentions terms for {', '.join(res['missing_tags'])}, but these tags are not set. Add them to `facts.technology.tags` (or `facts.markets`) if they apply; untagged areas raise no concerns."]
-    out += ["", "| Concern | Severity | Discipline | What | Check | Status | Source |", "|---|---|---|---|---|---|---|"]
+        out += ["", L(f"**Possibly untagged:** the case mentions terms for {', '.join(res['missing_tags'])}, but these tags are not set. Add them to `facts.technology.tags` (or `facts.markets`) if they apply; untagged areas raise no concerns.", f"**タグの付け忘れの可能性**：本文に {V(', '.join(res['missing_tags']))} に関する言葉があるが、タグがない。当てはまるなら `facts.technology.tags`（または `facts.markets`）に加える。タグがない分野の懸念は出ない。")]
+    out += ["", L("| Concern | Severity | Discipline | What | Check | Status | Source |", "| 懸念 | 重さ | 分野 | 内容 | 確かめること | 状況 | 出典 |"), "|---|---|---|---|---|---|---|"]
     for c in res["concerns"]:
-        src = c["source"] + (f" — **as of {c['as_of']}, verify current rules**" if c.get("volatile") else "")
-        out.append(f"| {c['id']} | {c['severity']} | {c['discipline']} | {c['text']} | {c['check']} | {'addressed' if c['addressed'] else 'open'} | {src} |")
+        src = re.sub(r"^assumption\b", T("assumption"), c["source"]) + (L(f" — **as of {c['as_of']}, verify current rules**", f" — **{V(c['as_of'])} 時点。最新の規則を確認**") if c.get("volatile") else "")
+        out.append(f"| {c['id']} | {T(c['severity'])} | {T(c['discipline'])} | {T(c['text'])} | {T(c['check'])} | {T('addressed' if c['addressed'] else 'open')} | {src} |")
     return "\n".join(out) + "\n"
 
 
@@ -108,7 +110,8 @@ def main() -> None:
     ap.add_argument("--lang", default="ja", choices=["ja", "en", "de"])
     a = ap.parse_args()
     res = derive(json.loads(a.case.read_text(encoding="utf-8")), load(a.catalogue))
-    md = to_md(res, a.lang)
+    with i18n.using(a.lang):
+        md = to_md(res, a.lang)
     if a.out:
         a.out.write_text(md, encoding="utf-8")
         print(f"{len(res['concerns'])} concerns, {len(res['panel'])} panel members -> {a.out}")

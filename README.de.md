@@ -44,8 +44,8 @@ Die meisten Dienstleister kombinieren öffentliche Modell-APIs. Im fiktiven Beis
 Den Ordner als Claude-Skill hinzufügen (`SKILL.md` ist der Einstieg) oder die Skripte nutzen (nur Standardbibliothek):
 
 ```bash
-python3 scripts/margin.py examples/case.oem_rfq.example.json -o MARGIN.md
-python3 scripts/ai_tco.py examples/case.system.example.json -o TCO.md
+python3 scripts/margin.py examples/case.oem_rfq.example.json -o MARGIN.md --lang en
+python3 scripts/ai_tco.py examples/case.system.example.json -o TCO.md --lang en
 python3 scripts/score_case.py examples/case.oem_rfq.example.json -o REVIEW.md --lang de
 cd examples && ./selftest.sh
 ```
@@ -78,6 +78,7 @@ cd examples && ./selftest.sh
 | `references/relocation.md` | Prüfung einer Standortzusammenlegung oder Verlagerung: wer umzieht, Zeit zur Entscheidung, schriftliche Beschäftigungszusagen, Einsparungen aus Abgängen (ein Personalabbau unter anderem Namen), Neufreigabe durch Kunden und Sicherheitsbestand, Know-how, rechtliches Verfahren und Kommune (B87–B93); auch für Beschäftigte, die den Plan ihres Arbeitgebers prüfen |
 | `references/program.md` | Prüfung eines Programms, das laufend neue Geschäfte hervorbringen soll (Ideenwettbewerb, Accelerator, Stage-Gate): Abhängigkeit von einer Person, begründete Abbrüche, Ergebnisse statt Aktivität, ein Zuhause für die Gewinner, Kosten für Teilnehmende, einheitliche Bewertung, Finanzierungsdauer, Rechte an Ideen, Erneuerung der Einreichungen, Übergabe vom externen Partner (B94–B103, `scripts/program.py`) |
 | `references/it_strategy.md` | Prüfung des IT-Plans und Investitionsportfolios eines Unternehmens: Rangfolge nach Geschäftsbedarf, Regeln für schnelle und langsame Bereiche, gemessener Nutzen, Betriebsplan beim Insourcing, Kundenbedingungen in Lieferantenverträgen, selbstgebaute Werkzeuge, IT-Trennung beim Verkauf eines Bereichs (B104–B109, `scripts/it_portfolio.py`) |
+| `references/language.md` | Sprache des Berichts: Japanisch als Voreinstellung, Englisch mit `--lang en`, `--lang de` nur für die Titel der Personas; der Text des Falls bleibt, wie er geschrieben wurde |
 | `references/turnaround.md` | Prüfung eines Sanierungsplans: Einmaleffekte, Kostentempo und Aufschub, Liquidität, Umsatzmotor, künftige Entwicklungsfähigkeit |
 | `references/signals.md` | Katalog indirekter Signale mit anderen Erklärungen |
 | `references/oem.md` | Zielkonflikt Kosten–Spezifikation, $C_{pk}$ und Sweet Spot, Hebel außer der Verschiebung des Mittelwerts |

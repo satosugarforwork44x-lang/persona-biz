@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from i18n import L, T, V
 
 CATALOGUE = Path(__file__).resolve().parent.parent / "examples" / "industries.json"
 
@@ -30,7 +31,7 @@ def check(f: dict) -> dict:
     if not name:
         return {"state": "none"}
     if name not in cat:
-        return {"state": "unknown_type", "why": f"industry {name} not in the catalogue ({', '.join(sorted(cat))})"}
+        return {"state": "unknown_type", "why": L(f"industry {name} not in the catalogue ({', '.join(sorted(cat))})", f"業種 {V(name)} は一覧にない（{V(', '.join(sorted(cat)))}）")}
     spec, vals = cat[name], ind.get("kpis") or {}
     out, missing, ok = [], [], []
     for k, d in spec["kpis"].items():
@@ -51,18 +52,18 @@ def check(f: dict) -> dict:
 def judge(case: dict) -> dict[str, tuple[bool | None, str]]:
     r = check(case.get("facts") or {})
     if r["state"] == "none":
-        return {"B77": (None, "industry not named (facts.industry.type); see examples/industries.json")}
+        return {"B77": (None, L("industry not named (facts.industry.type); see examples/industries.json", "業種が書かれていない（facts.industry.type）。examples/industries.json を参照"))}
     if r["state"] == "unknown_type":
         return {"B77": (None, r["why"])}
-    why = [("CRITICAL " if b["critical"] else "") + f"{b['label']} {_fmt(b['value'])} (usual {b['bound']}; {b['source']})" for b in r["breaches"]]
+    why = [(L("CRITICAL ", "【最低基準割れ】") if b["critical"] else "") + L(f"{b['label']} {_fmt(b['value'])} (usual {b['bound']}; {b['source']})", f"{V(b['label'])} {V(_fmt(b['value']))}（通常 {V(b['bound'])}。{V(b['source'])}）") for b in r["breaches"]]
     if why:
-        tail = f"; not given: {', '.join(r['missing'])}" if r["missing"] else ""
-        return {"B77": (True, f"{r['industry']}: " + "; ".join(why) + tail)}
+        tail = L(f"; not given: {', '.join(r['missing'])}", f"。書かれていない：{V(', '.join(r['missing']))}") if r["missing"] else ""
+        return {"B77": (True, T(r["industry"]) + L(": ", "：") + "; ".join(why) + tail)}
     if r["missing"] and not r["ok"]:
-        return {"B77": (None, f"{r['industry']}: key indicators not given: {', '.join(r['missing'])}. {r['notes']}")}
+        return {"B77": (None, L(f"{r['industry']}: key indicators not given: {', '.join(r['missing'])}. {r['notes']}", f"{V(r['industry'])}：主な指標が書かれていない：{V(', '.join(r['missing']))}。{V(r['notes'])}"))}
     if r["missing"]:
-        return {"B77": (None, f"{r['industry']}: within range on {', '.join(r['ok'])}; not given: {', '.join(r['missing'])}")}
-    return {"B77": (False, f"{r['industry']}: all key indicators within the usual range")}
+        return {"B77": (None, L(f"{r['industry']}: within range on {', '.join(r['ok'])}; not given: {', '.join(r['missing'])}", f"{V(r['industry'])}：{V(', '.join(r['ok']))} は通常の範囲。書かれていない：{V(', '.join(r['missing']))}"))}
+    return {"B77": (False, L(f"{r['industry']}: all key indicators within the usual range", f"{V(r['industry'])}：主な指標はすべて通常の範囲"))}
 
 
 def critical(case: dict) -> list[str]:
