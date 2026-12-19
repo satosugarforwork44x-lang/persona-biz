@@ -21,6 +21,8 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import i18n
+from i18n import L, T, V
 
 USAGE_X = (0.5, 1.0, 2.0, 5.0)
 PEOPLE_X = (0.5, 1.0, 2.0, 3.0)
@@ -84,29 +86,29 @@ def fmt(x: float) -> str:
 
 def to_md(a: dict) -> str:
     c = a["currency"]
-    out = ["# AI system: total cost of ownership (estimate)", "",
-           f"Horizon {a['months']} months. Usage: {fmt(a['usage']['requests_per_month'])} requests/month, "
+    out = [L("# AI system: total cost of ownership (estimate)", "# AIシステムの総費用（見積もり）"), "",
+           L(f"Horizon {a['months']} months. Usage: {fmt(a['usage']['requests_per_month'])} requests/month, "
            f"{a['usage']['tokens_in']} tokens in, {a['usage']['tokens_out']} tokens out per request. "
-           f"Prices from {a['prices'].get('source', 'NO SOURCE')} dated {a['prices'].get('date', 'NO DATE')}; check them again before deciding.", "",
-           f"| Option | One-off | Model fees /mo | Servers /mo | People /mo | Vendor fees /mo | Other /mo | Total /mo | Exit | TCO ({c}) |",
+           f"Prices from {a['prices'].get('source', 'NO SOURCE')} dated {a['prices'].get('date', 'NO DATE')}; check them again before deciding.", f"期間 {V(a['months'])} か月。利用は月 {V(fmt(a['usage']['requests_per_month']))} 回、1回当たり入力 {V(a['usage']['tokens_in'])}・出力 {V(a['usage']['tokens_out'])} トークン。価格の出典は {V(a['prices'].get('source', 'NO SOURCE'))}、日付は {V(a['prices'].get('date', 'NO DATE'))}。決める前に確かめ直す。"), "",
+           L(f"| Option | One-off | Model fees /mo | Servers /mo | People /mo | Vendor fees /mo | Other /mo | Total /mo | Exit | TCO ({c}) |", f"| 選択肢 | 一時費用 | モデル料/月 | サーバー/月 | 人件費/月 | 業者/月 | その他/月 | 合計/月 | 終了費用 | 総費用（{V(c)}） |"),
            "|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(a["rows"], key=lambda r: r["tco"]):
         m = r["month"]
         out.append(f"| {r['name']} | {fmt(r['once'])} | {fmt(m['model'])} | {fmt(m['servers'])} | {fmt(m['people'])} | {fmt(m['vendor'])} | {fmt(m['other'])} | {fmt(m['total'])} | {fmt(r['exit'])} | **{fmt(r['tco'])}** |")
-    out += ["", "Share of the monthly cost that is model fees: " + ", ".join(
+    out += ["", L("Share of the monthly cost that is model fees: ", "月の費用に占めるモデル料の割合：") + ", ".join(
         f"{r['id']} {r['month']['model'] / r['month']['total']:.0%}" for r in a["rows"] if r["month"]["total"]), "",
-        "## Cheapest option by scenario (usage × maintenance hours)", "",
-        "| Usage × | " + " | ".join(f"Maintenance hours × {h}" for h in PEOPLE_X) + " |", "|---|" + "---|" * len(PEOPLE_X)]
+        L("## Cheapest option by scenario (usage × maintenance hours)", "## 条件ごとの最も安い選択肢（利用量 × 保守時間）"), "",
+        L("| Usage × | ", "| 利用量 × | ") + " | ".join(L(f"Maintenance hours × {h}", f"保守時間 × {V(h)}") for h in PEOPLE_X) + " |", "|---|" + "---|" * len(PEOPLE_X)]
     for ux in USAGE_X:
         cells = [g["cheapest"] for g in a["grid"] if g["usage_x"] == ux]
         out.append(f"| {ux} | " + " | ".join(cells) + " |")
-    out += ["", "## Model price changes", "", "| Option | " + " | ".join(f"Price × {p}" for p in PRICE_X) + " |", "|---|" + "---|" * len(PRICE_X)]
+    out += ["", L("## Model price changes", "## モデルの価格が変わった場合"), "", L("| Option | ", "| 選択肢 | ") + " | ".join(L(f"Price × {p}", f"価格 × {V(p)}") for p in PRICE_X) + " |", "|---|" + "---|" * len(PRICE_X)]
     for oid, v in a["price"].items():
         out.append(f"| {oid} | " + " | ".join(fmt(v[p]) for p in PRICE_X) + " |")
-    out += ["", "## When the option with the larger one-off cost catches up", ""]
+    out += ["", L("## When the option with the larger one-off cost catches up", "## 一時費用の大きい選択肢が追いつく時期"), ""]
     for x in a["crossings"]:
-        out.append(f"- {x['a']} becomes cheaper than {x['b']} in month {x['month']}" if x["month"] else f"- {x['a']} never catches up with {x['b']} within the horizon")
-    out += ["", "Cost alone does not decide: data leaving the company, access of the AI, governance, exit and kept know-how are scored separately (B27–B33)."]
+        out.append(L(f"- {x['a']} becomes cheaper than {x['b']} in month {x['month']}", f"- {V(x['a'])} は {V(x['month'])} か月目に {V(x['b'])} より安くなる") if x["month"] else L(f"- {x['a']} never catches up with {x['b']} within the horizon", f"- {V(x['a'])} は期間内に {V(x['b'])} に追いつかない"))
+    out += ["", L("Cost alone does not decide: data leaving the company, access of the AI, governance, exit and kept know-how are scored separately (B27–B33).", "費用だけでは決まらない。データの社外流出、AIの権限、管理体制、やめ方、社内に残る知識は別に判定する（B27〜B33）。")]
     return "\n".join(out) + "\n"
 
 
@@ -114,9 +116,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("case", type=Path)
     ap.add_argument("-o", "--out", type=Path)
+    ap.add_argument("--lang", default="ja", choices=["ja", "en"])
     a = ap.parse_args()
     res = analyse(json.loads(a.case.read_text(encoding="utf-8")))
-    md = to_md(res)
+    with i18n.using(a.lang):
+        md = to_md(res)
     if a.out:
         a.out.write_text(md, encoding="utf-8")
         best = min(res["rows"], key=lambda r: r["tco"])

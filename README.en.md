@@ -44,8 +44,8 @@ Most vendors combine public model APIs. In the fictional example (`examples/case
 Add this folder as a Claude skill (`SKILL.md` is the entry point), or run the scripts (standard library only):
 
 ```bash
-python3 scripts/margin.py examples/case.oem_rfq.example.json -o MARGIN.md
-python3 scripts/ai_tco.py examples/case.system.example.json -o TCO.md
+python3 scripts/margin.py examples/case.oem_rfq.example.json -o MARGIN.md --lang en
+python3 scripts/ai_tco.py examples/case.system.example.json -o TCO.md --lang en
 python3 scripts/score_case.py examples/case.oem_rfq.example.json -o REVIEW.md --lang en
 cd examples && ./selftest.sh
 ```
@@ -78,6 +78,7 @@ cd examples && ./selftest.sh
 | `references/relocation.md` | Reviewing a site consolidation or relocation: who moves, time to decide, written employment terms, savings that rest on attrition (a headcount reduction by another name), customer re-approval and bridge stock, know-how, legal process and the local community (B87–B93); works for employees reviewing their employer's plan |
 | `references/program.md` | Reviewing a programme meant to keep producing new businesses (idea contest, accelerator, stage-gate): one carrier, explained stops, outcomes over activity, a landing for winners, cost to participants, consistent judgement, funding years, ownership of ideas, pipeline renewal, hand-over from the outside partner (B94–B103, `scripts/program.py`) |
 | `references/it_strategy.md` | Reviewing the IT plan and investment portfolio of a business: ranking by business need, rules for fast and slow units, measured benefits, a run plan when moving in-house, customer terms in vendor contracts, staff-built tools, IT separation when a unit is sold (B104–B109, `scripts/it_portfolio.py`) |
+| `references/language.md` | Report language: Japanese by default, English with `--lang en`; the case's own text is printed as written; where translations live |
 | `references/turnaround.md` | Reviewing a recovery plan: one-offs, cost pace and deferral, liquidity, revenue engine, future capability |
 | `references/signals.md` | Catalogue of indirect signals with other explanations |
 | `references/oem.md` | The cost–spec squeeze, $C_{pk}$ and sweet spot, levers besides moving the mean |

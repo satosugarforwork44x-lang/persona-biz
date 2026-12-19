@@ -137,7 +137,7 @@
    "severity": "medium",
    "text": "Copper reflects infrared lasers (absorption below ~10 %): green or blue lasers are needed for dense parts",
    "check": "Laser wavelength, density and conductivity of printed parts",
-   "source": "3Dnatives 2024 (Addireen); Khandpur et al. 2024 review"
+   "source": "3Dnatives 2024; Khandpur et al. 2024 review"
   },
   {
    "id": "AL-GALV",

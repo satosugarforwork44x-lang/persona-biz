@@ -17,6 +17,8 @@ The report lists who was chosen, which checks each covers, and which groups were
 """
 from __future__ import annotations
 
+from i18n import L, T, V
+
 WELFARE = {"kindergarten_or_kodomoen", "nursery", "after_school_club", "day_service_elderly", "home_care",
            "rehabilitation_outpatient", "nursing_home"}
 RELIGIOUS = {"member_temple", "local_shrine"}
@@ -124,7 +126,7 @@ def choose(case: dict, roster: list[dict], applicable: set[str], size: int | Non
             break
         chosen.append(best)
         covered |= gain
-        reasons[best["id"]] = f"covers {', '.join(sorted(gain))}"
+        reasons[best["id"]] = L(f"covers {', '.join(sorted(gain))}", f"{V(', '.join(sorted(gain)))} を担当")
     for p in pool:  # the proposer always sits at the table: someone must offer the alternative
         if p not in chosen and p["stance"] == "proposer":
             chosen.append(p)
@@ -132,13 +134,13 @@ def choose(case: dict, roster: list[dict], applicable: set[str], size: int | Non
     for p in pool:  # deciders of the groups central to this case always sit at the table
         if p not in chosen and p["stance"] == "decider" and p["_fit"] >= 1.5:
             chosen.append(p)
-            reasons[p["id"]] = f"decider central to {p['_fit_reason']}"
+            reasons[p["id"]] = L(f"decider central to {p['_fit_reason']}", f"中心となる決定者（{V(p['_fit_reason'])}）")
     for p in sorted(pool, key=lambda p: (-(p["stance"] == "decider"), -p["_fit"], -p["weight"])):
         if len(chosen) >= size:
             break
         if p not in chosen and (p["stance"] == "decider" or p["_fit"] >= 1.5):
             chosen.append(p)
-            reasons[p["id"]] = "decider" if p["stance"] == "decider" else f"central to {p['_fit_reason']}"
+            reasons[p["id"]] = "decider" if p["stance"] == "decider" else L(f"central to {p['_fit_reason']}", f"この案件の中心（{V(p['_fit_reason'])}）")
     return {"cast": chosen, "profile": pr, "excluded_groups": excluded_groups,
             "uncovered": sorted(need - covered), "reasons": reasons, "pool": len(pool)}
 
@@ -146,16 +148,16 @@ def choose(case: dict, roster: list[dict], applicable: set[str], size: int | Non
 def to_md(sel: dict, groups: dict, lang: str = "ja") -> str:
     pr = sel["profile"]
     traits = [k for k in ("relocation", "program", "it", "tech", "hardware", "ai", "oem", "welfare", "religious", "tourism", "public_funding", "local", "family", "small", "outside_in") if pr.get(k)]
-    out = ["## Cast: who reviews this case", "",
-           f"Profile: scene {', '.join(pr['scenes'])}; venture type {pr['venture_type'] or '-'}; business type {pr['preset'] or '-'}; traits {', '.join(traits) or '-'}. "
-           f"{len(sel['cast'])} of {sel.get('pool', len(sel['cast']))} fitting archetypes chosen to cover every applicable check, plus deciders (references/cast.md).", "",
-           "| Persona | Group | Stance | W | Why chosen |", "|---|---|---|---|---|"]
+    out = [L("## Cast: who reviews this case", "## 審査する人物像"), "",
+           L(f"Profile: scene {', '.join(pr['scenes'])}; venture type {pr['venture_type'] or '-'}; business type {pr['preset'] or '-'}; traits {', '.join(traits) or '-'}. "
+           f"{len(sel['cast'])} of {sel.get('pool', len(sel['cast']))} fitting archetypes chosen to cover every applicable check, plus deciders (references/cast.md).", f"案件の特徴：場面 {V(pr['scenes'])}、事業の種類 {V(pr['venture_type'] or '-')}、事業タイプ {V(pr['preset'] or '-')}、特性 {V(traits) if traits else '-'}。合う人物像 {V(sel.get('pool', len(sel['cast'])))} 人から {V(len(sel['cast']))} 人を選び、決定者を加えて、すべての判定を担当させた（references/cast.md）。"), "",
+           L("| Persona | Group | Stance | W | Why chosen |", "| 人物像 | グループ | 立場 | 重み | 選んだ理由 |"), "|---|---|---|---|---|"]
     for p in sel["cast"]:
         if p["id"].startswith("T"):
             continue
-        out.append(f"| {p['id']} {p['title'].get(lang) or p['title']['en']} | {p['group']} {groups.get(p['group'], '')} | {p['stance']} | {p['weight']} | {sel['reasons'].get(p['id'], '-')} |")
+        out.append(f"| {p['id']} {p['title'].get(lang) or p['title']['en']} | {p['group']} {T(groups.get(p['group'], ''))} | {T(p['stance'])} | {p['weight']} | {T(sel['reasons'].get(p['id'], '-'))} |")
     if sel["excluded_groups"]:
-        out += ["", "Left out: " + "; ".join(f"{g} {groups.get(g, '')} (not a case of {why})" for g, why in sorted(sel["excluded_groups"].items())) + "."]
+        out += ["", L("Left out: ", "対象外：") + "; ".join(L(f"{g} {groups.get(g, '')} (not a case of {why})", f"{V(g)} {V(groups.get(g, ''))}（{V(why)}の案件ではない）") for g, why in sorted(sel["excluded_groups"].items())) + "."]
     if sel["uncovered"]:
-        out += ["", f"**Not covered by any fitting persona**: {', '.join(sel['uncovered'])}."]
+        out += ["", L(f"**Not covered by any fitting persona**: {', '.join(sel['uncovered'])}.", f"**担当する人物像がいない判定**：{V(', '.join(sel['uncovered']))}。")]
     return "\n".join(out) + "\n"

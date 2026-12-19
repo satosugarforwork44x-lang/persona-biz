@@ -25,6 +25,8 @@ import argparse
 import json
 import math
 from pathlib import Path
+import i18n
+from i18n import L, T, V
 
 CPK_STEPS = (1.0, 1.33, 1.67)
 
@@ -95,20 +97,20 @@ def analyse(case: dict) -> dict:
 
 def to_md(a: dict) -> str:
     cur = a["currency"]
-    out = ["# Spec margin versus cost (estimate)", "",
-           "Normal distribution and linear cost of moving the mean are **assumptions**; sigma from fewer than about 30 parts is uncertain (assumption).", "",
-           "| Req | Name | Limit | Mean | Sigma | Distance | Cpk | Out of limit | Mean fails |", "|---|---|---|---|---|---|---|---|---|"]
+    out = [L("# Spec margin versus cost (estimate)", "# 仕様の余裕と費用（見積もり）"), "",
+           L("Normal distribution and linear cost of moving the mean are **assumptions**; sigma from fewer than about 30 parts is uncertain (assumption).", "正規分布と、平均を動かす費用が比例することは**仮定**。約30個より少ない数から出したばらつきは不確か（仮定）。"), "",
+           L("| Req | Name | Limit | Mean | Sigma | Distance | Cpk | Out of limit | Mean fails |", "| 番号 | 要求 | 規格 | 平均 | ばらつき | 余裕 | Cpk | 規格外 | 平均が規格外 |"), "|---|---|---|---|---|---|---|---|---|"]
     for r in a["requirements"]:
         sign = "≥" if r.get("direction", "min") == "min" else "≤"
         out.append(f"| {r['id']} | {r.get('name', '')} | {sign} {r['limit']} {r.get('unit', '')} | {r['mean']} | {r['sigma']} | {r['distance']} | "
-                   f"{r['cpk']} | {r['p_out']:.2%} | {'yes' if r['mean_fails'] else 'no'} |")
-    out += ["", f"Required capability: Cpk ≥ {a['cpk_required']}. Target price {a['target_price']} {cur}, quoted {a['our_price']} {cur}, headroom {a['headroom']} {cur}.", "",
-            "| Common Cpk | Extra cost per unit | Price if passed on | Within target |", "|---|---|---|---|"]
+                   f"{r['cpk']} | {r['p_out']:.2%} | {T('yes' if r['mean_fails'] else 'no')} |")
+    out += ["", L(f"Required capability: Cpk ≥ {a['cpk_required']}. Target price {a['target_price']} {cur}, quoted {a['our_price']} {cur}, headroom {a['headroom']} {cur}.", f"必要な工程能力：Cpk ≥ {V(a['cpk_required'])}。目標価格 {V(a['target_price'])} {V(cur)}、見積 {V(a['our_price'])} {V(cur)}、余裕 {V(a['headroom'])} {V(cur)}。"), "",
+            L("| Common Cpk | Extra cost per unit | Price if passed on | Within target |", "| 共通の Cpk | 1個当たりの追加費用 | 転嫁した価格 | 目標以内 |"), "|---|---|---|---|"]
     for s in a["steps"]:
-        out.append(f"| {s['cpk']} | {s['extra_cost']} {cur} | {s['price_if_passed_on']} {cur} | {s['within_target']} |")
+        out.append(f"| {s['cpk']} | {s['extra_cost']} {cur} | {s['price_if_passed_on']} {cur} | {s['within_target'] if not i18n.japanese() else T('yes' if s['within_target'] else 'no')} |")
     sw = a["sweet_cpk"]
-    out += ["", f"**Sweet spot**: highest common Cpk inside the target price ≈ **{sw}**" if sw is not None else
-            "**Sweet spot**: none inside the target price — either quote above target (red flag) or take the capability gap (risk after award); see references/oem.md."]
+    out += ["", L(f"**Sweet spot**: highest common Cpk inside the target price ≈ **{sw}**", f"**抑えどころ**：目標価格内で最も高い共通の Cpk は約 **{V(sw)}**") if sw is not None else
+            L("**Sweet spot**: none inside the target price — either quote above target (red flag) or take the capability gap (risk after award); see references/oem.md.", "**抑えどころ**：目標価格内にはない。目標を超えて見積もる（調達の危険信号）か、工程能力の不足を受け入れる（受注後の危険）。references/oem.md を参照。")]
     return "\n".join(out) + "\n"
 
 
@@ -116,9 +118,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("case", type=Path)
     ap.add_argument("-o", "--out", type=Path)
+    ap.add_argument("--lang", default="ja", choices=["ja", "en"])
     a = ap.parse_args()
     res = analyse(json.loads(a.case.read_text(encoding="utf-8")))
-    md = to_md(res)
+    with i18n.using(a.lang):
+        md = to_md(res)
     if a.out:
         a.out.write_text(md, encoding="utf-8")
         print(f"min Cpk {res['min_cpk']}, sweet spot {res['sweet_cpk']} -> {a.out}")

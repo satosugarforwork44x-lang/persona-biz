@@ -7,7 +7,7 @@ description: 事業の案件を、決める人・買う人・確かめる人・�
 
 Write the case down as facts, then let a weighted set of business personas tell you which problems hurt whom and how much. Personas here are review fixtures, not portraits of real colleagues or customers.
 
-Reply in the user's language. Keep every number traceable to a source, or label it **assumption**.
+Reply in the user's language; the report is Japanese by default (`--lang en` for English), and the case's own text is printed as written, so write the case in the reader's language (`references/language.md`). Keep every number traceable to a source, or label it **assumption**.
 
 ## How this skill relates to its siblings
 
@@ -81,6 +81,7 @@ Track these as a task list.
 - `scripts/relocation.py` — relocation and site consolidation: who moves, time to decide, terms, attrition in the savings, customers, know-how, legal process (B87–B93; stdlib only).
 - `scripts/public_backing.py` — a losing business kept alive by public money: soft budget constraint, escalation, slow decisions (B86; stdlib only).
 - `scripts/product_strategy.py` — company fit, sourcing paths, product cycle, buyer renewal, product dating against rivals (B81–B85; stdlib only).
+- `scripts/i18n.py` — report language: Japanese or English wording for every script, texts in `examples/ja.json` (stdlib only).
 - `scripts/cast.py` — chooses the personas for the case: profile, group fit, gated checks, set cover (stdlib only).
 - `scripts/local_business.py` — public funding, governance, owner and family pay, Huff trade area and access (stdlib only).
 - `scripts/tech_panel.py` — derive technical concerns from materials, processes and domains and convene the technical panel (stdlib only); catalogue `examples/tech_concerns/`.

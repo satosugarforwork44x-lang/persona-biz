@@ -150,7 +150,7 @@
      "min": 0.8
     }
    },
-   "notes": "Japan: driver overtime capped at 960 h a year from April 2024; union and pension costs (Yellow 2023)."
+   "notes": "Japan: driver overtime capped at 960 h a year from April 2024; union and pension costs (a large US carrier failed in 2023)."
   },
   "airline": {
    "label": "Airline",
@@ -187,7 +187,7 @@
      "max": 4.0
     }
    },
-   "notes": "High fixed cost, fuel and currency exposure; ultra-low-cost carriers squeezed when demand shifts to premium (Spirit 2024-2025)."
+   "notes": "High fixed cost, fuel and currency exposure; ultra-low-cost carriers squeezed when demand shifts to premium (US example, 2024-2025)."
   },
   "hospital": {
    "label": "Hospital and health system",
@@ -224,7 +224,7 @@
      "min": 100
     }
    },
-   "notes": "Public or insurer prices; sale-leasebacks turn property into rent that never ends (Steward 2024)."
+   "notes": "Public or insurer prices; sale-leasebacks turn property into rent that never ends (US example, 2024)."
   },
   "pharma": {
    "label": "Pharmaceuticals",
@@ -313,7 +313,7 @@
      "max": 0.6
     }
    },
-   "notes": "Fixed-price bids before rates and turbine prices rose (Ørsted 2023 US offshore impairments)."
+   "notes": "Fixed-price bids before rates and turbine prices rose (US offshore impairments, 2023)."
   },
   "telecom": {
    "label": "Telecommunications",

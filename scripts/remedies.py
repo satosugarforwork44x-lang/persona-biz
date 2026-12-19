@@ -14,6 +14,7 @@ from __future__ import annotations
 import business_model
 import product_strategy
 import public_backing
+from i18n import L, T, V
 
 # Remedy by issue code: what to do about that specific weakness.
 FIX = {
@@ -126,9 +127,15 @@ def options(res: dict, case: dict) -> dict:
     issues = [i["code"] for i in res.get("issues", [])]
     known = [i["code"] for i in res.get("issues", []) if not i.get("not_known")]
     if res.get("going_concern_failed"):
-        state, t = "distressed", dict(t, why="the company has failed as a going concern (B46)")
-    elif state == "unknown" and any(c in known for c in ("B46", "B49", "B35")):  # missing figures are not distress
-        state, t = "distressed", dict(t, why="going concern or liquidity in doubt (" + ", ".join(c for c in ("B46", "B49", "B35") if c in known) + ")")
+        state, t = "distressed", dict(t, why=L("the company has failed as a going concern (B46)", "会社はすでに事業を続けられなくなっている（B46）"))
+    elif state == "unknown":  # B46 and B49 also hit when nobody has looked; not checked is not distress
+        unchecked = {c for c, seen in (("B46", (f.get("status") or {}).get("checked")),
+                                       ("B49", ((f.get("turnaround") or {}).get("liquidity") or {}).get("cash") is not None)) if not seen}
+        doubt = [c for c in ("B46", "B49", "B35") if c in known and c not in unchecked]
+        if doubt:
+            state, t = "distressed", dict(t, why=L("going concern or liquidity in doubt (", "事業の存続か資金繰りに懸念（") + ", ".join(doubt) + ")")
+        elif "B46" in issues and "B46" in unchecked:
+            t = dict(t, why=(t["why"] + "; " if t.get("why") else "") + L("going concern not checked (B46)", "経営不安の有無を調べていない（B46）"))
     # what applies, in order: the state decides the strategic options; issues decide the fixes
     me = f.get("self") or {}
     small = f.get("venture_type") in ("sme", "sole_proprietor") or "small_business" in [case.get("scene"), *case.get("also_scenes", [])]
@@ -267,15 +274,15 @@ def options(res: dict, case: dict) -> dict:
     me = f.get("self") or {}
     blunt = []
     if state in ("declining", "distressed"):
-        blunt.append(f"The business is {state} ({t['why']}). Carrying on as before is not one of the options.")
+        blunt.append(L(f"The business is {state} ({t['why']}). Carrying on as before is not one of the options.", f"事業の状態は「{V(state)}」（{V(t['why'])}）。今までどおり続けるという選択肢はない。"))
     if state == "recovering":
-        blunt.append(f"Back in profit after losses ({t['why']}). Fragile: set the point at which you switch to shrinking or selling if the trend turns again.")
+        blunt.append(L(f"Back in profit after losses ({t['why']}). Fragile: set the point at which you switch to shrinking or selling if the trend turns again.", f"赤字から黒字に戻った（{V(t['why'])}）。まだ不安定なので、再び悪化したら縮小か売却に切り替える線を決めておく。"))
     if me.get("personal_guarantee") and state in ("declining", "distressed"):
-        blunt.append("You guarantee the company's debts personally: each year of losses can come out of your own assets. Talk to the main bank about the guarantee guidelines before, not after, the cash runs out.")
+        blunt.append(L("You guarantee the company's debts personally: each year of losses can come out of your own assets. Talk to the main bank about the guarantee guidelines before, not after, the cash runs out.", "会社の借入を個人で保証している。赤字が続くと、自分の財産から支払うことになりうる。資金が尽きてからではなく、その前に、保証のガイドラインについてメインバンクに相談する。"))
     if "B55" in issues or (me.get("owner_age") or 0) >= 65 and not me.get("successor"):
-        blunt.append("Without a successor the business ends with the owner; a sale or a planned closure is better decided now than by illness.")
+        blunt.append(L("Without a successor the business ends with the owner; a sale or a planned closure is better decided now than by illness.", "後継者がいなければ、事業は経営者とともに終わる。売却や計画的な廃業は、病気で決まる前に今決めるほうがよい。"))
     if res.get("going_concern_failed"):
-        blunt.append("The company has already failed as a going concern; the options are about what is left (the business, the people, the assets).")
+        blunt.append(L("The company has already failed as a going concern; the options are about what is left (the business, the people, the assets).", "会社はすでに事業を続けられなくなっている。選べるのは、残ったもの（事業・人・資産）をどうするかだけ。"))
     if res.get("_b86"):  # public money that cannot say no: name the exits it keeps postponing
         pub = [{"option": "Agree the exit with the public owner now", "why": "A dated kill criterion and a last round, written down with the state fund or ministry; past that date the business is sold, merged or closed.",
                 "when": "public backing with several loss years and no exit (B86)"},
@@ -289,7 +296,7 @@ def options(res: dict, case: dict) -> dict:
         blunt_extra.insert(0, "Public money that cannot say no is a soft budget: the losses no longer stop the spending, so someone has to set the date when they will.")
     gone = public_backing.talent_outflow(f)
     if gone:  # the capability walks out of the door: what is not sold or licensed now leaves for free
-        blunt_extra.append(f"The know-how is leaving with the engineers ({gone}); what is not sold or licensed now leaves for nothing.")
+        blunt_extra.append(L(f"The know-how is leaving with the engineers ({gone}); what is not sold or licensed now leaves for nothing.", f"技術者とともに知識が流出している（{V(gone)}）。今売るか使用許諾しなければ、何も得られずに失う。"))
         lic = [o for o in strategic if o["option"].startswith(("Sell or license the technology", "License or sell the technology", "License the technology"))]
         if lic:
             strategic = lic[:1] + [o for o in strategic if o is not lic[0]]
@@ -314,10 +321,11 @@ def options(res: dict, case: dict) -> dict:
         ]
         strategic = [{"option": n, "why": w, "when": c} for code, n, w, c in move if code in hit] + [
             {"option": "Go ahead as planned", "why": "Only when the move is priced, people had time and terms, and customers are covered.", "when": "B87–B93 pass"}]
-        if "B90" in hit and "headcount reduction" in next((i["evidence"] for i in res.get("issues", []) if i["code"] == "B90"), ""):
+        b90 = next((i["evidence"] for i in res.get("issues", []) if i["code"] == "B90"), "")
+        if "B90" in hit and L("headcount reduction", "人員削減") in b90:
             blunt_extra.insert(0, "Most of the saving comes from people who will not move: this is a headcount reduction by another name, and its cost belongs in the case.")
     blunt += blunt_extra
-    worker = (WORKER + ([("Others are already hiring your field", f"Engineers have moved to {gone}; your skills are priced in that market, not only by your employer.")] if gone else []))
+    worker = (WORKER + ([("Others are already hiring your field", L(f"Engineers have moved to {gone}; your skills are priced in that market, not only by your employer.", f"技術者は {V(gone)} に移っている。あなたの技能の値段は、今の勤務先だけでなく市場で決まる。"))] if gone else []))
     if "relocation" in scenes:
         worker = WORKER_RELOCATION + WORKER[1:2]
     return {"state": state, "trajectory": t, "strategic": strategic, "fixes": fixes, "blunt": blunt,
@@ -328,20 +336,20 @@ def options(res: dict, case: dict) -> dict:
 def to_md(o: dict, case: dict) -> str:
     me = (case.get("facts") or {}).get("self") or {}
     who = {"owner": "for the owner", "worker": "for the company and for you as an employee"}.get(me.get("role"), "for management")
-    L = [f"## What can be done ({who})", "",
-         f"State of the business: **{o['state']}**" + (f" — {o['trajectory']['why']}" if o["trajectory"].get("why") else "") + ".", ""]
+    out = [L(f"## What can be done ({who})", f"## できること（{V(who)}）"), "",
+         L(f"State of the business: **{o['state']}**", f"事業の状態：**{'未確認' if o['state'] == 'unknown' else V(o['state'])}**") + (f" — {o['trajectory']['why']}" if o["trajectory"].get("why") else "") + ".", ""]
     if o["blunt"]:
-        L += ["**What the figures say, plainly**", ""] + [f"- {b}" for b in o["blunt"]] + [""]
+        out += [L("**What the figures say, plainly**", "**数字が示していること（率直に）**"), ""] + [f"- {T(b)}" for b in o["blunt"]] + [""]
     if o["strategic"]:
-        L += ["| Option | What it means | When it fits | Targets |", "|---|---|---|---|"]
-        L += [f"| {s['option']} | {s['why']} | {s['when']} | {', '.join(s.get('targets', [])) or '-'} |" for s in o["strategic"]]
-        L.append("")
+        out += [L("| Option | What it means | When it fits | Targets |", "| 選択肢 | 内容 | 合う場合 | 対象 |"), "|---|---|---|---|"]
+        out += [f"| {T(s['option'])} | {T(s['why'])} | {T(s['when'])} | {', '.join(s.get('targets', [])) or '-'} |" for s in o["strategic"]]
+        out.append("")
     if o.get("sourcing"):
-        L += ["**Sourcing what is missing (build, buy, partner, license in)**", "", "| Capability | First suggestion | Why |", "|---|---|---|"]
-        L += [f"| {x['capability']} | {x['suggest']} | {x['why']} |" for x in o["sourcing"]] + [""]
+        out += [L("**Sourcing what is missing (build, buy, partner, license in)**", "**足りない力の手に入れ方（自作・買収・提携・使用許諾）**"), "", L("| Capability | First suggestion | Why |", "| 足りない力 | 最初の提案 | 理由 |"), "|---|---|---|"]
+        out += [f"| {T(x['capability'])} | {T(x['suggest'])} | {T(x['why'])} |" for x in o["sourcing"]] + [""]
     if o["fixes"]:
-        L += ["**Fixes for the issues found**", ""] + [f"- {x['code']}: {x['fix']}" for x in o["fixes"]] + [""]
+        out += [L("**Fixes for the issues found**", "**見つかった問題の直し方**"), ""] + [f"- {x['code']}: {T(x['fix'])}" for x in o["fixes"]] + [""]
     if o["worker"]:
-        L += ["**For you as an employee**", ""] + [f"- {n}: {w}" for n, w in o["worker"]] + [""]
-    L += ["Options are ranked by the state of the business, not by preference; none is advice to act (references/remedies.md).", ""]
-    return "\n".join(L)
+        out += [L("**For you as an employee**", "**従業員としてできること**"), ""] + [f"- {T(n)}: {T(w)}" for n, w in o["worker"]] + [""]
+    out += [L("Options are ranked by the state of the business, not by preference; none is advice to act (references/remedies.md).", "選択肢は好みではなく、事業の状態に合わせて並べている。実行を勧める助言ではない（references/remedies.md）。"), ""]
+    return "\n".join(out)
